@@ -12,7 +12,7 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const docs = `/${lang}/omni/docs/`;
-const start = `/${lang}/omni/docs/getting-started/requirements/`;
+const requirements = `/${lang}/omni/docs/getting-started/requirements/`;
 
 const features = [
 	['omni.f1.title', 'omni.f1.body'],
@@ -39,9 +39,9 @@ const demos = [
 			<p class="kicker">{t(lang, 'omni.hero.kicker')}</p>
 			<h1>Omni</h1>
 			<p class="hero-headline">{t(lang, 'omni.hero.headline')}</p>
-			<p class="lead">{t(lang, 'omni.hero.lead')}</p>
+			<p class="lead">{t(lang, 'omni.hero.use')} {t(lang, 'omni.hero.lead')}</p>
 			<div class="button-row">
-				<a class="button primary" href={start}>{t(lang, 'omni.hero.start')}</a>
+				<a class="button primary" href={requirements}>{t(lang, 'omni.hero.requirements')}</a>
 				<a class="button secondary" href={docs}>{t(lang, 'omni.hero.docs')}</a>
 			</div>
 			<p class="note status">{t(lang, 'omni.status')}</p>
@@ -116,7 +116,7 @@ const demos = [
 			<li>{t(lang, 'omni.req.input')}</li>
 			<li>{t(lang, 'omni.req.targets')}</li>
 		</ul>
-		<p><a href={start}>{t(lang, 'omni.req.more')} →</a></p>
+		<p><a href={requirements}>{t(lang, 'omni.req.more')} →</a></p>
 	</section>
 </SiteLayout>
 

@@ -29,10 +29,37 @@ const lang = Astro.params.lang as Lang;
 				<span class="product-more">{t(lang, 'home.omni.more')} →</span>
 			</div>
 		</a>
+		<ul class="product-links">
+			<li><a href={`/${lang}/omni/docs/getting-started/installation/`}>{t(lang, 'home.guide')}</a></li>
+			<li><a href={`/${lang}/omni/reference/`}>{t(lang, 'home.reference')}</a></li>
+			<li>
+				<a href="https://alonecraft.github.io/Moon/WebGPU/index.html">{t(lang, 'home.demo')}</a>
+				<span class="note">{t(lang, 'home.demo.requirement')}</span>
+			</li>
+		</ul>
+
+		<article class="card other-product">
+			<h3>AIGameEngine</h3>
+			<p>{t(lang, 'home.aige.body')}</p>
+			<a href="https://github.com/AloneCraft/AIGameEngine">{t(lang, 'home.aige.link')}</a>
+		</article>
 	</section>
 </SiteLayout>
 
 <style>
+	.product-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		list-style: none;
+		margin: 1rem 0 2rem;
+		padding: 0;
+	}
+
+	.product-links .note {
+		display: block;
+	}
+
 	.home-hero {
 		padding-block: 5rem 1rem;
 	}

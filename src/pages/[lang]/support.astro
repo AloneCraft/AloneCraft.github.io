@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { type Lang, langs, t } from '../../i18n/ui';
+
+export function getStaticPaths() {
+	return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const email = 'alone.craft.developper@gmail.com';
+---
+
+<SiteLayout lang={lang} title={t(lang, 'support.title')} description={t(lang, 'support.lead')} path="support/">
+	<section class="wrap section">
+		<h1>{t(lang, 'support.title')}</h1>
+		<p class="lead">{t(lang, 'support.lead')}</p>
+		<p><a class="button secondary email" href={`mailto:${email}`}>{email}</a></p>
+		<h2>{t(lang, 'support.report')}</h2>
+		<ul>
+			<li>{t(lang, 'support.versions')}</li>
+			<li>{t(lang, 'support.steps')}</li>
+		</ul>
+	</section>
+</SiteLayout>
+
+<style>
+	.email {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+</style>

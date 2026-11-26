@@ -63,11 +63,13 @@
 /omni/third-party-notices/
 ```
 
+公開ページは日英ともに言語のパスの下に置く。ホームは Omni と AIGameEngine を紹介し、Omni は専用ページ、AIGameEngine は公開リポジトリへ案内する。サポートは /ja/support/ と /en/support/ に置く。
+
 ## 5. 技術構成（確定）
 
 - Astro + Starlight の静的サイト。本文は Markdown／MDX。
 - AloneCraft のトップと製品紹介は Astro の独自ページ、ドキュメントとリファレンスは Starlight で作る。
-- 公開先: 静的ホスティング（GitHub Pages または Cloudflare Pages。後で決める）。
+- 公開先は GitHub Pages。Cloudflare の DNS で alonecraft.com を接続する。
 
 ## 6. 言語（確定）
 
@@ -139,17 +141,16 @@
 - 画像（`src/assets/omni/`）は CosmicHierarchy の録画（`records/CosmicHierarchy_1080p_vp9.webm`）から、ラベルの無い範囲を切り出した仮のもの。UI を消した状態（デモの H キー）で撮り直した画像に差し替える。
   - 文字を画像処理で消す方法（ffmpeg の delogo）は、跡が見えたので使わない。
 
-未着手: ドキュメントの「プラットフォーム」「制約」「トラブルシューティング」、デモのページ、変更履歴、Third-Party Notices、AloneCraft の About／Support／Legal。
+未着手: ドキュメントの「プラットフォーム」「制約」「トラブルシューティング」、デモのページ、変更履歴、Third-Party Notices、AloneCraft の About／Legal。
 
 - 概念・ガイドのページは Omni の購入者向け文書とコードから書いた。文書とコードが食い違う所はコードに合わせた（例: 診断表示のときの Manager の上部は「対数（警告 N件）」、VFX は取り込み時のパッチ方式、`Radial/VFX` フォルダーは無い）。
 - UI の名前は `Assets/Omni/Localization/ja.po` に合わせる（日本語は msgstr、英語は msgid）。
 
 ## 12. 後で決めること（作る段階で必要になったら）
 
-- 公開先（GitHub Pages／Cloudflare Pages）と独自ドメイン。
 - ルート（`/`）の既定言語。
 - 動画の置き場。
 - 購入リンク（Asset Store のページ URL）。
-- AloneCraft の会社・個人情報、問い合わせ先、利用規約とプライバシーポリシーの本文。
+- AloneCraft の会社・個人情報、利用規約とプライバシーポリシーの本文。
 - AloneCraft のトップの説明文（今は「AloneCraft の製品とドキュメント。」という仮の文）。
 - GitHub の AloneCraft organization（`CSharpGameEngine` の sourcelink に `github.com/AloneCraft` がある）へのリンクを載せるか。

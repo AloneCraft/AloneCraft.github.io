@@ -112,6 +112,19 @@ code {
 	font-size: 0.95rem;
 }
 
+@media (max-width: 40rem) {
+	.site-header .wrap {
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		padding-block: 0.75rem;
+	}
+
+	.site-nav {
+		flex-wrap: wrap;
+		gap: 0.5rem 0.875rem;
+	}
+}
+
 .site-nav a {
 	color: var(--muted);
 	text-decoration: none;

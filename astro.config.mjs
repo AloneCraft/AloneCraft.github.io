@@ -12,9 +12,9 @@ function referenceGroups(categories) {
 	}));
 }
 
-// 公開先は GitHub Pages の AloneCraft.github.io（組織のサイトなので base は不要）。独自ドメインにしたら site を変える。
+// GitHub Pages で alonecraft.com のルートに公開する。
 export default defineConfig({
-	site: 'https://alonecraft.github.io',
+	site: 'https://alonecraft.com',
 	integrations: [
 		starlight({
 			title: 'AloneCraft',

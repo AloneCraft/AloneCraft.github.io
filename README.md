@@ -45,7 +45,7 @@ AloneCraft の製品紹介とドキュメントのサイト。Astro + Starlight 
 サイトは GitHub Pages の `https://alonecraft.com/` で配信します。
 `/TopPage/` から `/Omni/` と `/AIGameEngine/` を開けます。日本語版の旧 Omni 製品ページ `/ja/omni/` は `/Omni/` に転送します。
 
-GitHub Actions は公開済みの AIGameEngine ソースを指定のコミットから取得し、Release の `net10.0-browserwasm` を `-p:WasmShellWebAppBasePath=/AIGameEngine/` 付きで発行します。
+GitHub Actions は公開済みの AIGameEngine ソースを指定のコミットから取得し、Release の `net10.0-browserwasm` を `-p:WasmShellWebAppBasePath=/AIGameEngine/` 付きで発行します。SharpGLTF が使う型を発行物に含めるため、Web 版 Studio の発行では `-p:PublishTrimmed=false` を指定します。
 ローカルで確認するときは、`npm run build` の後に `python3 scripts/install-studio.py <発行先>/wwwroot` を実行すると、同じ配置の `dist/AIGameEngine/` に展開されます。
 説明書が完成したら `public/AIGameEngine/docs/index.html` を配置すると Studio の上部にリンクが出ます。
 配布可能な TopDown デモも同様に `public/AIGameEngine/demo/index.html` を入口とするファイル一式を配置するとリンクが出ます。

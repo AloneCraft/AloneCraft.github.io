@@ -21,7 +21,7 @@ package_paths = re.findall(r' (?:src|href)="(/AIGameEngine/package_[a-f0-9]+/[^"
 if not package_paths or any(not (studio / url.removeprefix(PREFIX)).is_file() for url in package_paths):
     raise SystemExit("Studio の Uno ファイルが配信パスにありません。")
 
-links = ['<a href="/TopPage/">製品一覧</a>']
+links = ['<a href="/">製品一覧</a>']
 for relative_url, label in (("docs/", "説明書"), ("demo/", "TopDown デモ")):
     if (studio / relative_url / "index.html").is_file():
         links.append(f'<a href="{PREFIX}{relative_url}">{label}</a>')

@@ -16,7 +16,12 @@ const { lang, title, description, path, theme = 'neutral' } = Astro.props;
 const alt = otherLang(lang);
 const current = Astro.url.pathname;
 const omniHref = lang === 'ja' ? '/Omni/' : '/en/omni/';
-const alternateHref = alt === 'ja' && path === 'omni/' ? '/Omni/' : `/${alt}/${path}`;
+const localizedHome = { ja: '/', en: '/en/' };
+const alternateHref = path === ''
+	? localizedHome[alt]
+	: alt === 'ja' && path === 'omni/'
+		? '/Omni/'
+		: `/${alt}/${path}`;
 const docsHref = `/${lang}/omni/docs/`;
 ---
 
@@ -33,7 +38,7 @@ const docsHref = `/${lang}/omni/docs/`;
 	<body>
 		<header class="site-header">
 			<div class="wrap">
-				<a class="brand" href={`/${lang}/`}>AloneCraft</a>
+				<a class="brand" href={localizedHome[lang]}>AloneCraft</a>
 				<nav class="site-nav" aria-label={t(lang, 'nav.products')}>
 					<a href={omniHref} aria-current={current === omniHref ? 'page' : undefined}>Omni</a>
 					<a href={docsHref}>{t(lang, 'nav.docs')}</a>

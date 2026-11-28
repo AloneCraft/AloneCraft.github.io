@@ -1,14 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { type Lang, langs, t } from '../../i18n/ui';
+import { t } from '../../i18n/ui';
 import omniImage from '../../assets/omni/cosmic-web.jpg';
 
-export function getStaticPaths() {
-	return langs.map((lang) => ({ params: { lang } }));
-}
-
-const lang = Astro.params.lang as Lang;
+const lang = 'en';
 ---
 
 <SiteLayout lang={lang} title={t(lang, 'home.title')} description={t(lang, 'home.lead')} path="">
@@ -19,7 +15,7 @@ const lang = Astro.params.lang as Lang;
 
 	<section class="wrap section">
 		<h2>{t(lang, 'home.products')}</h2>
-		<a class="product-card" href={lang === 'ja' ? '/Omni/' : '/en/omni/'}>
+		<a class="product-card" href="/en/omni/">
 			<Image src={omniImage} alt="" widths={[480, 850]} sizes="(min-width: 48rem) 50vw, 100vw" />
 			<div class="product-body">
 				<p class="product-status">{t(lang, 'home.omni.status')}</p>

@@ -63,7 +63,7 @@
 /omni/third-party-notices/
 ```
 
-公開ページは日英ともに言語のパスの下に置く。ホームは Omni と AIGameEngine を紹介し、Omni は専用ページ、AIGameEngine は公開リポジトリへ案内する。サポートは /ja/support/ と /en/support/ に置く。
+日本語の共通トップは `/` に置き、Omni と AIGameEngine Studio へ案内する。英語のトップは `/en/` に置く。サポートは /ja/support/ と /en/support/ に置く。
 
 ## 5. 技術構成（確定）
 
@@ -74,7 +74,7 @@
 ## 6. 言語（確定）
 
 - 日本語と英語。日本語を正本とし、英語はその翻訳として作る。
-- Starlight の i18n を使う。日本語は `/ja/`、英語は `/en/` に置く（ルートの既定言語は後で決める）。
+- Starlight のドキュメントは日本語を `/ja/omni/`、英語を `/en/omni/` 配下に置く。ブランドトップの既定言語は日本語とする。
 - 日本語のページを変えたら、同じ作業で英語のページも直す。翻訳が遅れている英語ページは、Starlight の「未翻訳」表示に任せて、古い内容のまま放置しない。
 
 ## 7. 製品名（確定）
@@ -128,9 +128,11 @@
 
 | URL | 中身 | ファイル |
 | --- | --- | --- |
-| `/` | ブラウザーの言語で `/ja/` か `/en/` へ振り分ける（既定言語が決まるまでの仮） | `src/pages/index.astro` |
-| `/<lang>/` | AloneCraft のトップ（製品の一覧） | `src/pages/[lang]/index.astro` |
-| `/<lang>/omni/` | Omni の製品紹介 | `src/pages/[lang]/omni/index.astro` |
+| `/` | AloneCraft の共通トップ（日本語） | `src/pages/index.astro` |
+| `/TopPage/` | 旧トップから共通トップへの転送 | `astro.config.mjs` |
+| `/en/` | AloneCraft の英語トップ | `src/pages/en/index.astro` |
+| `/Omni/`、`/en/omni/` | Omni の製品紹介 | `src/pages/Omni/index.astro`、`src/pages/[lang]/omni/index.astro` |
+| `/AIGameEngine/` | Web 版 Studio | `scripts/install-studio.py` |
 | `/<lang>/omni/docs/` | 概要 | `src/content/docs/<lang>/omni/docs/index.md` |
 | `/<lang>/omni/docs/getting-started/*` | 動作環境、導入、Verification Hub、標準／対数の切替 | `src/content/docs/<lang>/omni/docs/getting-started/` |
 | `/<lang>/omni/docs/concepts/*` | Logical 座標と Proxy、Radial の写像と View Scale、Near と Far、Fail Closed | `src/content/docs/<lang>/omni/docs/concepts/` |
@@ -148,7 +150,6 @@
 
 ## 12. 後で決めること（作る段階で必要になったら）
 
-- ルート（`/`）の既定言語。
 - 動画の置き場。
 - 購入リンク（Asset Store のページ URL）。
 - AloneCraft の会社・個人情報、利用規約とプライバシーポリシーの本文。

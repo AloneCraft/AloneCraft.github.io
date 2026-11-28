@@ -19,7 +19,7 @@ const lang = Astro.params.lang as Lang;
 
 	<section class="wrap section">
 		<h2>{t(lang, 'home.products')}</h2>
-		<a class="product-card" href={`/${lang}/omni/`}>
+		<a class="product-card" href={lang === 'ja' ? '/Omni/' : '/en/omni/'}>
 			<Image src={omniImage} alt="" widths={[480, 850]} sizes="(min-width: 48rem) 50vw, 100vw" />
 			<div class="product-body">
 				<p class="product-status">{t(lang, 'home.omni.status')}</p>
@@ -39,7 +39,7 @@ const lang = Astro.params.lang as Lang;
 		</ul>
 
 		<article class="card other-product">
-			<h3>AIGameEngine</h3>
+			<h3><a href="/AIGameEngine/">AIGameEngine</a></h3>
 			<p>{t(lang, 'home.aige.body')}</p>
 			<a href="https://github.com/AloneCraft/AIGameEngine">{t(lang, 'home.aige.link')}</a>
 		</article>

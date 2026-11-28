@@ -39,3 +39,13 @@ AloneCraft の製品紹介とドキュメントのサイト。Astro + Starlight 
 2. `npm run gen:reference` でページを作る。型が消えた、名前が変わった、説明文が存在しないメンバーを指している、などのときは失敗するので、許可リストと説明文を直す。
 3. 新しい型を載せるときは、`allowlist.yaml` に足してから `node scripts/gen-reference.mjs --scaffold` を実行すると、説明文の雛形（日本語にはソースの XML コメントを下書きとして入れる）ができる。
 4. 説明の無いメンバーは `node scripts/gen-reference.mjs --dry-run --verbose` で一覧できる。
+
+## Web 版 Studio の配布
+
+サイトは GitHub Pages の `https://alonecraft.com/` で配信します。
+`/TopPage/` から `/Omni/` と `/AIGameEngine/` を開けます。日本語版の旧 Omni 製品ページ `/ja/omni/` は `/Omni/` に転送します。
+
+GitHub Actions は公開済みの AIGameEngine ソースを指定のコミットから取得し、Release の `net10.0-browserwasm` を `-p:WasmShellWebAppBasePath=/AIGameEngine/` 付きで発行します。
+ローカルで確認するときは、`npm run build` の後に `python3 scripts/install-studio.py <発行先>/wwwroot` を実行すると、同じ配置の `dist/AIGameEngine/` に展開されます。
+説明書が完成したら `public/AIGameEngine/docs/index.html` を配置すると Studio の上部にリンクが出ます。
+配布可能な TopDown デモも同様に `public/AIGameEngine/demo/index.html` を入口とするファイル一式を配置するとリンクが出ます。

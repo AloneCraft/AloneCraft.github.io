@@ -15,6 +15,8 @@ interface Props {
 const { lang, title, description, path, theme = 'neutral' } = Astro.props;
 const alt = otherLang(lang);
 const current = Astro.url.pathname;
+const omniHref = lang === 'ja' ? '/Omni/' : '/en/omni/';
+const alternateHref = alt === 'ja' && path === 'omni/' ? '/Omni/' : `/${alt}/${path}`;
 const docsHref = `/${lang}/omni/docs/`;
 ---
 
@@ -25,7 +27,7 @@ const docsHref = `/${lang}/omni/docs/`;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="alternate" hreflang={alt} href={`/${alt}/${path}`} />
+		<link rel="alternate" hreflang={alt} href={alternateHref} />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 	</head>
 	<body>
@@ -33,10 +35,10 @@ const docsHref = `/${lang}/omni/docs/`;
 			<div class="wrap">
 				<a class="brand" href={`/${lang}/`}>AloneCraft</a>
 				<nav class="site-nav" aria-label={t(lang, 'nav.products')}>
-					<a href={`/${lang}/omni/`} aria-current={current.startsWith(`/${lang}/omni/`) ? 'page' : undefined}>Omni</a>
+					<a href={omniHref} aria-current={current === omniHref ? 'page' : undefined}>Omni</a>
 					<a href={docsHref}>{t(lang, 'nav.docs')}</a>
 				<a href={`/${lang}/support/`} aria-current={current === `/${lang}/support/` ? 'page' : undefined}>{t(lang, 'nav.support')}</a>
-					<a class="lang-switch" href={`/${alt}/${path}`} hreflang={alt} lang={alt}>{t(lang, 'nav.lang')}</a>
+					<a class="lang-switch" href={alternateHref} hreflang={alt} lang={alt}>{t(lang, 'nav.lang')}</a>
 				</nav>
 			</div>
 		</header>

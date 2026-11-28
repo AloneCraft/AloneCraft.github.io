@@ -15,6 +15,7 @@ function referenceGroups(categories) {
 // GitHub Pages で alonecraft.com のルートに公開する。
 export default defineConfig({
 	site: 'https://alonecraft.com',
+	redirects: { '/ja/omni/': '/Omni/' },
 	integrations: [
 		starlight({
 			title: 'AloneCraft',

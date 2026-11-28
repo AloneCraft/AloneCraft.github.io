@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import omniImage from '../../assets/omni/cosmic-web.jpg';
+---
+
+<SiteLayout lang="ja" title="製品 | AloneCraft" description="Omni と AIGameEngine Studio" path="">
+	<section class="wrap section">
+		<h1>製品</h1>
+		<div class="grid">
+			<article class="card">
+				<Image src={omniImage} alt="" widths={[480, 850]} sizes="(min-width: 48rem) 50vw, 100vw" />
+				<h2><a href="/Omni/">Omni</a></h2>
+				<p>天体から地表までを扱う Unity 向けの描画・座標基盤。</p>
+			</article>
+			<article class="card">
+				<h2><a href="/AIGameEngine/">AIGameEngine Studio</a></h2>
+				<p>シーンやプロジェクトのファイルをブラウザーで編集できます。</p>
+			</article>
+		</div>
+	</section>
+</SiteLayout>
+
+<style>
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0.4rem;
+	}
+</style>

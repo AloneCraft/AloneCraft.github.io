@@ -54,6 +54,29 @@ jobs:
       # 旧入門リファレンス(/Document/Omni/)の古い URL を、新しい文書へ転送する。
       - run: python3 scripts/make_document_redirects.py dist
       - run: npm run check:links
+      # 公開済みの Seamless の版を DocFX で生成し、同じドメインの /Seamless/ に配置する。
+      - uses: actions/checkout@v4
+        with:
+          repository: AloneCraft/Seamless
+          ref: 1322a9a95dfd355b87e7d4983da030782b27d070
+          path: seamless-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Build and place Seamless docs under /Seamless/
+        working-directory: seamless-source
+        run: |
+          npm ci --prefix Document
+          dotnet tool install --tool-path "$RUNNER_TEMP/seamless-tools" docfx --version 2.81.0
+          dotnet build Seamless/Database/Client/Client.csproj -c Release
+          "$RUNNER_TEMP/seamless-tools/docfx" metadata Document/docfx.json
+          "$RUNNER_TEMP/seamless-tools/docfx" build Document/docfx.json
+          test -s Document/_site/index.html
+          test -s 'Document/_site/performance/トップページの比較を再現する.html'
+          test -s 'Document/_site/architecture/ORマッパーとの相違.html'
+          (cd Document/_site/downloads/benchmarks && sha256sum --check linq-comparison.sha256)
+          mkdir -p ../dist/Seamless
+          cp -a Document/_site/. ../dist/Seamless/
       - uses: actions/upload-artifact@v4
         with:
           name: dist

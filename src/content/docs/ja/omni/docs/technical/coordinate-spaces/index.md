@@ -2,10 +2,6 @@
 title: 座標空間
 editUrl: false
 description: 論理空間(写像前)と描画空間(写像後)、カメラ相対、仮数と指数の表現、カメラが動いたときにどの値が変わるかの定義。巨大な絶対座標を float にしない規則。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -178,7 +174,3 @@ Decal Projector と Screen Space Shadows は、深度バッファの写像後の
 - [Logical 座標と描画座標](/ja/omni/docs/developer/logical-and-render-coordinates/): コードから扱う方法
 - [ライティングを評価する空間](/ja/omni/docs/technical/lighting-space/): 物理の位置を使う理由
 - [DrawTransform](/ja/omni/docs/api/csharp/runtime/rendering/draw-transform/): 物体ごとの値を作る公開 API
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

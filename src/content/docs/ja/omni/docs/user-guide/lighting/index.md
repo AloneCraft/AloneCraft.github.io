@@ -2,10 +2,6 @@
 title: ライティング
 editUrl: false
 description: 対数レンダリングでの照明の考え方。光・影・反射は写像前の物理の位置で計算すること、Forward と Forward+ での点光源とスポットライトの違い、照明を正しく出せないとき止まること。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -107,7 +103,3 @@ Omni は、Forward のカメラがあるあいだ、一括描画を止めて通�
 - [Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)
 - [描画と照明の症状](/ja/omni/docs/support/troubleshooting/rendering-and-lighting/)
 - [対応表](/ja/omni/docs/support/compatibility/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

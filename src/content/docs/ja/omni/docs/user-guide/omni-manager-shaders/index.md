@@ -2,10 +2,6 @@
 title: Shaders タブ
 editUrl: false
 description: Omni Manager の「シェーダー」タブ。Shader ごとの対数版の状態、視線の警告と「確認済み」、描画効果(Camera Motion Vectors、SSAO)の導入と復元、パッチの無い VFX、自作 Shader の AI への変換の依頼。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -142,7 +138,3 @@ URP の Screen Space Shadows の Renderer Feature を使う Renderer は、対�
 - [シェーダーの変換](/ja/omni/docs/user-guide/shader-conversion/)
 - [Shader Graph](/ja/omni/docs/user-guide/shader-graph/)
 - [VFX Graph](/ja/omni/docs/user-guide/vfx-graph/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

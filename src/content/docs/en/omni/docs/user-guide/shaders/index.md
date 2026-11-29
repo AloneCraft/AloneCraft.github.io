@@ -2,10 +2,6 @@
 title: Managing shaders
 editUrl: false
 description: The list of standard URP Shaders that support Logarithmic Rendering (with the matching verification Scenes), the three levels of conversion guarantee (guaranteed, validated only, cannot convert), and the Shaders that are not converted.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -158,7 +154,3 @@ Fullscreen Shader Graphs (effects that find distance from depth, such as fog) ar
 - [Managing materials](/en/omni/docs/user-guide/materials/)
 - [Platform compatibility](/en/omni/docs/user-guide/platforms/)
 - [Verify rendering with the Verification Hub](/en/omni/docs/user-guide/verification-hub/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

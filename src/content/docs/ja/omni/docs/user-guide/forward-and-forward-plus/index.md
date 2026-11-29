@@ -2,10 +2,6 @@
 title: Forward と Forward+
 editUrl: false
 description: URP の 2 つの Rendering Path(Forward と Forward+)の違い(追加ライトの扱い)、Omni での動き、選び方と設定の仕方、Deferred を使うとビルドが止まること。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -92,7 +88,3 @@ Forward を使っているときは、デモの HUD と Omni Manager に、次�
 - [ビルド](/ja/omni/docs/user-guide/build/)
 - [描画と照明の症状](/ja/omni/docs/support/troubleshooting/rendering-and-lighting/)
 - [対応表](/ja/omni/docs/support/compatibility/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

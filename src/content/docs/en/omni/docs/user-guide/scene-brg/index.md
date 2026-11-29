@@ -2,10 +2,6 @@
 title: Scene BRG (batched rendering)
 editUrl: false
 description: What Scene BRG (batched rendering) draws in batches, which Renderers are included and which are not, how to prepare BRG Materials, and how to tell whether it is on or off.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -176,7 +172,3 @@ When Play starts, the same verification is done while still in edit mode. If it 
 - [Terrain and vegetation](/en/omni/docs/user-guide/terrain/)
 - [Build](/en/omni/docs/user-guide/build/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

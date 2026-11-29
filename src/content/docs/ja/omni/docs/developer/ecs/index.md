@@ -2,10 +2,6 @@
 title: ECS(DOTS)と連携する
 editUrl: false
 description: ECS(DOTS)と Entities Graphics は、Omni 0.1 では対数描画に未対応で、切替と Player Build が止まる。研究用のデモと、0.2.0 の計画を、実装と計画に分けて書く。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -83,7 +79,3 @@ Entity から VisualEffect へ渡す VFX の経路は、Hybrid と表示し、En
 - [実験的機能](/ja/omni/docs/user-guide/experimental-features/)
 - [既知の問題](/ja/omni/docs/support/knownissues/)
 - [制限](/ja/omni/docs/user-guide/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

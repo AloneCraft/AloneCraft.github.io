@@ -2,10 +2,6 @@
 title: レンダリングパイプライン
 editUrl: false
 description: Omni がカメラごとに写像の値を準備し、通常の Renderer・Scene BRG・Terrain・VFX・外部描画経路へ配って GPU で描くまでの流れと、CPU と GPU の分担。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -158,7 +154,3 @@ GPU が写像へ入れる量は $x = \log_2\lVert\mathbf{m}\rVert + k + \log_2 M
 - [Unity 標準の描画との技術的な違い](/ja/omni/docs/technical/differences-from-urp/): 標準の URP との違いの一覧
 - [描画経路(ユーザーガイド)](/ja/omni/docs/user-guide/rendering-pipeline/): 描画経路の使い分け
 - [外部描画経路](/ja/omni/docs/developer/external-draw-paths/): 5e を自分で作る
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

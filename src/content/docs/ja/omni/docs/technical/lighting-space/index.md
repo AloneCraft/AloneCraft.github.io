@@ -2,10 +2,6 @@
 title: ライティングを評価する空間
 editUrl: false
 description: ラスタライズは写像後の位置、照明は写像前(物理)の位置で行うこと、法線と視線の扱い、光源の置き方、Light Probe・APV・Lightmap の空間、物理の照明データを渡せない経路で止まること。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -161,7 +157,3 @@ Lightmap の UV は、写像後の clip の $w$ ではなく、写像前の clip
 - [シャドウの処理](/ja/omni/docs/technical/shadows/): 影の空間
 - [座標空間](/ja/omni/docs/technical/coordinate-spaces/): 物理の位置の作り方
 - [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 止まる条件の一覧
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Using the HLSL functions
 editUrl: false
 description: The load order of Omni's public HLSL includes, and how to use the mapping, inverse-mapping, and screen-space functions. For each function, it shows whether its inputs and outputs are in unmapped (logical) space or mapped (render) space.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -128,7 +124,3 @@ The depth buffer holds **mapped** depth. Full-screen processing such as URP's SS
 - [Integrate with an existing rendering setup](/en/omni/docs/developer/renderer-features/)
 - [Mapping functions (API reference)](/en/omni/docs/api/hlsl/radial-warp/)
 - [Include files (API reference)](/en/omni/docs/api/hlsl/includes/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Using the runtime API
 editUrl: false
 description: How to add a Logical Transform from code (Transform.AddTo), read and write positions, compute with Scalar, and use the APIs whose names start with Try, shown with public-API code examples.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -245,7 +241,3 @@ public sealed class OrbitRadius : MonoBehaviour
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/)
 - [Working with logical and render coordinates](/en/omni/docs/developer/logical-and-render-coordinates/)
 - [Control Omni from C#](/en/omni/docs/developer/csharp-control/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

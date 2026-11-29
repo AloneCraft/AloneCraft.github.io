@@ -2,10 +2,6 @@
 title: 恒星の大きさを比べる
 editUrl: false
 description: CosmicScale デモを教材に、実寸の恒星を小さい順に横へ並べ、カメラがほぼ真後ろへ下がりながら 1 つずつ見せる構成を、本体だけで小さく作りながら説明する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -194,7 +190,3 @@ public sealed class StarTour : MonoBehaviour
 - [巨大な物体と微小な物体を共存させる](/ja/omni/docs/advanced/giant-and-tiny/)
 - [天体カタログ](/ja/omni/docs/user-guide/celestial-catalog/)
 - [デモの紹介](/ja/omni/docs/overview/demos/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

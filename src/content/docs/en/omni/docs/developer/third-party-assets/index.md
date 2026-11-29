@@ -2,10 +2,6 @@
 title: Working with third-party assets
 editUrl: false
 description: How to make the shaders and Materials of other assets work with logarithmic rendering (substitute shaders, registering a source of external Materials), and the combinations that have been confirmed. An asset that has not been confirmed is not described as supported.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -108,7 +104,3 @@ What has been confirmed is limited to what has a basis in Omni's verification Sc
 - [Working with Shader Graph](/en/omni/docs/developer/shader-graph/)
 - [Working with ECS (DOTS)](/en/omni/docs/developer/ecs/)
 - [Supported shaders](/en/omni/docs/quick-start/supported-shaders/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

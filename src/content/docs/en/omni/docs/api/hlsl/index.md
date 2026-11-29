@@ -2,10 +2,6 @@
 title: HLSL API
 editUrl: false
 description: The list of public include files and HLSL functions.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/api/">API Reference</a></nav>
@@ -22,7 +18,3 @@ For usage, see [Using the HLSL functions](/en/omni/docs/developer/hlsl-functions
 | [Include files](/en/omni/docs/api/hlsl/includes/) | The public include files in Assets/Omni/Runtime/Sharders, and which one to use where. |
 | [Mapping functions (RadialWarp.hlsl)](/en/omni/docs/api/hlsl/radial-warp/) | Functions in the shared shader include (RadialWarp.hlsl) that hold the Radial mapping formulas. |
 <!-- END GENERATED:api-index -->
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

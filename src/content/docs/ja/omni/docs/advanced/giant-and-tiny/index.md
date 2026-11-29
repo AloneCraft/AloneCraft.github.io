@@ -2,10 +2,6 @@
 title: 巨大な物体と微小な物体を共存させる
 editUrl: false
 description: 30 nm の物体と 1 m の物体を、同じ画面に出す手順。論理 Near を小さくして View Scale を上げる理由を、写像の式と検証用の Scene の値で説明する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -114,7 +110,3 @@ M が小さいままだと、曲がり始めの距離 $1/M$ が、Tiny の距離
 - [Radial の写像と View Scale](/ja/omni/docs/technical/radial-mapping/)
 - [カメラ](/ja/omni/docs/user-guide/camera/)
 - [巨大な空間と微小な空間の共存(製品紹介)](/ja/omni/docs/overview/scale-coexistence/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

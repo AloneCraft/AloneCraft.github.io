@@ -2,10 +2,6 @@
 title: 軌道から地表まで連続して降りる
 editUrl: false
 description: Moon デモを教材に、軌道の高さから地表の砂や岩まで途切れずに近づく構成(地形の細かさの自動選択、高さの取り寄せ、高度に比例した論理 Near、地面を待つ進み方)を説明する。実験的機能の VirtualGeometry が要る。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -123,7 +119,3 @@ public static class NearByAltitude
 - [実験的機能](/ja/omni/docs/user-guide/experimental-features/)
 - [カメラ](/ja/omni/docs/user-guide/camera/)
 - [View Scale と Near・Far](/ja/omni/docs/technical/view-scale-and-clipping/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

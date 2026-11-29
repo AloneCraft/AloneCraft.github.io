@@ -2,10 +2,6 @@
 title: Support
 editUrl: false
 description: The starting point for help. It splits help into three groups, symptoms, supported environments and terms, and points you to the right page for each.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a></nav>
@@ -35,7 +31,3 @@ When something goes wrong while you use Omni, for example nothing appears, strip
 
 - [Changelog](/en/omni/docs/support/changelog/): What changed in each version.
 - [Licenses and attributions](/en/omni/docs/support/licenses/): The terms of use, and the sources of the third-party assets that are included.
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Scene View の操作
 editUrl: false
 description: Scene View の Omni の Overlay、移動とフォーカス(F キー)、選択と Picking、標準と対数の比較表示(客観と主観、変形前と変形後)の操作。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -153,7 +149,3 @@ Overlay の座標の欄には、正本である Logical の位置と角度が出
 - [Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/)
 - [観察カメラ](/ja/omni/docs/user-guide/observer-camera/)
 - [Picking](/ja/omni/docs/technical/picking/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

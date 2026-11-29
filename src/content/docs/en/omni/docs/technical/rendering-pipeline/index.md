@@ -2,10 +2,6 @@
 title: The rendering pipeline
 editUrl: false
 description: How Omni prepares the mapping values per camera, hands them to regular Renderers, Scene BRG, Terrain, VFX and external draw paths, and draws on the GPU, with the split of work between CPU and GPU.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -158,7 +154,3 @@ While the mapping is in use, `Renderer.bounds` is a conservative box that is rew
 - [Technical differences from standard Unity rendering](/en/omni/docs/technical/differences-from-urp/): the list of differences from standard URP
 - [Render pipeline settings](/en/omni/docs/user-guide/rendering-pipeline/): choosing between draw paths (User Guide)
 - [Connect your own GPU-driven drawing](/en/omni/docs/developer/external-draw-paths/): build 5e yourself
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

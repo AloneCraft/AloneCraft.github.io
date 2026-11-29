@@ -2,10 +2,6 @@
 title: 操作と状態の症状
 editUrl: false
 description: 保存したら標準に戻る、切替直後の最初の Play が止まる、Play せずにキーが効かない、検証 Hub で Unsupported が多い、の原因と直し方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a> › <a href="/ja/omni/docs/support/troubleshooting/">トラブルシューティング</a></nav>
@@ -51,7 +47,3 @@ sidebar:
 - [Scene BRG タブ](/ja/omni/docs/user-guide/omni-manager-scene-brg/)
 - [検証 Hub](/ja/omni/docs/user-guide/verification-hub/)
 - [不具合を報告する](/ja/omni/docs/support/troubleshooting/report-an-issue/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

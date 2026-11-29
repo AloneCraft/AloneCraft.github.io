@@ -2,10 +2,6 @@
 title: 既知の問題
 editUrl: false
 description: まだ直っていない不具合と、確かめていない範囲。発生条件、影響、回避策つき。利用者に影響するものだけを載せる。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a></nav>
@@ -130,7 +126,3 @@ Omni 0.1.0 で、まだ直っていない不具合と、動作を確かめてい
 - [対応表](/ja/omni/docs/support/compatibility/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
 - [移行ガイド](/ja/omni/docs/support/migration/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

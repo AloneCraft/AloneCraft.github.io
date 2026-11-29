@@ -2,10 +2,6 @@
 title: Celestial catalog
 editUrl: false
 description: How to make a CelestialCatalogAsset, which keeps the physical constants of celestial bodies (diameter, mass, axial tilt, orbit) in one place, its fields, how to read validation results, and how it is loaded at run time.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -126,7 +122,3 @@ Validation returns all the errors together. Each error has the body's number, it
 - [`CelestialCatalogRuntime` (API)](/en/omni/docs/api/csharp/runtime/celestial/celestial-catalog-runtime/)
 - [Experimental features](/en/omni/docs/user-guide/experimental-features/)
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

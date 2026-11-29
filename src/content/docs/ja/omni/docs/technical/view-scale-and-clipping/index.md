@@ -2,10 +2,6 @@
 title: View Scale と Near・Far
 editUrl: false
 description: View Scale M = Camera の Near ÷ 論理 Near の意味、論理 Near の平面を 1 枚のハードウェアの平面で表せない理由、安全側の Near と中心の under-clip、論理 Far と実際の Far の決め方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -198,7 +194,3 @@ Camera の Near、論理 Near、視野、論理 Far を動かして、$M$、$n_{
 - [頂点変換と大きな三角形](/ja/omni/docs/technical/vertex-transform/): 画素ごとの深度と、ラスタで切らない clip 座標
 - [Camera](/ja/omni/docs/user-guide/camera/): Inspector での設定
 - [RadialCamera](/ja/omni/docs/api/csharp/runtime/components/radial-camera/): `nearClip`、`farClip`、`SetViewScale`
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

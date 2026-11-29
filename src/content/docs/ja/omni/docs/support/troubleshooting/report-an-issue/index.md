@@ -2,10 +2,6 @@
 title: 不具合を報告する
 editUrl: false
 description: 描画の不具合を、比較画像と環境情報つきで撮影し、独立したプロジェクトで確かめて、開発者へ提出する手順。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a> › <a href="/ja/omni/docs/support/troubleshooting/">トラブルシューティング</a></nav>
@@ -122,7 +118,3 @@ Omni の手動の撮影と調査プロンプトの生成は、CLI を入れて�
 - [既知の問題](/ja/omni/docs/support/knownissues/)
 - [検証 Hub](/ja/omni/docs/user-guide/verification-hub/)
 - [Editor API](/ja/omni/docs/developer/editor-api/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

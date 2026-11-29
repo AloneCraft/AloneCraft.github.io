@@ -2,10 +2,6 @@
 title: Soft Particle
 editUrl: false
 description: Soft Particle(後ろの面との交線で粒子の縁を薄める表現)が、対数描画で物理の距離を使って働く条件と制限。VFX Graph で確かめた範囲と、未検証の範囲を分けて説明する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -79,7 +75,3 @@ Soft Particle の設定は、標準の VFX Graph の設定です。Omni が足�
 - [Decal](/ja/omni/docs/user-guide/decals/)
 - [深度バッファと深度の精度](/ja/omni/docs/technical/depth/)
 - [放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/)(逆写像)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Working with Shader Graph
 editUrl: false
 description: "The rules for converting a Shader Graph for Omni's logarithmic rendering: the Custom Function entry points, the nodes the converter replaces automatically, the nodes it cannot replace and the warnings, and the limits on depth."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -133,7 +129,3 @@ Each scene lines up three columns: the Graph before conversion, Radial identity 
 - [Using the shader conversion and injection system](/en/omni/docs/developer/shader-injection/)
 - [Shader Graph and your own shaders (user guide)](/en/omni/docs/user-guide/shader-graph/)
 - [Custom Function (API reference)](/en/omni/docs/api/shadergraph/custom-functions/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

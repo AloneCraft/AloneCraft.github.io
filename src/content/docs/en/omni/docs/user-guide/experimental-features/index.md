@@ -2,10 +2,6 @@
 title: Experimental features
 editUrl: false
 description: Experimental features (VirtualGeometry, Streaming, VirtualObject, PcgWfc, ProceduralTree, Exploration and others) are not officially supported. How to install them, the entry point of each feature, the packages needed, and the limits.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -138,7 +134,3 @@ The result of each setting is not guaranteed.
 - [Compatibility table](/en/omni/docs/support/compatibility/)
 - [Celestial catalog](/en/omni/docs/user-guide/celestial-catalog/)
 - [Platform compatibility](/en/omni/docs/user-guide/platforms/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

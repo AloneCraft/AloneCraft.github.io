@@ -2,10 +2,6 @@
 title: 手続き生成と連携する
 editUrl: false
 description: 実験的機能の PcgWfc と VoidMegastructure デモを教材に、版と種から、何度でも同じ結果になる配置を作る流れを説明する。1 フレームの時間の予算で少しずつ進める使い方と、区画ごとに VirtualObject で見せる構成を含む。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -172,7 +168,3 @@ public sealed class PcgBudgeted : MonoBehaviour
 - [実験的機能](/ja/omni/docs/user-guide/experimental-features/)
 - [手続きの地形生成とつなぐ](/ja/omni/docs/developer/procedural-terrain/)
 - [惑星規模の地形を作る](/ja/omni/docs/advanced/planet-scale-terrain/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

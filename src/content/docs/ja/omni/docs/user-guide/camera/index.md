@@ -2,10 +2,6 @@
 title: カメラの管理
 editUrl: false
 description: RadialCamera の論理 Near・論理 Far と View Scale、Inspector の診断の読み方、RadialCameraToggle による標準と対数の切り替え、切り替えから外すカメラ、複数のカメラの扱い。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -161,7 +157,3 @@ RadialCamera の Inspector の「診断情報」は、読み取り専用です�
 - [放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/)
 - [観察カメラ](/ja/omni/docs/user-guide/observer-camera/)
 - [Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Changelog
 editUrl: false
 description: The list of changes in each Omni version.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a></nav>
@@ -30,7 +26,3 @@ First public release.
 - Newer Unity or URP / Shader Graph / VFX Graph versions than the conversion rules were verified for (for example Unity 7.0 with URP 17.7) are not supported yet. Omni warns about them at editor start (once per version combination), in the Omni Manager notice panel, and before a switch to Radial; when a conversion fails on such a version, the failure detail now says the installed version is newer than the verified range.
 - License: Omni is proprietary software under the Omni Commercial License (`LICENSE.md`, included in each package).
 <!-- END GENERATED:changelog -->
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

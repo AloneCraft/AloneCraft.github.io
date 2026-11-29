@@ -2,10 +2,6 @@
 title: Shadows
 editUrl: false
 description: How far real-time shadows reach, how to use Virtual Shadows to keep distant shadows fine, its components (Scene Switch, Dynamic Caster), and its limits.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -125,7 +121,3 @@ The following values are fixed, not settings (constants in the code).
 - [OmniVirtualShadowsSceneSwitch](/en/omni/docs/api/csharp/runtime/lighting/omni-virtual-shadows-scene-switch/)
 - [OmniVirtualShadowDynamicCaster](/en/omni/docs/api/csharp/runtime/lighting/omni-virtual-shadow-dynamic-caster/)
 - [Troubleshooting: Rendering and lighting symptoms](/en/omni/docs/support/troubleshooting/rendering-and-lighting/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

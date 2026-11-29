@@ -2,10 +2,6 @@
 title: Terrain and vegetation
 editUrl: false
 description: How Unity Terrain is drawn with Logarithmic Rendering (patches that are not saved), the limit of 4 layers, what is shown with 5 or more layers, how trees and grass (detail) are handled, and how to check when it is not displayed well.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -98,7 +94,3 @@ There are no Terrain-specific Omni settings in the Inspector. The fields you use
 - [Shadows](/en/omni/docs/user-guide/shadows/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
 - [Rendering and lighting symptoms](/en/omni/docs/support/troubleshooting/rendering-and-lighting/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: 論理座標と描画座標を扱う
 editUrl: false
 description: Logical の位置を描画の位置へ写す・戻す方法(RadialSettings.TryMap、TryUnmap)と、描画中のカメラの情報を読む方法(RadialViewRegistry)を、コード例と float へ早く変えない規則で示します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -247,7 +243,3 @@ Unity の `Transform` が `float` で持つ値は、Logical Transform から作�
 - [RadialViewRegistry(API リファレンス)](/ja/omni/docs/api/csharp/runtime/rendering/radial-view-registry/)
 - [Runtime API の使い方](/ja/omni/docs/developer/runtime-api/)
 - [独自の GPU 描画とつなぐ](/ja/omni/docs/developer/external-draw-paths/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

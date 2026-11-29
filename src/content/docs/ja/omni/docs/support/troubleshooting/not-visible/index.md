@@ -2,10 +2,6 @@
 title: 表示されない・変わらない
 editUrl: false
 description: デモを開いても何も映らない、黄色と黒の斜線が出る、SpeedTree が一括描画に載らない、Material を変えても変わらない、の原因と直し方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a> › <a href="/ja/omni/docs/support/troubleshooting/">トラブルシューティング</a></nav>
@@ -51,7 +47,3 @@ sidebar:
 - [Scene BRG](/ja/omni/docs/user-guide/scene-brg/)
 - [Material](/ja/omni/docs/user-guide/materials/)
 - [不具合を報告する](/ja/omni/docs/support/troubleshooting/report-an-issue/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Glossary
 editUrl: false
 description: Definitions of Omni, Unity and rendering terms, with their Japanese and English equivalents.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a></nav>
@@ -53,7 +49,3 @@ Terms that appear in the editor UI are written exactly as the UI shows them.
 | <a id="log-depth-interpolation"></a>**logarithmic depth interpolation** | 奥行き対数補間 | A method that interpolates the position computed at the vertices across the triangle and applies the mapping per pixel to produce depth. |
 | <a id="near-patch-extraction"></a>**near-patch extraction** | 近傍切り出し | A method that cuts out only the part of a long triangle near the camera and draws it finely (Omni Near Patch). |
 <!-- END GENERATED:glossary-terms -->
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

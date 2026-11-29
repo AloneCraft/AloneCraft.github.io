@@ -2,10 +2,6 @@
 title: Control Omni from C#
 editUrl: false
 description: How to add RadialCamera to a Camera, change View Scale and Far, and switch logarithmic rendering at run time, shown with public-API code examples.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -206,7 +202,3 @@ In Edit Mode, the switch button is not created.
 - [Using the runtime API](/en/omni/docs/developer/runtime-api/)
 - [Working with logical and render coordinates](/en/omni/docs/developer/logical-and-render-coordinates/)
 - [The radial logarithmic mapping](/en/omni/docs/technical/radial-mapping/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

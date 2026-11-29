@@ -2,10 +2,6 @@
 title: Decal
 editUrl: false
 description: URP の Decal Projector を対数レンダリングで使う方法、対応している使い方(検証用 Scene Decal_*)、独自の Decal Shader Graph の条件、描画されないときの確かめ方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -105,7 +101,3 @@ Decal の設定項目は URP のものがそのまま使えます。Omni 専用�
 - [シェーダー変換](/ja/omni/docs/user-guide/shader-conversion/)
 - [不具合を報告する](/ja/omni/docs/support/troubleshooting/report-an-issue/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

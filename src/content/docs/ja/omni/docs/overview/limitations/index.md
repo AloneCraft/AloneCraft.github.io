@@ -2,10 +2,6 @@
 title: できないこと
 editUrl: false
 description: 購入の前に知っておいてほしい、Omni 0.1 でできないこと・制限を短く並べます。詳しい内容は、既知の問題と対応表にあります。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -65,7 +61,3 @@ Omni 0.1.0 は、最初の公開リリースです。同梱のデモと検証用
 - [使いみち](/ja/omni/docs/overview/use-cases/)
 - [サポート: 対応表](/ja/omni/docs/support/compatibility/)
 - [サポート: 既知の問題](/ja/omni/docs/support/knownissues/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

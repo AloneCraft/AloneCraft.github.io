@@ -2,10 +2,6 @@
 title: Materials tab
 editUrl: false
 description: "The Materials tab of the Omni Manager: how to read the list and state of Materials, how to filter the display, the Details section, and the fact that applying and restoring are gathered in the switch at the top."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -118,7 +114,3 @@ For a Material that uses your own Shader, an "Ask AI to Convert in Shaders Tab" 
 - [Managing materials](/en/omni/docs/user-guide/materials/)
 - [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/)
 - [Managing shaders](/en/omni/docs/user-guide/shaders/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

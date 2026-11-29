@@ -2,10 +2,6 @@
 title: サンプルの Scene を開く
 editUrl: false
 description: Quick Start のサンプルを開き、標準の描画の状態で、Scene に何が入っているかを確かめる。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -60,7 +56,3 @@ sidebar:
 - [Omni Manager を開く](/ja/omni/docs/quick-start/omni-manager/)
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/)
 - [Unity 標準の描画との違い](/ja/omni/docs/overview/standard-vs-omni/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

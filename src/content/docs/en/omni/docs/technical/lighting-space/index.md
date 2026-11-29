@@ -2,10 +2,6 @@
 title: The space lighting is evaluated in
 editUrl: false
 description: Rasterization uses the mapped position while lighting uses the unmapped (physical) position, how normals and view directions are handled, how lights are placed, the spaces of Light Probes, APV and Lightmaps, and stopping on paths that cannot be given physical lighting data.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -161,7 +157,3 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 - [How shadows are handled](/en/omni/docs/technical/shadows/): the space of shadows
 - [Coordinate spaces](/en/omni/docs/technical/coordinate-spaces/): how the physical position is built
 - [The fail-closed policy](/en/omni/docs/technical/fail-closed/): the list of conditions that stop rendering
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: VFX Graph
 editUrl: false
 description: VFX Graph の出力のうち対数レンダリングで描けるもの、取り込みのたびに行われるパッチ、状態の見方、原点から遠い VFX の扱いと制限。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -136,7 +132,3 @@ VFX Graph 側に Omni 専用の設定項目はありません。Omni Manager の
 - [Decal](/ja/omni/docs/user-guide/decals/)
 - [検証 Hub](/ja/omni/docs/user-guide/verification-hub/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

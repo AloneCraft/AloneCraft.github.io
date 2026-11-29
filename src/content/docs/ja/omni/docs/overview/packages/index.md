@@ -2,10 +2,6 @@
 title: 配布物の構成
 editUrl: false
 description: Omni の配布物(Omni 本体、Samples、Experimental、デモのプロジェクト)が何で、どれが正式サポートの対象かを、表で説明します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -66,7 +62,3 @@ Omni 本体は、Omni Commercial License(配布物に同梱の `LICENSE.md`)で�
 - [対応環境](/ja/omni/docs/overview/requirements/)
 - [クイックスタート: インストール](/ja/omni/docs/quick-start/install/)
 - [ユーザーガイド: 実験的機能](/ja/omni/docs/user-guide/experimental-features/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

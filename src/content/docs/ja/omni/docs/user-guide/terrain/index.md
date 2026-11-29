@@ -2,10 +2,6 @@
 title: Terrain と草木
 editUrl: false
 description: Unity の Terrain を対数レンダリングで描く仕組み(保存しない patch)、4 レイヤーまでの制限、5 レイヤー以上のときの表示、木・草(detail)の扱いと、うまく表示されないときの確かめ方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -98,7 +94,3 @@ Terrain 専用の Omni の設定項目は、Inspector にはありません。�
 - [シャドウ](/ja/omni/docs/user-guide/shadows/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
 - [描画と照明の症状](/ja/omni/docs/support/troubleshooting/rendering-and-lighting/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

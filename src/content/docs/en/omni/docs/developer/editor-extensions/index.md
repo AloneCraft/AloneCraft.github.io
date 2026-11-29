@@ -2,10 +2,6 @@
 title: Build your own editor extensions
 editUrl: false
 description: The result of checking in the implementation whether Omni's Editor has official extension points that users may use, and how to build your own EditorWindow with the public API. Adding Manager tabs and similar things is not officially possible at present.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -115,7 +111,3 @@ However, use them only after you understand the following points.
 - [Omni Manager](/en/omni/docs/user-guide/omni-manager/)
 - [Scene View](/en/omni/docs/user-guide/scene-view/)
 - [API reference (Editor)](/en/omni/docs/api/csharp/editor/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

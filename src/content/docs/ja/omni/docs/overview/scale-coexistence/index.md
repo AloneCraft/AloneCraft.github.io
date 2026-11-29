@@ -2,10 +2,6 @@
 title: 巨大な空間と微小な空間の共存
 editUrl: false
 description: ナノメートルの物体と惑星を同じ Scene に置ける理由と、扱える範囲(約 ±3.96×10²⁸ m、位置の細かさ約 1.26×10⁻²⁹ m)を紹介します。確かめられる検証用 Scene も案内します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -61,7 +57,3 @@ Omni 本体の `Verification/Examples` に、大きさの違う物を見比べ�
 - [放射対数レンダリングを直感で理解する](/ja/omni/docs/overview/radial-log-rendering/)
 - [技術仕様: 数の表し方](/ja/omni/docs/technical/logical-numbers/)
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

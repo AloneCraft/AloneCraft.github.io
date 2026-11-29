@@ -2,10 +2,6 @@
 title: Post-processing and motion vectors
 editUrl: false
 description: How Motion Vectors (objects and camera), the depth-reading Motion Blur (OmniMotionBlur) and SSAO work with logarithmic rendering. What is installed automatically by the switch, what you set by hand, and the range that has not been checked.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -94,7 +90,3 @@ These are the Volume settings of OmniMotionBlur. The meanings are the same as UR
 - [OmniMotionBlurFeature](/en/omni/docs/api/csharp/runtime/rendering/omni-motion-blur-feature/)
 - [Renderer Features (developer guide)](/en/omni/docs/developer/renderer-features/)
 - [The depth buffer and depth precision](/en/omni/docs/technical/depth/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

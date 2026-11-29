@@ -2,10 +2,6 @@
 title: 惑星規模の地形を作る
 editUrl: false
 description: 実験的機能の VirtualGeometry で、半径が数百万 m の惑星の地形を作る手順。高さを返す部品、地形の置き方、設定項目、容量の限界、描けないときの調べ方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -156,7 +152,3 @@ public sealed class PlanetBuilder : MonoBehaviour
 - [実験的機能](/ja/omni/docs/user-guide/experimental-features/)
 - [手続きの地形生成とつなぐ](/ja/omni/docs/developer/procedural-terrain/)
 - [Terrain と草木](/ja/omni/docs/user-guide/terrain/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: 天文学的な距離を扱う
 editUrl: false
 description: 光年や天文単位の距離を、Inspector とコードで正確に扱う方法。Logical Transform の欄に入れられる数値の形、式を受け付ける欄、Scalar の作り方と計算、float に落とさない注意を、Quick Start の Scene を広げながら説明する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -152,7 +148,3 @@ public sealed class PlaceStar : MonoBehaviour
 - [大規模なワールドを作る](/ja/omni/docs/advanced/large-world/)
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/)
 - [論理数値の表現と精度](/ja/omni/docs/technical/logical-numbers/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

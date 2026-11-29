@@ -2,10 +2,6 @@
 title: Omni Manager を開く
 editUrl: false
 description: Scene View の Omni の Overlay から Omni Manager を開く手順と、Overlay が見えないときの出し方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -69,7 +65,3 @@ Omni Manager は、Omni の設定を 1 か所にまとめたウィンドウで�
 - [対数レンダリングへ切り替える](/ja/omni/docs/quick-start/switch-to-radial/)
 - [Omni Manager](/ja/omni/docs/user-guide/omni-manager/)
 - [Scene View の操作](/ja/omni/docs/user-guide/scene-view/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

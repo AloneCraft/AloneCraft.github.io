@@ -2,10 +2,6 @@
 title: How to read the technical reference
 editUrl: false
 description: The conventions of the Technical Reference (symbols, kinds of formulas, how sources are cited) and the list of pages.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a></nav>
@@ -62,7 +58,3 @@ Performance and precision figures are either measured or computed from a formula
 | [Numerical and geometric limits](/en/omni/docs/technical/limits/) | Supported ranges and limits |
 | [Performance characteristics and benchmarks](/en/omni/docs/technical/performance/) | Added work and measured values |
 | [Technical differences from standard Unity rendering](/en/omni/docs/technical/differences-from-urp/) | The list of differences from the standard |
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

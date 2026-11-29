@@ -2,10 +2,6 @@
 title: Work with procedural generation
 editUrl: false
 description: Using the experimental PcgWfc and the VoidMegastructure demo as teaching material, this page explains how to build a layout that gives the same result every time from a version and a seed. It includes advancing little by little within a per-frame time budget, and a setup that shows each cell with a VirtualObject.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -172,7 +168,3 @@ The main settings of the demo (`VoidMegastructure`) are `version` (default 1), `
 - [Experimental features](/en/omni/docs/user-guide/experimental-features/)
 - [Connect to procedural terrain generation](/en/omni/docs/developer/procedural-terrain/)
 - [Build planet-scale terrain](/en/omni/docs/advanced/planet-scale-terrain/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

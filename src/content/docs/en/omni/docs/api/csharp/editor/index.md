@@ -2,10 +2,6 @@
 title: C# Editor API
 editUrl: false
 description: The list of public editor types.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/api/">API Reference</a></nav>
@@ -49,7 +45,3 @@ For how the scope is decided, see [How to read the API reference](/en/omni/docs/
 | --- | --- | --- |
 | [OmniIssueReport](/en/omni/docs/api/csharp/editor/issue-reporting/omni-issue-report/) | Class | The Editor entry point that gathers a rendering issue report (standard and logarithmic comparison images, environment, anonymous diagnostics) locally. |
 <!-- END GENERATED:api-index -->
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

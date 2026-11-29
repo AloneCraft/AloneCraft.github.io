@@ -2,10 +2,6 @@
 title: シェーダーの管理
 editUrl: false
 description: 対数レンダリングに対応する標準の URP の Shader の一覧(検証用 Scene との対応)、変換の保証の 3 段階(保証済み、検査のみ合格、変換不能)、変換の対象外の Shader。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -158,7 +154,3 @@ Fullscreen の Shader Graph(霧など、深度から距離を求める効果)は
 - [マテリアルの管理](/ja/omni/docs/user-guide/materials/)
 - [対応環境](/ja/omni/docs/user-guide/platforms/)
 - [Verification Hub で描画を確かめる](/ja/omni/docs/user-guide/verification-hub/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

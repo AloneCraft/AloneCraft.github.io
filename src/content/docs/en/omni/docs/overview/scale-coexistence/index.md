@@ -2,10 +2,6 @@
 title: Huge and tiny scales in one scene
 editUrl: false
 description: This page explains why a nanometre-sized object and a planet can be placed in the same Scene, and gives the usable range (about ±3.96×10²⁸ m, position precision about 1.26×10⁻²⁹ m). It also points to verification Scenes you can check yourself.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/overview/">Overview</a></nav>
@@ -61,7 +57,3 @@ The [CosmicScale](/en/omni/docs/overview/demos/#cosmicscale) demo shows, while t
 - [Radial logarithmic rendering, intuitively](/en/omni/docs/overview/radial-log-rendering/)
 - [Technical reference: how numbers are represented](/en/omni/docs/technical/logical-numbers/)
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

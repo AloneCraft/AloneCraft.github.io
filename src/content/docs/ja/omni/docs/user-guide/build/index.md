@@ -2,10 +2,6 @@
 title: ビルド
 editUrl: false
 description: 対数レンダリングを使う Player のビルドの前に自動で行われる準備、BuildPipeline.BuildPlayer を直接呼ぶときの準備、ビルドが止まる条件とメッセージの読み方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -123,7 +119,3 @@ public static class MyBuild
 - [Scene BRG](/ja/omni/docs/user-guide/scene-brg/)
 - [ビルドと環境の症状](/ja/omni/docs/support/troubleshooting/build-and-platform/)
 - [OmniRadialBuildPreparation(API)](/ja/omni/docs/api/csharp/editor/build/omni-radial-build-preparation/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

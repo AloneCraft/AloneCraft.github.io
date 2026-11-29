@@ -2,10 +2,6 @@
 title: Basic workflow
 editUrl: false
 description: Omni's everyday workflow (create a Scene, switch to Logarithmic Rendering, place objects, check, build), and what is preserved when you move between Standard and Logarithmic Rendering.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -81,7 +77,3 @@ A switch is not considered successful until it is shown as complete. After the p
 - [Managing cameras](/en/omni/docs/user-guide/camera/)
 - [Verify rendering with the Verification Hub](/en/omni/docs/user-guide/verification-hub/)
 - [How to use this guide](/en/omni/docs/user-guide/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

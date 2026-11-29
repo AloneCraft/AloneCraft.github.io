@@ -2,10 +2,6 @@
 title: マテリアルの管理
 editUrl: false
 description: 標準と対数を切り替えたとき、Material に何が起きるか。元へ戻すための記録(Assets/Radial/Mappings)、生成物の置き場、バージョン管理に入れるファイル。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -115,7 +111,3 @@ Material には、切り替えのための設定の項目はありません。�
 - [シェーダーの変換](/ja/omni/docs/user-guide/shader-conversion/)
 - [Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/)
 - [基本操作](/ja/omni/docs/user-guide/basic-operations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

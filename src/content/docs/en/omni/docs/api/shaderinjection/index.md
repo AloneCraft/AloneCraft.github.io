@@ -2,10 +2,6 @@
 title: Shader injection API
 editUrl: false
 description: The directives that Omni's converter reads (statements that reject a conversion, per-pass diagnostics, defines that turn off a hook, and so on), and the specifications of the assets you register.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/api/">API Reference</a></nav>
@@ -143,7 +139,3 @@ The ledger records a GUID for each generated file path, and fixes the GUID by wr
 - [Make a custom Shader compatible](/en/omni/docs/developer/custom-shaders/)
 - [Public defines](/en/omni/docs/api/shaderkeywords/defines/)
 - [Include files](/en/omni/docs/api/hlsl/includes/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

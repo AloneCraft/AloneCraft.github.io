@@ -2,10 +2,6 @@
 title: 解決する問題
 editUrl: false
 description: Unity 標準で起きる 2 つの困りごと(原点から離れると位置が粗くなる、近くと遠くを同時に描けない)と、Omni がそれぞれをどう解くかを、数式なしで説明します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -70,7 +66,3 @@ Omni は、これらの困りごとを、描画と位置の持ち方で解きま
 - [Unity 標準の描画との違い](/ja/omni/docs/overview/standard-vs-omni/)
 - [放射対数レンダリングを直感で理解する](/ja/omni/docs/overview/radial-log-rendering/)
 - [技術仕様: 数の表し方](/ja/omni/docs/technical/logical-numbers/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

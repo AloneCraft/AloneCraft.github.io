@@ -2,10 +2,6 @@
 title: インストール
 editUrl: false
 description: Package Manager で Omni 本体とサンプルの tgz を入れ、Quick Start を取り込む手順。デモのプロジェクトの開き方も書く。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -75,7 +71,3 @@ GitHub Releases から、次の 2 つのファイルをダウンロードしま�
 - [配布物の構成](/ja/omni/docs/overview/packages/)
 - [動作環境を確かめる](/ja/omni/docs/quick-start/check-environment/)
 - [初期設定](/ja/omni/docs/quick-start/initial-setup/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

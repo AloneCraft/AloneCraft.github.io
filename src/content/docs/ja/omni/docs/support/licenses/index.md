@@ -2,10 +2,6 @@
 title: ライセンスと出典
 editUrl: false
 description: Omni 本体、デモ、同梱する第三者の資産のライセンスと出典を、どの文書が何を定めるかで案内する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a></nav>
@@ -30,7 +26,3 @@ Omni の使用条件は、3 つの文書に分かれています。このペー�
 
 - [サポートの入口](/ja/omni/docs/support/)
 - [配布物の構成](/ja/omni/docs/overview/packages/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

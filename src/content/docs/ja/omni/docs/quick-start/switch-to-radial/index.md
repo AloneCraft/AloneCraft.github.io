@@ -2,10 +2,6 @@
 title: 対数レンダリングへ切り替える(マテリアルの変換)
 editUrl: false
 description: Omni Manager で対数レンダリングを選び、変更内容を確認して適用する手順。何が作られるかと、標準へ戻す方法。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -103,7 +99,3 @@ Material の元の Shader へ戻し、`RadialCamera` を無効にします。手
 - [マテリアルの管理](/ja/omni/docs/user-guide/materials/)
 - [シェーダーの変換](/ja/omni/docs/user-guide/shader-conversion/)
 - [Omni Manager](/ja/omni/docs/user-guide/omni-manager/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

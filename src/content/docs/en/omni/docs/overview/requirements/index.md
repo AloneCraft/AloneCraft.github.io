@@ -2,10 +2,6 @@
 title: Requirements
 editUrl: false
 description: The key Unity, URP, Graphics API, and build target requirements for using Omni 0.1. The detailed tables are in the Compatibility section of Support. The version numbers come from the same sources as those tables.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/overview/">Overview</a></nav>
@@ -74,7 +70,3 @@ The Editor has been tested on Windows. This document does not include Editor tes
 - [What is Omni](/en/omni/docs/overview/)
 - [What is in the box](/en/omni/docs/overview/packages/)
 - [Quick Start: Check your environment](/en/omni/docs/quick-start/check-environment/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Scene BRG タブ
 editUrl: false
 description: Omni Manager の「Scene BRG」タブ。準備の状態の読み方、BRG 用 Material の再確認と全体生成の操作、失敗の読み方、Renderer を Scene BRG から外す方法。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -127,7 +123,3 @@ URP の Forward(Forward+ ではない)の Renderer で描く Camera がある間
 - [Scene BRG](/ja/omni/docs/user-guide/scene-brg/)
 - [Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)
 - [シェーダーの変換](/ja/omni/docs/user-guide/shader-conversion/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: 性能の特性とベンチマーク
 editUrl: false
 description: Omni の対数描画が標準の URP の描画に対して増やす処理(CPU、頂点、画素、ビルド)の定性的な説明と、性能の測り方。条件のそろった比較の実測値は、まだ載せていない。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -133,7 +129,3 @@ Omni の開発では、次の測定を予定しています。結果が出たら
 - [レンダリングパイプライン](/ja/omni/docs/technical/rendering-pipeline/): 処理が起きる場所
 - [深度バッファと深度の精度](/ja/omni/docs/technical/depth/): `SV_Depth` を書く理由
 - [Scene BRG](/ja/omni/docs/user-guide/scene-brg/): まとめて描く経路
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

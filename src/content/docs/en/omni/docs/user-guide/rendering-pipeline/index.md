@@ -2,10 +2,6 @@
 title: Render pipeline settings
 editUrl: false
 description: The URP asset and Renderer settings Omni assumes, the conditions under which a Player build stops, and the settings to keep the same across quality levels so that shader variants do not multiply.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -104,7 +100,3 @@ There are no Omni-specific settings here. The URP settings in the table above ar
 - [Platform compatibility](/en/omni/docs/user-guide/platforms/)
 - [Performance](/en/omni/docs/user-guide/performance/)
 - [Rendering pipeline (technical reference)](/en/omni/docs/technical/rendering-pipeline/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

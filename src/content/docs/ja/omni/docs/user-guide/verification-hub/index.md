@@ -2,10 +2,6 @@
 title: Verification Hub で描画を確かめる
 editUrl: false
 description: Verification Hub(Hub.unity)で、導入した環境の描画を確かめる手順。Case・Preset・Execution Path の切り替え、A/B の比較、Capture の保存先、機能別 Scene の見方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -124,7 +120,3 @@ Hub の結果を小さい構成に切り分けるための Scene が `Assets/Omn
 - [Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/)
 - [シェーダーの管理](/ja/omni/docs/user-guide/shaders/)
 - [クイックスタート: 環境を確かめる](/ja/omni/docs/quick-start/check-environment/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Depth Fade(Scene Depth を使う表現)
 editUrl: false
 description: Shader Graph の Scene Depth ノードを使う表現(水の縁の透明、交差の強調など)が対数描画でどう扱われるか。物体の Graph と全画面の Graph の違い、使い方、確かめていない範囲。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -107,7 +103,3 @@ Depth Fade に、Omni の設定項目はありません。次の設定は、標�
 - [ポストプロセスと Motion Vectors](/ja/omni/docs/user-guide/post-processing/)
 - [深度バッファと深度の精度](/ja/omni/docs/technical/depth/)
 - [Shader Graph を作るとき(開発者ガイド)](/ja/omni/docs/developer/shader-graph/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

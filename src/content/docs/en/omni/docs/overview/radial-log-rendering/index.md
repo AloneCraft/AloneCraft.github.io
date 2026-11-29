@@ -2,10 +2,6 @@
 title: Radial logarithmic rendering, intuitively
 editUrl: false
 description: This page explains the idea behind logarithmic rendering (Radial) without equations. The direction from your eye is kept, and only the distance is compressed when drawing. You can check this with a ruler diagram and a 3D diagram.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/overview/">Overview</a></nav>
@@ -74,7 +70,3 @@ The compression formula, the meaning of View Scale, and the inverse calculation 
 - [Huge and tiny scales in one scene](/en/omni/docs/overview/scale-coexistence/)
 - [Technical reference: View Scale and Near and Far](/en/omni/docs/technical/view-scale-and-clipping/)
 - [Support: Known issues](/en/omni/docs/support/knownissues/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

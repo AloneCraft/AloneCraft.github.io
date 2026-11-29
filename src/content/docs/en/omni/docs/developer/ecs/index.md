@@ -2,10 +2,6 @@
 title: Working with ECS (DOTS)
 editUrl: false
 description: ECS (DOTS) and Entities Graphics are not supported by logarithmic rendering in Omni 0.1, and both the switch and the Player Build stop. This page separates what is implemented, the research demos, and the 0.2.0 plan.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -83,7 +79,3 @@ The plan is that the VFX path that passes from an Entity to a VisualEffect is sh
 - [Experimental features](/en/omni/docs/user-guide/experimental-features/)
 - [Known issues](/en/omni/docs/support/knownissues/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

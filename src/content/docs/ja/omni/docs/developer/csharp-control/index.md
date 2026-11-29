@@ -2,10 +2,6 @@
 title: C# から Omni を制御する
 editUrl: false
 description: C# から Camera へ RadialCamera を付ける、View Scale と Far を変える、対数描画を実行中に切り替える方法を、公開 API のコード例で示します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -206,7 +202,3 @@ Edit Mode では、切替ボタンを作りません。
 - [Runtime API の使い方](/ja/omni/docs/developer/runtime-api/)
 - [論理座標と描画座標を扱う](/ja/omni/docs/developer/logical-and-render-coordinates/)
 - [放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

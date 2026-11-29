@@ -2,10 +2,6 @@
 title: トラブルシューティング
 editUrl: false
 description: 症状から原因へたどる診断の流れ(何も映らない、斜線が出る、光が当たらない、ビルドが止まる、など)と、各症状のページへの案内。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a></nav>
@@ -59,7 +55,3 @@ sidebar:
 - [既知の問題](/ja/omni/docs/support/knownissues/)
 - [対応表](/ja/omni/docs/support/compatibility/)
 - [移行ガイド](/ja/omni/docs/support/migration/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

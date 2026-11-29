@@ -2,10 +2,6 @@
 title: Known issues
 editUrl: false
 description: Bugs that are not fixed yet, and areas that have not been verified. Each item includes its conditions, impact and workaround. Only items that affect users are listed.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a></nav>
@@ -130,7 +126,3 @@ These do not stop anything, but their behavior has not been verified. When you u
 - [Compatibility matrix](/en/omni/docs/support/compatibility/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
 - [Migration guide](/en/omni/docs/support/migration/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

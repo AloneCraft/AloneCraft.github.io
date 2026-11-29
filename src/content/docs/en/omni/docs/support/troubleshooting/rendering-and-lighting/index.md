@@ -2,10 +2,6 @@
 title: Rendering and lighting symptoms
 editUrl: false
 description: "The causes and fixes for five symptoms: lights do not light objects, the build stops, Light Probe brightness differs, a large surface covers nearby objects, and a huge sphere looks angular."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a> › <a href="/en/omni/docs/support/troubleshooting/">Troubleshooting</a></nav>
@@ -81,7 +77,3 @@ In Scene BRG on DX12, depth is built from the intersection of the surface and th
 - [Technical reference: Limits](/en/omni/docs/technical/limits/)
 - [Known issues](/en/omni/docs/support/knownissues/)
 - [Report an issue](/en/omni/docs/support/troubleshooting/report-an-issue/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

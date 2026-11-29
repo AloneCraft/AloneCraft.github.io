@@ -2,10 +2,6 @@
 title: Using the Sequencer from code
 editUrl: false
 description: How to create, read, and validate a Pose Bake (baked poses of cameras and lights) from code, and how to use Logical paths (ILogicalPath, LogicalPathPlayer), shown with code examples.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -335,7 +331,3 @@ public static class PathPlayerExample
 - [PoseBakeChannel](/en/omni/docs/api/csharp/runtime/sequencer/pose-bake-channel/), [PoseBakeSampler](/en/omni/docs/api/csharp/runtime/sequencer/pose-bake-sampler/), [PoseBakeRejection](/en/omni/docs/api/csharp/runtime/sequencer/pose-bake-rejection/)
 - [BakePlaybackController](/en/omni/docs/api/csharp/runtime/sequencer/bake-playback-controller/)
 - [Using the runtime API](/en/omni/docs/developer/runtime-api/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

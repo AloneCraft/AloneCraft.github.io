@@ -2,10 +2,6 @@
 title: Logical Transform
 editUrl: false
 description: Logical Transform の使い方。位置・回転・Scale の編集、数値の入力の規則、親子関係の規則、Unity の Transform が表示用の写し(Proxy)であること、コードから足す方法。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -186,7 +182,3 @@ World 空間の Line Renderer、Trail Renderer、Particle System は、この計
 - [カメラの管理](/ja/omni/docs/user-guide/camera/)
 - [Scene View の操作](/ja/omni/docs/user-guide/scene-view/)
 - [Logical と描画の座標(開発者ガイド)](/ja/omni/docs/developer/logical-and-render-coordinates/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

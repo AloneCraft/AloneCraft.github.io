@@ -2,10 +2,6 @@
 title: Descend from orbit to the surface
 editUrl: false
 description: Using the Moon demo as teaching material, this page explains how to approach continuously from orbital height down to the sand and rocks of the surface (automatic choice of terrain detail, fetching heights, a logical near proportional to altitude, and advancing at the pace the ground can keep up with). It requires the experimental VirtualGeometry.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -123,7 +119,3 @@ public static class NearByAltitude
 - [Experimental features](/en/omni/docs/user-guide/experimental-features/)
 - [Camera](/en/omni/docs/user-guide/camera/)
 - [View Scale, near and far](/en/omni/docs/technical/view-scale-and-clipping/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

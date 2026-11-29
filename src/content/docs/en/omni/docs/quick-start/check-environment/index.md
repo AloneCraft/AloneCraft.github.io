@@ -2,10 +2,6 @@
 title: Check your environment
 editUrl: false
 description: Where to check the Unity version, the URP version and the Render Pipeline Asset in the Editor before you install Omni.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -71,7 +67,3 @@ Android, iOS, WebGL 2 and OpenGL ES 3.0 do not support Omni's logarithmic render
 - [Supported environments](/en/omni/docs/overview/requirements/)
 - [Compatibility table](/en/omni/docs/support/compatibility/)
 - [Platform compatibility](/en/omni/docs/user-guide/platforms/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

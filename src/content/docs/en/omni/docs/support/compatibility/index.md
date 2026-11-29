@@ -2,10 +2,6 @@
 title: Compatibility matrix
 editUrl: false
 description: The support status of Unity and URP versions, build targets and graphics APIs, and rendering paths.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a></nav>
@@ -115,7 +111,3 @@ The following are not in this matrix yet. See the respective pages.
 | --- | --- |
 | Version tables | `ProjectSettings/ProjectVersion.txt`, `Packages/manifest.json`, `Packaging/packages.json`, `Assets/Omni/Core/VersionedUrp~/Compatibility`, `Assets/Omni/Core/Documentation/UrpCompatibility.json` (generated) |
 | Build targets and graphics APIs, rendering paths | `Assets/Omni/Core/Documentation/README.md`, `Assets/Omni/Core/Documentation/KnownBehaviours.md` |
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

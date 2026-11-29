@@ -2,10 +2,6 @@
 title: Work with LOD
 editUrl: false
 description: Explains, to the extent learned by reading the implementation, at what distance Unity's LODGroup switches in logarithmic rendering. Anything not confirmed on a real device is marked unverified. The experimental VirtualObject is introduced separately.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -126,7 +122,3 @@ How to install and use it is in the VirtualObject section of [Experimental featu
 - [Experimental features](/en/omni/docs/user-guide/experimental-features/)
 - [Scene BRG (batched drawing)](/en/omni/docs/user-guide/scene-brg/)
 - [The Radial mapping and View Scale](/en/omni/docs/technical/radial-mapping/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

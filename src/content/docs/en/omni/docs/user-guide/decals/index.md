@@ -2,10 +2,6 @@
 title: Decals
 editUrl: false
 description: How to use the URP Decal Projector with Logarithmic Rendering, the supported uses (verification Scenes Decal_*), the conditions for your own Decal Shader Graph, and how to check when nothing is drawn.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -105,7 +101,3 @@ In past verification, an event was recorded in which the floor or the Decal was 
 - [Shader conversion](/en/omni/docs/user-guide/shader-conversion/)
 - [Reporting an issue](/en/omni/docs/support/troubleshooting/report-an-issue/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

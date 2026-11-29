@@ -2,10 +2,6 @@
 title: Demo scenes
 editUrl: false
 description: This page introduces the demos included with Omni (EarthToMoon, SolarSystem, CosmicScale, CosmicHierarchy, CosmicEvents) and the experimental demos. It explains what you can see, which package each one is in, and where to start.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/overview/">Overview</a></nav>
@@ -104,7 +100,3 @@ For the detailed structure of the packages, see [What is in the box](/en/omni/do
 - [Requirements](/en/omni/docs/overview/requirements/)
 - [Use cases](/en/omni/docs/overview/use-cases/)
 - [Quick Start](/en/omni/docs/quick-start/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

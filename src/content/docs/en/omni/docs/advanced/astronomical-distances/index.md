@@ -2,10 +2,6 @@
 title: Work with astronomical distances
 editUrl: false
 description: How to handle distances in light years and astronomical units accurately in the Inspector and in code. Using the Quick Start Scene as a base, it explains the number forms that the Logical Transform fields accept, the fields that accept expressions, how to build and compute with Scalar, and what to watch out for so that nothing is reduced to float.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -152,7 +148,3 @@ public sealed class PlaceStar : MonoBehaviour
 - [Build a large world](/en/omni/docs/advanced/large-world/)
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/)
 - [Representation and precision of logical numbers](/en/omni/docs/technical/logical-numbers/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

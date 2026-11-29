@@ -2,10 +2,6 @@
 title: Next steps
 editUrl: false
 description: "Where to read next, by goal: learn the features, follow the examples, use the code, or learn how it works."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -63,7 +59,3 @@ The [Technical reference](/en/omni/docs/technical/) explains the mapping and the
 
 - [Quick Start at a glance](/en/omni/docs/quick-start/)
 - [Support overview](/en/omni/docs/support/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Report an issue
 editUrl: false
 description: Steps for capturing a rendering bug with comparison images and environment information, checking it in an independent project, and submitting it to the developers.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a> › <a href="/en/omni/docs/support/troubleshooting/">Troubleshooting</a></nav>
@@ -122,7 +118,3 @@ Manual capture and generation of the investigation prompt in Omni can be done wi
 - [Known issues](/en/omni/docs/support/knownissues/)
 - [Verification Hub](/en/omni/docs/user-guide/verification-hub/)
 - [Editor API](/en/omni/docs/developer/editor-api/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

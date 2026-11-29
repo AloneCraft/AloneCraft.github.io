@@ -2,10 +2,6 @@
 title: Light Probe・APV・Lightmap
 editUrl: false
 description: 原点の近くで焼いた Light Probe と APV を、表示用の Root を動かした場所でも正しく読むための部品(OmniLightProbeSpace、OmniAdaptiveProbeVolumeSpace ほか)の付け方と確かめ方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -138,7 +134,3 @@ Inspector には、項目 **Baked Space Root** と、見出し「Light Probe空�
 - [ビルド](/ja/omni/docs/user-guide/build/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
 - [描画と照明の症状](/ja/omni/docs/support/troubleshooting/rendering-and-lighting/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

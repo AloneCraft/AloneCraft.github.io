@@ -2,10 +2,6 @@
 title: Omni Manager の全体
 editUrl: false
 description: Omni Manager の画面の構成。描画方式の切り替え、変更内容の確認の画面、通知の欄、4 つのタブ、上部のボタン。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -175,7 +171,3 @@ Unity や URP の版が Omni の検証した範囲より新しいときは、「
 - [Scene BRG タブ](/ja/omni/docs/user-guide/omni-manager-scene-brg/)
 - [Bake タブ](/ja/omni/docs/user-guide/omni-manager-bake/)
 - [クイックスタート: 対数レンダリングへ切り替える](/ja/omni/docs/quick-start/switch-to-radial/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

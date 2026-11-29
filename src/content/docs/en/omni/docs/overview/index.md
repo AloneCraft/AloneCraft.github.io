@@ -2,10 +2,6 @@
 title: What is Omni
 editUrl: false
 description: Omni is a Unity asset that draws everything from the size of a proton to the size of the universe in one space, with one camera. This page explains what the product does and where each kind of reader should start.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a></nav>
@@ -61,7 +57,3 @@ Omni 0.1 supports Unity 6000.6 and URP 17.6. Windows (Direct3D 12) and Web (WebG
 - [How Omni differs from standard Unity rendering](/en/omni/docs/overview/standard-vs-omni/)
 - [Requirements](/en/omni/docs/overview/requirements/)
 - [Limitations](/en/omni/docs/overview/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

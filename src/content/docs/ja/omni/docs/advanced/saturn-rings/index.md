@@ -2,10 +2,6 @@
 title: 土星の環を通り抜ける
 editUrl: false
 description: SolarSystem デモの土星を教材に、遠くでは 1 枚の輪、近づくと氷の粒に見える 4 段階の表現と、その切り替えの考え方を説明する。本体だけで作れる遠景の輪の作り方も示す。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -148,7 +144,3 @@ public static class RingMesh
 - [日食を再現する](/ja/omni/docs/advanced/solar-eclipse/)
 - [天体カタログ](/ja/omni/docs/user-guide/celestial-catalog/)
 - [実験的機能](/ja/omni/docs/user-guide/experimental-features/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: 物体を置く
 editUrl: false
 description: 球に Logical Transform を付け、1 光年先へ置く。位置を入力できる書き方と、式や単位を使える場所を示す。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -119,7 +115,3 @@ public static class AddLogicalTransformExample
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/)
 - [論理数値の表現と精度](/ja/omni/docs/technical/logical-numbers/)
 - [Logical Transform(API)](/ja/omni/docs/api/csharp/runtime/components/logical-transform/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

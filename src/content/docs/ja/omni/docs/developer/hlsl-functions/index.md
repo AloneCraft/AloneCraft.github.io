@@ -2,10 +2,6 @@
 title: HLSL の関数を使う
 editUrl: false
 description: Omni の HLSL の公開 include の読み込み順と、写像・逆写像・画面空間の関数の使い方。各関数の入力と出力が写像前(論理空間)か写像後(描画空間)かを示す。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -128,7 +124,3 @@ float d = RadialUnmapDistance(length(mapped), 1, OMNI_RADIAL_MODE_SMOOTHLOG, 10,
 - [既存の描画の仕組みと統合する](/ja/omni/docs/developer/renderer-features/)
 - [写像の関数(API リファレンス)](/ja/omni/docs/api/hlsl/radial-warp/)
 - [include ファイル(API リファレンス)](/ja/omni/docs/api/hlsl/includes/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

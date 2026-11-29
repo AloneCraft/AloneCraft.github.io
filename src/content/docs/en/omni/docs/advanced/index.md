@@ -2,10 +2,6 @@
 title: Tutorials and what is feasible today
 editUrl: false
 description: A list of the 12 tutorials in the Advanced Guide, sorted into those that need only the core package, those that use a demo as teaching material, those that need experimental features, and those still under verification. You can check up front what each tutorial can achieve.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a></nav>
@@ -86,7 +82,3 @@ Every page is currently a draft (`draft`). Treat them as drafts until the steps 
 - [Developer Guide](/en/omni/docs/developer/)
 - [About the demos](/en/omni/docs/overview/demos/)
 - [Experimental features](/en/omni/docs/user-guide/experimental-features/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

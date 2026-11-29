@@ -2,10 +2,6 @@
 title: Performance
 editUrl: false
 description: The settings that affect load under logarithmic rendering (Rendering Path, Scene BRG, shader variants, shadows) and how to investigate. Numbers that have not been measured are not given.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -100,7 +96,3 @@ Among URP settings, those that affect the number of variants and those that do n
 - [Post-processing and Motion Vectors](/en/omni/docs/user-guide/post-processing/)
 - [Technical specification of performance](/en/omni/docs/technical/performance/)
 - [Troubleshooting: Build and environment symptoms](/en/omni/docs/support/troubleshooting/build-and-platform/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

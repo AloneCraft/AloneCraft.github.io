@@ -2,10 +2,6 @@
 title: イベントとコールバック
 editUrl: false
 description: 公開 API のイベントと、コールバックを受け取るメンバーの一覧。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/api/">API リファレンス</a></nav>
@@ -24,7 +20,3 @@ sidebar:
 | [OmniCustomShaderConversionConfirmations](/ja/omni/docs/api/csharp/editor/conversion/omni-custom-shader-conversion-confirmations/) | [Changed](/ja/omni/docs/api/csharp/editor/conversion/omni-custom-shader-conversion-confirmations/#changed) | イベント | `public static event Action Changed` |
 | [OmniRadialGraphWarningAcknowledgements](/ja/omni/docs/api/csharp/editor/conversion/omni-radial-graph-warning-acknowledgements/) | [Changed](/ja/omni/docs/api/csharp/editor/conversion/omni-radial-graph-warning-acknowledgements/#changed) | イベント | `public static event Action Changed` |
 <!-- END GENERATED:api-index -->
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

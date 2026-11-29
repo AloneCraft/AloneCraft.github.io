@@ -2,10 +2,6 @@
 title: Open the Omni Manager
 editUrl: false
 description: How to open the Omni Manager from the Omni Overlay in the Scene View, and how to show the Overlay when it is hidden.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -69,7 +65,3 @@ The rendering mode switch is at the top of the window.
 - [Switch to logarithmic rendering (convert materials)](/en/omni/docs/quick-start/switch-to-radial/)
 - [Omni Manager](/en/omni/docs/user-guide/omni-manager/)
 - [Scene View operations](/en/omni/docs/user-guide/scene-view/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

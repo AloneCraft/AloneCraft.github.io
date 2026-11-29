@@ -2,10 +2,6 @@
 title: Shaders tab
 editUrl: false
 description: "The Shaders tab of the Omni Manager: the state of the logarithmic version of each Shader, view-direction warnings and Marked as Handled, installing and restoring rendering effects (Camera Motion Vectors, SSAO), unpatched VFX, and requesting AI conversion of your own Shaders."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -142,7 +138,3 @@ If even one request is pending or unconfirmed, the notification at the top of th
 - [Shader conversion](/en/omni/docs/user-guide/shader-conversion/)
 - [Shader Graph](/en/omni/docs/user-guide/shader-graph/)
 - [VFX Graph](/en/omni/docs/user-guide/vfx-graph/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -1,5 +1,8 @@
-# main へ push すると、検査してビルドし、GitHub Pages へ公開する。
-name: Deploy to GitHub Pages
+# 検査してビルドし、Cloudflare Workers(静的アセット)へ公開する。
+#   - main への push、または手動の実行(workflow_dispatch)で、Cloudflare へ公開する。
+#   - GitHub Pages への公開は、Cloudflare へ切り替えるまでの間だけ残す(main への push のときだけ)。
+# Cloudflare の資格情報は、このリポジトリの Secrets に入れる: CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID。
+name: Deploy
 
 on:
   push:
@@ -12,7 +15,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,12 +43,47 @@ jobs:
           dotnet workload install wasm-tools
           dotnet publish Studio.Desktop/Studio.Desktop.csproj -c Release -p:StudioBrowser=true -f net10.0-browserwasm -p:PublishTrimmed=false -p:WasmShellWebAppBasePath=/AIGameEngine/ -o ../studio-publish
       - run: python3 scripts/install-studio.py studio-publish/wwwroot
+      # Moon のデモ(配信物だけのリポジトリ)を、/Moon/ へ置く。版は固定する。
+      - uses: actions/checkout@v4
+        with:
+          repository: AloneCraft/Moon
+          ref: 938d5c6a95a154c39761909dc613c25c133b57d3
+          path: moon-source
+      - name: Place Moon under /Moon/
+        run: |
+          mkdir -p dist/Moon
+          cp -r moon-source/WebGPU moon-source/MoonPacks dist/Moon/
+          cp moon-source/index.html moon-source/manifest.json moon-source/NOTICE.md moon-source/README.md dist/Moon/
+      # 旧入門リファレンス(/Document/Omni/)の古い URL を、新しい文書へ転送する。
+      - run: python3 scripts/make_document_redirects.py dist
       - run: npm run check:links
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
-  deploy:
+  deploy-cloudflare:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+  # Cloudflare へ切り替えるまでの間だけ残す。切り替えたら、この段を消す。
+  deploy-pages:
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest

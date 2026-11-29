@@ -2,10 +2,6 @@
 title: Materials タブ
 editUrl: false
 description: Omni Manager の「マテリアル」タブ。Material の一覧と状態の読み方、表示の絞り込み、詳細の欄、適用と復元が上部の切り替えにまとまっていること。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -118,7 +114,3 @@ sidebar:
 - [マテリアルの管理](/ja/omni/docs/user-guide/materials/)
 - [Shaders タブ](/ja/omni/docs/user-guide/omni-manager-shaders/)
 - [シェーダーの管理](/ja/omni/docs/user-guide/shaders/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

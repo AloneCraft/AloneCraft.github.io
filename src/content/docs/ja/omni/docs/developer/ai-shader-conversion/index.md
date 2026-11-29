@@ -2,10 +2,6 @@
 title: AI にシェーダーの変換を依頼する
 editUrl: false
 description: 自作の Shader を対数描画に対応させるとき、Omni Manager から AI に変換を依頼する流れ、状態アイコンの意味、退避から戻す方法、結果を受け取ったときに確かめることを説明します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -161,7 +157,3 @@ AI の返事には、規則ごとの結果(PASS、FAIL、UNKNOWN、N/A)が付き
 - [ユーザーガイド: シェーダーの管理](/ja/omni/docs/user-guide/omni-manager-shaders/)
 - [プロジェクトに作られるファイル](/ja/omni/docs/api/configuration/project-files/)
 - [メニューとショートカット](/ja/omni/docs/api/configuration/editor-menus-and-shortcuts/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

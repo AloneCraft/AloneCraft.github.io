@@ -2,10 +2,6 @@
 title: Events and callbacks
 editUrl: false
 description: The events of the public API and the members that take callbacks.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/api/">API Reference</a></nav>
@@ -24,7 +20,3 @@ When and on which thread each one is called is described on the page of its type
 | [OmniCustomShaderConversionConfirmations](/en/omni/docs/api/csharp/editor/conversion/omni-custom-shader-conversion-confirmations/) | [Changed](/en/omni/docs/api/csharp/editor/conversion/omni-custom-shader-conversion-confirmations/#changed) | Event | `public static event Action Changed` |
 | [OmniRadialGraphWarningAcknowledgements](/en/omni/docs/api/csharp/editor/conversion/omni-radial-graph-warning-acknowledgements/) | [Changed](/en/omni/docs/api/csharp/editor/conversion/omni-radial-graph-warning-acknowledgements/#changed) | Event | `public static event Action Changed` |
 <!-- END GENERATED:api-index -->
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

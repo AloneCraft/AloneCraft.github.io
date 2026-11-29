@@ -2,10 +2,6 @@
 title: 動作環境を確かめる
 editUrl: false
 description: Omni を入れる前に、Unity の版、URP の版、Render Pipeline Asset を Editor のどこで確かめるか。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -71,7 +67,3 @@ Android、iOS、WebGL 2、OpenGL ES 3.0 は、Omni の対数レンダリング�
 - [対応環境](/ja/omni/docs/overview/requirements/)
 - [対応表](/ja/omni/docs/support/compatibility/)
 - [プラットフォームの互換性](/ja/omni/docs/user-guide/platforms/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

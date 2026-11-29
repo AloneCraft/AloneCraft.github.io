@@ -2,10 +2,6 @@
 title: 日食を再現する
 editUrl: false
 description: SolarSystem デモを教材に、実寸・実距離の太陽・月・地球で日食の影が落ちる条件と、日時の指定のしかたを説明する。影の求め方(太陽の円板の重なり面積)も示す。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -115,7 +111,3 @@ $$
 - [ライティング](/ja/omni/docs/user-guide/lighting/)
 - [照明の空間](/ja/omni/docs/technical/lighting-space/)
 - [天体カタログ](/ja/omni/docs/user-guide/celestial-catalog/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Initial setup
 editUrl: false
 description: "The settings you need before you start using Omni: set the URP Renderer to Forward+, and check the Graphics API for builds."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -59,7 +55,3 @@ See step 4 of [Check your environment](/en/omni/docs/quick-start/check-environme
 - [Open the sample scene](/en/omni/docs/quick-start/sample-scene/)
 - [Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/)
 - [Rendering pipeline settings](/en/omni/docs/user-guide/rendering-pipeline/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

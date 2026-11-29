@@ -2,10 +2,6 @@
 title: VFX Graph
 editUrl: false
 description: Which VFX Graph outputs can be drawn in Logarithmic Rendering, the patch applied at every import, how to read the status, and how VFX far from the origin are handled, with their limits.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -136,7 +132,3 @@ VFX Graph has no Omni-specific settings. The Omni Manager operations are as foll
 - [Decals](/en/omni/docs/user-guide/decals/)
 - [Verification Hub](/en/omni/docs/user-guide/verification-hub/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

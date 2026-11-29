@@ -2,10 +2,6 @@
 title: 手続きの地形生成とつなぐ
 editUrl: false
 description: 実験的機能の VirtualGeometry へ、自分の高さの関数を渡す入口(IPlanetHeightProvider)の使い方。実験的 API で、正式にはサポートせず、変わることがある。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -136,7 +132,3 @@ planet.SetActive(true);
 - [惑星規模の地形](/ja/omni/docs/advanced/planet-scale-terrain/)
 - [手続き生成](/ja/omni/docs/advanced/procedural-generation/)
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

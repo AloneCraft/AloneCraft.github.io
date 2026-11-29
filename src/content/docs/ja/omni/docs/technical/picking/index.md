@@ -2,10 +2,6 @@
 title: Picking と選択
 editUrl: false
 description: Scene View のクリックで物を選ぶ仕組み(GPU の ID Picking)が、表示と同じ投影と深度の約束を使うこと、結果を Hit・Miss・Unavailable に分けて選択へ反映すること。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -113,7 +109,3 @@ Omni の Scene View は、**画面に描いたのと同じ投影と深度で、�
 - [深度バッファと深度の精度](/ja/omni/docs/technical/depth/): 選択と表示が共有する深度
 - [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 確かめられない結果を成功にしない考え方
 - [Unity 標準の描画との技術的な違い](/ja/omni/docs/technical/differences-from-urp/): 標準の Picking との違い
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

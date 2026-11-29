@@ -2,10 +2,6 @@
 title: 描画と照明の症状
 editUrl: false
 description: 光が当たらない、ビルドが止まる、Light Probe の明るさが違う、大きな面が近くの物体を覆う、巨大な球が角ばる、の原因と直し方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a> › <a href="/ja/omni/docs/support/troubleshooting/">トラブルシューティング</a></nav>
@@ -81,7 +77,3 @@ DX12 の Scene BRG では、奥行きを面と視線の交点から作り(交点
 - [技術仕様: 限界](/ja/omni/docs/technical/limits/)
 - [既知の問題](/ja/omni/docs/support/knownissues/)
 - [不具合を報告する](/ja/omni/docs/support/troubleshooting/report-an-issue/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Shader analysis, conversion and injection
 editUrl: false
 description: How Omni analyzes a shader, chooses rules, injects the mapping, depth and lighting code, checks the result and writes the output; the conversion guarantee verdicts (guaranteed, validated only, unconvertible); per-version converters; and how generated files and GUIDs are managed.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -172,7 +168,3 @@ For a custom shader that fails the verdict, there is a procedure for asking an A
 - [Using the shader conversion and injection system](/en/omni/docs/developer/shader-injection/): the entry point for injection (Developer Guide)
 - [Include files](/en/omni/docs/api/hlsl/includes/): the public includes
 - [The fail-closed policy](/en/omni/docs/technical/fail-closed/): how things stop when unconvertible
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

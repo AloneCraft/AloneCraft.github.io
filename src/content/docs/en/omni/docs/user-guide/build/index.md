@@ -2,10 +2,6 @@
 title: Building a player
 editUrl: false
 description: The preparation done automatically before a Player build that uses Logarithmic Rendering, the preparation needed when you call BuildPipeline.BuildPlayer directly, the conditions under which a build stops, and how to read the messages.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -123,7 +119,3 @@ There are no Omni-specific settings for builds in the Inspector. Use the followi
 - [Scene BRG](/en/omni/docs/user-guide/scene-brg/)
 - [Build and environment symptoms](/en/omni/docs/support/troubleshooting/build-and-platform/)
 - [OmniRadialBuildPreparation (API)](/en/omni/docs/api/csharp/editor/build/omni-radial-build-preparation/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

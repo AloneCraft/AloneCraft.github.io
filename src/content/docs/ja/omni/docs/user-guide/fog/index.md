@@ -2,10 +2,6 @@
 title: Fog
 editUrl: false
 description: URP の Fog が対数描画でどの距離で計算されるか。変換した Shader が、標準と同じ式に物理の位置を入れること、確かめた範囲、全画面の霧の使い方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -95,7 +91,3 @@ sidebar:
 - [深度バッファと深度の精度](/ja/omni/docs/technical/depth/)
 - [ライティングを評価する空間](/ja/omni/docs/technical/lighting-space/)
 - [トラブルシューティング](/ja/omni/docs/support/troubleshooting/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

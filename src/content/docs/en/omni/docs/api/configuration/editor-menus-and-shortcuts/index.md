@@ -2,10 +2,6 @@
 title: Menus and shortcuts
 editUrl: false
 description: A list of the Add Component items, Create menu items, shortcuts, and Scene View Overlays that Omni adds to the Unity Editor. The content matches the attributes in the source.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/api/">API Reference</a> › <a href="/en/omni/docs/api/configuration/">Configuration reference</a></nav>
@@ -193,7 +189,3 @@ The Moon demo also includes `Omni/Moon/Streaming Settings` (it is only in the de
 - [User Guide: Observer camera](/en/omni/docs/user-guide/observer-camera/)
 - [Files Omni creates in your project](/en/omni/docs/api/configuration/project-files/)
 - [Ask AI to convert a Shader](/en/omni/docs/developer/ai-shader-conversion/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

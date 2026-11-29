@@ -2,10 +2,6 @@
 title: デモの紹介
 editUrl: false
 description: Omni に同梱するデモ(EarthToMoon、SolarSystem、CosmicScale、CosmicHierarchy、CosmicEvents)と、実験的なデモを紹介します。何が見られるか、どの配布物に入っているか、動かす入口を説明します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -104,7 +100,3 @@ VoidDebris と DOTS のデモは、Entities などの Unity パッケージが�
 - [対応環境](/ja/omni/docs/overview/requirements/)
 - [使いみち](/ja/omni/docs/overview/use-cases/)
 - [クイックスタート](/ja/omni/docs/quick-start/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

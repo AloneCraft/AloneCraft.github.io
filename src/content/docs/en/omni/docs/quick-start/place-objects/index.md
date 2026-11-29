@@ -2,10 +2,6 @@
 title: Place objects
 editUrl: false
 description: Create a sphere, add a Logical Transform, and place it 1 light year away. Shows the ways to enter values and where expressions and units can be used.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -119,7 +115,3 @@ public static class AddLogicalTransformExample
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/)
 - [Precision and representation of logical numbers](/en/omni/docs/technical/logical-numbers/)
 - [Logical Transform (API)](/en/omni/docs/api/csharp/runtime/components/logical-transform/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

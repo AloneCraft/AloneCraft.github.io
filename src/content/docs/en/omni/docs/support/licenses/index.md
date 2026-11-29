@@ -2,10 +2,6 @@
 title: Licenses and attributions
 editUrl: false
 description: The licenses and attributions for Omni itself, the demo, and the bundled third-party assets. It shows which document defines what.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a></nav>
@@ -30,7 +26,3 @@ Omni's terms of use are split across three documents. This page shows only which
 
 - [Support](/en/omni/docs/support/)
 - [Package contents](/en/omni/docs/overview/packages/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Inspector settings
 editUrl: false
 description: Points to the configuration reference in the API reference, where the list of Inspector settings lives. The table of settings is not duplicated here.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -31,7 +27,3 @@ The list of Inspector settings (the field names, types, default values and attri
 
 - [How to use the user guide](/en/omni/docs/user-guide/)
 - [How to read the API reference](/en/omni/docs/api/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

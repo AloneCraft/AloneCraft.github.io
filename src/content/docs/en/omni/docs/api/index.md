@@ -2,10 +2,6 @@
 title: How to read the API reference
 editUrl: false
 description: The scope of the API Reference (what counts as official public API), how to read the pages, and the list of categories.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a></nav>
@@ -43,7 +39,3 @@ When only part of a type is public API, its page says "Only some members of this
 | [Shader injection API](/en/omni/docs/api/shaderinjection/) | Directives the converter understands and registration assets |
 | [Events and callbacks](/en/omni/docs/api/events/) | The events and callbacks of the public API |
 | [Configuration reference](/en/omni/docs/api/configuration/) | Inspector fields, files created in your project, menus |
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

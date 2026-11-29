@@ -2,10 +2,6 @@
 title: 既存の描画の仕組みと統合する
 editUrl: false
 description: 独自の Renderer Feature や全画面の Pass が Scene の深度を読むときの規則。深度バッファの写像後の値を、物理(論理)の位置と深度へ戻す関数と手順。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -117,7 +113,3 @@ Shader Graph の Fullscreen では、Scene Depth を**物理の基準**の深度
 - [独自の GPU 描画とつなぐ](/ja/omni/docs/developer/external-draw-paths/)
 - [写像後の深度](/ja/omni/docs/technical/depth/)
 - [グローバルのプロパティ](/ja/omni/docs/api/shaderproperties/globals/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

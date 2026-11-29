@@ -2,10 +2,6 @@
 title: ポストプロセスと Motion Vectors
 editUrl: false
 description: 対数描画で、Motion Vectors(物体とカメラ)、深度を読む Motion Blur(OmniMotionBlur)、SSAO がどう動くか。切替で自動に入るもの、手で入れるもの、確かめていない範囲。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -94,7 +90,3 @@ OmniMotionBlur の Volume の設定です。意味は、URP の Motion Blur と�
 - [OmniMotionBlurFeature](/ja/omni/docs/api/csharp/runtime/rendering/omni-motion-blur-feature/)
 - [Renderer Feature(開発者ガイド)](/ja/omni/docs/developer/renderer-features/)
 - [深度バッファと深度の精度](/ja/omni/docs/technical/depth/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

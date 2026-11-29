@@ -2,10 +2,6 @@
 title: Fail Closed の方針
 editUrl: false
 description: 正しく描けると確かめられない経路では、もっともらしい絵を出さずに止まる Omni の方針と、止まる条件の一覧(Player Build、対数への切替、描画、Picking)。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -150,7 +146,3 @@ Scene View の Picking は、結果を `Hit`、`Miss`、`Unavailable` の 3 つ�
 - [ビルドと対応環境のトラブルシューティング](/ja/omni/docs/support/troubleshooting/build-and-platform/): 止まったときの直し方
 - [表示されないときのトラブルシューティング](/ja/omni/docs/support/troubleshooting/not-visible/): 描かれない物の調べ方
 - [数値と幾何の限界](/ja/omni/docs/technical/limits/): 止まらないが崩れる場合の限界
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

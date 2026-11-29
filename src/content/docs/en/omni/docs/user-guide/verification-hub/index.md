@@ -2,10 +2,6 @@
 title: Verify rendering with the Verification Hub
 editUrl: false
 description: "How to use the Verification Hub (Hub.unity) to check rendering in your environment: switching Case, Preset and Execution Path, A/B comparison, where Captures are saved, and how to read the per-feature Scenes."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -124,7 +120,3 @@ The result of the three-column capture is recorded in `image-comparison.txt`. Fo
 - [Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)
 - [Managing shaders](/en/omni/docs/user-guide/shaders/)
 - [Quick Start: Check your environment](/en/omni/docs/quick-start/check-environment/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

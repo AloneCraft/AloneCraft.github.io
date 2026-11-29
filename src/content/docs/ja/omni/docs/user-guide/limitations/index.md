@@ -2,10 +2,6 @@
 title: 制限事項
 editUrl: false
 description: 対数レンダリングの機能ごとの制限を 1 か所に集めた一覧。各行は、詳しい説明のあるページへのリンクです。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -117,7 +113,3 @@ sidebar:
 - [既知の問題](/ja/omni/docs/support/knownissues/)
 - [対応表](/ja/omni/docs/support/compatibility/)
 - [数値と幾何の限界](/ja/omni/docs/technical/limits/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

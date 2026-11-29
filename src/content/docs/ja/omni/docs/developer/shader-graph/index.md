@@ -2,10 +2,6 @@
 title: Shader Graph と連携する
 editUrl: false
 description: Shader Graph を Omni の対数描画へ変換するときの規則。Custom Function の入口、変換器が自動で差し替えるノード、差し替えられないノードと警告、深度の制限。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -133,7 +129,3 @@ Custom Function(Type = File)は、重い処理に使います。入口は `Asset
 - [シェーダーの変換・注入の仕組みを使う](/ja/omni/docs/developer/shader-injection/)
 - [Shader Graph と独自のシェーダー(ユーザーガイド)](/ja/omni/docs/user-guide/shader-graph/)
 - [Custom Function(API リファレンス)](/ja/omni/docs/api/shadergraph/custom-functions/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

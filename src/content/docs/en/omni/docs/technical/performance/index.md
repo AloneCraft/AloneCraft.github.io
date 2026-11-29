@@ -2,10 +2,6 @@
 title: Performance characteristics and benchmarks
 editUrl: false
 description: A qualitative account of the work Omni's logarithmic rendering adds compared with standard URP rendering (CPU, vertices, pixels, build) and how to measure performance. Measured comparisons under matched conditions are not published yet.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -146,7 +142,3 @@ Omni's development plans the following measurements. When results are available,
 - [The rendering pipeline](/en/omni/docs/technical/rendering-pipeline/): where the work happens
 - [Depth buffer and depth precision](/en/omni/docs/technical/depth/): why `SV_Depth` is written
 - [Scene BRG (batched rendering)](/en/omni/docs/user-guide/scene-brg/): the path that draws in batches
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

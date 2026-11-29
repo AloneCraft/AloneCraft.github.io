@@ -2,10 +2,6 @@
 title: Forward and Forward+
 editUrl: false
 description: The difference between URP's two Rendering Paths (Forward and Forward+) in how additional lights are handled, how Omni behaves, how to choose and set them, and that using Deferred stops the build.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -92,7 +88,3 @@ With `Lighting_Forward` and `Lighting_ForwardPlus` in `Assets/Omni/Core/Verifica
 - [Build](/en/omni/docs/user-guide/build/)
 - [Rendering and lighting symptoms](/en/omni/docs/support/troubleshooting/rendering-and-lighting/)
 - [Compatibility table](/en/omni/docs/support/compatibility/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

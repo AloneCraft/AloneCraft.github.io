@@ -2,10 +2,6 @@
 title: 技術仕様の読み方
 editUrl: false
 description: 技術仕様の章の約束ごと(記号、式の種類の区別、根拠の示し方)と、ページの一覧。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a></nav>
@@ -62,7 +58,3 @@ sidebar:
 | [数値と幾何の限界](/ja/omni/docs/technical/limits/) | 扱える範囲と限界 |
 | [性能の特性とベンチマーク](/ja/omni/docs/technical/performance/) | 増える処理と実測値 |
 | [Unity 標準の描画との技術的な違い](/ja/omni/docs/technical/differences-from-urp/) | 標準との違いの一覧 |
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

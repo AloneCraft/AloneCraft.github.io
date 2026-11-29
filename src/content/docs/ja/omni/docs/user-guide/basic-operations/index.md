@@ -2,10 +2,6 @@
 title: 基本操作
 editUrl: false
 description: Omni の日常の流れ(Scene を作る、対数レンダリングへ切り替える、物を置く、確かめる、ビルドする)と、標準と対数を行き来するときに保たれるもの。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -81,7 +77,3 @@ Omni を使う作業を、順番に迷わず進められるようにします。
 - [カメラの管理](/ja/omni/docs/user-guide/camera/)
 - [Verification Hub で描画を確かめる](/ja/omni/docs/user-guide/verification-hub/)
 - [ユーザーガイドの使い方](/ja/omni/docs/user-guide/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

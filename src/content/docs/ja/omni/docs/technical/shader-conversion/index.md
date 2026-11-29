@@ -2,10 +2,6 @@
 title: シェーダーの解析・変換・注入
 editUrl: false
 description: Omni がシェーダーを解析し、規則を選び、写像と深度と照明の処理を注入し、検査して生成物を作る流れと、変換保証の判定(保証済み・検査のみ合格・変換不能)、版ごとの変換器、生成物と GUID の管理。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -172,7 +168,3 @@ Omni Manager の「シェーダー」タブの「URPプロファイル」で、�
 - [シェーダーの注入(開発者ガイド)](/ja/omni/docs/developer/shader-injection/): 注入の入口
 - [include ファイル](/ja/omni/docs/api/hlsl/includes/): 公開の include
 - [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 変換不能のときの止まり方
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

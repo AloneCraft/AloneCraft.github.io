@@ -2,10 +2,6 @@
 title: よくある質問
 editUrl: false
 description: HDRP やモバイルで使えるか、既存の Material はどうなるか、標準に戻せるか、など、購入前と導入直後によく出る質問と答え。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a></nav>
@@ -90,7 +86,3 @@ Renderer が Forward だと、一括描画(Scene BRG)の物体に点光源・ス
 - [対応表](/ja/omni/docs/support/compatibility/)
 - [既知の問題](/ja/omni/docs/support/knownissues/)
 - [できないこと](/ja/omni/docs/overview/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

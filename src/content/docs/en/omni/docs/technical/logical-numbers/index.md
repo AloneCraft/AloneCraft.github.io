@@ -2,10 +2,6 @@
 title: Logical numbers and precision
 editUrl: false
 description: The range and step of Scalar (Q95.96, 192 bit) for positions and lengths and RotationScalar (Q1.126, 128 bit) for rotations, the policy of never silently rounding an overflow (APIs that start with Try), and a comparison with float32 and float64.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -149,7 +145,3 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 - [The radial logarithmic mapping](/en/omni/docs/technical/radial-mapping/): the values of the mapping up to $2^{95}$ m
 - [Scalar](/en/omni/docs/api/csharp/runtime/logical/scalar/), [RotationScalar](/en/omni/docs/api/csharp/runtime/logical/rotation-scalar/), [Precision](/en/omni/docs/api/csharp/runtime/logical/precision/): API reference
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/): the component for entering positions
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

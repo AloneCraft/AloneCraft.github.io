@@ -2,10 +2,6 @@
 title: C# Runtime API
 editUrl: false
 description: The list of public runtime types.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/api/">API Reference</a></nav>
@@ -123,7 +119,3 @@ For how the scope is decided, see [How to read the API reference](/en/omni/docs/
 | [CelestialCatalogSnapshot](/en/omni/docs/api/csharp/runtime/celestial/celestial-catalog-snapshot/) | Class | A validated, read-only celestial catalog created from a CelestialCatalogAsset. |
 | [CelestialBodySnapshot](/en/omni/docs/api/csharp/runtime/celestial/celestial-body-snapshot/) | Struct | Validated, immutable catalog values for one celestial body. |
 <!-- END GENERATED:api-index -->
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

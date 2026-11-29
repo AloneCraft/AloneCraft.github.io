@@ -2,10 +2,6 @@
 title: ユーザーガイドの使い方
 editUrl: false
 description: ユーザーガイドの構成(8 つの区分)、機能のページが共通で持つ項目、ページの一覧。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a></nav>
@@ -99,7 +95,3 @@ sidebar:
 - [Inspector の設定項目](/ja/omni/docs/user-guide/inspector-reference/)
 - [実験的機能](/ja/omni/docs/user-guide/experimental-features/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

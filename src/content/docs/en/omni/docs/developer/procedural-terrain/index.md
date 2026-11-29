@@ -2,10 +2,6 @@
 title: Connect procedural terrain generation
 editUrl: false
 description: How to use the entry point (IPlanetHeightProvider) that passes your own height function to the experimental VirtualGeometry feature. It is an experimental API, is not officially supported, and may change.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -136,7 +132,3 @@ The reasons do not appear in the Console. You read them yourself.
 - [Planet-scale terrain](/en/omni/docs/advanced/planet-scale-terrain/)
 - [Procedural generation](/en/omni/docs/advanced/procedural-generation/)
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

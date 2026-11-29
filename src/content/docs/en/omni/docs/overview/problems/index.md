@@ -2,10 +2,6 @@
 title: The problems Omni solves
 editUrl: false
 description: "This page explains, without equations, the two problems that happen in standard Unity: positions get coarse far from the origin, and near and far objects cannot be drawn together. It also explains how Omni solves each one."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/overview/">Overview</a></nav>
@@ -70,7 +66,3 @@ Omni solves these problems through the way it draws and the way it stores positi
 - [How Omni differs from standard Unity rendering](/en/omni/docs/overview/standard-vs-omni/)
 - [Radial logarithmic rendering, intuitively](/en/omni/docs/overview/radial-log-rendering/)
 - [Technical reference: how numbers are represented](/en/omni/docs/technical/logical-numbers/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

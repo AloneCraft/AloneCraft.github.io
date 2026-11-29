@@ -2,10 +2,6 @@
 title: How Omni differs from standard Unity rendering
 editUrl: false
 description: This page compares standard Unity rendering (URP) and Omni's logarithmic rendering in a table, showing what changes and what stays the same. It also explains how to view the same Scene side by side.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/overview/">Overview</a></nav>
@@ -58,7 +54,3 @@ For detailed steps, see [Quick Start](/en/omni/docs/quick-start/).
 - [Radial logarithmic rendering, intuitively](/en/omni/docs/overview/radial-log-rendering/)
 - [Limitations](/en/omni/docs/overview/limitations/)
 - [Technical reference: technical differences from standard URP](/en/omni/docs/technical/differences-from-urp/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Omni Documentation
 editUrl: false
 description: The entry point of the Omni user documentation. Start from the chapter that fits your goal.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 Omni is a Unity asset that keeps positions and orientations, from very small scales to astronomical ones, in Logical coordinates and passes them to the Unity Scene View, Game View, Player and GPU as finite-precision display coordinates.
@@ -32,7 +28,3 @@ You can start reading from any chapter. Each chapter is written so that it is us
 - Pages marked "Draft" are written, but some statements have not yet been checked against the implementation.
 - Types, members and signatures in the API Reference are generated from the source code.
 - The meanings of terms are in the [Glossary](/en/omni/docs/support/glossary/).
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Light Probes, APV and lightmaps
 editUrl: false
 description: How to attach and check the components (OmniLightProbeSpace, OmniAdaptiveProbeVolumeSpace and others) that let Light Probes and APV baked near the origin be read correctly even where the display Root has been moved.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -138,7 +134,3 @@ If these conditions are not met, the component removes the World Offset. It does
 - [Build](/en/omni/docs/user-guide/build/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
 - [Rendering and lighting symptoms](/en/omni/docs/support/troubleshooting/rendering-and-lighting/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

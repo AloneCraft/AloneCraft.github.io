@@ -2,10 +2,6 @@
 title: 既存のプロジェクトを Omni に移す
 editUrl: false
 description: 既存の URP プロジェクトへ Omni を入れて、対数レンダリングへ切り替える手順。作業の前に確かめること、Built-in RP の Material の扱い、つまずきやすい点(独自シェーダー、Deferred、Transform を書く他の部品、5 レイヤー以上の Terrain)を説明する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -132,7 +128,3 @@ Omni が自動で URP へ移すのは、次の Built-in の Particle の Shader 
 - [Omni Manager](/ja/omni/docs/user-guide/omni-manager/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
 - [トラブルシューティング](/ja/omni/docs/support/troubleshooting/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

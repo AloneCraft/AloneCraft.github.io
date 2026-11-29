@@ -2,10 +2,6 @@
 title: シェーダーの変換
 editUrl: false
 description: シェーダーの変換が利用者の目線で何をするか。いつ走るか、何を足すか、どこへ出るか、失敗したときどう見えるか。書き方の規則は開発者ガイドへ案内する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -142,7 +138,3 @@ sidebar:
 - [Shader Graph](/ja/omni/docs/user-guide/shader-graph/)
 - [自作シェーダーを対数に対応させる](/ja/omni/docs/developer/custom-shaders/)
 - [AI でシェーダーを変換する](/ja/omni/docs/developer/ai-shader-conversion/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: 結果を確かめる
 editUrl: false
 description: Play して、近くと遠くが同時に見えることを確かめる。期待と違うときに、Verification Hub とトラブルシューティングへ進む道。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -80,7 +76,3 @@ Hub の `Unsupported` は、その環境で確かめられない経路を示し�
 - [Verification Hub](/ja/omni/docs/user-guide/verification-hub/)
 - [トラブルシューティング](/ja/omni/docs/support/troubleshooting/)
 - [既知の問題](/ja/omni/docs/support/knownissues/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: 設定リファレンス
 editUrl: false
 description: コンポーネントと資産の Inspector の項目の一覧。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/api/">API リファレンス</a></nav>
@@ -257,7 +253,3 @@ Omni のコンポーネントと資産が持つ、Inspector の項目(保存さ�
 | --- | --- | --- | --- |
 | Entries (`entries`) | `List<Entry>` | `new List<Entry>()` |  |
 <!-- END GENERATED:api-index -->
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: How to use this guide
 editUrl: false
 description: How the User Guide is organized (eight sections), the items every feature page contains, and the list of pages.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a></nav>
@@ -99,7 +95,3 @@ Pages marked as in preparation may not have any text yet.
 - [Inspector settings](/en/omni/docs/user-guide/inspector-reference/)
 - [Experimental features](/en/omni/docs/user-guide/experimental-features/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

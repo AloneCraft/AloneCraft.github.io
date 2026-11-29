@@ -1,0 +1,15 @@
+{
+	// alonecraft.com の配信(Cloudflare Workers の静的アセット)。公開の流れは .github/workflows/deploy.yml。
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "alonecraft-site",
+	"main": "worker/index.js",
+	"compatibility_date": "2026-11-01",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page",
+		// Range 要求(部分取得)に応えるため、Moon のデータだけ Worker を通す(worker/index.js)。
+		"run_worker_first": ["/Moon/MoonPacks/*"]
+	}
+}

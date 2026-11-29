@@ -2,10 +2,6 @@
 title: 使いみち
 editUrl: false
 description: Omni が向いている用途(宇宙・天体、惑星への降下、縮尺の教育、巨大な構造物)と、向いていない用途を、同梱のデモを例に正直に説明します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -54,7 +50,3 @@ Omni が向いているのは、**大きさの違いそのものを見せる作�
 - [できないこと](/ja/omni/docs/overview/limitations/)
 - [対応環境](/ja/omni/docs/overview/requirements/)
 - [応用ガイド](/ja/omni/docs/advanced/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

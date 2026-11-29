@@ -2,10 +2,6 @@
 title: Runtime API の使い方
 editUrl: false
 description: Logical Transform をコードから足す方法(Transform.AddTo)、位置の読み書き、Scalar の計算と Try で始まる API の使い方を、公開 API のコード例で示します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -245,7 +241,3 @@ public sealed class OrbitRadius : MonoBehaviour
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/)
 - [論理座標と描画座標を扱う](/ja/omni/docs/developer/logical-and-render-coordinates/)
 - [C# から Omni を制御する](/ja/omni/docs/developer/csharp-control/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Connect your own GPU-driven drawing
 editUrl: false
 description: How to connect drawing paths outside the Renderers that Omni collects (such as your own GPU-driven drawing) with ExternalDrawPaths, and what those paths do not have (Picking, comparison display, shadows).
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -254,7 +250,3 @@ There are three entry points for an external path to handle the pre-deformation 
 - [Working with logical and render coordinates](/en/omni/docs/developer/logical-and-render-coordinates/)
 - [Make your own shaders work](/en/omni/docs/developer/custom-shaders/)
 - [Integrate with an existing rendering setup](/en/omni/docs/developer/renderer-features/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

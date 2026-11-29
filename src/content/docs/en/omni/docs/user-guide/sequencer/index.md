@@ -2,10 +2,6 @@
 title: Sequencer and Pose Bake
 editUrl: false
 description: How to bake the poses of the camera and lights of a fixed performance, as Logical values, into a time-sampled series (PoseBake), and play them with the Timeline PoseBakeTrack and LightBakeTrack.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -202,7 +198,3 @@ The following values are reasons you use by setting them in `ExternalOverride`.
 - [PoseBake (API)](/en/omni/docs/api/csharp/runtime/sequencer/pose-bake/)
 - [PoseBakeTrack (API)](/en/omni/docs/api/csharp/runtime/sequencer/pose-bake-track/)
 - [LightBakeTrack (API)](/en/omni/docs/api/csharp/runtime/sequencer/light-bake-track/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

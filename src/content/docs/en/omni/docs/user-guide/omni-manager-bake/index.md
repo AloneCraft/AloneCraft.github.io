@@ -2,10 +2,6 @@
 title: Bake tab
 editUrl: false
 description: "The Bake Optimization tab of the Omni Manager: what baking precomputes, when to use it, how to bake the active Scene and all loaded Scenes, how to read the state, and when it must be updated."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -91,7 +87,3 @@ The result of baking is saved in `Assets/Radial/Bake/<Scene name>.RadialBake.ass
 - [Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)
 - [Managing cameras](/en/omni/docs/user-guide/camera/)
 - [Performance](/en/omni/docs/user-guide/performance/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

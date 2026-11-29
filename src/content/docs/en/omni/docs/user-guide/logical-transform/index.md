@@ -2,10 +2,6 @@
 title: Logical Transform
 editUrl: false
 description: "How to use Logical Transform: editing position, rotation and scale, the rules for entering numbers, the rules for parent and child, the fact that the Unity Transform is a display copy (proxy), and how to add it from code."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -186,7 +182,3 @@ World-space Line Renderers, Trail Renderers and Particle Systems do not use this
 - [Managing cameras](/en/omni/docs/user-guide/camera/)
 - [Working in the Scene View](/en/omni/docs/user-guide/scene-view/)
 - [Working with logical and render coordinates](/en/omni/docs/developer/logical-and-render-coordinates/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

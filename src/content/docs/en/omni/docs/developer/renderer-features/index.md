@@ -2,10 +2,6 @@
 title: Integrate with an existing rendering setup
 editUrl: false
 description: "The rules for when your own Renderer Feature or full-screen Pass reads the scene depth: the functions and steps that turn the mapped value in the depth buffer back into a physical (logical) position and depth."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -117,7 +113,3 @@ In Shader Graph's Fullscreen, Scene Depth is returned as depth on the **physical
 - [Connect your own GPU-driven drawing](/en/omni/docs/developer/external-draw-paths/)
 - [Depth after mapping](/en/omni/docs/technical/depth/)
 - [Global properties](/en/omni/docs/api/shaderproperties/globals/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

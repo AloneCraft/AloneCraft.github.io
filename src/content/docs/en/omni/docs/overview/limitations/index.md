@@ -2,10 +2,6 @@
 title: Limitations
 editUrl: false
 description: A short list of what Omni 0.1 cannot do and its limits, which you should know before you buy. The details are in Known issues and the Compatibility table.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/overview/">Overview</a></nav>
@@ -65,7 +61,3 @@ Omni 0.1.0 is the first public release. It can be checked with the included demo
 - [Use cases](/en/omni/docs/overview/use-cases/)
 - [Support: Compatibility table](/en/omni/docs/support/compatibility/)
 - [Support: Known issues](/en/omni/docs/support/knownissues/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

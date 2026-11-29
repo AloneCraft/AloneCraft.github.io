@@ -2,10 +2,6 @@
 title: Working with physics
 editUrl: false
 description: What is known from the implementation about using Unity physics (PhysX) together with Logical coordinates (the conflict between a Logical Transform and a Rigidbody, how Colliders are handled inside and outside the safe range), kept separate from what has not been confirmed yet.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -136,7 +132,3 @@ public static class LogicalProximity
 - [Working with logical and render coordinates](/en/omni/docs/developer/logical-and-render-coordinates/)
 - [RadialRigidAnchor (API reference)](/en/omni/docs/api/csharp/runtime/components/radial-rigid-anchor/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

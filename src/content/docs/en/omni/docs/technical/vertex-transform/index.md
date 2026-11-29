@@ -2,10 +2,6 @@
 title: Vertex transform and large triangles
 editUrl: false
 description: The properties of mapping at the vertices (silhouettes match standard rendering, depth inside a face is off), the error that appears on large triangles, and how it is handled (the face-plane method, logarithmic depth interpolation, near-patch extraction).
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -156,7 +152,3 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 - [Coordinate spaces](/en/omni/docs/technical/coordinate-spaces/): how vertex differences are built
 - [OmniNearPatch](/en/omni/docs/api/csharp/runtime/components/omni-near-patch/): the near-patch extraction component
 - [Large and small objects](/en/omni/docs/advanced/giant-and-tiny/): placing objects that are scaled up enormously
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

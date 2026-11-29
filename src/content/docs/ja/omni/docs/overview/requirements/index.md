@@ -2,10 +2,6 @@
 title: 対応環境
 editUrl: false
 description: Omni 0.1 を使うために必要な Unity、URP、Graphics API、ビルド対象の要点です。詳しい表は、サポートの対応表にあります。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -74,7 +70,3 @@ Editor は、Windows で確かめています。ほかの OS の Editor の確�
 - [Omni とは](/ja/omni/docs/overview/)
 - [配布物の構成](/ja/omni/docs/overview/packages/)
 - [クイックスタート: 環境の確認](/ja/omni/docs/quick-start/check-environment/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

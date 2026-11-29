@@ -2,10 +2,6 @@
 title: View Scale, near and far
 editUrl: false
 description: The meaning of View Scale M = Camera near ÷ logical near, why the logical near plane cannot be one hardware plane, the safe near and the center under-clip, and how the logical far and the actual far are chosen.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -198,7 +194,3 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 - [Vertex transform and large triangles](/en/omni/docs/technical/vertex-transform/): per-pixel depth and clip coordinates that are not clipped by the rasterizer
 - [Camera](/en/omni/docs/user-guide/camera/): settings in the Inspector
 - [RadialCamera](/en/omni/docs/api/csharp/runtime/components/radial-camera/): `nearClip`, `farClip`, `SetViewScale`
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

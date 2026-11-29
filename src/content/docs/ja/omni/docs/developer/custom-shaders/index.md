@@ -2,10 +2,6 @@
 title: 独自のシェーダーを対応させる
 editUrl: false
 description: 自分で書いたシェーダー(手書きの ShaderLab / HLSL)を Omni の対数描画に対応させる規則、方法の選び方、変換できないときの対処、対応できたかの確かめ方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -151,7 +147,3 @@ Omni の変換は、URP が頂点位置を作る関数の呼び出しに、対�
 - [Shader Injection API](/ja/omni/docs/api/shaderinjection/)
 - [シェーダーの変換(ユーザーガイド)](/ja/omni/docs/user-guide/shader-conversion/)
 - [写像後の深度](/ja/omni/docs/technical/depth/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

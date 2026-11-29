@@ -2,10 +2,6 @@
 title: Build planet-scale terrain
 editUrl: false
 description: Steps for building terrain for a planet with a radius of millions of meters, using the experimental VirtualGeometry. The component that returns heights, how to place the terrain, the settings, capacity limits, and how to investigate when nothing is drawn.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -156,7 +152,3 @@ A wide flat floor can be made with `PlanarTerrainSource` (a plane). A plane has 
 - [Experimental features](/en/omni/docs/user-guide/experimental-features/)
 - [Connect to procedural terrain generation](/en/omni/docs/developer/procedural-terrain/)
 - [Terrain and vegetation](/en/omni/docs/user-guide/terrain/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

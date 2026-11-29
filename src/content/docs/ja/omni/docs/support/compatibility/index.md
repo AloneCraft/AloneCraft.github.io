@@ -2,10 +2,6 @@
 title: 対応表
 editUrl: false
 description: Unity と URP の版、ビルド対象と Graphics API、Rendering Path の対応状況の表。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a></nav>
@@ -115,7 +111,3 @@ Unity の版ごとに、対応する URP の系列が決まっています(2026-
 | --- | --- |
 | 版の表 | `ProjectSettings/ProjectVersion.txt`、`Packages/manifest.json`、`Packaging/packages.json`、`Assets/Omni/Core/VersionedUrp~/Compatibility`、`Assets/Omni/Core/Documentation/UrpCompatibility.json`(自動で作る) |
 | ビルド対象と Graphics API、Rendering Path | `Assets/Omni/Core/Documentation/README.md`、`Assets/Omni/Core/Documentation/KnownBehaviours.md` |
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

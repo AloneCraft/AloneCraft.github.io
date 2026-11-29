@@ -2,10 +2,6 @@
 title: Soft particles
 editUrl: false
 description: The conditions and limits under which Soft Particles (fading a particle's edge at the line where it meets the surface behind it) work with physical distances under logarithmic rendering. It separates the range checked with VFX Graph from the unverified range.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -79,7 +75,3 @@ The Soft Particle settings are the standard VFX Graph settings. Omni adds none.
 - [Decals](/en/omni/docs/user-guide/decals/)
 - [The depth buffer and depth precision](/en/omni/docs/technical/depth/)
 - [Definition of the radial logarithmic mapping](/en/omni/docs/technical/radial-mapping/) (the inverse mapping)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

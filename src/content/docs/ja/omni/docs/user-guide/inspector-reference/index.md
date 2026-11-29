@@ -2,10 +2,6 @@
 title: Inspector の設定項目
 editUrl: false
 description: Inspector の設定項目の一覧は API リファレンスの設定リファレンスにあることを案内する。項目の表は、ここには重複して書かない。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -31,7 +27,3 @@ Inspector の設定項目の一覧(項目の名前、型、既定値、属性)�
 
 - [ユーザーガイドの使い方](/ja/omni/docs/user-guide/)
 - [API リファレンスの読み方](/ja/omni/docs/api/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

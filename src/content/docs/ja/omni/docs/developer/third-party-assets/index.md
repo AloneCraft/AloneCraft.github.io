@@ -2,10 +2,6 @@
 title: ほかのアセットと連携する
 editUrl: false
 description: ほかのアセットのシェーダーと Material を対数描画に対応させる方法(代わりのシェーダー、外部 Material の供給元の登録)と、確かめた組み合わせ。確認していないアセットは対応済みと書かない。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -108,7 +104,3 @@ public sealed class MyMaterialSource : Omni.Converter.IOmniExternalMaterialSourc
 - [Shader Graph と連携する](/ja/omni/docs/developer/shader-graph/)
 - [ECS(DOTS)と連携する](/ja/omni/docs/developer/ecs/)
 - [対応するシェーダー](/ja/omni/docs/quick-start/supported-shaders/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: API リファレンスの読み方
 editUrl: false
 description: API リファレンスの範囲(何が正式な公開 API か)、ページの読み方、分類の一覧。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a></nav>
@@ -43,7 +39,3 @@ Omni のソースには、C# の `public` が付いていても、内部の都�
 | [Shader Injection API](/ja/omni/docs/api/shaderinjection/) | 変換器が解釈する指示と、登録用の資産 |
 | [イベントとコールバック](/ja/omni/docs/api/events/) | 公開 API のイベントとコールバックの一覧 |
 | [設定リファレンス](/ja/omni/docs/api/configuration/) | Inspector の項目、プロジェクトに作られるファイル、メニュー |
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

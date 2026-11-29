@@ -2,10 +2,6 @@
 title: パフォーマンス
 editUrl: false
 description: 対数描画で負荷に効く設定(Rendering Path、Scene BRG、Shader の variant、影)と、調べ方。実測していない数値は載せない。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -100,7 +96,3 @@ URP の設定のうち、variant の数に効くものと、効かないもの�
 - [ポストプロセスと Motion Vectors](/ja/omni/docs/user-guide/post-processing/)
 - [パフォーマンスの技術仕様](/ja/omni/docs/technical/performance/)
 - [トラブルシューティング: ビルドと環境の症状](/ja/omni/docs/support/troubleshooting/build-and-platform/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

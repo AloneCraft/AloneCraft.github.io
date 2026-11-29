@@ -2,10 +2,6 @@
 title: Build and platform symptoms
 editUrl: false
 description: The causes and fixes for a build that stops on an unsupported platform, 2D that does not become logarithmic, and switching that stops when DOTS or Entities Graphics is present.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a> › <a href="/en/omni/docs/support/troubleshooting/">Troubleshooting</a></nav>
@@ -44,7 +40,3 @@ This page covers symptoms where the build stops, the environment is outside the 
 - [Compatibility matrix](/en/omni/docs/support/compatibility/)
 - [Limitations](/en/omni/docs/overview/limitations/)
 - [Report an issue](/en/omni/docs/support/troubleshooting/report-an-issue/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Set up the camera
 editUrl: false
 description: Check the RadialCamera Inspector on a Camera, and learn that you only need to set the logical near and logical far values.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -76,7 +72,3 @@ For example, when the Camera's near clip plane is `0.1` and the logical near is 
 - [Camera management](/en/omni/docs/user-guide/camera/)
 - [View Scale and near and far](/en/omni/docs/technical/view-scale-and-clipping/)
 - [RadialCamera (API)](/en/omni/docs/api/csharp/runtime/components/radial-camera/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

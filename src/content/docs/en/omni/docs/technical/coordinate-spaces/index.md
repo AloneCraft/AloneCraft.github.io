@@ -2,10 +2,6 @@
 title: Coordinate spaces
 editUrl: false
 description: Definitions of logical space (unmapped) and render space (mapped), camera-relative values, the mantissa-and-exponent representation, and which values change when the camera moves. The rule that huge absolute coordinates are never turned into float.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -178,7 +174,3 @@ An object 1 astronomical unit ($1.496\times10^{11}$ m) from the origin, seen fro
 - [Logical coordinates and render coordinates](/en/omni/docs/developer/logical-and-render-coordinates/): how to work with them from code
 - [The space lighting is evaluated in](/en/omni/docs/technical/lighting-space/): why the physical position is used
 - [DrawTransform](/en/omni/docs/api/csharp/runtime/rendering/draw-transform/): the public API that builds the per-object values
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

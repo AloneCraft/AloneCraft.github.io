@@ -2,10 +2,6 @@
 title: 開発者ガイドの使い方
 editUrl: false
 description: 開発者ガイドの読み方。正式な公開 API の範囲、コード例の約束、実験的な API の扱い、ページの一覧。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a></nav>
@@ -57,7 +53,3 @@ sidebar:
 - [ほかのアセットと連携する](/ja/omni/docs/developer/third-party-assets/)
 - [Sequencer をコードから使う](/ja/omni/docs/developer/sequencer-api/)
 - [独自の Editor 拡張を作る](/ja/omni/docs/developer/editor-extensions/)(検証中)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

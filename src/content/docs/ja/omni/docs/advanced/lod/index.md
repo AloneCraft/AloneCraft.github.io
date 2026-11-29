@@ -2,10 +2,6 @@
 title: LOD と連携する
 editUrl: false
 description: Unity の LODGroup が対数レンダリングでどの距離で切り替わるかを、実装を読んで分かった範囲で説明する。実機で確かめていないことは未検証と書く。実験的機能の VirtualObject は別枠で紹介する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -126,7 +122,3 @@ VirtualObject(VO)は、物体が画面の上で何画素に見えるかで、描
 - [実験的機能](/ja/omni/docs/user-guide/experimental-features/)
 - [Scene BRG(一括描画)](/ja/omni/docs/user-guide/scene-brg/)
 - [Radial の写像と View Scale](/ja/omni/docs/technical/radial-mapping/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -40,7 +40,12 @@ node Documentation/Tools/docs.mjs export-site <このリポジトリのフォル
 
 ## Web 版 Studio の配布
 
-サイトは GitHub Pages の `https://alonecraft.com/` で配信します。
+サイトは、Cloudflare Workers の静的アセットで `https://alonecraft.com/` へ配信します（`wrangler.jsonc`）。DNS も Cloudflare です。
+
+- `main` へ push すると、GitHub Actions（`.github/workflows/deploy.yml`）が、検査して組み立て、`wrangler deploy` で公開します。資格情報は、このリポジトリの Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`）に入れます。
+- 配る `dist/` には、Astro の組み立て結果のほかに、Studio（`/AIGameEngine/`）、Moon のデモ（`/Moon/`。`AloneCraft/Moon` の版を固定して取り込む）、旧入門リファレンスの転送（`/Document/Omni/`。`scripts/make_document_redirects.py` と `redirects/document-omni.json`）を足します。
+- Cloudflare の静的アセットは Range 要求に応えません。Moon のデータ（`/Moon/MoonPacks/*`）だけ、`worker/index.js` を通して 206 を返します。
+- 公開先の台帳は、Omni のリポジトリ（`AloneCraft/Omni`、ブランチ `0.1.0`）の `Docs/PublishedSites.md` です。
 共通トップ `/` から `/Omni/` と `/AIGameEngine/` を開けます。旧トップ `/TopPage/` は `/` に転送します。日本語版の旧 Omni 製品ページ `/ja/omni/` は `/Omni/` に転送します。
 
 GitHub Actions は公開済みの AIGameEngine ソースを指定のコミットから取得し、Release の `net10.0-browserwasm` を `-p:WasmShellWebAppBasePath=/AIGameEngine/` 付きで発行します。SharpGLTF が使う型を発行物に含めるため、Web 版 Studio の発行では `-p:PublishTrimmed=false` を指定します。

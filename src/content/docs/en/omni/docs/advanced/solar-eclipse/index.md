@@ -2,10 +2,6 @@
 title: Recreate a solar eclipse
 editUrl: false
 description: Using the SolarSystem demo as teaching material, this page explains the conditions under which the shadow of a solar eclipse falls with the Sun, the Moon and the Earth at real size and real distance, and how to set the date and time. It also shows how the shadow is computed (the overlap area of the Sun's disk).
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -115,7 +111,3 @@ At real size, the Sun and the Moon both have an apparent radius of about 0.26 de
 - [Lighting](/en/omni/docs/user-guide/lighting/)
 - [The space lighting is evaluated in](/en/omni/docs/technical/lighting-space/)
 - [Celestial catalog](/en/omni/docs/user-guide/celestial-catalog/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

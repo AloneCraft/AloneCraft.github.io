@@ -2,10 +2,6 @@
 title: プロジェクトに作られるファイル
 editUrl: false
 description: Omni が利用者のプロジェクトに作るファイルの一覧です。Assets/Radial と ProjectSettings/Omni の各ファイルの役割、バージョン管理に入れるかどうか、消したときにどうなるかを説明します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/api/">API リファレンス</a> › <a href="/ja/omni/docs/api/configuration/">設定リファレンス</a></nav>
@@ -179,7 +175,3 @@ Omni Manager の上部で「標準レンダリング」へ戻し、対象の Mat
 - [AI にシェーダーの変換を依頼する](/ja/omni/docs/developer/ai-shader-conversion/)
 - [ユーザーガイド: Omni Manager](/ja/omni/docs/user-guide/omni-manager/)
 - [サポート: 移行](/ja/omni/docs/support/migration/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

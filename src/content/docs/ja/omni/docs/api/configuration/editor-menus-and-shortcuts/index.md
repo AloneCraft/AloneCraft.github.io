@@ -2,10 +2,6 @@
 title: メニューとショートカット
 editUrl: false
 description: Omni が Unity Editor に足す Add Component の項目、Create メニュー、ショートカット、Scene View の Overlay の一覧です。ソースの属性と同じ内容です。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/api/">API リファレンス</a> › <a href="/ja/omni/docs/api/configuration/">設定リファレンス</a></nav>
@@ -193,7 +189,3 @@ Moon のデモには、`Omni/Moon/Streaming Settings` も入っています(デ�
 - [ユーザーガイド: 観察カメラ](/ja/omni/docs/user-guide/observer-camera/)
 - [プロジェクトに作られるファイル](/ja/omni/docs/api/configuration/project-files/)
 - [AI にシェーダーの変換を依頼する](/ja/omni/docs/developer/ai-shader-conversion/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Make your own shaders work
 editUrl: false
 description: The rules for making your own shaders (hand-written ShaderLab / HLSL) work with Omni's logarithmic rendering, how to choose a method, what to do when a shader cannot be converted, and how to confirm that it works.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -151,7 +147,3 @@ The rules in this page are written from a reading of the old document and the co
 - [Shader Injection API](/en/omni/docs/api/shaderinjection/)
 - [Shader conversion (user guide)](/en/omni/docs/user-guide/shader-conversion/)
 - [Depth after mapping](/en/omni/docs/technical/depth/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Compare the sizes of stars
 editUrl: false
 description: Using the CosmicScale demo as teaching material, this page explains a layout in which real-size stars are lined up sideways from smallest to largest while the camera backs away almost straight behind and shows them one by one, while building a small version with the core package only.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -194,7 +190,3 @@ public sealed class StarTour : MonoBehaviour
 - [Mix giant and tiny objects](/en/omni/docs/advanced/giant-and-tiny/)
 - [Celestial catalog](/en/omni/docs/user-guide/celestial-catalog/)
 - [About the demos](/en/omni/docs/overview/demos/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

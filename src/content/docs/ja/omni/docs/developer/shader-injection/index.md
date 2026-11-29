@@ -2,10 +2,6 @@
 title: シェーダーの変換・注入の仕組みを使う
 editUrl: false
 description: Omni の変換・注入の仕組みのうち、利用者が使える入口。代わりのシェーダーの登録、確認済みの記録、変換を拒否する文、生成物の置き場と GUID の管理。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -125,7 +121,3 @@ Omni の公開の識別子は、次の形に統一されています。自作の
 - [AI にシェーダーの変換を依頼する](/ja/omni/docs/developer/ai-shader-conversion/)
 - [Shader Injection API](/ja/omni/docs/api/shaderinjection/)
 - [OmniRadialShaderSubstitutes(API リファレンス)](/ja/omni/docs/api/csharp/editor/conversion/omni-radial-shader-substitutes/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Use cases
 editUrl: false
 description: This page explains, using the demos included with Omni as examples, the kinds of projects Omni suits (space and astronomy, descent to a planet, scale education, huge structures) and the kinds it does not suit.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/overview/">Overview</a></nav>
@@ -54,7 +50,3 @@ You can check for yourself with the demos and Quick Start. The demos are describ
 - [Limitations](/en/omni/docs/overview/limitations/)
 - [Requirements](/en/omni/docs/overview/requirements/)
 - [Advanced Guide](/en/omni/docs/advanced/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

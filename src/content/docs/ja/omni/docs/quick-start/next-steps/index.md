@@ -2,10 +2,6 @@
 title: 次に読むもの
 editUrl: false
 description: クイックスタートの後に読むページを、目的別(機能を知る、作例をなぞる、コードから使う、仕組みを知る)に案内する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -63,7 +59,3 @@ sidebar:
 
 - [クイックスタートの流れ](/ja/omni/docs/quick-start/)
 - [サポートの入口](/ja/omni/docs/support/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

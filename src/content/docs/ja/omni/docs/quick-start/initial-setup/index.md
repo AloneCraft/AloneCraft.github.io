@@ -2,10 +2,6 @@
 title: 初期設定
 editUrl: false
 description: Omni を使い始める前に必要な設定だけを書く。URP の Renderer を Forward+ にし、ビルドするときの Graphics API を確かめる。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -59,7 +55,3 @@ Quality の品質レベルごとに別の URP の資産を使っているとき�
 - [サンプルの Scene を開く](/ja/omni/docs/quick-start/sample-scene/)
 - [Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)
 - [レンダリングパイプラインの設定](/ja/omni/docs/user-guide/rendering-pipeline/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

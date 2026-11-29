@@ -2,10 +2,6 @@
 title: Sequencer と Pose Bake
 editUrl: false
 description: 固定の演出のカメラと光源の姿勢を、Logical のまま時刻のサンプル列(PoseBake)に焼き、Timeline の PoseBakeTrack と LightBakeTrack で再生する方法。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -202,7 +198,3 @@ Track が自分で判定する理由です。
 - [PoseBake(API)](/ja/omni/docs/api/csharp/runtime/sequencer/pose-bake/)
 - [PoseBakeTrack(API)](/ja/omni/docs/api/csharp/runtime/sequencer/pose-bake-track/)
 - [LightBakeTrack(API)](/ja/omni/docs/api/csharp/runtime/sequencer/light-bake-track/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

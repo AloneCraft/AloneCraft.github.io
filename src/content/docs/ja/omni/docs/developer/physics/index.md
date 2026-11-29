@@ -2,10 +2,6 @@
 title: 物理演算と連携する
 editUrl: false
 description: Unity の物理(PhysX)と Logical 座標を一緒に使うときに、実装から分かっていること(Logical Transform と Rigidbody の衝突、安全域の中と外での Collider の扱い)と、まだ確かめていないことを分けて示します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -136,7 +132,3 @@ public static class LogicalProximity
 - [論理座標と描画座標を扱う](/ja/omni/docs/developer/logical-and-render-coordinates/)
 - [RadialRigidAnchor(API リファレンス)](/ja/omni/docs/api/csharp/runtime/components/radial-rigid-anchor/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

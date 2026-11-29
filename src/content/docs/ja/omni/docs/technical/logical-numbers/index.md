@@ -2,10 +2,6 @@
 title: 論理数値の表現と精度
 editUrl: false
 description: 位置と長さの Scalar(Q95.96、192 bit)と回転の RotationScalar(Q1.126、128 bit)の範囲と刻み、溢れを黙って丸めない方針(Try で始まる API)、float32・float64 との比較。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -149,7 +145,3 @@ GPU へは、絶対座標ではなく Camera からの差を、共通の指数�
 - [放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/): $2^{95}$ m までの写像の値
 - [Scalar](/ja/omni/docs/api/csharp/runtime/logical/scalar/)、[RotationScalar](/ja/omni/docs/api/csharp/runtime/logical/rotation-scalar/)、[Precision](/ja/omni/docs/api/csharp/runtime/logical/precision/): API リファレンス
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/): 位置を入力する部品
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

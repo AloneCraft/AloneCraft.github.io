@@ -2,10 +2,6 @@
 title: 実験的機能
 editUrl: false
 description: 実験的機能(VirtualGeometry、Streaming、VirtualObject、PcgWfc、ProceduralTree、Exploration など)は正式にはサポートしません。入れ方と、各機能の入口、必要なパッケージ、制限。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -138,7 +134,3 @@ GameObject に `VirtualObjectBehaviour` を付け、Inspector で段の一覧を
 - [対応表](/ja/omni/docs/support/compatibility/)
 - [天体カタログ](/ja/omni/docs/user-guide/celestial-catalog/)
 - [プラットフォームの互換性](/ja/omni/docs/user-guide/platforms/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

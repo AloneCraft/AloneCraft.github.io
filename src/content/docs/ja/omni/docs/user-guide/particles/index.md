@@ -2,10 +2,6 @@
 title: パーティクル
 editUrl: false
 description: Particle System が使う URP のシェーダー(Particles Lit、Simple Lit、Unlit)を対数レンダリングで描く対応状況と、検証用 Scene(Shader_07〜09)、Simulation Space の扱い。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -83,7 +79,3 @@ Omni 専用の設定項目は、Particle System にはありません。関係�
 - [Soft Particle](/ja/omni/docs/user-guide/soft-particles/)
 - [シェーダーの管理](/ja/omni/docs/user-guide/shaders/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

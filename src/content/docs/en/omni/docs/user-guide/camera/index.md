@@ -2,10 +2,6 @@
 title: Managing cameras
 editUrl: false
 description: RadialCamera's logical near, logical far and View Scale, how to read the Inspector diagnostics, switching between Standard and Logarithmic with RadialCameraToggle, cameras to exclude from the switch, and how multiple cameras are handled.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -161,7 +157,3 @@ The button shows "Logarithmic Rendering: ON" or "Logarithmic Rendering: OFF". Wh
 - [The radial logarithmic mapping](/en/omni/docs/technical/radial-mapping/)
 - [Observer camera](/en/omni/docs/user-guide/observer-camera/)
 - [Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

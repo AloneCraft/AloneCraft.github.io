@@ -2,10 +2,6 @@
 title: Shader conversion
 editUrl: false
 description: "What shader conversion does from the user's point of view: when it runs, what it adds, where the output goes, and how failure looks. For the rules on how to write shaders, it points to the Developer Guide."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -142,7 +138,3 @@ A Shader into which the mapping could not be injected in any Pass (for example, 
 - [Shader Graph](/en/omni/docs/user-guide/shader-graph/)
 - [Make your own shaders work](/en/omni/docs/developer/custom-shaders/)
 - [Ask an AI to convert a shader](/en/omni/docs/developer/ai-shader-conversion/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: FAQ
 editUrl: false
 description: Common questions asked before purchase and right after installing, such as whether HDRP or mobile is supported, what happens to existing Materials, and whether you can go back to standard rendering.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a></nav>
@@ -90,7 +86,3 @@ See [Report an issue](/en/omni/docs/support/troubleshooting/report-an-issue/).
 - [Compatibility matrix](/en/omni/docs/support/compatibility/)
 - [Known issues](/en/omni/docs/support/knownissues/)
 - [Limitations](/en/omni/docs/overview/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

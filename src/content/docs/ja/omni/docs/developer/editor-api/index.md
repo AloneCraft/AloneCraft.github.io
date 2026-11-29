@@ -2,10 +2,6 @@
 title: Editor API の使い方
 editUrl: false
 description: ビルドスクリプトから対数版を準備する、描画方式の記録を読み書きする、不具合報告の撮影を自動で行う、の 3 つを Editor API のコード例で示します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -209,7 +205,3 @@ public static class IssueCaptureExample
 - [ビルド](/ja/omni/docs/user-guide/build/)
 - [不具合を報告する](/ja/omni/docs/support/troubleshooting/report-an-issue/)
 - [独自の Editor 拡張を作る](/ja/omni/docs/developer/editor-extensions/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Lighting
 editUrl: false
 description: "How lighting works in Logarithmic Rendering: light, shadows and reflections are computed at the physical position before the mapping; how point lights and spot lights differ between Forward and Forward+; and that it stops when lighting cannot be produced correctly."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -107,7 +103,3 @@ If a plausible picture appears, nobody notices the mistake. A clear stop lets yo
 - [Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/)
 - [Rendering and lighting symptoms](/en/omni/docs/support/troubleshooting/rendering-and-lighting/)
 - [Compatibility matrix](/en/omni/docs/support/compatibility/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

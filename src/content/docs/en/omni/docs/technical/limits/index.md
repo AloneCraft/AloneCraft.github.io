@@ -2,10 +2,6 @@
 title: Numerical and geometric limits
 editUrl: false
 description: The ranges of values Omni can handle (Logical fixed point, GPU float exponents), the limits on projection near and far, and geometric limits such as large triangles, huge spheres, and distant VFX and lights, listed with the implementation constants they rest on.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -150,7 +146,3 @@ Multiplying the near and the far by the same factor does not change the ratio, s
 - [Vertex transform and large triangles](/en/omni/docs/technical/vertex-transform/): face-plane method, logarithmic depth interpolation, near-patch extraction
 - [View Scale, near and far](/en/omni/docs/technical/view-scale-and-clipping/): how the near and far are decided
 - [The fail-closed policy](/en/omni/docs/technical/fail-closed/): the stopping conditions
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

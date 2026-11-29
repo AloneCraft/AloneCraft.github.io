@@ -2,10 +2,6 @@
 title: チュートリアルの一覧と実現できる範囲
 editUrl: false
 description: 応用ガイドの 12 のチュートリアルを、本体だけでできるもの、デモを教材にするもの、実験的機能が要るもの、検証中のものに分けた一覧。各チュートリアルで何が実現できるかを、先に確かめられる。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a></nav>
@@ -86,7 +82,3 @@ sidebar:
 - [開発者ガイド](/ja/omni/docs/developer/)
 - [デモの紹介](/ja/omni/docs/overview/demos/)
 - [実験的機能](/ja/omni/docs/user-guide/experimental-features/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

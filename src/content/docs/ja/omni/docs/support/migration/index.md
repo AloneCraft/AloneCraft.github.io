@@ -2,10 +2,6 @@
 title: 移行ガイド
 editUrl: false
 description: Omni の版を上げるとき、Unity と URP の版を上げるときの手順。0.1.0 は最初の版なので、Omni の版の間の移行は該当なし。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a></nav>
@@ -81,7 +77,3 @@ Omni の変換は、URP の Shader のソースを文字列として書き換え
 - [ビルド](/ja/omni/docs/user-guide/build/)
 - [既知の問題](/ja/omni/docs/support/knownissues/)
 - [トラブルシューティング](/ja/omni/docs/support/troubleshooting/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

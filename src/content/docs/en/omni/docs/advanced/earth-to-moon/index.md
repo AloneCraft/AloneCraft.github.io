@@ -2,10 +2,6 @@
 title: Travel from the Earth to the Moon
 editUrl: false
 description: Using the EarthToMoon demo as teaching material, this page explains how to connect the roughly 380,000 km from the Earth to the Moon in one Scene (the Logical Transform hierarchy, the camera's near and far, choosing the speed, and Timeline), while building a small version with the core package only.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -143,7 +139,3 @@ The demo plays its motion with Timeline, not with a script. If you bake the came
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/)
 - [Camera](/en/omni/docs/user-guide/camera/)
 - [About the demos](/en/omni/docs/overview/demos/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

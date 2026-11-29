@@ -2,10 +2,6 @@
 title: Operation and state symptoms
 editUrl: false
 description: The causes and fixes for when the Scene returns to standard after saving, the first Play after switching stops, keys do not work without Play, or the Verification Hub shows many Unsupported results.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a> › <a href="/en/omni/docs/support/troubleshooting/">Troubleshooting</a></nav>
@@ -51,7 +47,3 @@ This page covers symptoms where the state after an operation is not what you exp
 - [Scene BRG tab](/en/omni/docs/user-guide/omni-manager-scene-brg/)
 - [Verification Hub](/en/omni/docs/user-guide/verification-hub/)
 - [Report an issue](/en/omni/docs/support/troubleshooting/report-an-issue/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

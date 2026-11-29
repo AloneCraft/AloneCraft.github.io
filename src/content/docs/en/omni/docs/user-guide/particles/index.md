@@ -2,10 +2,6 @@
 title: Particles
 editUrl: false
 description: Support status for drawing the URP shaders used by Particle System (Particles Lit, Simple Lit, Unlit) with Logarithmic Rendering, the verification Scenes (Shader_07 to 09), and how Simulation Space is handled.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -83,7 +79,3 @@ A Particle System has no Omni-specific settings. The related fields are as follo
 - [Soft particles](/en/omni/docs/user-guide/soft-particles/)
 - [Managing shaders](/en/omni/docs/user-guide/shaders/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

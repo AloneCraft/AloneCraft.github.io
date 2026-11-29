@@ -2,10 +2,6 @@
 title: Troubleshooting
 editUrl: false
 description: A diagnostic flow that takes you from a symptom to its cause (nothing appears, stripes show up, lights do not light objects, the build stops, and so on), with links to the page for each symptom.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a></nav>
@@ -59,7 +55,3 @@ If the problem is still not fixed after you read the symptom page, go to [Report
 - [Known issues](/en/omni/docs/support/knownissues/)
 - [Compatibility matrix](/en/omni/docs/support/compatibility/)
 - [Migration guide](/en/omni/docs/support/migration/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

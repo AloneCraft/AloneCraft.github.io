@@ -2,10 +2,6 @@
 title: Omni とは
 editUrl: false
 description: Omni は、陽子ほどの小ささから宇宙の大きさまでを、1 つの空間と 1 台のカメラで描く Unity のアセットです。何をする製品か、読者の立場ごとの入口を 1 ページで紹介します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a></nav>
@@ -61,7 +57,3 @@ Omni 0.1 の対応環境は、Unity 6000.6 と URP 17.6 です。描画先は、
 - [Unity 標準の描画との違い](/ja/omni/docs/overview/standard-vs-omni/)
 - [対応環境](/ja/omni/docs/overview/requirements/)
 - [できないこと](/ja/omni/docs/overview/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

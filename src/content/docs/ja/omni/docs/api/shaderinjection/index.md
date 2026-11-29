@@ -2,10 +2,6 @@
 title: Shader Injection API
 editUrl: false
 description: Omni の変換器が解釈する指示(変換を拒否する文、Pass 単位の診断、フックを無効にする define など)と、登録用の資産の仕様。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/api/">API リファレンス</a></nav>
@@ -143,7 +139,3 @@ Create メニューから作る資産です。型の詳しい項目は、生成�
 - [独自のシェーダーを対応させる](/ja/omni/docs/developer/custom-shaders/)
 - [公開の define](/ja/omni/docs/api/shaderkeywords/defines/)
 - [include ファイル](/ja/omni/docs/api/hlsl/includes/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

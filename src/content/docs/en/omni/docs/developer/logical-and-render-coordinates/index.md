@@ -2,10 +2,6 @@
 title: Working with logical and render coordinates
 editUrl: false
 description: How to map a Logical position to a render position and back (RadialSettings.TryMap, TryUnmap), and how to read the information of the camera being rendered (RadialViewRegistry), shown with code examples and the rule of not converting to float early.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -247,7 +243,3 @@ The value that Unity's `Transform` holds as `float` is a proxy made from the Log
 - [RadialViewRegistry (API reference)](/en/omni/docs/api/csharp/runtime/rendering/radial-view-registry/)
 - [Using the runtime API](/en/omni/docs/developer/runtime-api/)
 - [Connect your own GPU-driven drawing](/en/omni/docs/developer/external-draw-paths/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

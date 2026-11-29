@@ -69,7 +69,7 @@
 
 - Astro + Starlight の静的サイト。本文は Markdown／MDX。
 - AloneCraft のトップと製品紹介は Astro の独自ページ、ドキュメントとリファレンスは Starlight で作る。
-- 公開先は GitHub Pages。Cloudflare の DNS で alonecraft.com を接続する。
+- 公開先は Cloudflare Workers の静的アセット（`wrangler.jsonc`、`worker/index.js`）。alonecraft.com の DNS も Cloudflare。以前は GitHub Pages だった（2026-11-29 に移した）。
 
 ## 6. 言語（確定）
 

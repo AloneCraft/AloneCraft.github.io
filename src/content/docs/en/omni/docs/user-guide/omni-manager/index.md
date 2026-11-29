@@ -2,10 +2,6 @@
 title: Omni Manager overview
 editUrl: false
 description: "The layout of the Omni Manager window: switching the rendering mode, the change review screen, the notifications area, the four tabs and the buttons at the top."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -175,7 +171,3 @@ When the window is narrow (less than 680 wide), these buttons move to the row be
 - [Scene BRG tab](/en/omni/docs/user-guide/omni-manager-scene-brg/)
 - [Bake tab](/en/omni/docs/user-guide/omni-manager-bake/)
 - [Quick Start: Switch to logarithmic rendering (convert materials)](/en/omni/docs/quick-start/switch-to-radial/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

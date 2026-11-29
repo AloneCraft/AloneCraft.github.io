@@ -2,10 +2,6 @@
 title: Install
 editUrl: false
 description: How to install the Omni package and the samples from .tgz files with the Package Manager, import the Quick Start, and open the demo project.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -75,7 +71,3 @@ The contents of the demos are described in [Demo overview](/en/omni/docs/overvie
 - [Contents of the distribution](/en/omni/docs/overview/packages/)
 - [Check your environment](/en/omni/docs/quick-start/check-environment/)
 - [Initial setup](/en/omni/docs/quick-start/initial-setup/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

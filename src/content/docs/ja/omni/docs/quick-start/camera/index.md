@@ -2,10 +2,6 @@
 title: カメラを設定する
 editUrl: false
 description: Camera に付く RadialCamera の Inspector を見て、論理 Near と論理 Far だけを設定すればよいことを確かめる。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -76,7 +72,3 @@ Quick Start では、変更せずに、既定のまま使います。
 - [カメラの管理](/ja/omni/docs/user-guide/camera/)
 - [View Scale と Near・Far](/ja/omni/docs/technical/view-scale-and-clipping/)
 - [RadialCamera(API)](/ja/omni/docs/api/csharp/runtime/components/radial-camera/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

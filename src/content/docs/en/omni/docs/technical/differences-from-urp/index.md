@@ -2,10 +2,6 @@
 title: Technical differences from standard Unity rendering
 editUrl: false
 description: A single table of the differences between standard URP rendering and Omni's logarithmic rendering in projection, depth, culling, shadows, Motion Vectors, picking, lighting, shaders, post-processing and supported environments, linked to the detailed pages.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -96,7 +92,3 @@ Not applicable. The formulas are on the pages for each row.
 - [How to read the technical reference](/en/omni/docs/technical/): the conventions for symbols
 - [The fail-closed policy](/en/omni/docs/technical/fail-closed/): the list of stopping conditions
 - [Numerical and geometric limits](/en/omni/docs/technical/limits/): the conditions where things start to break down
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Picking and selection
 editUrl: false
 description: How selecting objects by clicking in the Scene View (GPU ID picking) uses the same projection and depth contract as the display, and how results are split into Hit, Miss and Unavailable and applied to the selection.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -113,7 +109,3 @@ Because the display and the selection use the same formulas, an object that is v
 - [Depth buffer and depth precision](/en/omni/docs/technical/depth/): the depth shared by selection and display
 - [The fail-closed policy](/en/omni/docs/technical/fail-closed/): the idea of not counting an unverifiable result as success
 - [Technical differences from standard Unity rendering](/en/omni/docs/technical/differences-from-urp/): differences from standard picking
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

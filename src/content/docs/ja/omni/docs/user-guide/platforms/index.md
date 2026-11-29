@@ -2,10 +2,6 @@
 title: プラットフォームの互換性
 editUrl: false
 description: ビルド対象と Graphics API ごとに Omni がどう扱うか(止める・止めない)と、Web(WebGPU)で必要な Player Settings。対応状況の表は対応表にあります。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -94,7 +90,3 @@ Direct3D 12 が受入済みの経路です。Direct3D 11 は未検証です(ビ�
 - [ビルド](/ja/omni/docs/user-guide/build/)
 - [ビルドと環境の症状](/ja/omni/docs/support/troubleshooting/build-and-platform/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

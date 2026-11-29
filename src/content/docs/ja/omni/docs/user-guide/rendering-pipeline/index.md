@@ -2,10 +2,6 @@
 title: レンダリングパイプラインの設定
 editUrl: false
 description: Omni が前提にする URP 資産と Renderer の設定、Player のビルドが止まる条件、品質レベルの間でそろえておくと Shader variant が増えない設定。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -104,7 +100,3 @@ Omni 専用の設定項目は、ここにはありません。上の表の URP �
 - [プラットフォームの互換性](/ja/omni/docs/user-guide/platforms/)
 - [パフォーマンス](/ja/omni/docs/user-guide/performance/)
 - [レンダリングパイプライン(技術仕様)](/ja/omni/docs/technical/rendering-pipeline/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

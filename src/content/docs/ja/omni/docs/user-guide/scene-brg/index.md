@@ -2,10 +2,6 @@
 title: Scene BRG(一括描画)
 editUrl: false
 description: Scene BRG(一括描画)が何をまとめて描くか、載る Renderer と載らない Renderer、BRG 用 Material の準備、有効・無効の見分け方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -176,7 +172,3 @@ Play を始めるとき、同じ検証を編集中のうちに行います。通
 - [Terrain と草木](/ja/omni/docs/user-guide/terrain/)
 - [ビルド](/ja/omni/docs/user-guide/build/)
 - [制限事項](/ja/omni/docs/user-guide/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

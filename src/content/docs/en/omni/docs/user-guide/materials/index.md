@@ -2,10 +2,6 @@
 title: Managing materials
 editUrl: false
 description: "What happens to Materials when you switch between Standard and Logarithmic: the record used to go back (Assets/Radial/Mappings), where generated assets are kept, and which files to put under version control."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -115,7 +111,3 @@ When you delete or move an original Shader or Material, Omni inspects the relate
 - [Shader conversion](/en/omni/docs/user-guide/shader-conversion/)
 - [Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)
 - [Basic workflow](/en/omni/docs/user-guide/basic-operations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

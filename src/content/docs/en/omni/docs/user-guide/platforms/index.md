@@ -2,10 +2,6 @@
 title: Platform compatibility
 editUrl: false
 description: How Omni handles each build target and Graphics API (stop or not stop), and the Player Settings needed for Web (WebGPU). The support status table is in the compatibility table.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -94,7 +90,3 @@ Direct3D 12 is the accepted path. Direct3D 11 is unverified (the build is not st
 - [Build](/en/omni/docs/user-guide/build/)
 - [Build and environment symptoms](/en/omni/docs/support/troubleshooting/build-and-platform/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

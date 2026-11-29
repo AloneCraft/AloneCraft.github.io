@@ -2,10 +2,6 @@
 title: 地球から月まで移動する
 editUrl: false
 description: EarthToMoon デモを教材に、地球から月までの約 38 万 km を 1 つの Scene でつなぐ構成(Logical Transform の階層、カメラの Near と Far、速さの決め方、Timeline)を、本体だけで小さく作りながら説明する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -143,7 +139,3 @@ public sealed class MoonFlight : MonoBehaviour
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/)
 - [カメラ](/ja/omni/docs/user-guide/camera/)
 - [デモの紹介](/ja/omni/docs/overview/demos/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

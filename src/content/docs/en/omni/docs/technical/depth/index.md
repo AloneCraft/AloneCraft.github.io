@@ -2,10 +2,6 @@
 title: Depth buffer and depth precision
 editUrl: false
 description: Why the mapped depth is written per pixel (SV_Depth), the rule that every pass that writes depth writes the same value, the relation to Depth Priming, how code that reads depth converts it back, and depth precision compared with standard perspective projection.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -191,7 +187,3 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 - [How shadows are handled](/en/omni/docs/technical/shadows/): the Screen Space Shadows replacement
 - [Decal](/en/omni/docs/user-guide/decals/), [Depth Fade](/en/omni/docs/user-guide/depth-fade/): features that read depth
 - [HLSL functions](/en/omni/docs/developer/hlsl-functions/): writing depth from your own shaders
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

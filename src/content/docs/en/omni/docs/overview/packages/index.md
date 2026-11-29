@@ -2,10 +2,6 @@
 title: What is in the box
 editUrl: false
 description: This page explains, in a table, the four Omni distributions (the Omni package, Samples, Experimental, and the demo project) and which of them are officially supported.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/overview/">Overview</a></nav>
@@ -66,7 +62,3 @@ The Omni package is distributed under the Omni Commercial License (`LICENSE.md` 
 - [Requirements](/en/omni/docs/overview/requirements/)
 - [Quick Start: Install](/en/omni/docs/quick-start/install/)
 - [User Guide: Experimental features](/en/omni/docs/user-guide/experimental-features/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

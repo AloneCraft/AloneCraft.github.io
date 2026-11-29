@@ -2,10 +2,6 @@
 title: Configuration reference
 editUrl: false
 description: The Inspector fields of Omni's components and assets.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/api/">API Reference</a></nav>
@@ -257,7 +253,3 @@ The meaning of each field is on the page linked from the type name.
 | --- | --- | --- | --- |
 | Entries (`entries`) | `List<Entry>` | `new List<Entry>()` |  |
 <!-- END GENERATED:api-index -->
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

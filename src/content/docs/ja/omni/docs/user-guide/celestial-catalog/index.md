@@ -2,10 +2,6 @@
 title: 天体カタログ
 editUrl: false
 description: 天体の物理定数(直径・質量・自転軸の傾き・軌道)を 1 か所に保つ CelestialCatalogAsset の作り方、項目、検証の結果の読み方、実行時の読み込み。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -126,7 +122,3 @@ Inspector での項目の表示名は、Unity の標準の表示です。上の�
 - [`CelestialCatalogRuntime`(API)](/ja/omni/docs/api/csharp/runtime/celestial/celestial-catalog-runtime/)
 - [実験的機能](/ja/omni/docs/user-guide/experimental-features/)
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

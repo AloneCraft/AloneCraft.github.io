@@ -2,10 +2,6 @@
 title: 独自の GPU 描画とつなぐ
 editUrl: false
 description: Omni が集める Renderer の外で描く経路(GPU 駆動の独自の描画など)を ExternalDrawPaths でつなぐ手順と、その経路が持たないもの(Picking、比較表示、影)を示します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -254,7 +250,3 @@ public sealed class MyManagedDraw : MonoBehaviour
 - [論理座標と描画座標を扱う](/ja/omni/docs/developer/logical-and-render-coordinates/)
 - [独自のシェーダーを対応させる](/ja/omni/docs/developer/custom-shaders/)
 - [既存の描画の仕組みと統合する](/ja/omni/docs/developer/renderer-features/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

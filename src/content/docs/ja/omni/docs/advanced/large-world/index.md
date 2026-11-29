@@ -2,10 +2,6 @@
 title: 大規模なワールドを作る
 editUrl: false
 description: 原点から遠い場所でも、物の形と位置の精度が落ちない大規模なワールドを組む方法。Logical Transform の階層の組み方、位置の書き方、ベイクの場所、避ける組み方を、検証用の Scene の値を使って説明する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/advanced/">応用ガイド</a></nav>
@@ -129,7 +125,3 @@ Unity のベイクは、Unity の Transform(float)の位置で計算するので
 - [論理座標と描画座標を扱う](/ja/omni/docs/developer/logical-and-render-coordinates/)
 - [数値と幾何の限界](/ja/omni/docs/technical/limits/)
 - [天文学的な距離を扱う](/ja/omni/docs/advanced/astronomical-distances/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

@@ -2,10 +2,6 @@
 title: Unity 標準の描画との違い
 editUrl: false
 description: Unity 標準の描画(URP)と Omni の対数レンダリングで、変わるものと変わらないものを表で比べます。同じ Scene を並べて見る手順も案内します。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -58,7 +54,3 @@ Quick Start の Scene を使うと、同じ Scene を標準と対数で見比べ
 - [放射対数レンダリングを直感で理解する](/ja/omni/docs/overview/radial-log-rendering/)
 - [できないこと](/ja/omni/docs/overview/limitations/)
 - [技術仕様: Unity 標準の描画との技術的な違い](/ja/omni/docs/technical/differences-from-urp/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

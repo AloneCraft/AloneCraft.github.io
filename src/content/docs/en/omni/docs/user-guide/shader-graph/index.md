@@ -2,10 +2,6 @@
 title: Shader Graph
 editUrl: false
 description: "How to use Materials made with Shader Graph in Logarithmic Rendering: the kinds of Graph that can be converted, the sample Scenes, the limits on depth, and the meaning of view-direction warnings and Marked as Handled."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -143,7 +139,3 @@ The way to avoid this is to make the shell of the effect a size that does not ov
 - [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/)
 - [Working with Shader Graph](/en/omni/docs/developer/shader-graph/)
 - [VFX Graph](/en/omni/docs/user-guide/vfx-graph/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

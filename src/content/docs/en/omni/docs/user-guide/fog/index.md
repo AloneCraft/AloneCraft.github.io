@@ -2,10 +2,6 @@
 title: Fog
 editUrl: false
 description: "At what distance URP Fog is computed under logarithmic rendering: converted Shaders put the physical position into the same formula as standard, what has been checked, and how to use full-screen fog."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -95,7 +91,3 @@ The fog fields are the standard URP settings. Omni adds no settings of its own. 
 - [The depth buffer and depth precision](/en/omni/docs/technical/depth/)
 - [The space in which lighting is evaluated](/en/omni/docs/technical/lighting-space/)
 - [Troubleshooting](/en/omni/docs/support/troubleshooting/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

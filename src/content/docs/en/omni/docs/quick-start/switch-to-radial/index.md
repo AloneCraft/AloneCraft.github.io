@@ -2,10 +2,6 @@
 title: Switch to logarithmic rendering (convert materials)
 editUrl: false
 description: How to choose logarithmic rendering in the Omni Manager, review the changes and apply them, what gets created, and how to return to standard rendering.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -103,7 +99,3 @@ To check how it looks, see [Check the result](/en/omni/docs/quick-start/check-re
 - [Managing materials](/en/omni/docs/user-guide/materials/)
 - [Shader conversion](/en/omni/docs/user-guide/shader-conversion/)
 - [Omni Manager](/en/omni/docs/user-guide/omni-manager/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

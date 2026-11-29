@@ -2,10 +2,6 @@
 title: Bake タブ
 editUrl: false
 description: Omni Manager の「ベイク最適化」タブ。ベイクが事前に計算するもの、使う場面、現在のシーンと開いている全シーンのベイクの操作、状態の読み方、更新が要る場面。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -91,7 +87,3 @@ Scene の物のうち、カメラに依存しない静的なデータを、あ�
 - [Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/)
 - [カメラの管理](/ja/omni/docs/user-guide/camera/)
 - [性能](/ja/omni/docs/user-guide/performance/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

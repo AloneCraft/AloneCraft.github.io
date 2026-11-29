@@ -2,10 +2,6 @@
 title: Migrate an existing project to Omni
 editUrl: false
 description: Steps for adding Omni to an existing URP project and switching to logarithmic rendering. It explains what to check before you start, how Built-in RP Materials are handled, and the common pitfalls (custom shaders, Deferred, other components that write the Transform, and Terrain with 5 or more layers).
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -132,7 +128,3 @@ Other Built-in Shaders (Legacy Shaders and so on) remain unsupported and appear 
 - [Omni Manager](/en/omni/docs/user-guide/omni-manager/)
 - [Limitations](/en/omni/docs/user-guide/limitations/)
 - [Troubleshooting](/en/omni/docs/support/troubleshooting/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

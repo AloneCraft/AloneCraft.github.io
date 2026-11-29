@@ -2,10 +2,6 @@
 title: 深度バッファと深度の精度
 editUrl: false
 description: 画素ごとに写像した深度(SV_Depth)を書く理由、深度を書くすべての Pass が同じ値を書く約束、Depth Priming との関係、深度を読む側の戻し方、標準の透視投影と比べた深度の精度。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -191,7 +187,3 @@ $$
 - [シャドウの処理](/ja/omni/docs/technical/shadows/): Screen Space Shadows の差し替え
 - [Decal](/ja/omni/docs/user-guide/decals/)、[Depth Fade](/ja/omni/docs/user-guide/depth-fade/): 深度を読む機能
 - [HLSL の関数](/ja/omni/docs/developer/hlsl-functions/): 自作のシェーダーから深度を書く
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

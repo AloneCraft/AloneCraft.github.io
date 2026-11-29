@@ -2,10 +2,6 @@
 title: 対応シェーダーを確かめる
 editUrl: false
 description: 切り替えの後、マテリアルのタブで各 Material の状態を見る。変換できない Material が斜線の診断表示になることと、その見分け方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/quick-start/">クイックスタート</a></nav>
@@ -67,7 +63,3 @@ Quick Start の 4 つの球は、URP の標準の Shader を使っています�
 - [Materials タブ](/ja/omni/docs/user-guide/omni-manager-materials/)
 - [独自のシェーダーを対応させる](/ja/omni/docs/developer/custom-shaders/)
 - [できないこと](/ja/omni/docs/overview/limitations/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

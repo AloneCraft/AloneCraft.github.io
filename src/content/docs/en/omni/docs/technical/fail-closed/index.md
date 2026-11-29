@@ -2,10 +2,6 @@
 title: The fail-closed policy
 editUrl: false
 description: Omni's policy of stopping, rather than producing a plausible-looking image, on any path that cannot be confirmed to draw correctly, and the list of stopping conditions (Player Build, switching to logarithmic, drawing, picking).
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -150,7 +146,3 @@ Not applicable. This page is a policy and a list of conditions, and has no formu
 - [Build and platform symptoms](/en/omni/docs/support/troubleshooting/build-and-platform/): how to fix a build that stopped
 - [Nothing shows or nothing changes](/en/omni/docs/support/troubleshooting/not-visible/): how to investigate objects that are not drawn
 - [Numerical and geometric limits](/en/omni/docs/technical/limits/): limits for cases that do not stop but break down
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Check the result
 editUrl: false
 description: Press Play and check that near and distant objects are visible at the same time. How to compare with standard rendering, and where to look when the result differs.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -80,7 +76,3 @@ See [Troubleshooting](/en/omni/docs/support/troubleshooting/). The steps for cap
 - [Verification Hub](/en/omni/docs/user-guide/verification-hub/)
 - [Troubleshooting](/en/omni/docs/support/troubleshooting/)
 - [Known issues](/en/omni/docs/support/knownissues/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

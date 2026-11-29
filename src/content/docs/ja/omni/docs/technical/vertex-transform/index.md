@@ -2,10 +2,6 @@
 title: 頂点変換と大きな三角形
 editUrl: false
 description: 頂点で写像する方式の性質(輪郭は標準と同じ、面の途中の奥行きはずれる)、大きな三角形で起きるずれ、その対処(交点方式・奥行き対数補間・近傍切り出し)。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -156,7 +152,3 @@ $w'_i = s_{t,i}\,w_i^{\text{clip}}$ は写像後の clip の $w$、$w_i^{\text{c
 - [座標空間](/ja/omni/docs/technical/coordinate-spaces/): 頂点の差の作り方
 - [OmniNearPatch](/ja/omni/docs/api/csharp/runtime/components/omni-near-patch/): 近傍切り出しの部品
 - [大きな物と小さな物](/ja/omni/docs/advanced/giant-and-tiny/): 巨大に拡大した物を置く
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

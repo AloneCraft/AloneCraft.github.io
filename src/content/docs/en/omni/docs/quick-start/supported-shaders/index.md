@@ -2,10 +2,6 @@
 title: Check that your shaders are supported
 editUrl: false
 description: After switching, check each Material's state on the Materials tab. Materials that could not be converted show a diagonal-stripe diagnostic display, and how to tell them apart.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -67,7 +63,3 @@ The four spheres in the Quick Start use the standard URP Shader. So normally the
 - [Materials tab](/en/omni/docs/user-guide/omni-manager-materials/)
 - [Supporting custom shaders](/en/omni/docs/developer/custom-shaders/)
 - [Limitations](/en/omni/docs/overview/limitations/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

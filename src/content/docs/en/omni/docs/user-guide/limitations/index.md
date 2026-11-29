@@ -2,10 +2,6 @@
 title: Limitations
 editUrl: false
 description: A list that gathers the limits of each logarithmic rendering feature in one place. Each row links to the page that has the detailed explanation.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -117,7 +113,3 @@ Unfixed bugs that affect users are also listed in [Known issues](/en/omni/docs/s
 - [Known issues](/en/omni/docs/support/knownissues/)
 - [Compatibility table](/en/omni/docs/support/compatibility/)
 - [Numerical and geometric limits](/en/omni/docs/technical/limits/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

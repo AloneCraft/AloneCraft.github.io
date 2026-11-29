@@ -2,10 +2,6 @@
 title: クイックスタートの流れ
 editUrl: false
 description: Omni を入れてから、標準の描画と対数レンダリングを同じ Scene で見比べ、自分の物体を置くまでの流れ。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a></nav>
@@ -52,7 +48,3 @@ sidebar:
 - [Omni とは](/ja/omni/docs/overview/)
 - [対応環境](/ja/omni/docs/overview/requirements/)
 - [ユーザーガイド](/ja/omni/docs/user-guide/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

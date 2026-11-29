@@ -2,10 +2,6 @@
 title: C# Editor API
 editUrl: false
 description: Editor の公開の型の一覧。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/api/">API リファレンス</a></nav>
@@ -49,7 +45,3 @@ Unity Editor の中だけで使える公開の型です。ビルドスクリプ�
 | --- | --- | --- |
 | [OmniIssueReport](/ja/omni/docs/api/csharp/editor/issue-reporting/omni-issue-report/) | クラス | 描画の不具合の報告(標準と対数の比較画像、環境、匿名の診断)を、ローカルでまとめる Editor 用の入口です。 |
 <!-- END GENERATED:api-index -->
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

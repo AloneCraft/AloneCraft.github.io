@@ -2,10 +2,6 @@
 title: How to use this guide
 editUrl: false
 description: "How to read the developer guide: the scope of the official public API, the conventions used in code examples, how experimental APIs are treated, and a list of the pages."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a></nav>
@@ -57,7 +53,3 @@ In this guide, the public API means only the types and members listed in the API
 - [Working with third-party assets](/en/omni/docs/developer/third-party-assets/)
 - [Using the Sequencer from code](/en/omni/docs/developer/sequencer-api/)
 - [Build your own editor extensions](/en/omni/docs/developer/editor-extensions/) (under verification)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

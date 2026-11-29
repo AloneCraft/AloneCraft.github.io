@@ -2,10 +2,6 @@
 title: ビルドと環境の症状
 editUrl: false
 description: 対応外のプラットフォームでビルドが止まる、2D が対数にならない、DOTS や Entities Graphics があると切替が止まる、の原因と直し方。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a> › <a href="/ja/omni/docs/support/troubleshooting/">トラブルシューティング</a></nav>
@@ -44,7 +40,3 @@ sidebar:
 - [対応表](/ja/omni/docs/support/compatibility/)
 - [できないこと](/ja/omni/docs/overview/limitations/)
 - [不具合を報告する](/ja/omni/docs/support/troubleshooting/report-an-issue/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

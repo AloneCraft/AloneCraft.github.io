@@ -2,10 +2,6 @@
 title: シャドウの処理
 editUrl: false
 description: 影を落とす側(ShadowCaster)と受ける側が同じ物理の位置で計算されること、Screen Space Shadows の差し替え、影の Culling、Virtual Shadow Maps の範囲と状態。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -147,7 +143,3 @@ Virtual Shadow Maps は、開発の Editor の検証の Scene とデモで確か
 - [影](/ja/omni/docs/user-guide/shadows/): 利用者向けの説明
 - [OmniVirtualShadowsSceneSwitch](/ja/omni/docs/api/csharp/runtime/lighting/omni-virtual-shadows-scene-switch/)、[OmniVirtualShadowDynamicCaster](/ja/omni/docs/api/csharp/runtime/lighting/omni-virtual-shadow-dynamic-caster/): Virtual Shadow Maps の部品
 - [Renderer Feature](/ja/omni/docs/developer/renderer-features/): Renderer Feature の組み込み
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

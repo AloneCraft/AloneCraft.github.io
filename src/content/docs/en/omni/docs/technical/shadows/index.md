@@ -2,10 +2,6 @@
 title: How shadows are handled
 editUrl: false
 description: That the side that casts shadows (ShadowCaster) and the side that receives them are computed at the same physical position, the replacement of Screen Space Shadows, shadow culling, and the scope and status of Virtual Shadow Maps.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
@@ -147,7 +143,3 @@ Virtual Shadow Maps has been checked, at the development stage, in the developme
 - [Shadows](/en/omni/docs/user-guide/shadows/): the explanation for users
 - [OmniVirtualShadowsSceneSwitch](/en/omni/docs/api/csharp/runtime/lighting/omni-virtual-shadows-scene-switch/), [OmniVirtualShadowDynamicCaster](/en/omni/docs/api/csharp/runtime/lighting/omni-virtual-shadow-dynamic-caster/): the components of Virtual Shadow Maps
 - [Renderer Features](/en/omni/docs/developer/renderer-features/): integrating a Renderer Feature
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

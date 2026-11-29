@@ -2,10 +2,6 @@
 title: Using the shader conversion and injection system
 editUrl: false
 description: "The entry points of Omni's conversion and injection system that you can use: registering substitute shaders, the confirmation records, the messages that reject a conversion, and where generated files go and how their GUIDs are managed."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -125,7 +121,3 @@ Aliases for old names are not added.
 - [Ask an AI to convert a shader](/en/omni/docs/developer/ai-shader-conversion/)
 - [Shader Injection API](/en/omni/docs/api/shaderinjection/)
 - [OmniRadialShaderSubstitutes (API reference)](/en/omni/docs/api/csharp/editor/conversion/omni-radial-shader-substitutes/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

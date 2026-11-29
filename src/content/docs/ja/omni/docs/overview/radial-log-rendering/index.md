@@ -2,10 +2,6 @@
 title: 放射対数レンダリングを直感で理解する
 editUrl: false
 description: 対数レンダリング(Radial)の考え方を、数式なしで説明します。目からの向きは変えず、距離だけを縮めて描くことを、物差しの図と 3D の図で確かめられます。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -74,7 +70,3 @@ sidebar:
 - [巨大な空間と微小な空間の共存](/ja/omni/docs/overview/scale-coexistence/)
 - [技術仕様: View Scale と Near・Far](/ja/omni/docs/technical/view-scale-and-clipping/)
 - [サポート: 既知の問題](/ja/omni/docs/support/knownissues/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

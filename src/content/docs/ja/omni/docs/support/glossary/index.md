@@ -2,10 +2,6 @@
 title: 用語集
 editUrl: false
 description: Omni の言葉、Unity の言葉、描画の言葉の定義と、日本語と英語の対訳。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a></nav>
@@ -53,7 +49,3 @@ Editor の画面に出る言葉は、画面の表記のまま書いています�
 | <a id="near-patch-extraction"></a>**近傍切り出し** | near-patch extraction | 長い三角形の、カメラに近い部分だけを切り出して細かく描く方式(Omni Near Patch)。 |
 | <a id="face-plane-method"></a>**交点方式** | face-plane method | 画素ごとに、視線と面の交点から奥行きを作る方式。とても長い三角形でも奥行きが崩れにくい。 |
 <!-- END GENERATED:glossary-terms -->
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

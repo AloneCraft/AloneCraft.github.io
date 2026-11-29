@@ -2,10 +2,6 @@
 title: C# Runtime API
 editUrl: false
 description: 実行時(Runtime)の公開の型の一覧。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/api/">API リファレンス</a></nav>
@@ -123,7 +119,3 @@ sidebar:
 | [CelestialCatalogSnapshot](/ja/omni/docs/api/csharp/runtime/celestial/celestial-catalog-snapshot/) | クラス | CelestialCatalogAsset から作る、検証済みで読み取り専用の天体のカタログです。 |
 | [CelestialBodySnapshot](/ja/omni/docs/api/csharp/runtime/celestial/celestial-body-snapshot/) | 構造体 | 天体 1 つ分の、検証済みで変わらないカタログの値です。 |
 <!-- END GENERATED:api-index -->
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

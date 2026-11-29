@@ -2,10 +2,6 @@
 title: 観察カメラ
 editUrl: false
 description: 対数で縮んだ世界を、別のカメラから外側へ引いて見る RadialObserverRig の用途、置き方、レイアウト、設定、守ること。Cinemachine と Input System が要る。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -143,7 +139,3 @@ Rig の Prefab を、手で作り直さないでください。
 - [RadialObserverOrbit の API](/ja/omni/docs/api/csharp/runtime/observer/radial-observer-orbit/)
 - [Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/)
 - [Scene View の操作](/ja/omni/docs/user-guide/scene-view/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

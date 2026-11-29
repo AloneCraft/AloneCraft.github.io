@@ -2,10 +2,6 @@
 title: Observer camera
 editUrl: false
 description: What RadialObserverRig is for, how to place it, its layouts and settings, and what to keep in mind. It pulls back from the logarithmically compressed world with another camera. Needs Cinemachine and the Input System.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -143,7 +139,3 @@ The Camera field of view (Field Of View) of a frame is 50 degrees by default (5 
 - [RadialObserverOrbit API](/en/omni/docs/api/csharp/runtime/observer/radial-observer-orbit/)
 - [Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)
 - [Working in the Scene View](/en/omni/docs/user-guide/scene-view/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: Using the editor API
 editUrl: false
 description: "Three tasks shown with editor API code examples: preparing the logarithmic variants from a build script, reading and writing the recorded rendering mode, and automating the capture for an issue report."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -209,7 +205,3 @@ public static class IssueCaptureExample
 - [Building a player](/en/omni/docs/user-guide/build/)
 - [Report an issue](/en/omni/docs/support/troubleshooting/report-an-issue/)
 - [Build your own editor extensions](/en/omni/docs/developer/editor-extensions/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

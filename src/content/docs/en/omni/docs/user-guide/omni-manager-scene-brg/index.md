@@ -2,10 +2,6 @@
 title: Scene BRG tab
 editUrl: false
 description: "The Scene BRG tab of the Omni Manager: how to read the setup state, the operations to recheck and to generate all BRG Materials, how to read a failure, and how to take a Renderer out of Scene BRG."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -127,7 +123,3 @@ To take one out, attach `RadialSceneBatchRendererExclusion` (Add Component) to t
 - [Scene BRG (batched rendering)](/en/omni/docs/user-guide/scene-brg/)
 - [Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/)
 - [Shader conversion](/en/omni/docs/user-guide/shader-conversion/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

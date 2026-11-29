@@ -2,10 +2,6 @@
 title: Quick Start at a glance
 editUrl: false
 description: The steps to install Omni, compare standard and logarithmic rendering in the same Scene, and place your own object.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a></nav>
@@ -52,7 +48,3 @@ The demos (EarthToMoon, SolarSystem and CosmicScale) are distributed as separate
 - [About Omni](/en/omni/docs/overview/)
 - [Supported environments](/en/omni/docs/overview/requirements/)
 - [User guide](/en/omni/docs/user-guide/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

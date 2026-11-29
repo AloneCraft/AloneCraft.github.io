@@ -2,10 +2,6 @@
 title: シャドウ
 editUrl: false
 description: リアルタイムの影がどの距離まで出るか、遠くの影を細かく保つ Virtual Shadows の使い方と部品(Scene Switch、Dynamic Caster)、制限。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -125,7 +121,3 @@ Add Renderer Feature の一覧での表示名は、画面で確かめていま�
 - [OmniVirtualShadowsSceneSwitch](/ja/omni/docs/api/csharp/runtime/lighting/omni-virtual-shadows-scene-switch/)
 - [OmniVirtualShadowDynamicCaster](/ja/omni/docs/api/csharp/runtime/lighting/omni-virtual-shadow-dynamic-caster/)
 - [トラブルシューティング: 描画と照明の症状](/ja/omni/docs/support/troubleshooting/rendering-and-lighting/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

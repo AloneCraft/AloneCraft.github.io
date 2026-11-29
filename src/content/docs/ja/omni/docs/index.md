@@ -2,10 +2,6 @@
 title: Omni ドキュメント
 editUrl: false
 description: Omni の利用者向けドキュメントの入口。目的に合う章から読み始められます。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 Omni は、非常に小さい尺度から天体の規模までの位置と姿勢を Logical 座標で持ち、Unity の Scene View、Game View、Player、GPU へ有限な精度の表示座標として渡すための Unity アセットです。
@@ -32,7 +28,3 @@ Omni は、非常に小さい尺度から天体の規模までの位置と姿勢
 - 「下書き」と表示されたページは、書いてありますが、記述と実装との照合が済んでいない箇所があります。
 - API リファレンスの型・メンバー・シグネチャは、ソースコードから自動で作っています。
 - 言葉の意味は [用語集](/ja/omni/docs/support/glossary/) にあります。
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

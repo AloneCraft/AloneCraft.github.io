@@ -2,10 +2,6 @@
 title: Ask an AI to convert a shader
 editUrl: false
 description: "When your own Shader does not support logarithmic rendering: the flow of asking an AI to convert it from the Omni Manager, what the status icons mean, how to restore from a backup, and what to check when you receive the result."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/developer/">Developer Guide</a></nav>
@@ -161,7 +157,3 @@ The detailed checklist is in "When you receive the AI's output" in `Documentatio
 - [User guide: managing shaders](/en/omni/docs/user-guide/omni-manager-shaders/)
 - [Files created in the project](/en/omni/docs/api/configuration/project-files/)
 - [Menus and shortcuts](/en/omni/docs/api/configuration/editor-menus-and-shortcuts/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

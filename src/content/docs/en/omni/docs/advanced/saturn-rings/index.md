@@ -2,10 +2,6 @@
 title: Fly through Saturn's rings
 editUrl: false
 description: Using Saturn in the SolarSystem demo as teaching material, this page explains the four-stage representation, a single ring from far away that turns into grains of ice as you approach, and the idea behind switching between the stages. It also shows how to build the distant ring with the core package only.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -148,7 +144,3 @@ public static class RingMesh
 - [Recreate a solar eclipse](/en/omni/docs/advanced/solar-eclipse/)
 - [Celestial catalog](/en/omni/docs/user-guide/celestial-catalog/)
 - [Experimental features](/en/omni/docs/user-guide/experimental-features/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

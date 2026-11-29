@@ -2,10 +2,6 @@
 title: Open the sample scene
 editUrl: false
 description: Open the Quick Start sample and check what is in the Scene, in the standard rendering state.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
@@ -60,7 +56,3 @@ This screen is the "before" state of the switch on the next page. Comparing it w
 - [Open the Omni Manager](/en/omni/docs/quick-start/omni-manager/)
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/)
 - [How Omni differs from standard Unity rendering](/en/omni/docs/overview/standard-vs-omni/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

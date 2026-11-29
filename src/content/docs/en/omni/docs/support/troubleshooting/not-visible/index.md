@@ -2,10 +2,6 @@
 title: Nothing shows or nothing changes
 editUrl: false
 description: The causes and fixes for when the demo shows nothing, yellow-and-black stripes appear, a SpeedTree does not join batch rendering, or changing a Material has no effect.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a> › <a href="/en/omni/docs/support/troubleshooting/">Troubleshooting</a></nav>
@@ -51,7 +47,3 @@ This page covers symptoms where nothing appears, a diagnostic display appears, o
 - [Scene BRG](/en/omni/docs/user-guide/scene-brg/)
 - [Materials](/en/omni/docs/user-guide/materials/)
 - [Report an issue](/en/omni/docs/support/troubleshooting/report-an-issue/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

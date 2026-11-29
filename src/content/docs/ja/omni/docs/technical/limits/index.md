@@ -2,10 +2,6 @@
 title: 数値と幾何の限界
 editUrl: false
 description: Omni が扱える値の範囲(Logical の固定小数点、GPU の float の指数)、投影の Near・Far の上限、大きな三角形・巨大な球・遠い VFX と光などの幾何の限界を、実装の定数を根拠に一覧にする。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -150,7 +146,3 @@ Near と Far に同じ係数を掛けても比は変わらないので、比を�
 - [頂点変換と大きな三角形](/ja/omni/docs/technical/vertex-transform/): 交点方式・奥行き対数補間・近傍切り出し
 - [View Scale と Near・Far](/ja/omni/docs/technical/view-scale-and-clipping/): Near と Far の決め方
 - [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 止まる条件
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

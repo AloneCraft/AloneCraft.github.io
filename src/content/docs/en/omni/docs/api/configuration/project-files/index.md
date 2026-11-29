@@ -2,10 +2,6 @@
 title: Files Omni creates in your project
 editUrl: false
 description: A list of the files that Omni creates in your project. It explains the role of each file in Assets/Radial and ProjectSettings/Omni, whether to put it under version control, and what happens if you delete it.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/api/">API Reference</a> › <a href="/en/omni/docs/api/configuration/">Configuration reference</a></nav>
@@ -179,7 +175,3 @@ At the top of the Omni Manager, switch back to "Standard Rendering", and check t
 - [Ask AI to convert a Shader](/en/omni/docs/developer/ai-shader-conversion/)
 - [User Guide: Omni Manager](/en/omni/docs/user-guide/omni-manager/)
 - [Support: Migration](/en/omni/docs/support/migration/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

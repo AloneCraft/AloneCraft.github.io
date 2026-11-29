@@ -2,10 +2,6 @@
 title: Mix giant and tiny objects
 editUrl: false
 description: Steps for showing a 30 nm object and a 1 m object on the same screen. It explains, with the mapping formula and the values of a verification Scene, why you make the logical near small and raise the View Scale.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/advanced/">Advanced Guide</a></nav>
@@ -114,7 +110,3 @@ If M stays small, the bend distance $1/M$ becomes larger than the distance to Ti
 - [The Radial mapping and View Scale](/en/omni/docs/technical/radial-mapping/)
 - [Camera](/en/omni/docs/user-guide/camera/)
 - [Coexistence of huge and tiny spaces (product overview)](/en/omni/docs/overview/scale-coexistence/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

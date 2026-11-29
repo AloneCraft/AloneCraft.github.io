@@ -2,10 +2,6 @@
 title: Migration guide
 editUrl: false
 description: Steps for upgrading Omni, and for upgrading Unity and URP. Version 0.1.0 is the first release, so there is no migration between Omni versions yet.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/support/">Support</a></nav>
@@ -81,7 +77,3 @@ After you upgrade, only the first Play may stop with "BRG sidecar is stale" or "
 - [Build](/en/omni/docs/user-guide/build/)
 - [Known issues](/en/omni/docs/support/knownissues/)
 - [Troubleshooting](/en/omni/docs/support/troubleshooting/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

@@ -2,10 +2,6 @@
 title: 独自の Editor 拡張を作る
 editUrl: false
 description: Omni の Editor に、利用者が使ってよい正式な拡張点があるかを実装で調べた結果と、公開 API を使って自作の EditorWindow を作る方法を示します。Manager のタブの追加などは、現時点では正式にはできません。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
@@ -115,7 +111,3 @@ public sealed class MyOmniPanel : EditorWindow
 - [Omni Manager](/ja/omni/docs/user-guide/omni-manager/)
 - [Scene View](/ja/omni/docs/user-guide/scene-view/)
 - [API リファレンス(Editor)](/ja/omni/docs/api/csharp/editor/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

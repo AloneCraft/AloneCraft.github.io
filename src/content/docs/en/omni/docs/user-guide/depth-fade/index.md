@@ -2,10 +2,6 @@
 title: Depth fade (effects that read scene depth)
 editUrl: false
 description: How effects that use the Scene Depth node of Shader Graph (transparent water edges, highlighted intersections and so on) are handled under logarithmic rendering. The difference between an object's Graph and a full-screen Graph, how to use them, and the range that has not been checked.
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -107,7 +103,3 @@ Depth Fade has no Omni settings. The following are standard URP settings.
 - [Post-processing and Motion Vectors](/en/omni/docs/user-guide/post-processing/)
 - [The depth buffer and depth precision](/en/omni/docs/technical/depth/)
 - [When building a Shader Graph (developer guide)](/en/omni/docs/developer/shader-graph/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

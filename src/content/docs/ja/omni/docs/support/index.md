@@ -2,10 +2,6 @@
 title: サポートの入口
 editUrl: false
 description: 困ったときの入口。症状、対応環境、言葉の 3 つに分けて、読むページを案内する。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a></nav>
@@ -35,7 +31,3 @@ Omni を使っていて、何も映らない、斜線が出る、ビルドが止
 
 - [変更履歴](/ja/omni/docs/support/changelog/): 版ごとの変更点。
 - [ライセンスと出典](/ja/omni/docs/support/licenses/): 使用条件と、同梱する第三者の資産の出典。
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

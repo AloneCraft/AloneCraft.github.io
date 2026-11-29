@@ -2,10 +2,6 @@
 title: Unity 標準の描画との技術的な違い
 editUrl: false
 description: 投影、深度、カリング、影、Motion Vectors、Picking、照明、シェーダー、ポストプロセス、対応環境について、URP 標準の描画と Omni の対数描画の違いを 1 つの表にまとめ、詳しいページへつなぐ。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
@@ -96,7 +92,3 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 - [技術仕様の読み方](/ja/omni/docs/technical/): 記号の約束
 - [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 止まる条件の一覧
 - [数値と幾何の限界](/ja/omni/docs/technical/limits/): 崩れ始める条件
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

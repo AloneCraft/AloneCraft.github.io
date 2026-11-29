@@ -2,10 +2,6 @@
 title: Working in the Scene View
 editUrl: false
 description: "The Omni Overlay in the Scene View: moving and focusing (the F key), selection and Picking, and comparison display of Standard and Logarithmic (objective and subjective, before and after the warp)."
-sidebar:
-  badge:
-    text: Draft
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -153,7 +149,3 @@ Check the default value on the screen.
 - [Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)
 - [Observer camera](/en/omni/docs/user-guide/observer-camera/)
 - [Picking and selection](/en/omni/docs/technical/picking/)
-
----
-
-<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

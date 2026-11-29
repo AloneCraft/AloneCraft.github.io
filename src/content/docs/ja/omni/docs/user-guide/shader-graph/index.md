@@ -2,10 +2,6 @@
 title: Shader Graph
 editUrl: false
 description: Shader Graph で作った Material を対数レンダリングで使う流れ。変換できる Graph の種類、見本の Scene、深度の制限、視線の警告の意味と「確認済み」。
-sidebar:
-  badge:
-    text: 下書き
-    variant: note
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
@@ -143,7 +139,3 @@ Shader Graph には、Omni 専用の設定の項目はありません。Shaders 
 - [Shaders タブ](/ja/omni/docs/user-guide/omni-manager-shaders/)
 - [Shader Graph(開発者ガイド)](/ja/omni/docs/developer/shader-graph/)
 - [VFX Graph](/ja/omni/docs/user-guide/vfx-graph/)
-
----
-
-<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

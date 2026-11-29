@@ -1,5 +1,5 @@
 # 検査してビルドし、Cloudflare Workers(静的アセット)へ公開する。
-#   - main への push、または手動の実行(workflow_dispatch)で、Cloudflare へ公開する。
+#   - サイトの更新時と、30分ごとの確認で Seamless の main に変更があったときに公開する。
 # Cloudflare の資格情報は、このリポジトリの Secrets に入れる: CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID。
 name: Deploy
 
@@ -7,16 +7,42 @@ on:
   push:
     branches: [main, 'codex/alonecraft-products']
   workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
 
 permissions:
   contents: read
 
 concurrency:
   group: deploy-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
+  seamless-revision:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.resolve.outputs.sha }}
+      deploy: ${{ steps.resolve.outputs.deploy }}
+    steps:
+      - id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          sha=$(git ls-remote --exit-code https://github.com/AloneCraft/Seamless.git refs/heads/main | cut -f 1)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          deploy=true
+          if [[ "$EVENT_NAME" == schedule ]]; then
+            published=$(curl --fail --silent --show-error --max-time 15 "https://alonecraft.com/Seamless/source-revision.txt?revision=$sha" || true)
+            if [[ "$published" == "$sha" ]]; then
+              deploy=false
+            fi
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: seamless-revision
+    if: needs.seamless-revision.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,11 +80,11 @@ jobs:
       # 旧入門リファレンス(/Document/Omni/)の古い URL を、新しい文書へ転送する。
       - run: python3 scripts/make_document_redirects.py dist
       - run: npm run check:links
-      # 公開済みの Seamless の版を DocFX で生成し、同じドメインの /Seamless/ に配置する。
+      # 実行開始時に解決した Seamless の main を DocFX で生成する。
       - uses: actions/checkout@v4
         with:
           repository: AloneCraft/Seamless
-          ref: 1322a9a95dfd355b87e7d4983da030782b27d070
+          ref: ${{ needs.seamless-revision.outputs.sha }}
           path: seamless-source
       - uses: actions/setup-node@v4
         with:
@@ -77,6 +103,7 @@ jobs:
           (cd Document/_site/downloads/benchmarks && sha256sum --check linq-comparison.sha256)
           mkdir -p ../dist/Seamless
           cp -a Document/_site/. ../dist/Seamless/
+          git rev-parse HEAD > ../dist/Seamless/source-revision.txt
       - uses: actions/upload-artifact@v4
         with:
           name: dist

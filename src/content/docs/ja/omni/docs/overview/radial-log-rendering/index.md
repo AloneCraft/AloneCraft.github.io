@@ -1,0 +1,80 @@
+---
+title: 放射対数レンダリングを直感で理解する
+editUrl: false
+description: 対数レンダリング(Radial)の考え方を、数式なしで説明します。目からの向きは変えず、距離だけを縮めて描くことを、物差しの図と 3D の図で確かめられます。
+sidebar:
+  badge:
+    text: 下書き
+    variant: note
+---
+
+<nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
+
+対数レンダリング(コード上の名前は Radial)は、**目からの向きは変えず、距離だけを縮めて描く**方法です。近くの物は形を保ち、遠くの物ほど強く縮みます。向きが同じなので、画面に映る位置は変わりません。
+
+## 考え方
+
+遠くの物を、そのままの距離で描こうとすると困ります。月までの距離は、人の背の高さの 2 億倍以上あります。同じ物差しに並べると、近くの物は目盛りの 0 に張りついてしまいます。
+
+そこで Omni は、**物差しの目盛りを、遠くほど詰めます**。
+
+1. 目から物体の各点へ、まっすぐな線(視線)を引きます。
+2. その線の上で、物体を目に近づけます。近づける量は、遠いほど大きくします。
+3. 線の向きは変えません。
+
+![目の位置から出る 4 本の放射状の線の上に、物体を示す丸が並んでいる。塗りつぶした丸が本当の位置、白抜きの丸が縮めた後の位置で、同じ線の上にある。縮めた後の丸は、目の近くに集まっている。縮尺は説明用。](/omni/docs/shared/Diagrams/direction-preserved.svg)
+
+*塗りつぶした丸が本当の位置、白抜きの丸が縮めた後の位置です。縮尺は説明用です。*
+
+向きが同じなので、次のことが保たれます。
+
+- 物の輪郭と、画面の中の位置。
+- 物どうしの前後の重なり。
+- 画面に映る大きさ。
+
+変わるのは、奥行きの距離だけです。
+
+## 物差しで比べる
+
+人の背の高さから、観測できる宇宙の端までを、2 本の物差しに並べます。灰色が、距離に比例するふつうの物差しです。青が、Omni の物差しです。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-ruler/index.html" title="身近な物から宇宙までを、物差しに並べる" loading="lazy" height="620"></iframe>
+
+図が表示されない場合は、[物差しの図を単独で開きます](/omni/docs/shared/Interactive/radial-ruler/index.html)。
+
+ふつうの物差しでは、いちばん遠い物以外は、ほとんど 0% の位置に重なります。Omni の物差しでは、すべての物が、見分けられる間隔で並びます。上のつまみで、形を保つ範囲を変えられます。
+
+## 3D で確かめる
+
+左が目から見た絵、右が同じ世界を外から見た絵です。View Scale(縮め方を決める設定)を動かしても、左の絵は変わりません。変わるのは、右の世界の形だけです。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-world-explorer/index.html" title="目からは同じ、外から見ると縮んでいる" loading="lazy" height="820"></iframe>
+
+図が表示されない場合は、[3D の図を単独で開きます](/omni/docs/shared/Interactive/radial-world-explorer/index.html)。
+
+3D の図で試せることです。
+
+- 右の絵をドラッグして、縮んだ世界を外から眺める。
+- 「対数の写像を使う」を切って、標準の描画と見比べる。
+- View Scale を動かして、遠くの縮み方が変わることを確かめる。
+
+## 注意すること
+
+- **奥行きだけが縮みます。** 遠くの大きな物は、奥行きの向きに薄くなります。木星や土星ほどの巨大な球に近づくと、角ばって見えることがあります。Omni の既知の限界です([描画と照明の症状](/ja/omni/docs/support/troubleshooting/rendering-and-lighting/) を見てください)。
+- **縮んだ世界は、目の位置から見たときだけ正しく見えます。** 観察カメラ(Radial Observer Rig)を使うと、縮んだ世界を別の場所から眺められます。
+- **位置の計算は縮めません。** 位置は Logical 座標で持ち、縮めるのは描くときだけです。位置や大きさの値が、縮んだ値になることはありません。
+
+## もっと知りたいとき
+
+縮め方の式、View Scale の意味、逆の計算は、[技術仕様: 放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/) にあります。数式が出てきます。
+
+## 関連
+
+- [解決する問題](/ja/omni/docs/overview/problems/)
+- [巨大な空間と微小な空間の共存](/ja/omni/docs/overview/scale-coexistence/)
+- [技術仕様: View Scale と Near・Far](/ja/omni/docs/technical/view-scale-and-clipping/)
+- [サポート: 既知の問題](/ja/omni/docs/support/knownissues/)
+
+---
+
+<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

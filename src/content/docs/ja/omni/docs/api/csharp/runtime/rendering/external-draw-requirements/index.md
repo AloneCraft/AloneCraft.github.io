@@ -1,0 +1,36 @@
+---
+title: ExternalDrawRequirements
+editUrl: false
+description: 外部の描画経路が、Omni のカメラの準備に求めることを表すフラグです。
+---
+
+<nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/api/">API リファレンス</a> › <a href="/ja/omni/docs/api/csharp/runtime/">C# Runtime API</a></nav>
+
+<!-- 自動生成(Documentation/Tools/ApiGenerator)。手で直さない。説明は _notes/Omni.ExternalDrawRequirements.md に書く。 -->
+
+| | |
+| --- | --- |
+| 種類 | 列挙型 |
+| 名前空間 | `Omni` |
+| アセンブリ | `Radial.Runtime` |
+| ソース | `Assets/Omni/Core/Runtime/Render/ExternalDrawPaths.cs` |
+| 継承・実装 | `byte` |
+| 属性 | `[Flags]` |
+
+```csharp
+public enum ExternalDrawRequirements : byte
+```
+
+[ExternalDrawPaths.Register](/ja/omni/docs/api/csharp/runtime/rendering/external-draw-paths/) に渡す関数が返す値です。`[Flags]` なので、値は組み合わせられます。`SceneViewContent` は `CameraPacket` の内容も含みます。使い方は [独自の GPU 描画とつなぐ](/ja/omni/docs/developer/external-draw-paths/) を見てください。
+
+## 値
+
+| 名前 | 値 | 説明 |
+| --- | --- | --- |
+| `None` | `0` | このカメラでは何も求めません。Omni は、外部の経路のための準備をしません。 |
+| `CameraPacket` | `1 << 0` | カメラごとの値(シェーダーの `_OmniRadialCamera_*`)を有効にします。外部の経路の物体が、対数の写像に必要なカメラの値を読むために求めます。 |
+| `SceneViewContent` | `1 << 1` | Scene View へ実際の形(ジオメトリ)を出すことを宣言します。Omni の Renderer が無い Scene View でも、外部の経路の描画が有効になります。`CameraPacket` も同時に有効になります。 |
+
+---
+
+<small>Omni 0.1.0 のソースから自動で作ったページです。</small>

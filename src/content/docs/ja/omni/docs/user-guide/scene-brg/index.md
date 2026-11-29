@@ -1,0 +1,182 @@
+---
+title: Scene BRG(一括描画)
+editUrl: false
+description: Scene BRG(一括描画)が何をまとめて描くか、載る Renderer と載らない Renderer、BRG 用 Material の準備、有効・無効の見分け方。
+sidebar:
+  badge:
+    text: 下書き
+    variant: note
+---
+
+<nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
+
+Scene BRG は、読み込んだ Scene の Mesh Renderer を、Unity の BatchRendererGroup(BRG)でまとめて GPU へ渡す、Omni の描画の経路です。標準レンダリングでも対数レンダリングでも働きます。
+
+## 目的
+
+数の多い Mesh Renderer を、対数レンダリングの規則(写像、深度、照明)を守ったまま、速く描くことです。
+
+## 使う場面
+
+- 大量の物体を置いた Scene で、描画の負荷を抑えたいとき。
+- 「Scene BRG の準備に失敗した」と Omni Manager に出たとき。
+- Material を変えたのに見た目が変わらないとき。
+- 特定の Renderer を、一括描画から外したいとき。
+
+## 仕組みと工夫
+
+Unity の BatchRendererGroup は、たくさんの物体を 1 つの GPU のバッファにまとめ、少ない命令で描く仕組みです。ただし、そのままでは対数レンダリングに使えません。物体の位置を `float` の行列で持つので、遠い物体の位置が粗くなるからです。また、画面の外の物を省く判定(カリング)が、圧縮した後の位置では正しく働きません。Scene BRG は、次の工夫でこれを解いています。
+
+### 位置は、カメラからの差を CPU で作って渡す
+
+巨大な座標どうしの引き算を GPU にさせません。CPU が、192 bit の Logical の位置で「カメラから物体までの差」を計算します。その差を、`float` の仮数と指数に分けて GPU へ渡します。GPU は、この差を対数の写像にかけるだけです。
+
+このため、カメラから 1 光年離れた物体でも、カメラの近くの物体でも、同じ規則で正しい位置に描けます。標準の Unity の BRG では、位置は世界の原点からの `float` なので、原点から遠いほど震えます。
+
+次の図で、2 つのやり方を比べられます。「世界の原点からの距離」を延ばすと、左(world の座標どうしを引く)では家の形が崩れて震えます。右(カメラからの差を先に作る)では変わりません。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/camera-relative/index.html" title="カメラの近くの物を、原点から遠い場所で描く" loading="lazy" height="760"></iframe>
+
+図が表示されない場合は、[操作できる図を単独で開きます](/omni/docs/shared/Interactive/camera-relative/index.html)。
+
+### 差は、カメラごとに分けて持つ
+
+「カメラからの差」は、カメラによって違います。Scene View と Game View では値が違います。Scene BRG は、カメラごとの差を、同じバッファの中の別の場所(最大 64 台分)に持ちます。どのカメラの値かは、Camera の GameObject ではなく、Camera の Component ごとに区別します。同じ GameObject のカメラを置き換えても、古い値が混ざりません。
+
+### データは、項目ごとに並べる
+
+バッファの中は、物体ごとにまとめず、「行列」「Lightmap の位置」「Light Probe の係数」「カメラからの差」のように、項目ごとに並べています(SoA と呼ぶ並べ方)。先頭の 1 件は、すべて 0 の見張り役で、実際の物体は 2 件目から入ります。値が入っていない物体を誤って描いても、何も写らないようにするためです。
+
+### 画面の外の判定は、圧縮の前と後で分ける
+
+- 対数でないカメラは、Unity と同じ平面の判定で、画面の外の物を省きます。
+- 対数のカメラと、影・Picking・選択の輪郭は、平面の判定をせず、すべての物を出します。圧縮した後の位置は、平面では正しく判定できないからです。誤って消すより、すべて描くほうを選んでいます。
+- どちらの場合も、先に全部の物体の範囲(Bounds)が有限の数かを確かめます。壊れた値があれば、描かずに止まります。
+- 見える物の判定は Burst で 1 回だけ行い、件数の集計と描画の命令の書き出しで同じ結果を使います。
+
+### Material は、元の Material ごとの複製で描く
+
+BRG で描くには、BRG 用の Shader の変種が要ります。Scene BRG は、元の Material の GUID ごとに BRG 用の Material を 1 つ作り、同じ Material を使うすべての Scene で共有します。元の Material の値は、複製へ写し直します。描く順番(Render Queue)も写します。Unity は、Shader を変えると Render Queue を既定へ戻すためです。
+
+### 1 つの Renderer の問題で、全体を止めない
+
+一括描画で表せない Renderer(外の MaterialPropertyBlock を持つ物、SpeedTree など)は、その Renderer だけを通常の描画へ残します。Scene 全体の一括描画は止めません。
+
+一方で、BRG 用の Material の準備そのものが失敗したときは、成功するまで一括描画へ引き継ぎません(Fail Closed)。もっともらしいが正しくない絵を出さないためです。
+
+## 有効か無効かの見分け方
+
+Omni Manager の「Scene BRG」タブに、いまの backend(描画の方式)が出ます。
+
+| 表示 | 内容 |
+| --- | --- |
+| BatchRendererGroup(製品) | Scene BRG で描く |
+| Legacy(検証用) | 元の Renderer で描く。Scene BRG を使わない |
+
+Forward(Forward+ ではない)の Renderer で描くカメラがあるあいだは、Scene BRG を使わず、Legacy で描きます([Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/))。そのカメラが無くなると、Scene BRG を作り直します。
+
+## 載る Renderer と載らない Renderer
+
+Scene BRG は、読み込んだ通常の Scene の Mesh Renderer を自動で集めます。次の Renderer は集めず、通常の Radial の Mesh Renderer の経路に残します。外れるのはその Renderer だけで、Scene 全体の Scene BRG は止まりません。
+
+| 条件 | 理由 |
+| --- | --- |
+| `RadialSceneBatchRendererExclusion` を付けた | 明示的に外す印 |
+| Omni 以外が設定した MaterialPropertyBlock を持つ(Animator が `material.*` を書く Renderer など) | 一括描画で表せない |
+| 永続的な資産ではない Material を使う(スクリプトが作った複製など) | BRG 用の Material を作れない |
+| `RadialIdentityWarp` を付けた | Instance ごとに恒等へ切り替える仕組みが無い |
+| SpeedTree の Material(URP の SpeedTree 7、SpeedTree 7 Billboard、SpeedTree 8 とその対数版) | SRP Batcher の規則から外れ、BatchRendererGroup が描画を拒否する |
+| 長い三角形の近くを毎回作り直す patch(`OmniNearPatch`) | 形が変わり続ける |
+| 保存されない隠しの GameObject の下にある | 自動の収集の対象外 |
+
+Material が 1 つも無い Renderer と、Mesh がまだ無い Renderer も集めません。
+
+Particle System や VFX は Mesh Renderer ではないので、載りません。Terrain の地表は専用の patch で描きます([Terrain と草木](/ja/omni/docs/user-guide/terrain/))。
+
+実行時にコードで作る Mesh Renderer を一括描画へ載せる入口はありますが、正式な公開 API の範囲外です。
+
+## 操作
+
+通常は何もしません。Omni Manager を開いていなくても、Scene の開閉、資産の変更、Undo、Play の開始、標準と対数の切替の後に、読み込んだ Scene の BRG 用 Material が自動で準備されます。
+
+手動で準備し直すときは、Omni Manager の「Scene BRG」タブの「操作」を使います。どちらも、次の安全な Editor の更新で実行されます。Play 中とコンパイル中は実行できません。
+
+| ボタン | 内容 |
+| --- | --- |
+| ロード済みSceneのBRG用Materialを再確認・再生成 | 読み込んだ Scene の BRG 用 Material を確かめ、足りないものと古いものを作り直し、すべてを元の Material から写し直す。保存する前に変えた Material の値を反映したいときにも使う |
+| Build SettingsのSceneを含めて全体生成… | Build Settings の有効な Scene と読み込んだ Scene の BRG 用 Material を作り、manifest をその集合で作り直す。時間がかかる |
+
+詳しい画面は[Omni Manager の Scene BRG](/ja/omni/docs/user-guide/omni-manager-scene-brg/)を見てください。
+
+## BRG 用の Material
+
+Scene BRG は、元の Material ごとに作る BRG 用の Material で描きます。
+
+- 元の Material の GUID ごとに `Assets/Radial/BRG` に作ります。同じ Material を使うすべての Scene が共有します。
+- Scene BRG で描くかぎり、標準でも対数でも BRG 用の Material が要ります。Legacy では要りません。
+- Terrain のシェーダー(Terrain Lit など)を Mesh Renderer に割り当てた場合も、入力を変換した BRG 用の Material で描きます。
+
+## 準備の状態
+
+Omni Manager の上部の「Scene BRG」の行と、「Scene BRG」タブで確かめます。
+
+| 状態 | 意味 |
+| --- | --- |
+| 準備完了 | 読み込んだ Scene が必要とする BRG 用の Material と manifest が揃っている |
+| 準備中… | 準備を予約した、または実行している |
+| 失敗(Scene BRGの更新を停止中) | 準備に失敗した。段階、元の Material、Shader、理由、影響する Renderer が出る |
+| 不要(Legacy backend) | 描画に BRG 用の Material を使わない |
+| 未確認 | この Editor の起動の間に、まだ確かめていない |
+
+準備が失敗している間は、成功するまで、Scene BRG は Renderer の引き継ぎと更新を行いません(Fail Closed)。
+
+「準備完了」は、BRG 用の Material が揃ったことを示します。GPU がすべての描画を受け入れたことまでは示しません。Unity が「not SRP Batcher compatible」などの理由で描画を拒んだときは、Console にエラーが出ます。
+
+Play を始めるとき、同じ検証を編集中のうちに行います。通らなければ、作り直して(最大 2 回)もう一度検証します。それでも通らなければ、Play の準備を理由つきで止めます。繰り返し止まるときは、上の「再確認・再生成」を押してください。
+
+## カリングと Layer
+
+- Camera の Culling Mask は守ります。Unity は BRG の描画を Culling Mask で絞らないので、Scene BRG が Layer を照合して外します。
+- 対数でないカメラの View だけが、Unity の平面でカリングします。
+- 対数のカメラの View と、カメラ以外の View(影、Picking、選択の輪郭)は、平面でのカリングをせず、すべての対象を出します。圧縮した後の位置は、平面では判定できないためです。
+
+## Reflection Probe と Light Probe
+
+- 焼く Reflection Probe を描くときは、Reflection Probe Static の対象だけを描きます。Realtime の Probe、Dynamic Objects を含む Probe、Play 中は、すべての対象を描きます。
+- Light Probe の補間には、表示の位置ではなく、焼いた空間の位置を使います。表示の Root を動かす Scene は[Light Probe・APV・Lightmap](/ja/omni/docs/user-guide/light-probes/)を見てください。
+
+## 設定項目
+
+| 項目 | 意味 | 既定値 | 範囲 |
+| --- | --- | --- | --- |
+| `RadialSceneBatchRendererExclusion` | Renderer を一括描画から外す印(Component) | 付けない | 付ける / 付けない |
+| 「Scene BRG」タブのボタン | BRG 用 Material の再生成 | 押したときだけ実行 | ボタン |
+
+## 設定を変えたときの結果
+
+- Material の値を書き換えたのに見た目が変わらないとき、BRG 用の Material が古いままです。保存されていない変更は、複製に反映されません。「再確認・再生成」を押してください。Material のプロパティを書き換えるだけなら、押さなくても反映されます。
+- スクリプトで Renderer の Material を差し替えたことは、検知されません。この場合の公式な手順は用意していません(再構築を求める内部の入口は、正式な公開 API ではありません)。差し替える Renderer は、`RadialSceneBatchRendererExclusion` を付けて一括描画から外すと、通常の描画になります。
+- `RadialSceneBatchRendererExclusion` を付けると、その Renderer だけが通常の描画になります。
+
+## ほかの機能との関係
+
+- Rendering Path は[Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)、影は[シャドウ](/ja/omni/docs/user-guide/shadows/)です。
+- ビルドの準備は[ビルド](/ja/omni/docs/user-guide/build/)にあります。
+
+## 注意
+
+- 切り替えた直後の最初の Play が「BRG sidecar is stale」または「BRG sidecar is incomplete」で止まることがあります。もう一度 Play してください。繰り返し止まるときは、Omni Manager の「Scene BRG」タブで再生成します。
+- SpeedTree は通常の描画になります。大量に置いたときの負荷に注意してください(測定していません)。
+- Player のビルドでは、Graphics 設定の BatchRendererGroup Variants を Omni が一時的に Keep All にします([レンダリングパイプラインの設定](/ja/omni/docs/user-guide/rendering-pipeline/))。
+
+## 関連
+
+- [Omni Manager の Scene BRG](/ja/omni/docs/user-guide/omni-manager-scene-brg/)
+- [Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)
+- [Terrain と草木](/ja/omni/docs/user-guide/terrain/)
+- [ビルド](/ja/omni/docs/user-guide/build/)
+- [制限事項](/ja/omni/docs/user-guide/limitations/)
+
+---
+
+<small>このページは下書きです。記述と現在の実装との照合が済んでいない箇所があります。</small>

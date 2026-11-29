@@ -92,18 +92,9 @@
 - 生成したページには、元にした Omni のコミットと製品版数（`OmniShaderCatalog.ProductVersion`、今は 0.1.0）を書く。
 - 再生成したとき、許可リストの型が消えていたり、名前が変わっていたりしたら、スクリプトを失敗させる。古いページを黙って残さない。
 
-### 生成器の構成（2026-10-07 実装）
+### Omni のドキュメントの出どころ（2026-11-29 に差し替え）
 
-| 部品 | 役割 |
-| --- | --- |
-| `tools/ApiExtract`（.NET 10、Roslyn の構文解析） | Omni の `Assets/Omni/{Runtime,Editor,Converter}` の公開型・メンバー（シグネチャ、属性、既定値、XML の summary、`[SerializeField]` のフィールド）と、`Runtime/Sharders/*.hlsl` の関数・include・Shader の識別子を `src/data/api/omni.json` へ書き出す。コミットと製品版数も書く |
-| `reference/omni/allowlist.yaml` | 載せる型（カテゴリごと）と Shader のページ（include、Custom Function、グローバルのプロパティと define） |
-| `reference/omni/notes/<lang>/<型の完全名>.md` | 手書きの説明。frontmatter の `description`、冒頭の本文、`<!-- members -->` の後の `### メンバーID` ごとの説明 |
-| `scripts/gen-reference.mjs` | 上を合わせて `src/content/docs/<lang>/omni/reference/<カテゴリ>/<slug>.md` を書く。1 型 1 ページ。Inspector の項目（保存フィールド）は箇条書き、ほかのメンバーは種類ごとの見出し |
-
-- 失敗の条件: 許可リストの型・除外・HLSL の関数・include・識別子がソースに無い、説明文が存在しないメンバーを指す、許可リストに無い型の説明文が残っている。
-- 説明の無いメンバーは警告。`--strict`（`npm run check:reference`）では失敗。`==`、`Equals` などの決まったメンバーには定型の説明を入れる。
-- Editor（Omni Manager、Overlay、ショートカットとメニュー）とファイルのページは手書き。
+`/<lang>/omni/docs/` の本文は、Omni のリポジトリの `Documentation/` が正本で、`docs.mjs export-site` でこの場所へ書き出す（README の「Omni のドキュメント」）。API リファレンスも Omni 側の `docs.mjs api` が作る。以前の生成器（`tools/ApiExtract`、`reference/omni/`、`scripts/gen-reference.mjs`）と、`/<lang>/omni/reference/` は、廃止した。上の目次の案（concepts、guides など）は、旧版の構成である。
 
 ## 9. デモの載せ方（確定）
 
@@ -134,10 +125,8 @@
 | `/Omni/`、`/en/omni/` | Omni の製品紹介 | `src/pages/Omni/index.astro`、`src/pages/[lang]/omni/index.astro` |
 | `/AIGameEngine/` | Web 版 Studio | `scripts/install-studio.py` |
 | `/<lang>/omni/docs/` | 概要 | `src/content/docs/<lang>/omni/docs/index.md` |
-| `/<lang>/omni/docs/getting-started/*` | 動作環境、導入、Verification Hub、標準／対数の切替 | `src/content/docs/<lang>/omni/docs/getting-started/` |
-| `/<lang>/omni/docs/concepts/*` | Logical 座標と Proxy、Radial の写像と View Scale、Near と Far、Fail Closed | `src/content/docs/<lang>/omni/docs/concepts/` |
-| `/<lang>/omni/docs/guides/*` | Scene View、Shader と Material、Shader Graph、VFX Graph、Terrain、照明の空間、Scene BRG、Radial 観察カメラ、Sequencer | `src/content/docs/<lang>/omni/docs/guides/` |
-| `/<lang>/omni/reference/*` | リファレンス。型のページ 53 と Shader のページ 3 は生成（`npm run gen:reference`）。Editor の 3 ページとファイルの一覧は手書き | `src/content/docs/<lang>/omni/reference/`、`reference/omni/` |
+| `/<lang>/omni/docs/<章>/*` | 製品紹介（overview）、クイックスタート、ユーザーガイド、応用ガイド、開発者ガイド、技術仕様、API リファレンス（api）、サポート | `src/content/docs/<lang>/omni/docs/`（Omni から書き出す） |
+| `/<lang>/omni/docs/getting-started/*`、`/concepts/*`、`/guides/*`、`/<lang>/omni/reference/*` | 旧 URL。新しいページへ転送する | `src/generated/omni-old-redirects.json` |
 
 - ブランドページの文言は `src/i18n/ui.ts` に日英で置く。
 - 画像（`src/assets/omni/`）は CosmicHierarchy の録画（`records/CosmicHierarchy_1080p_vp9.webm`）から、ラベルの無い範囲を切り出した仮のもの。UI を消した状態（デモの H キー）で撮り直した画像に差し替える。

@@ -1,0 +1,993 @@
+[
+	{
+		"label": "Omni ドキュメント",
+		"translations": {
+			"en": "Omni Documentation"
+		},
+		"slug": "omni/docs"
+	},
+	{
+		"label": "製品紹介",
+		"translations": {
+			"en": "Overview"
+		},
+		"collapsed": false,
+		"items": [
+			{
+				"slug": "omni/docs/overview"
+			},
+			{
+				"slug": "omni/docs/overview/problems"
+			},
+			{
+				"slug": "omni/docs/overview/standard-vs-omni"
+			},
+			{
+				"slug": "omni/docs/overview/radial-log-rendering"
+			},
+			{
+				"slug": "omni/docs/overview/scale-coexistence"
+			},
+			{
+				"slug": "omni/docs/overview/use-cases"
+			},
+			{
+				"slug": "omni/docs/overview/demos"
+			},
+			{
+				"slug": "omni/docs/overview/packages"
+			},
+			{
+				"slug": "omni/docs/overview/requirements"
+			},
+			{
+				"slug": "omni/docs/overview/limitations"
+			}
+		]
+	},
+	{
+		"label": "クイックスタート",
+		"translations": {
+			"en": "Quick Start"
+		},
+		"collapsed": false,
+		"items": [
+			{
+				"slug": "omni/docs/quick-start"
+			},
+			{
+				"slug": "omni/docs/quick-start/check-environment"
+			},
+			{
+				"slug": "omni/docs/quick-start/install"
+			},
+			{
+				"slug": "omni/docs/quick-start/initial-setup"
+			},
+			{
+				"slug": "omni/docs/quick-start/sample-scene"
+			},
+			{
+				"slug": "omni/docs/quick-start/omni-manager"
+			},
+			{
+				"slug": "omni/docs/quick-start/switch-to-radial"
+			},
+			{
+				"slug": "omni/docs/quick-start/supported-shaders"
+			},
+			{
+				"slug": "omni/docs/quick-start/camera"
+			},
+			{
+				"slug": "omni/docs/quick-start/place-objects"
+			},
+			{
+				"slug": "omni/docs/quick-start/check-result"
+			},
+			{
+				"slug": "omni/docs/quick-start/next-steps"
+			}
+		]
+	},
+	{
+		"label": "ユーザーガイド",
+		"translations": {
+			"en": "User Guide"
+		},
+		"collapsed": true,
+		"items": [
+			{
+				"label": "基本",
+				"translations": {
+					"en": "Basics"
+				},
+				"collapsed": false,
+				"items": [
+					{
+						"slug": "omni/docs/user-guide"
+					},
+					{
+						"slug": "omni/docs/user-guide/basic-operations"
+					},
+					{
+						"slug": "omni/docs/user-guide/verification-hub"
+					}
+				]
+			},
+			{
+				"label": "Omni Manager",
+				"translations": {
+					"en": "Omni Manager"
+				},
+				"collapsed": false,
+				"items": [
+					{
+						"slug": "omni/docs/user-guide/omni-manager"
+					},
+					{
+						"slug": "omni/docs/user-guide/omni-manager-materials"
+					},
+					{
+						"slug": "omni/docs/user-guide/omni-manager-shaders"
+					},
+					{
+						"slug": "omni/docs/user-guide/omni-manager-scene-brg"
+					},
+					{
+						"slug": "omni/docs/user-guide/omni-manager-bake"
+					}
+				]
+			},
+			{
+				"label": "カメラと空間",
+				"translations": {
+					"en": "Cameras and space"
+				},
+				"collapsed": false,
+				"items": [
+					{
+						"slug": "omni/docs/user-guide/logical-transform"
+					},
+					{
+						"slug": "omni/docs/user-guide/camera"
+					},
+					{
+						"slug": "omni/docs/user-guide/scene-view"
+					},
+					{
+						"slug": "omni/docs/user-guide/observer-camera"
+					}
+				]
+			},
+			{
+				"label": "マテリアルとシェーダー",
+				"translations": {
+					"en": "Materials and shaders"
+				},
+				"collapsed": false,
+				"items": [
+					{
+						"slug": "omni/docs/user-guide/materials"
+					},
+					{
+						"slug": "omni/docs/user-guide/shaders"
+					},
+					{
+						"slug": "omni/docs/user-guide/shader-conversion"
+					},
+					{
+						"slug": "omni/docs/user-guide/shader-graph"
+					},
+					{
+						"slug": "omni/docs/user-guide/vfx-graph"
+					}
+				]
+			},
+			{
+				"label": "照明と影",
+				"translations": {
+					"en": "Lighting and shadows"
+				},
+				"collapsed": false,
+				"items": [
+					{
+						"slug": "omni/docs/user-guide/lighting"
+					},
+					{
+						"slug": "omni/docs/user-guide/shadows"
+					},
+					{
+						"slug": "omni/docs/user-guide/light-probes"
+					}
+				]
+			},
+			{
+				"label": "エフェクトと地形",
+				"translations": {
+					"en": "Effects and terrain"
+				},
+				"collapsed": false,
+				"items": [
+					{
+						"slug": "omni/docs/user-guide/fog"
+					},
+					{
+						"slug": "omni/docs/user-guide/particles"
+					},
+					{
+						"slug": "omni/docs/user-guide/soft-particles"
+					},
+					{
+						"slug": "omni/docs/user-guide/depth-fade"
+					},
+					{
+						"slug": "omni/docs/user-guide/decals"
+					},
+					{
+						"slug": "omni/docs/user-guide/terrain"
+					}
+				]
+			},
+			{
+				"label": "描画の設定とビルド",
+				"translations": {
+					"en": "Pipeline and build"
+				},
+				"collapsed": false,
+				"items": [
+					{
+						"slug": "omni/docs/user-guide/rendering-pipeline"
+					},
+					{
+						"slug": "omni/docs/user-guide/forward-and-forward-plus"
+					},
+					{
+						"slug": "omni/docs/user-guide/post-processing"
+					},
+					{
+						"slug": "omni/docs/user-guide/scene-brg"
+					},
+					{
+						"slug": "omni/docs/user-guide/build"
+					},
+					{
+						"slug": "omni/docs/user-guide/platforms"
+					},
+					{
+						"slug": "omni/docs/user-guide/performance"
+					}
+				]
+			},
+			{
+				"label": "そのほか",
+				"translations": {
+					"en": "More"
+				},
+				"collapsed": false,
+				"items": [
+					{
+						"slug": "omni/docs/user-guide/sequencer"
+					},
+					{
+						"slug": "omni/docs/user-guide/celestial-catalog"
+					},
+					{
+						"slug": "omni/docs/user-guide/inspector-reference"
+					},
+					{
+						"slug": "omni/docs/user-guide/experimental-features"
+					},
+					{
+						"slug": "omni/docs/user-guide/limitations"
+					}
+				]
+			}
+		]
+	},
+	{
+		"label": "応用ガイド",
+		"translations": {
+			"en": "Advanced Guide"
+		},
+		"collapsed": true,
+		"items": [
+			{
+				"slug": "omni/docs/advanced"
+			},
+			{
+				"slug": "omni/docs/advanced/earth-to-moon"
+			},
+			{
+				"slug": "omni/docs/advanced/orbit-to-surface"
+			},
+			{
+				"slug": "omni/docs/advanced/planet-scale-terrain"
+			},
+			{
+				"slug": "omni/docs/advanced/saturn-rings"
+			},
+			{
+				"slug": "omni/docs/advanced/star-size-comparison"
+			},
+			{
+				"slug": "omni/docs/advanced/solar-eclipse"
+			},
+			{
+				"slug": "omni/docs/advanced/astronomical-distances"
+			},
+			{
+				"slug": "omni/docs/advanced/giant-and-tiny"
+			},
+			{
+				"slug": "omni/docs/advanced/large-world"
+			},
+			{
+				"slug": "omni/docs/advanced/lod"
+			},
+			{
+				"slug": "omni/docs/advanced/procedural-generation"
+			},
+			{
+				"slug": "omni/docs/advanced/migrate-existing-project"
+			}
+		]
+	},
+	{
+		"label": "開発者ガイド",
+		"translations": {
+			"en": "Developer Guide"
+		},
+		"collapsed": true,
+		"items": [
+			{
+				"slug": "omni/docs/developer"
+			},
+			{
+				"slug": "omni/docs/developer/csharp-control"
+			},
+			{
+				"slug": "omni/docs/developer/runtime-api"
+			},
+			{
+				"slug": "omni/docs/developer/editor-api"
+			},
+			{
+				"slug": "omni/docs/developer/logical-and-render-coordinates"
+			},
+			{
+				"slug": "omni/docs/developer/custom-shaders"
+			},
+			{
+				"slug": "omni/docs/developer/ai-shader-conversion"
+			},
+			{
+				"slug": "omni/docs/developer/hlsl-functions"
+			},
+			{
+				"slug": "omni/docs/developer/shader-graph"
+			},
+			{
+				"slug": "omni/docs/developer/shader-injection"
+			},
+			{
+				"slug": "omni/docs/developer/external-draw-paths"
+			},
+			{
+				"slug": "omni/docs/developer/renderer-features"
+			},
+			{
+				"slug": "omni/docs/developer/procedural-terrain"
+			},
+			{
+				"slug": "omni/docs/developer/physics"
+			},
+			{
+				"slug": "omni/docs/developer/ecs"
+			},
+			{
+				"slug": "omni/docs/developer/third-party-assets"
+			},
+			{
+				"slug": "omni/docs/developer/sequencer-api"
+			},
+			{
+				"slug": "omni/docs/developer/editor-extensions"
+			}
+		]
+	},
+	{
+		"label": "技術仕様",
+		"translations": {
+			"en": "Technical Reference"
+		},
+		"collapsed": true,
+		"items": [
+			{
+				"slug": "omni/docs/technical"
+			},
+			{
+				"slug": "omni/docs/technical/radial-mapping"
+			},
+			{
+				"slug": "omni/docs/technical/view-scale-and-clipping"
+			},
+			{
+				"slug": "omni/docs/technical/coordinate-spaces"
+			},
+			{
+				"slug": "omni/docs/technical/logical-numbers"
+			},
+			{
+				"slug": "omni/docs/technical/rendering-pipeline"
+			},
+			{
+				"slug": "omni/docs/technical/vertex-transform"
+			},
+			{
+				"slug": "omni/docs/technical/depth"
+			},
+			{
+				"slug": "omni/docs/technical/lighting-space"
+			},
+			{
+				"slug": "omni/docs/technical/shadows"
+			},
+			{
+				"slug": "omni/docs/technical/shader-conversion"
+			},
+			{
+				"slug": "omni/docs/technical/picking"
+			},
+			{
+				"slug": "omni/docs/technical/fail-closed"
+			},
+			{
+				"slug": "omni/docs/technical/limits"
+			},
+			{
+				"slug": "omni/docs/technical/performance"
+			},
+			{
+				"slug": "omni/docs/technical/differences-from-urp"
+			}
+		]
+	},
+	{
+		"label": "API リファレンス",
+		"translations": {
+			"en": "API Reference"
+		},
+		"collapsed": true,
+		"items": [
+			{
+				"slug": "omni/docs/api"
+			},
+			{
+				"label": "C# Runtime API",
+				"translations": {
+					"en": "C# Runtime API"
+				},
+				"collapsed": true,
+				"items": [
+					{
+						"slug": "omni/docs/api/csharp/runtime"
+					},
+					{
+						"label": "コンポーネント",
+						"translations": {
+							"en": "Components"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/radial-camera"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/radial-settings"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/radial-camera-toggle"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/radial-switch-excluded-camera"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/logical-transform"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/transform-hierarchy"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/detach-result"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/detach-status"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/navigation-bounds"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/radial-identity-warp"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/radial-rigid-anchor"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/radial-scene-batch-renderer-exclusion"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/components/omni-near-patch"
+							}
+						]
+					},
+					{
+						"label": "照明",
+						"translations": {
+							"en": "Lighting"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/runtime/lighting/omni-light-probe-space"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/lighting/omni-light-probe-space-requirement"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/lighting/omni-adaptive-probe-volume-space"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/lighting/omni-adaptive-probe-volume-space-requirement"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/lighting/omni-lighting-space"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/lighting/omni-virtual-shadow-dynamic-caster"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/lighting/omni-virtual-shadows-scene-switch"
+							}
+						]
+					},
+					{
+						"label": "観察カメラ",
+						"translations": {
+							"en": "Observer camera"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/runtime/observer/radial-observer-rig"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/observer/radial-observer-slot"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/observer/radial-observer-orbit"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/observer/radial-observer-channel-guard"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/observer/observer-slot-kind"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/observer/observer-layout-preset"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/observer/observer-corner"
+							}
+						]
+					},
+					{
+						"label": "Logical の型",
+						"translations": {
+							"en": "Logical types"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/runtime/logical/scalar"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/logical/scalar-field"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/logical/rotation-scalar"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/logical/vector3"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/logical/position3"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/logical/quaternion"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/logical/matrix3x3"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/logical/math"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/logical/precision"
+							}
+						]
+					},
+					{
+						"label": "単位の型",
+						"translations": {
+							"en": "Unit types"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/runtime/units/angle"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/units/angular-velocity"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/units/duration"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/units/time-scale"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/units/unit-interval"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/units/mass"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/units/energy"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/units/gravitational-parameter"
+							}
+						]
+					},
+					{
+						"label": "描画の接続",
+						"translations": {
+							"en": "Rendering integration"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/external-draw-paths"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/external-draw-requirements"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/radial-view-registry"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/view-snapshot"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/gpu-frame"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/draw-transform"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/render-pose"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/radial-global-render-system"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/omni-motion-blur"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/rendering/omni-motion-blur-feature"
+							}
+						]
+					},
+					{
+						"label": "Sequencer",
+						"translations": {
+							"en": "Sequencer"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/runtime/sequencer/pose-bake"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/sequencer/pose-bake-channel"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/sequencer/pose-bake-channel-kind"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/sequencer/pose-bake-sampler"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/sequencer/pose-bake-rejection"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/sequencer/bake-playback-controller"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/sequencer/pose-bake-track"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/sequencer/pose-bake-clip"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/sequencer/light-bake-track"
+							}
+						]
+					},
+					{
+						"label": "天体カタログ",
+						"translations": {
+							"en": "Celestial catalog"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/runtime/celestial/celestial-catalog-asset"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/celestial/celestial-body-authoring"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/celestial/celestial-catalog-runtime"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/celestial/celestial-catalog-snapshot"
+							},
+							{
+								"slug": "omni/docs/api/csharp/runtime/celestial/celestial-body-snapshot"
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": "C# Editor API",
+				"translations": {
+					"en": "C# Editor API"
+				},
+				"collapsed": true,
+				"items": [
+					{
+						"slug": "omni/docs/api/csharp/editor"
+					},
+					{
+						"label": "ビルド",
+						"translations": {
+							"en": "Build"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/editor/build/omni-radial-build-preparation"
+							}
+						]
+					},
+					{
+						"label": "設定",
+						"translations": {
+							"en": "Settings"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/editor/settings/omni-rendering-mode-settings"
+							},
+							{
+								"slug": "omni/docs/api/csharp/editor/settings/omni-rendering-mode-settings-rendering-mode"
+							}
+						]
+					},
+					{
+						"label": "照明の準備",
+						"translations": {
+							"en": "Lighting setup"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/editor/lighting/omni-light-probe-space-authoring"
+							},
+							{
+								"slug": "omni/docs/api/csharp/editor/lighting/omni-adaptive-probe-volume-space-authoring"
+							}
+						]
+					},
+					{
+						"label": "シェーダーの変換",
+						"translations": {
+							"en": "Shader conversion"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/editor/conversion/omni-radial-shader-substitutes"
+							},
+							{
+								"slug": "omni/docs/api/csharp/editor/conversion/omni-custom-shader-conversion-confirmations"
+							},
+							{
+								"slug": "omni/docs/api/csharp/editor/conversion/omni-radial-graph-warning-acknowledgements"
+							}
+						]
+					},
+					{
+						"label": "不具合の報告",
+						"translations": {
+							"en": "Issue reporting"
+						},
+						"collapsed": true,
+						"items": [
+							{
+								"slug": "omni/docs/api/csharp/editor/issue-reporting/omni-issue-report"
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": "HLSL API",
+				"translations": {
+					"en": "HLSL API"
+				},
+				"collapsed": true,
+				"items": [
+					{
+						"slug": "omni/docs/api/hlsl"
+					},
+					{
+						"slug": "omni/docs/api/hlsl/includes"
+					},
+					{
+						"slug": "omni/docs/api/hlsl/radial-warp"
+					}
+				]
+			},
+			{
+				"label": "Shader Properties",
+				"translations": {
+					"en": "Shader properties"
+				},
+				"collapsed": true,
+				"items": [
+					{
+						"slug": "omni/docs/api/shaderproperties"
+					},
+					{
+						"slug": "omni/docs/api/shaderproperties/globals"
+					},
+					{
+						"slug": "omni/docs/api/shaderproperties/radial-global-lit"
+					}
+				]
+			},
+			{
+				"label": "Shader Keywords と define",
+				"translations": {
+					"en": "Shader keywords and defines"
+				},
+				"collapsed": true,
+				"items": [
+					{
+						"slug": "omni/docs/api/shaderkeywords"
+					},
+					{
+						"slug": "omni/docs/api/shaderkeywords/defines"
+					},
+					{
+						"slug": "omni/docs/api/shaderkeywords/radial-global-lit"
+					}
+				]
+			},
+			{
+				"label": "Shader Graph API",
+				"translations": {
+					"en": "Shader Graph API"
+				},
+				"collapsed": true,
+				"items": [
+					{
+						"slug": "omni/docs/api/shadergraph"
+					},
+					{
+						"slug": "omni/docs/api/shadergraph/custom-functions"
+					}
+				]
+			},
+			{
+				"slug": "omni/docs/api/shaderinjection"
+			},
+			{
+				"slug": "omni/docs/api/events"
+			},
+			{
+				"label": "設定リファレンス",
+				"translations": {
+					"en": "Configuration reference"
+				},
+				"collapsed": true,
+				"items": [
+					{
+						"slug": "omni/docs/api/configuration"
+					},
+					{
+						"slug": "omni/docs/api/configuration/project-files"
+					},
+					{
+						"slug": "omni/docs/api/configuration/editor-menus-and-shortcuts"
+					}
+				]
+			}
+		]
+	},
+	{
+		"label": "サポート",
+		"translations": {
+			"en": "Support"
+		},
+		"collapsed": true,
+		"items": [
+			{
+				"slug": "omni/docs/support"
+			},
+			{
+				"slug": "omni/docs/support/faq"
+			},
+			{
+				"label": "トラブルシューティング",
+				"translations": {
+					"en": "Troubleshooting"
+				},
+				"collapsed": true,
+				"items": [
+					{
+						"slug": "omni/docs/support/troubleshooting"
+					},
+					{
+						"slug": "omni/docs/support/troubleshooting/rendering-and-lighting"
+					},
+					{
+						"slug": "omni/docs/support/troubleshooting/not-visible"
+					},
+					{
+						"slug": "omni/docs/support/troubleshooting/operation-and-state"
+					},
+					{
+						"slug": "omni/docs/support/troubleshooting/build-and-platform"
+					},
+					{
+						"slug": "omni/docs/support/troubleshooting/report-an-issue"
+					}
+				]
+			},
+			{
+				"slug": "omni/docs/support/compatibility"
+			},
+			{
+				"slug": "omni/docs/support/knownissues"
+			},
+			{
+				"slug": "omni/docs/support/migration"
+			},
+			{
+				"slug": "omni/docs/support/glossary"
+			},
+			{
+				"slug": "omni/docs/support/changelog"
+			},
+			{
+				"slug": "omni/docs/support/licenses"
+			}
+		]
+	}
+]

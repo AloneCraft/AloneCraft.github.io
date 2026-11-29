@@ -1,0 +1,75 @@
+---
+title: Open the Omni Manager
+editUrl: false
+description: How to open the Omni Manager from the Omni Overlay in the Scene View, and how to show the Overlay when it is hidden.
+sidebar:
+  badge:
+    text: Draft
+    variant: note
+---
+
+<nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/quick-start/">Quick Start</a></nav>
+
+The Omni Manager is the window that gathers Omni's settings in one place. You also switch to logarithmic rendering here. You cannot open it from a menu. Open it with the checkbox on the Omni Overlay in the Scene View.
+
+## Steps
+
+### 1. Find the Overlay with the guide box
+
+When you open `QuickStart.unity`, the guide box appears at the lower left of the Scene View.
+
+1. Click "Show me the Omni overlay" in the guide box.
+2. In the Scene View, the Omni Overlay is outlined.
+
+### 2. Open the Omni Manager
+
+1. Find the Omni Overlay in the Scene View. The title of the Overlay is `Omni`.
+2. Turn on the `Omni Manager` checkbox in the Overlay.
+3. The `Omni Manager` window opens.
+
+The checkbox and the window are linked. If you close the window, the checkbox is turned off too.
+
+![The Omni Overlay in the Scene View. From the top: the RMB rotation reference, the RadialCamera field (a note that standard rendering is in use, and a button to switch the whole project to logarithmic rendering), the Omni Manager checkbox, and the position and angle fields.](/omni/docs/shared/Images/scene-view-omni-overlay.png)
+
+## If the Overlay is not visible
+
+1. Open the `Overlays` menu in the Scene View.
+2. Turn on `Show Overlays`.
+3. Turn on `Omni` in the list.
+
+After you close the guide box, you can still show `Omni` from the same `Overlays` menu.
+
+## What you see when the window opens
+
+![The Omni Manager opened for the first time with QuickStart loaded. The rendering-mode switch and notifications are at the top, and the Materials tab below lists four Materials shown as standard.](/omni/docs/shared/Images/omni-manager-first-open.png)
+
+The rendering mode switch is at the top of the window.
+
+| Item | Meaning |
+| --- | --- |
+| Rendering switch | The heading of the switch area |
+| Current rendering state | The current state. One of `Standard`, `Logarithmic`, `Logarithmic (warnings N)` or `Mixed rendering` (only some objects have been switched) |
+| Target scope | The range to switch. Choose `Open Scenes` or `Project-wide (writable Assets)` |
+| Desired rendering mode | Choose `Standard Rendering` or `Logarithmic Rendering` |
+| Review changes | Opens a window that shows the changes before you switch |
+
+- At the top right or at the bottom of the window, there is a `Notifications (N)` area. Warnings and the results of switching appear here.
+- The tabs at the bottom are `Materials`, `Shaders`, `Bake Optimization` and `Scene BRG`.
+- This Quick Start uses only the switch at the top and the `Materials` tab. For the other tabs, see [Omni Manager](/en/omni/docs/user-guide/omni-manager/).
+
+`QuickStart.unity` is saved in the standard rendering state. You can leave the target as `Open Scenes`.
+
+## If something goes wrong
+
+- If nothing opens when you turn on the `Omni Manager` checkbox, check the Console for errors.
+- The Omni Manager does not accept a switch during Play mode (`Cannot switch during Play Mode`). Stop Play before you use it.
+
+## Related
+
+- [Switch to logarithmic rendering (convert materials)](/en/omni/docs/quick-start/switch-to-radial/)
+- [Omni Manager](/en/omni/docs/user-guide/omni-manager/)
+- [Scene View operations](/en/omni/docs/user-guide/scene-view/)
+
+---
+
+<small>This page is a draft. Some statements have not yet been checked against the current implementation.</small>

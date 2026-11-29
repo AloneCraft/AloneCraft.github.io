@@ -1,6 +1,5 @@
 # 検査してビルドし、Cloudflare Workers(静的アセット)へ公開する。
 #   - main への push、または手動の実行(workflow_dispatch)で、Cloudflare へ公開する。
-#   - GitHub Pages への公開は、Cloudflare へ切り替えるまでの間だけ残す(main への push のときだけ)。
 # Cloudflare の資格情報は、このリポジトリの Secrets に入れる: CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID。
 name: Deploy
 
@@ -11,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -81,15 +78,3 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
-
-  # Cloudflare へ切り替えるまでの間だけ残す。切り替えたら、この段を消す。
-  deploy-pages:
-    if: github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

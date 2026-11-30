@@ -1,0 +1,86 @@
+#alonecraft-header {
+	--ac-nav-bg: #f6f6f4;
+	--ac-nav-text: #1b1c1e;
+	--ac-nav-muted: #5e6166;
+	--ac-nav-border: #dcdcd8;
+	background: var(--ac-nav-bg);
+	border-bottom: 1px solid var(--ac-nav-border);
+	color: var(--ac-nav-text);
+	font: 0.95rem/1.5 system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+	#alonecraft-header {
+		--ac-nav-bg: #111214;
+		--ac-nav-text: #e9eaec;
+		--ac-nav-muted: #a0a4ab;
+		--ac-nav-border: #2c2f34;
+	}
+}
+
+#alonecraft-header .wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.5rem;
+	min-height: 3.5rem;
+	width: min(72rem, 100% - 2rem);
+	margin-inline: auto;
+	padding-block: 0.5rem;
+	box-sizing: border-box;
+}
+
+#alonecraft-header .brand {
+	margin-inline-end: auto;
+	color: var(--ac-nav-text);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+#alonecraft-header .site-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 1rem;
+}
+
+#alonecraft-header a {
+	color: var(--ac-nav-muted);
+	text-decoration: none;
+}
+
+#alonecraft-header a:is(:hover, :focus-visible, [aria-current='page']) {
+	color: var(--ac-nav-text);
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+#alonecraft-header .lang-switch {
+	border: 1px solid var(--ac-nav-border);
+	border-radius: 999px;
+	padding: 0.1rem 0.65rem;
+}
+
+body:has(> #studio-site-nav) {
+	display: flex;
+	flex-direction: column;
+	height: 100dvh;
+	margin: 0;
+}
+
+body:has(> #studio-site-nav) > #studio-site-nav {
+	position: relative;
+	inset: auto;
+	flex: none;
+}
+
+body:has(> #studio-site-nav) > #uno-body {
+	position: relative;
+	inset: auto;
+	flex: 1;
+	min-height: 0;
+}
+
+body:has(> #studio-site-nav) > #alonecraft-header {
+	flex: none;
+}

@@ -34,15 +34,18 @@ const docsHref = `/${lang}/omni/docs/`;
 		<meta name="description" content={description} />
 		<link rel="alternate" hreflang={alt} href={alternateHref} />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="/site-navigation.css" />
 	</head>
 	<body>
-		<header class="site-header">
+		<header id="alonecraft-header">
 			<div class="wrap">
 				<a class="brand" href={localizedHome[lang]}>AloneCraft</a>
 				<nav class="site-nav" aria-label={t(lang, 'nav.products')}>
 					<a href={omniHref} aria-current={current === omniHref ? 'page' : undefined}>Omni</a>
-					<a href={docsHref}>{t(lang, 'nav.docs')}</a>
-				<a href={`/${lang}/support/`} aria-current={current === `/${lang}/support/` ? 'page' : undefined}>{t(lang, 'nav.support')}</a>
+					<a href="/AIGameEngine/">AIGameEngine Studio</a>
+					<a href="https://alonecraft.com/Seamless/">Seamless</a>
+					<a href={docsHref}>Omni {t(lang, 'nav.docs')}</a>
+					<a href={`/${lang}/support/`} aria-current={current === `/${lang}/support/` ? 'page' : undefined}>{t(lang, 'nav.support')}</a>
 					<a class="lang-switch" href={alternateHref} hreflang={alt} lang={alt}>{t(lang, 'nav.lang')}</a>
 				</nav>
 			</div>

@@ -104,6 +104,7 @@ jobs:
           mkdir -p ../dist/Seamless
           cp -a Document/_site/. ../dist/Seamless/
           git rev-parse HEAD > ../dist/Seamless/source-revision.txt
+      - run: python3 scripts/add-product-navigation.py dist
       - uses: actions/upload-artifact@v4
         with:
           name: dist

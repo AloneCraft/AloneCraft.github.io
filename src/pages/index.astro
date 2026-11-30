@@ -3,7 +3,7 @@ import { t } from '../i18n/ui';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<SiteLayout lang="ja" title="製品 | AloneCraft" description="Omni、AIGameEngine Studio、Seamless" path="">
+<SiteLayout lang="ja" title="製品 | AloneCraft" description="Omni、AIGameEngine Studio、Seamless、ApexPack" path="">
 	<section class="wrap section">
 		<h1>製品</h1>
 		<div class="grid product-grid">
@@ -41,11 +41,28 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 					<li><a href="https://alonecraft.com/Seamless/#整数10万件を絞り込み合計する">LINQ ベンチマーク</a></li>
 				</ul>
 			</article>
+			<article class="card">
+				<h2><a href="https://alonecraft.com/ApexPack/">ApexPack</a></h2>
+				<p>.NET の値をバイト列に保存し、元の型に読み戻せるバイナリシリアライザー。</p>
+				<ul>
+					<li><a href="https://alonecraft.com/ApexPack/">ドキュメント</a></li>
+					<li><a href="https://github.com/AloneCraft/ApexPack/archive/refs/heads/main.zip">ソース一式をダウンロード（ZIP）</a></li>
+					<li><a href="https://github.com/AloneCraft/ApexPack">GitHub</a></li>
+					<li><a href="https://alonecraft.com/ApexPack/api/index.html">API リファレンス</a></li>
+					<li><a href="https://alonecraft.com/ApexPack/performance.html">性能比較</a></li>
+				</ul>
+			</article>
 		</div>
 	</section>
 </SiteLayout>
 
 <style>
+	@media (min-width: 48rem) {
+		.product-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
 	.product-grid .card {
 		display: grid;
 		grid-row: span 3;

@@ -34,16 +34,17 @@ def main(dist):
         raise ValueError("製品一覧から共通ヘッダーを一意に取得できません")
     header = matches[0]
     studio = dist / "AIGameEngine/index.html"
-    seamless = dist / "Seamless"
-    seamless_href = "https://alonecraft.com/Seamless/"
     if 'id="uno-body"' not in read(studio):
         raise ValueError("Studio のアプリ領域が見つかりません")
-    if 'id="autocollapse"' not in read(seamless / "index.html"):
-        raise ValueError("Seamless の文書ナビゲーションが見つかりません")
     add_header(studio, "/AIGameEngine/", header)
-    for path in seamless.rglob("*.html"):
-        if 'id="autocollapse"' in read(path):
-            add_header(path, seamless_href, header)
+    for product in ("Seamless", "ApexPack"):
+        docs = dist / product
+        if 'id="autocollapse"' not in read(docs / "index.html"):
+            raise ValueError(f"{product} の文書ナビゲーションが見つかりません")
+        for path in docs.rglob("*.html"):
+            if 'id="autocollapse"' in read(path):
+                add_header(path, f"https://alonecraft.com/{product}/", header)
+
 
 
 if __name__ == "__main__":

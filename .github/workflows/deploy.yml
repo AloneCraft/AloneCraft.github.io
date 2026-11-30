@@ -1,5 +1,5 @@
 # 検査してビルドし、Cloudflare Workers(静的アセット)へ公開する。
-#   - サイトの更新時と、30分ごとの確認で Seamless の main に変更があったときに公開する。
+#   - サイトの更新時と、30分ごとの確認で Seamless または ApexPack の main に変更があったときに公開する。
 # Cloudflare の資格情報は、このリポジトリの Secrets に入れる: CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID。
 name: Deploy
 
@@ -18,31 +18,36 @@ concurrency:
   cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
-  seamless-revision:
+  documentation-revisions:
     runs-on: ubuntu-latest
     outputs:
-      sha: ${{ steps.resolve.outputs.sha }}
+      seamless: ${{ steps.resolve.outputs.seamless }}
+      apexpack: ${{ steps.resolve.outputs.apexpack }}
       deploy: ${{ steps.resolve.outputs.deploy }}
     steps:
       - id: resolve
         env:
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          sha=$(git ls-remote --exit-code https://github.com/AloneCraft/Seamless.git refs/heads/main | cut -f 1)
-          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
-          deploy=true
-          if [[ "$EVENT_NAME" == schedule ]]; then
-            published=$(curl --fail --silent --show-error --max-time 15 "https://alonecraft.com/Seamless/source-revision.txt?revision=$sha" || true)
-            if [[ "$published" == "$sha" ]]; then
-              deploy=false
+          deploy=false
+          for product in Seamless ApexPack; do
+            sha=$(git ls-remote --exit-code "https://github.com/AloneCraft/$product.git" refs/heads/main | cut -f 1)
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+            echo "${product,,}=$sha" >> "$GITHUB_OUTPUT"
+            if [[ "$EVENT_NAME" == schedule ]]; then
+              published=$(curl --fail --silent --show-error --max-time 15 "https://alonecraft.com/$product/source-revision.txt?revision=$sha" || true)
+              if [[ "$published" != "$sha" ]]; then
+                deploy=true
+              fi
+            else
+              deploy=true
             fi
-          fi
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          done
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
 
   build:
-    needs: seamless-revision
-    if: needs.seamless-revision.outputs.deploy == 'true'
+    needs: documentation-revisions
+    if: needs.documentation-revisions.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -84,7 +89,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: AloneCraft/Seamless
-          ref: ${{ needs.seamless-revision.outputs.sha }}
+          ref: ${{ needs.documentation-revisions.outputs.seamless }}
           path: seamless-source
       - uses: actions/setup-node@v4
         with:
@@ -104,6 +109,23 @@ jobs:
           mkdir -p ../dist/Seamless
           cp -a Document/_site/. ../dist/Seamless/
           git rev-parse HEAD > ../dist/Seamless/source-revision.txt
+      - uses: actions/checkout@v4
+        with:
+          repository: AloneCraft/ApexPack
+          ref: ${{ needs.documentation-revisions.outputs.apexpack }}
+          path: apexpack-source
+      - name: Build and place ApexPack docs under /ApexPack/
+        working-directory: apexpack-source
+        run: |
+          docfx="$RUNNER_TEMP/seamless-tools/docfx"
+          "$docfx" metadata docs/docfx.json
+          "$docfx" build docs/docfx.json --warningsAsErrors
+          test -s docs/_site/index.html
+          test -s docs/_site/api/ApexPack.ApexPackSerializer.html
+          test -s docs/_site/data/runtime-benchmarks.csv
+          mkdir -p ../dist/ApexPack
+          cp -a docs/_site/. ../dist/ApexPack/
+          git rev-parse HEAD > ../dist/ApexPack/source-revision.txt
       - run: python3 scripts/add-product-navigation.py dist
       - uses: actions/upload-artifact@v4
         with:

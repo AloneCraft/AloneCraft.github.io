@@ -19,27 +19,27 @@
 <line x1="540.0" y1="220.0" x2="892.8" y2="78.9" stroke="#d5dbe3" stroke-width="1.2" stroke-dasharray="4 4"/>
 <line x1="70.0" y1="220.0" x2="409.0" y2="85.0" stroke="#10151b" stroke-width="2" marker-end="url(#a-ink)" />
 <line x1="540.0" y1="220.0" x2="693.7" y2="159.1" stroke="#1b6c99" stroke-width="2" marker-end="url(#a-blue)" />
-<circle cx="415.0" cy="82.0" r="7" fill="#10151b" />
-<circle cx="699.7" cy="156.1" r="7" fill="#1b6c99" />
-<circle cx="70.0" cy="220.0" r="6" fill="#b91c1c" />
-<circle cx="540.0" cy="220.0" r="6" fill="#b91c1c" />
-<text x="82" y="230" fill="#b91c1c" font-size="17">E · Eye / 視点</text>
-<text x="553" y="230" fill="#b91c1c" font-size="17">Eye / 視点 (0, 0, 0)</text>
-<text x="423" y="76" text-anchor="end" fill="#10151b" font-size="17">P · Object point / 物体の点</text>
+<circle id="object-point" cx="415.0" cy="82.0" r="7" fill="#10151b" />
+<circle id="mapped-point" cx="699.7" cy="156.1" r="7" fill="#1b6c99" />
+<circle id="eye-logical" cx="70.0" cy="220.0" r="6" fill="#b91c1c" />
+<circle id="eye-render" cx="540.0" cy="220.0" r="6" fill="#b91c1c" />
+<text x="82" y="230" fill="#b91c1c" font-size="22">E</text>
+<text x="553" y="230" fill="#b91c1c" font-size="20">(0, 0, 0)</text>
+<text x="429" y="76" fill="#10151b" font-size="22">P</text>
 <text x="199" y="133" fill="#10151b" font-size="17">p = P − E</text>
 <text x="709.7" y="148.1" fill="#1b6c99" font-size="17">p′ = û F(d)</text>
-<text x="40" y="50" fill="#10151b" font-size="18" font-weight="bold">Logical space / 論理空間</text>
-<text x="40" y="254" fill="#55606d" font-size="16">Distance / 距離  d = ‖p‖ [m]</text>
-<text x="510" y="50" fill="#1b6c99" font-size="18" font-weight="bold">Render space / 描画空間</text>
-<text x="510" y="254" fill="#55606d" font-size="16">Mapped distance / 写像後の距離  F(d)</text>
+<text x="40" y="50" fill="#10151b" font-size="23" font-weight="bold">①</text>
+<text x="40" y="254" fill="#55606d" font-size="19">d = ‖p‖ [m]</text>
+<text x="510" y="50" fill="#1b6c99" font-size="23" font-weight="bold">②</text>
+<text x="510" y="254" fill="#55606d" font-size="19">‖p′‖ = F(d)</text>
 <text x="920" y="84" fill="#55606d" text-anchor="end" font-size="16">F(d) = log₂(1 + d M)</text>
-<text x="480" y="285" text-anchor="middle" fill="#55606d" font-size="15">Eye = mapping centre / 視点と写像の中心が一致</text>
+<text x="480" y="286" text-anchor="middle" fill="#55606d" font-size="18">E = C</text>
 <line x1="472.0" y1="140.0" x2="488.0" y2="140.0" stroke="#55606d" stroke-width="1.5" marker-end="url(#a-muted)" />
 <rect x="20.0" y="360.0" width="112.0" height="64.0" rx="6" fill="#ffffff" stroke="#55606d" stroke-width="1.2" />
-<text x="76.0" y="387.0" fill="#10151b" text-anchor="middle" font-size="16">P · Point</text>
+<text x="76.0" y="387.0" fill="#10151b" text-anchor="middle" font-size="20">P</text>
 <text x="76.0" y="408.0" fill="#55606d" text-anchor="middle" font-size="12">Q95.96 × 3</text>
 <rect x="152.0" y="360.0" width="112.0" height="64.0" rx="6" fill="#ffffff" stroke="#55606d" stroke-width="1.2" />
-<text x="208.0" y="387.0" fill="#10151b" text-anchor="middle" font-size="16">E · Eye</text>
+<text x="208.0" y="387.0" fill="#10151b" text-anchor="middle" font-size="20">E</text>
 <text x="208.0" y="408.0" fill="#55606d" text-anchor="middle" font-size="12">Q95.96 × 3</text>
 <rect x="300.0" y="360.0" width="128.0" height="64.0" rx="6" fill="#ffffff" stroke="#55606d" stroke-width="1.2" />
 <text x="364.0" y="387.0" fill="#10151b" text-anchor="middle" font-size="15">p = P − E</text>
@@ -59,8 +59,8 @@
 <line x1="594.0" y1="392.0" x2="626.0" y2="392.0" stroke="#1b6c99" stroke-width="1.5" marker-end="url(#a-blue)" />
 <line x1="758.0" y1="392.0" x2="790.0" y2="392.0" stroke="#1b6c99" stroke-width="1.5" marker-end="url(#a-blue)" />
 <line x1="446.0" y1="290.0" x2="446.0" y2="590.0" stroke="#55606d" stroke-width="1.2" stroke-dasharray="6 5"/>
-<text x="230.0" y="316.0" fill="#55606d" text-anchor="middle" font-size="14" font-weight="600">CPU · Fixed point / 固定小数点</text>
-<text x="700.0" y="316.0" fill="#55606d" text-anchor="middle" font-size="14" font-weight="600">GPU · Floating point / 浮動小数点</text>
+<text x="230.0" y="316.0" fill="#55606d" text-anchor="middle" font-size="17" font-weight="600">CPU</text>
+<text x="700.0" y="316.0" fill="#55606d" text-anchor="middle" font-size="17" font-weight="600">GPU</text>
 <line x1="528.0" y1="426.0" x2="528.0" y2="500.0" stroke="#c2410c" stroke-width="1.5" marker-end="url(#a-orange)" />
 <rect x="380.0" y="502.0" width="340.0" height="64.0" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="1.2" />
 <text x="550.0" y="528.0" fill="#c2410c" text-anchor="middle" font-size="14">p<tspan baseline-shift="sub" font-size="9">phys</tspan> = (P − E) + _WorldSpaceCameraPos</text>

@@ -32,7 +32,9 @@ Omni には、2 つの座標があります。**論理座標**(写像前)は、L
 
 **`E` は視点の位置、`P` は対象物体の点の位置です。** 左は写像前の論理空間で、両方ともワールド原点からの絶対座標です。`p = P − E` が視点から点への変位（向きと長さ）、`d = |p|` がその長さ、つまり距離です。右は同じ点を写像した結果で、視点が原点 `(0, 0, 0)` です。変位 `p′` の向きはそのままで、長さは `d` から `F(d)` になります。
 
-![論理空間(写像前)と描画空間(写像後)。左は目 E から物体 P への相対位置 p を Q95.96 で持つ。右は、同じ向きのまま距離だけを F(d) に写した p′ を float で持つ。](/omni/docs/shared/Diagrams/coordinate-spaces.svg)
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/coordinate-notation/index.html" title="論理空間と描画空間の記号を図で確かめる" loading="lazy" height="640"></iframe>
+
+[座標図を単独で開く](/omni/docs/shared/Diagrams/coordinate-spaces.svg)
 
 たとえばカメラが `E = (1000, 0, 0) m`、物体の点が `P = (1003, 4, 0) m` なら、`p = (3, 4, 0) m`、距離 `d = 5 m` です。`û = (0.6, 0.8, 0)` は長さを1にそろえた向きで、描画にはその向きへ `F(5)` だけ進んだ点 `p′` を使います。この例のカメラは、視点と写像の中心が一致しています。観察カメラで両者が分かれる場合は [座標空間](/ja/omni/docs/technical/coordinate-spaces/) を参照してください。
 

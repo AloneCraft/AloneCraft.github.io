@@ -33,7 +33,9 @@ Omni の位置は、高精度の論理空間で持ち、カメラからの差を
 
 ### 空間の流れ
 
-![上は論理空間(写像前)と描画空間(写像後)。左は目 E から物体 P への相対位置 p を Q95.96 で持つ。右は、同じ向きのまま距離だけを F(d) に写した p′ を float で持つ。下は CPU で差を取り、仮数と指数に分けて GPU へ渡し、GPU で写像・回転・投影する流れと、照明へ渡す物理の位置。](/omni/docs/shared/Diagrams/coordinate-spaces.svg)
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/coordinate-notation/index.html" title="座標空間の記号を図で確かめる" loading="lazy" height="640"></iframe>
+
+[座標図を単独で開く](/omni/docs/shared/Diagrams/coordinate-spaces.svg)
 
 $$
 \mathbf{p} = \mathbf{P} - \mathbf{C} \quad(\text{CPU、Q95.96})

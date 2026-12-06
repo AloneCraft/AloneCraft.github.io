@@ -32,7 +32,9 @@ All three panels show a schematic side view. The Radial Camera eye is to the lef
 
 **`E` is the eye position and `P` is the position of a point on the object.** On the left, both are absolute coordinates measured from the logical world origin. `p = P − E` is the displacement from eye to point, and `d = |p|` is its length, the distance. On the right the eye is the origin `(0, 0, 0)` of the mapped space. The mapped displacement `p′` keeps the direction, while its length changes from `d` to `F(d)`.
 
-![Logical space (unmapped) and render space (mapped). On the left, the relative position p from the eye E to the object P is held in Q95.96. On the right, p′, which keeps the same direction and maps only the distance to F(d), is held as a float.](/omni/docs/shared/Diagrams/coordinate-spaces.svg)
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/coordinate-notation/index.html" title="Match logical and render coordinate symbols to the diagram" loading="lazy" height="640"></iframe>
+
+[Open the coordinate diagram on its own](/omni/docs/shared/Diagrams/coordinate-spaces.svg)
 
 For example, an eye at `E = (1000, 0, 0) m` and an object point at `P = (1003, 4, 0) m` give `p = (3, 4, 0) m` and a distance `d = 5 m`. The unit vector `û = (0.6, 0.8, 0)` gives the direction. The mapped point `p′` lies `F(5)` units along that direction. In this example the eye is also the mapping center. See [Coordinate spaces](/en/omni/docs/technical/coordinate-spaces/) for observer cameras, where these positions can differ.
 

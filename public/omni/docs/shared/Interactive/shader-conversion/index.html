@@ -9,7 +9,8 @@
 </style>
 </head><body><main>
 <header><h1 id="heading"></h1><button id="language"></button></header>
-<div class="row"><label><span id="findLabel"></span><input type="search" id="search" autocomplete="off"></label><label><span id="shaderLabel"></span><select id="shader"></select></label></div>
+<div class="row"><label><span id="findLabel"></span><input type="search" id="search" autocomplete="off" aria-describedby="searchHelp"></label><label><span id="shaderLabel"></span><select id="shader"></select></label></div>
+<p class="hint" id="searchHelp"></p>
 <small id="catalog-note"></small><div id="topics" class="topics" role="group"></div>
 <section id="lesson"><h2 id="title"></h2><p id="question"></p><div id="steps" class="steps"></div>
 <div class="stage"><canvas id="diagram" role="img"></canvas></div>
@@ -1636,7 +1637,7 @@ function draw(){
 }
 function update(){
  document.documentElement.lang=ja?'ja':'en';
- const words={heading:['シェーダー変換を試す','Explore shader conversion'],findLabel:['名前で絞り込む','Filter by name'],shaderLabel:['シェーダー・出力','Shader or output'],sourceTitle:['この項目の入力と生成結果','Input and generated result for this entry'],captureTitle:['Unity の固定条件で見比べる','Compare fixed-condition Unity captures'],linesTitle:['図に対応するコード・ノード','Code and nodes behind the diagram'],passLabel:['Pass・処理','Pass or operation'],beforeLabel:['Unity 標準','Standard URP'],afterLabel:['Omni','Omni']};
+ const words={heading:['シェーダー変換を試す','Explore shader conversion'],findLabel:['シェーダー名・ファイルパスで検索','Search by shader name or file path'],shaderLabel:['比較するシェーダー・出力','Shader or output to compare'],searchHelp:['例として lit と入力すると、候補に Lit、Baked Lit、Unlit などが残ります。候補から比較したい項目を選びます。','For example, typing lit leaves matches such as Lit, Baked Lit, and Unlit. Choose the entry to compare from the list.'],sourceTitle:['この項目の入力と生成結果','Input and generated result for this entry'],captureTitle:['Unity の固定条件で見比べる','Compare fixed-condition Unity captures'],linesTitle:['図に対応するコード・ノード','Code and nodes behind the diagram'],passLabel:['Pass・処理','Pass or operation'],beforeLabel:['Unity 標準','Standard URP'],afterLabel:['Omni','Omni']};
  for(const [id,pair] of Object.entries(words)) $(id).textContent=T(pair);
  $('language').textContent=ja?'English':'日本語';$('language').lang=ja?'en':'ja';
  shaderOptions(state.shader);renderShader();

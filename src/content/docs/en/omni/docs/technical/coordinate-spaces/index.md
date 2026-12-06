@@ -33,7 +33,9 @@ For an ordinary Camera, $\mathbf{C} = \mathbf{E}$ (egocentric). With the observe
 
 ### The flow through the spaces
 
-![Top: logical space (unmapped) and render space (mapped). On the left, the relative position p from the eye E to the object P is held in Q95.96. On the right, p′, with the same direction but only the distance mapped to F(d), is held in float. Bottom: the flow in which the CPU takes the difference, splits it into mantissa and exponent and passes it to the GPU, and the GPU maps, rotates and projects it, together with the physical position passed to lighting.](/omni/docs/shared/Diagrams/coordinate-spaces.svg)
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/coordinate-notation/index.html" title="Match the coordinate-space symbols to the diagram" loading="lazy" height="640"></iframe>
+
+[Open the coordinate diagram on its own](/omni/docs/shared/Diagrams/coordinate-spaces.svg)
 
 $$
 \mathbf{p} = \mathbf{P} - \mathbf{C} \quad(\text{CPU, Q95.96})

@@ -53,6 +53,8 @@ Omni は、Forward のカメラがあるあいだ、一括描画を止めて通�
 
 ## 検証用 Scene
 
+ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
+
 `Assets/Omni/Core/Verification/Examples/` に、標準・対数・CPU の参照を並べて比べる Scene があります。
 
 | Scene | 見るもの |

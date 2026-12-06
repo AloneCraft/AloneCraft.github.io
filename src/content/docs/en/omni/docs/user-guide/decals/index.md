@@ -35,6 +35,8 @@ To make the projected region and the pattern position the same as in standard UR
 
 ## Supported uses
 
+The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
+
 The following uses are arranged so that each can be compared side by side in a verification Scene (`Assets/Omni/Core/Verification/Examples/`).
 
 | Scene | What to look at |

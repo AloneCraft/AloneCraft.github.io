@@ -68,6 +68,8 @@ Shader Graph で作った Material を、対数レンダリングで、遠い距
 | `Planet` | 月。Custom Function、Sample Texture 2D、照明の Custom Function |
 | `DepthMarch` | 全画面で、深度を書く見本。球と輪が、床・柱・箱のメッシュと深度で交わる |
 
+ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
+
 これらは、`Assets/Omni/Core/Verification/Fixtures/Shaders/GraphSamples` にあります。`Assets/Omni/Core/Verification/Examples` の `GraphEffect_BlackHole`、`GraphEffect_Nebula`、`GraphEffect_Star`、`GraphEffect_Planet`、`GraphEffect_FullscreenDepth` は、同じ種類の効果を、標準と対数で並べて比べる Scene です(中身は上の見本とは別です)。物体の見本は、3 列(左から、変換前の Shader Graph、Radial の恒等、Radial の対数)に並びます。
 
 - Shader Graph と Radial の恒等が同じに見えれば、変換は、見た目を変えていません。

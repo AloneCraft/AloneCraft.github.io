@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omni · Authoring examples</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f4;color:#193c41;font:16px/1.55 system-ui,sans-serif}main{max-width:810px;margin:auto;padding:clamp(12px,3vw,25px)}header{display:flex;align-items:start;justify-content:space-between;gap:14px}h1{font-size:clamp(19px,4vw,27px);margin:0}p{margin:.55em 0}button,input,select{font:inherit;accent-color:#14665c}button,select{border:1px solid #75938d;border-radius:6px;background:#fff;color:#193c41;padding:.32em .58em}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bd5d10}#controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px 18px;margin:14px 0}label{display:grid;font-size:.92em;gap:4px}input[type=range]{min-width:145px}output{display:block;font-weight:700}svg{width:100%;height:auto;display:block;background:#153540;border-radius:8px;margin:.65em 0}svg text{font:16px system-ui,sans-serif;fill:#fff}small{display:block;color:#496369}
+</style>
+<main><header><h1 id="title"></h1><button id="language" type="button"></button></header><p id="task"></p><div id="controls"></div><svg id="plot" viewBox="0 0 540 190" role="img" aria-labelledby="title result"></svg><output id="result" aria-live="polite"></output><p id="why"></p><small id="scope"></small></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), query=new URLSearchParams(location.search);
+let locale=navigator.language;
+try { if(parent!==window)locale=parent.document.documentElement.lang||locale; } catch {}
+let ja=(query.get('lang')||locale).startsWith('ja');
+const t=(a,b)=>ja?a:b;
+const mode=query.get('case')||'probe';
+const s={offset:8,basis:'same',diameter:10,revision:1,cachedRevision:1,snapshot:10,used:false,layout:'Combined',corner:'BottomRight',area:40};
+const teal='#73daca',gold='#ffd37d',muted='#98b1b7';
+function node(tag,attrs={},content) {
+  const item=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,val] of Object.entries(attrs)) item.setAttribute(key,val);
+  if(content!==undefined)item.textContent=content;
+  el('plot').append(item);
+}
+function label(x,y,content,anchor='start'){node('text',{x,y,'text-anchor':anchor},content);}
+function box(x,y,width,height,fill){node('rect',{x,y,width,height,rx:3,fill});}
+function dot(cx,cy,r,fill){node('circle',{cx,cy,r,fill});}
+function control(name,key,options){
+  const wrap=document.createElement('label');wrap.append(name);
+  const field=document.createElement(Array.isArray(options)?'select':'input');field.id=key;
+  if(Array.isArray(options)){for(const [value,txt] of options)field.add(new Option(txt,value));}
+  else {field.type='range';field.min=options.min;field.max=options.max;field.step=1;}
+  field.value=s[key];wrap.append(field);el('controls').append(wrap);
+  field.addEventListener('input',()=>{s[key]=field.type==='range'?Number(field.value):field.value;draw();});
+}
+function action(key,txt,fn){const b=document.createElement('button');b.type='button';b.id=key;b.textContent=txt;b.onclick=()=>{fn();draw()};el('controls').append(b);}
+function headings(title,task,scope){el('title').textContent=title;el('task').textContent=task;el('scope').textContent=scope;}
+function probeControls(){
+ headings(t('表示した位置と、光を焼いた位置','Where it appears and where the light was baked'),t('部屋を右へ移動してください。部屋の中の物は、同じ光を読めるでしょうか。','Move the room to the right. Which probe location should still light the object?'),t('平行移動を横から見た1次元の例。回転差の選択はAPVの適用条件だけを示します。','One axis illustrates translation. The rotation option tests only whether the APV offset applies.'));
+ control(t('表示Rootの移動量 (m)','Display root shift (m)'),'offset',{min:0,max:12});
+ control(t('2つのRootの向き','Orientation of the two roots'),'basis',[['same',t('同じ','Matching')],['turned',t('表示Rootだけ回転','Only the display root turns')]]);
+}
+function probe(){
+ const x0=94,unit=27; const display=s.offset+2;
+ for(const [y,name,pos,root,color] of [[62,t('焼込','Baked'),2,0,teal],[135,t('表示','Display'),display,s.offset,gold]]){
+   label(8,y+5,name);box(x0,y-2,14*unit+4,3,muted);
+   for(let i=0;i<=14;i+=2){box(x0+i*unit,y-5,1.5,10,muted);label(x0+i*unit,y+26,i+'','middle');}
+   box(x0+root*unit-3,y-13,6,24,'white');dot(x0+pos*unit,y,8,color);
+ }
+ const valid=s.basis==='same';
+ el('result').textContent=valid?t('表示 '+display+' m − World Offset '+s.offset+' m ＝ 焼いた位置 2 m','Display '+display+' m − world offset '+s.offset+' m = baked position 2 m'):t('APVに適用できません。2つのRootの基底が異なります。','APV offset unavailable. The two root bases differ.');
+ el('why').textContent=valid?t('白い目盛りがRoot、丸が物です。表示位置が変わっても、読むべき光は焼いた部屋の2 m地点にあります。','The white marks are roots and the dots are the object. Its lighting belongs to the 2 m point in the baked room as the display moves.'):t('図は移動分を示しています。回転が加わると、平行移動ひとつでは全地点を戻せません。APVは向きとスケールの基底が一致する場合にWorld Offsetを使えます。','The plot shows the translation component. A single translation cannot undo a rotation for every point. APV requires matching orientation and scale bases.');
+}
+function catalogControls(){
+ headings(t('編集した直径は、いつ反映される？','When does the edited diameter take effect?'),t('直径を変え、「読み込む」を押します。次にRevisionを増やして、もう一度読み込んでください。','Edit the diameter and read the catalog. Then increase Revision and read it again.'),t('同じ資産の1件を使う教材です。他の入力項目は有効とします。','Model of one record in the same asset. All other inputs are assumed valid.'));
+ control(t('編集中の直径 (m)','Edited diameter (m)'),'diameter',{min:0,max:30});
+ action('advance',t('Revisionを増やす','Increase revision'),()=>s.revision++);
+ action('read',t('読み込む','Read catalog'),()=>{
+   s.used=s.revision===s.cachedRevision;
+   if(!s.used){s.cachedRevision=s.revision;s.snapshot=s.diameter>0?s.diameter:null;}
+ });
+}
+function catalog(){
+ const val=s.snapshot===null?t('検証失敗','Invalid'):s.snapshot+' m';
+ for(const [x,d,v,color,txt,revision] of [[140,s.diameter,s.diameter+' m',gold,t('編集中','Editing'),s.revision],[400,s.snapshot,val,teal,t('前回の読み込み','Last read'),s.cachedRevision]]){
+   label(x,32,txt+' · rev '+revision,'middle');if(d>0)dot(x,92,d*1.65,color);else {box(x-14,91,28,3,color);}
+   label(x,172,v,'middle');
+ }
+ el('result').textContent=(s.used?t('前回の結果を再利用','Reused the cached result'):t('検証した結果','Validated result'))+' · rev '+s.cachedRevision+' · '+val;
+ el('why').textContent=s.snapshot===null?t('0 mは無効です。正の直径に直しても、同じRevisionで再び読むと同じエラーになります。','Zero is invalid. Even after you enter a positive diameter, reading the same revision returns the cached error.'):t('左は書きかけの値、右は呼び出し側が最後に受け取った値です。直径を0にして、新しいRevisionで失敗する場合も試せます。','The left value is editable. The right is what the caller last received. Try zero at a fresh revision to see a validation failure.');
+}
+function observerControls(){
+ headings(t('観察カメラの枠を並べる','Arrange the observer cameras'),t('同じ隅でFixedGridとCombinedを切り替え、Frontの位置を見つけてください。','Keep the corner fixed, switch between FixedGrid and Combined, and find the Front view.'),t('枠は画面の幅・高さに対する割合。細い枠の F / R / T / I は Front / Right / Top / Iso。','Dimensions are fractions of the viewport. Small slots use F / R / T / I for Front / Right / Top / Iso.'));
+ control(t('配置','Layout'),'layout',['OrbitWipe','FixedGrid','Combined'].map(v=>[v,v]));
+ control(t('隅','Corner'),'corner',[['BottomRight',t('右下','Bottom right')],['BottomLeft',t('左下','Bottom left')],['TopRight',t('右上','Top right')],['TopLeft',t('左上','Top left')]]);
+ control(t('枠全体の辺 (%)','Block side (%)'),'area',{min:5,max:100});
+}
+function observer(){
+ const g=Math.min(s.area/100,s.layout==='Combined'?.8:1),right=s.corner.endsWith('Right'),top=s.corner.startsWith('Top'),x=right?1-g:0,y=top?0:1-g;
+ box(8,6,524,178,'#294b58');
+ function slot(a,b,w,h,txt,color){box(9+a*522,7+b*176,Math.max(1,w*522-1),Math.max(1,h*176-1),color);if(h*176>=17&&w*522>15)label(9+(a+w/2)*522,12+(b+h/2)*176,w*522<56?txt[0]:txt,'middle');}
+ if(s.layout!=='FixedGrid')slot(x,y,g,g,'Orbit','#316f71');
+ if(s.layout!=='OrbitWipe') ['Front','Right','Top','Iso'].forEach((name,i)=>{
+   const grid=s.layout==='FixedGrid',k=g/(grid?2:4);
+   slot(grid?x+i%2*k:(right?x-k:x+g),grid?y+Math.floor(i/2)*k:y+i*k,k,k,name,'#775a39');
+ });
+ const count=s.layout==='Combined'?5:s.layout==='FixedGrid'?4:1;
+ el('result').textContent=t('表示 '+count+' 枠。指定 '+s.area+'%、適用 '+Math.round(g*100)+'%。',count+' visible. Requested '+s.area+'%, applied '+Math.round(g*100)+'%.');
+ el('why').textContent=s.layout==='Combined'?t('周回枠の内側に固定4枠を縦に置きます。周回枠が幅80%なら、固定列は20%でぴったり収まります。','Four fixed views sit beside Orbit, toward the centre. An 80% orbit width leaves the remaining 20% for the column.'):s.layout==='FixedGrid'?t('上段はFrontとRight、下段はTopとIsoです。隅を変えても並び順は同じです。','Front and Right are above Top and Iso. Changing corners preserves their order.'):t('選んだ隅に周回用カメラだけを表示します。','Only the orbit camera occupies the chosen corner.');
+}
+const examples={probe:[probeControls,probe],catalog:[catalogControls,catalog],observer:[observerControls,observer]};
+const current=Object.hasOwn(examples,mode)?examples[mode]:examples.probe;
+function draw(){el('plot').replaceChildren();current[1]();}
+function initialize(){document.documentElement.lang=ja?'ja':'en';el('language').textContent=ja?'English':'日本語';el('controls').replaceChildren();current[0]();draw();}
+el('language').onclick=()=>{ja=!ja;initialize()};initialize();
+new ResizeObserver(()=>{
+  try { if(frameElement) frameElement.style.height=Math.ceil(document.querySelector('main').getBoundingClientRect().height+3)+'px'; } catch {}
+}).observe(document.querySelector('main'));
+</script></html>

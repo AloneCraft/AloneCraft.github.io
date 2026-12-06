@@ -42,6 +42,8 @@ Resources・Addressables・コードからだけ読み込む VFX は、自動で
 
 ## 対応している出力
 
+ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
+
 次の出力を、検証用 Scene(`Assets/Omni/Core/Verification/Examples/Vfx_01` 〜 `Vfx_17`)で 1 つずつ確かめる作りにしています。各 Scene は、近い群と遠い群の粒子を、標準・対数・参照の見本と並べて比べます。
 
 | 種類 | 出力(検証用 Scene) |

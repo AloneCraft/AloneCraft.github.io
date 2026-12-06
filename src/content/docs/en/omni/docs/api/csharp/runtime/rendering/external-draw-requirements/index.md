@@ -23,6 +23,11 @@ public enum ExternalDrawRequirements : byte
 
 The value returned by the function you pass to [ExternalDrawPaths.Register](/en/omni/docs/api/csharp/runtime/rendering/external-draw-paths/). It is a `[Flags]` enum, so values can be combined. `SceneViewContent` includes what `CameraPacket` does. For usage, see [Connecting your own GPU drawing](/en/omni/docs/developer/external-draw-paths/).
 
+| What your draw path needs | Return value |
+| --- | --- |
+| Prepare camera drawing data | `CameraPacket` |
+| Also prepare Scene View content | `SceneViewContent` (includes camera packet preparation) |
+
 ## Values
 
 | Name | Value | Description |

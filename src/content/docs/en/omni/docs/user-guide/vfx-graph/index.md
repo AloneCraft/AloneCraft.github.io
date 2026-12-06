@@ -42,6 +42,8 @@ VFX that are loaded only from Resources, Addressables or code are not re-importe
 
 ## Supported outputs
 
+The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
+
 The following outputs are set up to be checked one by one in the verification Scenes (`Assets/Omni/Core/Verification/Examples/Vfx_01` to `Vfx_17`). Each Scene compares a near group and a far group of particles with standard, logarithmic and reference samples side by side.
 
 | Kind | Output (verification Scene) |

@@ -1,7 +1,7 @@
 ---
 title: 巨大な空間と微小な空間の共存
 editUrl: false
-description: ナノメートルの物体と惑星を同じ Scene に置ける理由と、扱える範囲(約 ±3.96×10²⁸ m、位置の細かさ約 1.26×10⁻²⁹ m)を紹介します。確かめられる検証用 Scene も案内します。
+description: ナノメートルの物体と惑星を同じ Scene に置ける理由と、扱える範囲(約 ±3.96×10²⁸ m、位置の細かさ約 1.26×10⁻²⁹ m)を紹介します。検証用Sceneの写真と、配布版で開けるサンプルも紹介します。
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/overview/">製品紹介</a></nav>
@@ -36,7 +36,9 @@ Omni では、ナノメートルの物体と惑星を、**同じ Scene の、同
 
 ## 検証用 Scene で確かめる
 
-Omni 本体の `Verification/Examples` に、大きさの違う物を見比べる Scene があります。Project ウィンドウで `Packages` の `Omni` を開くと、見つかります。ダブルクリックすると、標準の描画、Omni の対数描画、CPU の見本を、同じ視点で並べて見られます。
+下の写真は開発用の検証Sceneを撮影したものです。表は同じ開発プロジェクトで比べた大きさを示します。配布版で描画を切り替えて試すには、[Quick Startを取り込んでサンプルを開く](/ja/omni/docs/quick-start/sample-scene/)手順で `QuickStart.unity` を開いてください。
+
+![ナノメートルとメートルの球を配置した検証Scene](/omni/docs/shared/Images/nanometres-metres.webp)
 
 | Scene | 見るもの |
 | --- | --- |

@@ -6,7 +6,7 @@ description: ビルドスクリプトから対数版を準備する、描画方�
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/developer/">開発者ガイド</a></nav>
 
-Editor のスクリプトから呼べる公開 API は 3 つあります。ビルドの前に対数版を準備する `OmniRadialBuildPreparation`、描画方式を読み書きする `OmniRenderingModeSettings`、不具合報告の撮影を自動で行う `OmniIssueReport` です。このページは、それぞれの使い方をコード例で示します。
+ここでは、Editorのスクリプトからよく使う3つの公開APIを取り上げます。ビルドの前に対数版を準備する `OmniRadialBuildPreparation`、描画方式を読み書きする `OmniRenderingModeSettings`、不具合報告の撮影を自動で行う `OmniIssueReport` です。このページは、それぞれの使い方をコード例で示します。
 
 ## 要点
 

@@ -35,6 +35,8 @@ When you switch the Materials of URP's Particle shaders to Logarithmic Rendering
 
 Of the 17 hand-written URP shaders for which Omni makes logarithmic variants, these 3 are for particles.
 
+The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
+
 | Shader | Verification Scene (`Assets/Omni/Core/Verification/Examples/`) | State |
 | --- | --- | --- |
 | Particles Lit | `Shader_07_ParticlesLit` | A conversion target. Has a verification Scene. No result numbers recorded |

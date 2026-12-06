@@ -12,6 +12,12 @@ This page explains the components that let the brightness of Light Probes and AP
 
 Light Probes and APV are notes of brightness placed in space. A note is looked up at the position of the **place where it was baked**. In a Scene that uses logarithmic rendering, however, you may move objects together with their Root for display. If the lookup is made with the objects moved, they read the notes for a place other than the one that was baked, and their brightness changes. The components put the display position back to the baked position before the lookup.
 
+## Move a room and look up its lighting
+
+The object was baked 2 m to the right of its root. Shift the room by 8 m and it appears at 10 m. Subtract the 8 m shift to look up the lighting at 2 m.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/authoring-examples/index.html?case=probe" title="Move a room and look up its lighting" loading="lazy" height="570"></iframe>
+
 ## When to use
 
 - When you move a room baked near the origin to another place for display (a Scene that moves the display Root).

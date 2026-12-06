@@ -10,6 +10,12 @@ Capture a rendering bug with **Report Issue** in the Omni Manager, and then subm
 
 They are saved in `Library/OmniIssueReports/<report ID>/` in the project. You can open this folder with "Show local investigation folder" on the report screen.
 
+| Local action | What you get | What to decide |
+| --- | --- | --- |
+| Run comparison capture from one viewpoint | The visual difference and environment information | Do the images show the symptom? |
+| Try an isolated candidate if needed | Evidence of whether the symptom survives replacing original assets | Record the conditions that reproduced it |
+| Export the selected contents | A local folder for submission | Inspect the contents and choose files to share |
+
 ## Capture
 
 1. Press **Report Issue** at the top of the Omni Manager.

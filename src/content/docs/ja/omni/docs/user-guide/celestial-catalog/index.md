@@ -8,6 +8,12 @@ description: 天体の物理定数(直径・質量・自転軸の傾き・軌道
 
 天体カタログ(`CelestialCatalogAsset`)は、天体の物理定数を保つ、唯一の資産です。半径・質量・軌道などを、Prefab や Scene や描画用のデータへ複製せず、この資産だけに置きます。
 
+## 同じRevisionを2回読む
+
+直径を10 mから20 mに書き換えます。同じRevisionでは読み込み結果は10 mのままです。Revisionを増やして読むと20 mになります。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/authoring-examples/index.html?case=catalog" title="同じRevisionを2回読む" loading="lazy" height="570"></iframe>
+
 ## 目的
 
 天体の大きさや軌道を、1 つの資産に集めて、描画や演出が同じ値を読むようにすることです。値は 10 進の文字列で保ち、Logical の `Scalar` と質量の型へ、検証つきで変換します。Inspector の表示の精度や、OS の数字の書き方の違いで、定数を失わないためです。

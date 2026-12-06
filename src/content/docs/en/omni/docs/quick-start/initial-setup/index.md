@@ -28,6 +28,11 @@ For details, see [Forward and Forward+](/en/omni/docs/user-guide/forward-and-for
 2. Look at the render pipeline asset field. This is the URP asset you checked in [Check your environment](/en/omni/docs/quick-start/check-environment/).
 3. Click the asset in the field, and the asset is highlighted in the Project window.
 
+| Render Pipeline Asset for the active Quality level | Asset to open |
+| --- | --- |
+| An asset is assigned | That Quality override → its Renderer Data |
+| Empty | The default URP asset in Graphics → its Renderer Data |
+
 ### 2. Set the Renderer's Rendering Path to Forward+
 
 1. In the Project window, select the URP asset.

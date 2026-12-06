@@ -35,6 +35,8 @@ URP の Particle 用シェーダーの Material を、対数レンダリング�
 
 対数版を作る URP の手書きシェーダー 17 本のうち、次の 3 本が Particle 用です。
 
+ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
+
 | シェーダー | 検証用 Scene(`Assets/Omni/Core/Verification/Examples/`) | 状態 |
 | --- | --- | --- |
 | Particles Lit | `Shader_07_ParticlesLit` | 変換の対象。検証 Scene あり。結果の数値は未記載 |

@@ -15,6 +15,6 @@ For usage, see [Using the HLSL functions](/en/omni/docs/developer/hlsl-functions
 <!-- BEGIN GENERATED:api-index (generated; do not edit) -->
 | Page | Description |
 | --- | --- |
-| [Include files](/en/omni/docs/api/hlsl/includes/) | The public include files in Assets/Omni/Runtime/Sharders, and which one to use where. |
+| [Include files](/en/omni/docs/api/hlsl/includes/) | The public include files in Packages/com.omni.rendering/Runtime/Sharders, and which one to use where. |
 | [Mapping functions (RadialWarp.hlsl)](/en/omni/docs/api/hlsl/radial-warp/) | Functions in the shared shader include (RadialWarp.hlsl) that hold the Radial mapping formulas. |
 <!-- END GENERATED:api-index -->

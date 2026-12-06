@@ -16,6 +16,12 @@ Omni には、2 つの座標があります。**論理座標**(写像前)は、L
 - 描画中のカメラの写像の中心・設定・Near・Far は、`RadialViewRegistry.TryGetCurrent` で読みます。
 - 巨大な絶対座標は、早く `float` へ変えません。Logical のまま差を求めてから、変えます。
 
+### 格子の中心を同じ場所に置いて比べる
+
+![論理空間の正方格子、頂点ごとの写像、原点だけを写像して形を保つ方式の比較](/omni/docs/shared/Diagrams/rigid-anchor-grid.svg)
+
+矢印は目から離れる向きです。中央では頂点をそれぞれ写すため、格子が横に詰まります。右では物体の原点の倍率を全頂点に使うため、文字やラベルの形が保たれます。[RadialRigidAnchor](/ja/omni/docs/api/csharp/runtime/components/radial-rigid-anchor/)はこの近似をRenderer単位で選ぶ部品です。
+
 ## 2 つの座標
 
 ![論理空間(写像前)と描画空間(写像後)。左は目 E から物体 P への相対位置 p を Q95.96 で持つ。右は、同じ向きのまま距離だけを F(d) に写した p′ を float で持つ。](/omni/docs/shared/Diagrams/coordinate-spaces.svg)

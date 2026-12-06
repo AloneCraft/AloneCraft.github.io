@@ -31,6 +31,8 @@ public sealed class RadialObserverRig : MonoBehaviour
 
 枠の配置は [ObserverLayoutPreset](/ja/omni/docs/api/csharp/runtime/observer/observer-layout-preset/) と [ObserverCorner](/ja/omni/docs/api/csharp/runtime/observer/observer-corner/)、枠ごとの設定は [RadialObserverSlot](/ja/omni/docs/api/csharp/runtime/observer/radial-observer-slot/) を見てください。
 
+[枠の配置を操作する](/ja/omni/docs/api/csharp/runtime/observer/observer-layout-preset/)と、選んだ隅から周回枠と固定枠がどの向きに広がるか確かめられます。
+
 ## Inspector の項目
 
 - **Source** (`m_Source`、`RadialCamera`)  

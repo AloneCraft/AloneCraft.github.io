@@ -12,6 +12,12 @@ description: 原点の近くで焼いた Light Probe と APV を、表示用の 
 
 Light Probe と APV は、空間に置いた明るさのメモです。メモは**焼いた場所**の位置で引かれます。ところが、対数レンダリングの Scene では、表示のために Root ごと物を動かすことがあります。動かしたまま引くと、物は焼いたのと違う場所のメモを読み、明るさが変わります。部品は、表示の位置を焼いた場所の位置へ戻してから引きます。
 
+## 部屋を動かして光を読む
+
+焼いた部屋では、物はRootから右へ2 mです。部屋を8 m移すと表示は10 m。光を読む場所は、そこから8 mを引いた2 mです。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/authoring-examples/index.html?case=probe" title="部屋を動かして光を読む" loading="lazy" height="570"></iframe>
+
 ## 使う場面
 
 - 原点の近くで焼いた部屋を、別の場所へ動かして表示するとき(表示の Root を動かす Scene)。

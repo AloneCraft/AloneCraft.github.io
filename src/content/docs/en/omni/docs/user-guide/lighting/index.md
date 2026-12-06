@@ -53,6 +53,8 @@ While there is a Forward camera, Omni stops batched drawing and draws with ordin
 
 ## Verification Scenes
 
+The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
+
 In `Assets/Omni/Core/Verification/Examples/` there are Scenes that compare standard, logarithmic and a CPU reference side by side.
 
 | Scene | What to look at |

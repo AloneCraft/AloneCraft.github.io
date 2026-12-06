@@ -35,6 +35,8 @@ URP の Decal Projector を、対数レンダリングで使う方法を説明�
 
 ## 対応している使い方
 
+ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
+
 次の使い方を、検証用 Scene(`Assets/Omni/Core/Verification/Examples/`)で 1 つずつ並べて比べる作りにしています。
 
 | Scene | 見るもの |

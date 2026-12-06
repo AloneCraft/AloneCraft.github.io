@@ -10,6 +10,8 @@ Logical Transform is a Component that keeps the source of truth for an object's 
 
 ![Logical Transform is the source of truth, and the Unity Transform is a display copy. 1 is the 192-bit fixed-point source of truth, 2 is the 32-bit float copy. The scale on the right shows the range in which the copy can be treated as the source of truth (10 to the 4th power m).](/omni/docs/shared/Diagrams/logical-and-proxy.svg)
 
+**Try a parent and child.** Give the parent identity rotation and unit scale. Set its X to 100 m and the child’s local X to 2 m. The child is at 102 m in world space. Move only the parent to 101 m and the child moves to 103 m while its stored local X stays at 2 m.
+
 ## Purpose
 
 The Unity Transform keeps position as a 32-bit `float`. The farther you are from the origin, the coarser the spacing between representable positions becomes, and objects jitter or cannot be placed. For example, the spacing is about 1 mm at 10 km from the origin, about 6 cm at 1,000 km, and about 16 km at 1 astronomical unit.

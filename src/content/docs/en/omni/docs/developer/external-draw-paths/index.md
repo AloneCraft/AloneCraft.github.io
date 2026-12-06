@@ -21,6 +21,11 @@ Omni collects the scene's Renderers, Terrain, and BRG (Batch Renderer Group), ap
 - Objects on an external path need a shader that supports logarithmic rendering. They solve the values for mapping, depth, and physical lighting from the per-object values (the non-DOTS path of `RadialInject.hlsl`). For shader support, see [Make your own shaders work](/en/omni/docs/developer/custom-shaders/).
 - The Camera that maps must have a `RadialCamera` ([Control Omni from C#](/en/omni/docs/developer/csharp-control/)).
 
+| Who issues the draw? | Register on enable | On disable |
+| --- | --- | --- |
+| Your own draw path | A function returning camera requirements | Call `Dispose()` on the registration |
+| Omni schedules the draw stage | Draw settings and `Draw(context)` | Call `Dispose()` on the registration |
+
 ## Method 1: register the conditions and queue the drawing yourself
 
 `ExternalDrawPaths.Register(Func<ExternalDrawRequirements>)` registers participation in the per-camera preparation. It is unregistered when you call `Dispose` on the returned `IDisposable` (it is safe to call `Dispose` any number of times).

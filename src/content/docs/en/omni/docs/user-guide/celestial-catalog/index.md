@@ -8,6 +8,12 @@ description: How to make a CelestialCatalogAsset, which keeps the physical const
 
 The celestial catalog (`CelestialCatalogAsset`) is the only asset that holds the physical constants of celestial bodies. Radius, mass, orbit and the like are not copied into Prefabs, Scenes or rendering data; they are placed only in this asset.
 
+## Read the same revision twice
+
+Change the diameter from 10 m to 20 m. Reading the same revision still returns 10 m. Increase Revision and read again to get 20 m.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/authoring-examples/index.html?case=catalog" title="Read the same revision twice" loading="lazy" height="570"></iframe>
+
 ## Purpose
 
 To gather the sizes and orbits of celestial bodies into one asset, so that rendering and performances read the same values. The values are kept as decimal strings, and are converted, with validation, to Logical's `Scalar` and the mass type. This is so that constants are not lost to the display precision of the Inspector or to differences in how the OS writes numbers.

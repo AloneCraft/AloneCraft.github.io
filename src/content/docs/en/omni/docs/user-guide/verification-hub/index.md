@@ -80,6 +80,8 @@ In a Player, you operate from the panel at the top left of the screen.
 
 ## Per-feature Scenes (Examples)
 
+The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
+
 Scenes for narrowing a Hub result down to a small setup are in `Assets/Omni/Core/Verification/Examples`. Each Scene can be opened on its own and checked in both the Scene View and Play. Start the overall check from the Hub, and use these when you narrow down the cause.
 
 The first part of the name is what it checks.

@@ -21,6 +21,10 @@ public enum ObserverLayoutPreset
 
 How the observer slots are arranged. Chosen with `Layout` on [RadialObserverRig](/en/omni/docs/api/csharp/runtime/observer/radial-observer-rig/). The slots stay inside the screen and never overlap. The Cameras of slots that are not shown are disabled.
 
+For example, requesting 100% in Combined gives the orbit view 80% of the width and the fixed column 20%.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/authoring-examples/index.html?case=observer" title="Arrange the observer slots in the viewport" loading="lazy" height="570"></iframe>
+
 ## Values
 
 | Name | Value | Description |

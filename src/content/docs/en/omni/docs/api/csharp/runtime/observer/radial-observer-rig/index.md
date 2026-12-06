@@ -31,6 +31,8 @@ A rig that lets you pull back and view the "warped world" that a `RadialCamera` 
 
 For slot placement see [ObserverLayoutPreset](/en/omni/docs/api/csharp/runtime/observer/observer-layout-preset/) and [ObserverCorner](/en/omni/docs/api/csharp/runtime/observer/observer-corner/); for per-slot settings see [RadialObserverSlot](/en/omni/docs/api/csharp/runtime/observer/radial-observer-slot/).
 
+[Try the slot layout](/en/omni/docs/api/csharp/runtime/observer/observer-layout-preset/) to see how the orbit view and fixed views extend from the selected corner.
+
 ## Inspector fields
 
 - **Source** (`m_Source`, `RadialCamera`)  

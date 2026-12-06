@@ -31,6 +31,8 @@ To draw a Terrain with a Logarithmic Rendering camera while keeping the same loo
 3. A vegetation mapping table (`RadialTerrainVegetationBinding`) is attached automatically to a Terrain that has trees or grass (detail). Logarithmic variants of the Materials used by tree Prefabs and Mesh grass are made in `Assets/Radial/TerrainVegetation`. The original Terrain Data, Prefabs and Materials do not change.
 4. Check with a camera that has `RadialCamera`.
 
+The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
+
 As verification Scenes, there are `Assets/Omni/Core/Verification/Examples/Terrain_Vegetation.unity` and a Scene for each Terrain shader (`Shader_13_TerrainLit`, `Shader_14_TerrainLitAdd`, `Shader_15_TerrainLitBase`, `Shader_16_TerrainLitBasemapGen`). The numbers of the results seen in these Scenes are not given on this page.
 
 ## The ground surface (patches)

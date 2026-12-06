@@ -16,6 +16,12 @@ Omni has two kinds of coordinates. **Logical coordinates** (unmapped) are positi
 - Read the center of the mapping, the settings, and the near and far of the camera being rendered with `RadialViewRegistry.TryGetCurrent`.
 - Do not convert huge absolute coordinates to `float` early. Find the difference in Logical form first, and then convert.
 
+### Compare a grid at the same centre
+
+![A square grid in logical space, mapped per vertex, and mapped with one scale at its origin](/omni/docs/shared/Diagrams/rigid-anchor-grid.svg)
+
+The arrows point away from the eye. In the middle each vertex is mapped at its own distance, so the grid narrows horizontally. At right the origin supplies one scale for all vertices, preserving the shape of a label. [RadialRigidAnchor](/en/omni/docs/api/csharp/runtime/components/radial-rigid-anchor/) selects this approximation for a Renderer.
+
 ## The two kinds of coordinates
 
 ![Logical space (unmapped) and render space (mapped). On the left, the relative position p from the eye E to the object P is held in Q95.96. On the right, p′, which keeps the same direction and maps only the distance to F(d), is held as a float.](/omni/docs/shared/Diagrams/coordinate-spaces.svg)

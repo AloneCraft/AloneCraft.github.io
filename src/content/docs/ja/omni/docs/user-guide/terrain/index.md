@@ -31,6 +31,8 @@ Terrain を、標準の URP と同じ見た目のまま、対数レンダリン�
 3. 木や草(detail)を持つ Terrain には、植生用の対応表(`RadialTerrainVegetationBinding`)が自動で付きます。木の Prefab と Mesh の草が使う Material の対数版が、`Assets/Radial/TerrainVegetation` に作られます。元の Terrain Data・Prefab・Material は変わりません。
 4. `RadialCamera` のあるカメラで確かめます。
 
+ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
+
 検証用の Scene として `Assets/Omni/Core/Verification/Examples/Terrain_Vegetation.unity` と、Terrain のシェーダーごとの Scene(`Shader_13_TerrainLit`、`Shader_14_TerrainLitAdd`、`Shader_15_TerrainLitBase`、`Shader_16_TerrainLitBasemapGen`)があります。この Scene で見た結果の数値は、このページには載せていません。
 
 ## 地表(patch)

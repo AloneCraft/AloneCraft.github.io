@@ -8,14 +8,20 @@ description: Quick Start のサンプルを開き、標準の描画の状態で�
 
 取り込んだ Quick Start の `QuickStart.unity` を開きます。この Scene は、標準の描画の状態で保存されています。次のページで対数レンダリングへ切り替えるので、先に、切り替える前の画面を見ておきます。
 
+## Hierarchy で探す QuickStart と Bodies
+
+画像の Bodies の下がサンプルにある4つの球です。ルートの My Star は後の配置手順で足した物なので、この時点で見つける必要はありません。
+
+![Hierarchy で探す QuickStart と Bodies](/omni/docs/shared/Images/place-hierarchy-my-star.png)
+
 ## 前提
 
-- [インストール](/ja/omni/docs/quick-start/install/)で、`Omni` と `Omni Samples` を入れ、`Quick Start` を取り込んでいます。
+- [インストール](/ja/omni/docs/quick-start/install/)で、`Omni` を入れ、`Quick Start` を取り込んでいます。
 - プロジェクトは URP を使っています。
 
 ## 手順
 
-1. Project ウィンドウで、`Assets/Samples/Omni Samples/<version>/Quick Start` を開きます。
+1. Project ウィンドウで、`Assets/Samples/Omni/<version>/Quick Start` を開きます。
 2. `QuickStart.unity` をダブルクリックして開きます。
 3. Hierarchy に、`Main Camera`、`Directional Light`、`Bodies` があることを確かめます。
 4. `Bodies` を展開し、4 つの球が入っていることを確かめます。

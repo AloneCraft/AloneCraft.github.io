@@ -8,6 +8,14 @@ description: How to use the URP Decal Projector with Logarithmic Rendering, the 
 
 This page explains how to use the URP Decal Projector with Logarithmic Rendering. A Decal projects a pattern into a box-shaped region and applies it to the surfaces that receive it.
 
+## Is the receiver inside the projector volume?
+
+Move the floor sample through the 5–9 m box. Compare the decal boundary with the reconstructed position, then open the Unity capture to inspect the checker footprint.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Decal" title="Is the receiver inside the projector volume?" loading="lazy" height="1100"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Decal)
+
 ## Purpose
 
 To make the projected region and the pattern position the same as in standard URP, so that patterns can be applied to floors and walls with Logarithmic Rendering too.

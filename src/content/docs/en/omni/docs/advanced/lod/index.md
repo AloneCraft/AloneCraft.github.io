@@ -19,6 +19,14 @@ The conclusion first.
 | LODGroup of objects drawn by Scene BRG | **Unverified** (no LOD-specific processing could be found in the Scene BRG implementation) |
 | A real-device measurement of the distance at which it switches | **Unverified** (not measured) |
 
+## Distinguish two distances before measuring a transition
+
+Locate one object in both views. The diagram explains the two distances. Measure the actual LODGroup transition with the colour-coded procedure below.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-world-explorer/index.html" title="Distinguish two distances before measuring a transition" loading="lazy" height="820"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/radial-world-explorer/index.html)
+
 ## What the implementation shows
 
 ### 1. Omni gives the LODGroup the logical distance and size

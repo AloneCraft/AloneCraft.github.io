@@ -8,6 +8,14 @@ description: 対数レンダリングでの照明の考え方。光・影・反�
 
 対数レンダリングでは、画面に描く位置と、光を計算する位置が違います。Omni は、この 2 つを混ぜません。光・影・反射は**写像前の物理の位置**(論理空間)で計算し、正しく照らせない描き方では**絵を出さずに止めます**(Fail Closed)。
 
+## カメラだけを動かして光の減衰を確かめる
+
+球が同じ光源に照らされたまま遠ざかるとき、光源までの距離は一定です。変換のどこでその距離が保たれるか、図と実際の生成コードを照合できます。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit" title="カメラだけを動かして光の減衰を確かめる" loading="lazy" height="1100"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit)
+
 ## 目的
 
 遠くの物を縮めて描いても、標準の Unity と同じ明るさ・影・反射で見えるようにすることです。

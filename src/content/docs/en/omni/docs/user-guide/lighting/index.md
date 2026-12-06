@@ -8,6 +8,14 @@ description: "How lighting works in Logarithmic Rendering: light, shadows and re
 
 In Logarithmic Rendering, the position drawn on the screen and the position where light is calculated are different. Omni does not mix the two. Light, shadows and reflections are calculated at the **physical position before the mapping** (logical space), and for drawing paths that cannot light correctly, **it stops without producing a picture** (Fail Closed).
 
+## Move only the camera to check light attenuation
+
+Pull the camera back while the lamp and sphere remain fixed. Compare the diagram with the generated code that preserves their distance.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit" title="Move only the camera to check light attenuation" loading="lazy" height="1100"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit)
+
 ## Purpose
 
 The goal is that, even when distant objects are drawn compressed, they look with the same brightness, shadows and reflections as in standard Unity.

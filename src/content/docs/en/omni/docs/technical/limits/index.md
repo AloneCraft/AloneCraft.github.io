@@ -136,7 +136,7 @@ Multiplying the near and the far by the same factor does not change the ratio, s
 | Cutting out long triangles | `Assets/Omni/Core/Runtime/Render/OmniNearPatch.cs` | `LongEdge`, `Reach`, `MaxTriangles` |
 | The table for distant VFX | `Assets/Omni/Core/Runtime/Render/RadialVfxAnchorTable.cs` | `Capacity` |
 | Large faces, very long objects, huge spheres | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | Items 4 and 5 |
-| The observation that long segments break down under logarithmic depth interpolation, and the error for distant lights | `Docs/CurrentWork.md` | RADIAL-LONG-TRIANGLE-DEPTH-001, LIGHT-FAR-001 |
+| The observation that long segments break down under logarithmic depth interpolation, and the error for distant lights | `DevelopmentDocs/CurrentWork.md` | RADIAL-LONG-TRIANGLE-DEPTH-001, LIGHT-FAR-001 |
 | Variant limits | `Assets/Omni/Core/Editor/Build/OmniShaderBuildPolicy.cs` | `PerStageLimit`, `TotalLimit` |
 
 ## Related

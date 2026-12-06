@@ -8,6 +8,14 @@ description: Which VFX Graph outputs can be drawn in Logarithmic Rendering, the 
 
 Omni adds logarithmic (Radial) processing to the display shaders of VFX Graph, and draws VFX in Logarithmic Rendering. The addition is done automatically at every VFX import. No operation is needed.
 
+## Trace a Lit Quad output
+
+Switch between the Clip and World hooks. One places the output on screen, while the other supplies a physical position for lighting.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=VFX%20URP%20Lit%20Quad" title="Trace a Lit Quad output" loading="lazy" height="1100"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=VFX%20URP%20Lit%20Quad)
+
 ## Purpose
 
 The goal is to draw the particles, lines and strips of VFX Graph with a logarithmic rendering camera (`RadialCamera`) at the same position, shape and brightness as with a standard camera. The mapping does not change the direction from the eye, so nearby VFX give the same image as Standard. The only difference is in depth.

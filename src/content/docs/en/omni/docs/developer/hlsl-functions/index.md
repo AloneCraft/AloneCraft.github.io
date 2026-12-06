@@ -13,6 +13,14 @@ Omni keeps the HLSL used for logarithmic rendering as include files in `Assets/O
 
 Normally you do not need to call these functions yourself. For hand-written shaders the converter takes care of the mapping, and for Shader Graph the nodes that the converter inserts do ([Make your own shaders work](/en/omni/docs/developer/custom-shaders/), [Working with Shader Graph](/en/omni/docs/developer/shader-graph/)). This page is for when you read the converter's output, when you write screen-space processing ([Integrate with an existing rendering setup](/en/omni/docs/developer/renderer-features/)), and when you reproduce the mapping calculation in your own code.
 
+## Feed rasterisation and lighting from the same vertex
+
+Open Raster position and Lighting position in turn and compare the excerpts. Use the same approach below: identify the input space and the consumer before choosing a function.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit" title="Feed rasterisation and lighting from the same vertex" loading="lazy" height="1100"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit)
+
 ## Public includes and load order
 
 | File | Role | Loaded |

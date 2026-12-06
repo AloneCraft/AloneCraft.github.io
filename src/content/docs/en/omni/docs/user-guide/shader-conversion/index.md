@@ -22,7 +22,7 @@ A standard Shader draws by placing vertices at their standard positions. To draw
 
 Normally you do nothing. When you switch to Logarithmic Rendering in the Omni Manager, only the Shaders that are needed are created automatically. No manual advance generation is needed.
 
-1. In the Omni Manager, choose Logarithmic Rendering and press "Review changes".
+1. In the Omni Manager, press "Switch to Logarithmic Rendering".
 2. Read the contents in the confirmation window and press "Apply Logarithmic Rendering".
 3. Check the state of the created Shaders in the [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/).
 

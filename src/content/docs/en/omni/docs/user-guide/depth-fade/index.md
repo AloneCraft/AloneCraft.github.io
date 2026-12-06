@@ -8,6 +8,14 @@ description: How effects that use the Scene Depth node of Shader Graph (transpar
 
 With the **Scene Depth** node of Shader Graph, you can read the distance to an object drawn on the screen and change the look by the difference from the distance to your own surface. Examples are making the edge of water transparent, or making the intersection with an object glow. With logarithmic rendering (Radial), Omni converts the Scene Depth value back to a **physical (unmapped) distance**. So you can use it with the same way of building as standard URP.
 
+## Inspect opacity at contact
+
+Move your surface and the background together. If opacity changes, check the units of both depths and of the fade width.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/rendering-examples/index.html?case=fade" title="Inspect opacity at contact" loading="lazy" height="585"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/rendering-examples/index.html?case=fade)
+
 ## Purpose
 
 - To let a Graph that reads Scene Depth be used with the same way of building as standard URP.

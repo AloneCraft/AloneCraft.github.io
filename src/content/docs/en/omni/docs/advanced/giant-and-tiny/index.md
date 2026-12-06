@@ -14,7 +14,9 @@ You show a 1 m sphere nearby and, above it, a 30 nm shape (one 30,000th of 1 mm)
 
 A very small sphere is visible near the top of the screen and a 1 m sphere near the bottom. You can see the shapes of both.
 
-(The screenshot is in preparation.)
+The two discs have different camera distances, so their apparent sizes alone do not give their physical size ratio. Locate both before comparing render modes.
+
+![The two spheres in the verification capture](/omni/docs/shared/Images/nanometres-metres.webp)
 
 The values on this page are taken from Omni's verification Scenes `Scale_NanometresAndMetres` and `Scale_MillimetresAndMetres` (in the package's `Verification/Examples`). These Scenes are for verification, to compare standard rendering and logarithmic rendering side by side.
 

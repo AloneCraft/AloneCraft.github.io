@@ -8,6 +8,14 @@ description: Support status for drawing the URP shaders used by Particle System 
 
 This page explains how to draw Unity's Particle System (`ParticleSystem`) with Logarithmic Rendering. VFX Graph has its own page ([VFX Graph](/en/omni/docs/user-guide/vfx-graph/)).
 
+## Inspect a Particle System pass
+
+Start with Particles/Unlit. Move the vertex beyond the far plane, then open the pass excerpt to inspect the particle-specific include.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=ParticlesUnlit" title="Inspect a Particle System pass" loading="lazy" height="1100"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=ParticlesUnlit)
+
 ## Purpose
 
 When you switch the Materials of URP's Particle shaders to Logarithmic Rendering, the particles should keep the same shape and shading as standard.
@@ -20,7 +28,7 @@ When you switch the Materials of URP's Particle shaders to Logarithmic Rendering
 ## Steps
 
 1. Assign a URP Particle Material to the Renderer of the Particle System (Particles/Lit, Particles/Simple Lit, Particles/Unlit).
-2. In the Omni Manager, choose "Logarithmic Rendering" and apply it from "Review changes". The Materials switch to the logarithmic shader variants ([Materials in the Omni Manager](/en/omni/docs/user-guide/omni-manager-materials/)).
+2. In the Omni Manager, press "Switch to Logarithmic Rendering" and apply it from the confirmation window. The Materials switch to the logarithmic shader variants ([Materials in the Omni Manager](/en/omni/docs/user-guide/omni-manager-materials/)).
 3. Enter Play mode with a camera that has `RadialCamera` and check.
 
 ## Support status

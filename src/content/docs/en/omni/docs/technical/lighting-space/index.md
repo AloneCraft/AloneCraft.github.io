@@ -146,7 +146,7 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 | Space of APV | `Assets/Omni/Core/Runtime/Lighting/OmniAdaptiveProbeVolumeSpace.cs`, `OmniAdaptiveProbeVolumeSpaceContract.cs` | `TryEvaluate`, `TryRefreshNow`, `DedicatedVolumePriority`, `BasisTolerance` |
 | Correspondence between the baked space and Logical | `Assets/Omni/Core/Runtime/Lighting/OmniLightingSpace.cs` | `TryToLightingPosition`, `TryToLogicalPosition` |
 | Re-placing lights, extending the far | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `ResolveProjectionFarRequirement`, `TryGetPositionalLightFarRequirement`, `ResolveIncludeUnwarpedCullingVolume` |
-| The lighting guarantees, Fail Closed, handling of Forward | `Docs/OmniUniversalInvariants.md` | "Rendering and lighting" |
+| The lighting guarantees, Fail Closed, handling of Forward | `DevelopmentDocs/OmniUniversalInvariants.md` | "Rendering and lighting" |
 | Distance attenuation of point lights (URP) | URP's `ShaderLibrary/RealtimeLights.hlsl` | `DistanceAttenuation` |
 
 ## Related

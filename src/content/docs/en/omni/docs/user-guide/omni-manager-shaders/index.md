@@ -8,6 +8,8 @@ description: "The Shaders tab of the Omni Manager: the state of the logarithmic 
 
 The "Shaders" tab is for checking the Shaders used by Scenes and Assets, and the state of their logarithmic versions. The switch at the top creates the logarithmic versions, so there is no button for creating them.
 
+The detected Unity version, the project's URP version, and the Omni compatibility result appear below the diagnostics toolbar. The developer controls for choosing an Omni converter by hand are inside "Compatibility details".
+
 ## Purpose
 
 You check in a list which Shaders have their logarithmic version in place, and which are missing, out of date or cannot be converted. The tab also handles the shared URP Shaders (Camera Motion Vectors, SSAO) and the preparation of logarithmic versions of VFX.
@@ -27,13 +29,13 @@ You check in a list which Shaders have their logarithmic version in place, and w
 3. With "Show", narrow down by choosing All, Needs preparation or Problems. You can also narrow down by text such as a name.
 4. When you select a row in the list, the details appear below.
 
-The columns of the "Shader list" are Status, Source Shader, Relative path and Usage.
+The columns of the "Shader list" are Status, Source Shader, Relative path and Usage. The source shader name has the same icon as in the Project window, which differs between Shader Graphs and hand-written shaders (`.shader`).
 
 ### Status
 
 | Status | Meaning |
 | --- | --- |
-| Done | The logarithmic version exists |
+| Exists | The file of the logarithmic version exists. Whether it is in use is shown in the use-count column |
 | Native | The Shader itself implements the logarithmic transform, so it does not need to be created (it is judged by whether it declares `_RadialGlobal_UseRadialTransform`) |
 | None | There is no logarithmic version yet |
 | Needs Regeneration | What was created does not match the output of the current converter |
@@ -94,7 +96,7 @@ On the row of your own Shader (a `.shader` or `.shadergraph` under `Assets/`, an
 | Blue | Converted, not yet confirmed |
 | Green | Confirmed |
 
-Only what passes the machine check (up to generation and compilation) becomes blue. Even when it is "Done", it is red if it did not pass the machine check.
+Only what passes the machine check (up to generation and compilation) becomes blue. Even when it is "Exists", it is red if it did not pass the machine check.
 
 When you select a row, an "AI Conversion" section appears under the list. It has the first failure, the details of the verdict, copying of prompts for chat and for agents, importing the AI's reply, re-judging, marking as confirmed, approving a false positive, and restoring from quarantine. For the procedure and the writing rules, read [Ask an AI to convert a shader](/en/omni/docs/developer/ai-shader-conversion/) and [Make your own shaders work](/en/omni/docs/developer/custom-shaders/).
 

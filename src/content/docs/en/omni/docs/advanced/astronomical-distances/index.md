@@ -14,11 +14,15 @@ Omni keeps positions and sizes as 192-bit fixed-point numbers (Logical coordinat
 
 In the Quick Start Scene, you replace the position of the star 1 light year away with a distance you choose. Even when you change the position, the nearby 10 m sphere looks the same as before.
 
-(The screenshot is in preparation.)
+Follow the scale from the nearby sphere to the star. Enter the physical distance in the Scene, even though the rendered distance is compressed.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-ruler/index.html" title="Find 10 metres and one light-year on the same ruler" loading="lazy" height="820"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/radial-ruler/index.html)
 
 ## Prerequisites
 
-- The Omni core and the Quick Start sample are installed ([Install](/en/omni/docs/quick-start/install/)). Import the sample from the `Samples` tab of `Omni Samples` in the Package Manager.
+- The Omni core and the Quick Start sample are installed ([Install](/en/omni/docs/quick-start/install/)). Import the sample from `In Project > Omni > Samples` in the Package Manager.
 - The Quick Start Scene (`QuickStart.unity`) has been switched to Logarithmic Rendering ([Switch to logarithmic rendering](/en/omni/docs/quick-start/switch-to-radial/)).
 
 ## Range that can be handled

@@ -8,6 +8,12 @@ description: After switching, check each Material's state on the Materials tab. 
 
 After you switch to logarithmic rendering, check that every Material has become a logarithmic version. Omni does not guess a similar Shader to replace a Material that cannot be converted. Instead, that Material is drawn with a diagnostic display: yellow and black stripes with a red X.
 
+## Where to inspect each material’s conversion
+
+Select one material and read its original shader and current state. For a conversion error, open that row’s details to identify the affected material.
+
+![Where to inspect each material’s conversion](/omni/docs/shared/Images/materials-tab.png)
+
 ## Steps
 
 1. Open the `Materials` tab of the Omni Manager.
@@ -26,7 +32,7 @@ The list columns are `Material`, `Shader in use`, `Current Shader state` and `Us
 | Conversion error / Diagnostic display active | Could not be converted, and replaced by a diagnostic Material | See "When the diagnostic display appears" below |
 | Conversion not required / Excluded | Confirmed that conversion is not needed (such as Fullscreen or Skybox) | Nothing |
 
-- Even if Materials that cannot be converted remain, the switch still completes. In this case, `Current rendering state` at the top shows `Logarithmic (warnings N)`.
+- Even if Materials that cannot be converted remain, the switch still completes. In this case, the row for the target scope at the top shows `Logarithmic (warnings N)`.
 - The warnings area shows `Conversion error / Diagnostic display active: N Material(s) that cannot be converted (M Renderer slot(s) that use them)`. This area disappears when you reopen the Omni Manager.
 
 ## When the diagnostic display appears

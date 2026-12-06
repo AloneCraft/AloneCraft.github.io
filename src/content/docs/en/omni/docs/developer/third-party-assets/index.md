@@ -94,7 +94,7 @@ What has been confirmed is limited to what has a basis in Omni's verification Sc
 | The source of external Materials | `Assets/Omni/Core/Converter/OmniExternalMaterialSources.cs` | `IOmniExternalMaterialSource`, `OmniExternalMaterialSources.Register`, `Enumerate` |
 | Substitute shaders | `Assets/Omni/Core/Converter/OmniRadialShaderSubstitutes.cs` | `TryGetSubstitute` |
 | The range of support, how TMP is handled | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | "Assumptions of this guide" |
-| The guarantee table, SpeedTree Graphs, TMP | `Docs/RadialGenerator.md` | "Conversion guarantee" |
+| The guarantee table, SpeedTree Graphs, TMP | `DevelopmentDocs/RadialGenerator.md` | "Conversion guarantee" |
 | How SpeedTree is handled in Scene BRG | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | "SpeedTree does not go into batched drawing (Scene BRG)" |
 
 ## Related

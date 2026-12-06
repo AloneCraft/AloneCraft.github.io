@@ -120,6 +120,8 @@ GPU が写像へ入れる量は $x = \log_2\lVert\mathbf{m}\rVert + k + \log_2 M
 
 写像を使う間、`Renderer.bounds` は、描画するカメラごとに書き換わる保守的な Bounds です。物理の範囲ではありません。交差・包含・距離などの判定には、元の Mesh の Bounds を Transform で変換した値を使います。`Renderer.bounds` を使うと、直前に描いたカメラによって結果が変わります。
 
+通常の Renderer がカメラ別の Bounds を使い、Light Probes が `Blend Probes`、Anchor Override が未設定、静的 Lightmap が未割り当ての場合、Omni は切り替え前の Bounds の中心を保ちます。カリング用の箱をその中心から広げて、写像後の形状を含めます。Unity はこの中心で Light Probe を評価します。
+
 ## 限界
 
 - 対応する URP の Renderer は Forward と Forward+ だけです。Deferred と Deferred+ は使えません([Fail Closed の方針](/ja/omni/docs/technical/fail-closed/))。
@@ -143,8 +145,8 @@ GPU が写像へ入れる量は $x = \log_2\lVert\mathbf{m}\rVert + k + \log_2 M
 | 遠い VFX の表 | `Assets/Omni/Core/Runtime/Render/RadialVfxAnchorTable.cs` | `Capacity`(32) |
 | 外部描画経路の入口 | `Assets/Omni/Core/Runtime/Render/ExternalDrawPaths.cs` | `Register` |
 | 保守的な Bounds | `Assets/Omni/Core/Runtime/Render/RadialRendererBoundsRegistry.cs` | クラスの注記 |
-| 曲線の値の成分 | `Docs/Architecture.md` | 「描画経路」 |
-| モジュールの分担とデータの流れ | `Docs/Architecture.md` | 「データフロー」 |
+| 曲線の値の成分 | `DevelopmentDocs/Architecture.md` | 「描画経路」 |
+| モジュールの分担とデータの流れ | `DevelopmentDocs/Architecture.md` | 「データフロー」 |
 
 ## 関連
 

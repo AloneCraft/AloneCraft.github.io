@@ -8,6 +8,14 @@ description: Check the RadialCamera Inspector on a Camera, and learn that you on
 
 A Camera that draws with logarithmic rendering has a `RadialCamera`. You only set two values: logical near and logical far. The Quick Start works with the default values.
 
+## Compare camera Near and logical Near
+
+Before editing the Quick Start scene, vary one Near value in the diagram. Identify which belongs to the Unity Camera and which belongs to RadialCamera.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/view-scale-explorer/index.html" title="Compare camera Near and logical Near" loading="lazy" height="820"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/view-scale-explorer/index.html)
+
 ## What you set
 
 | Item | Meaning | Default |

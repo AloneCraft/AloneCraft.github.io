@@ -81,7 +81,7 @@ If you start a build without calling the preparation, and the logarithmic shader
 | BatchRendererGroup Variants does not become Keep All | "BatchRendererGroup Variants is ... the BRG variants will be removed from the Player" (this message is shown in Japanese) | Set it to Keep All in Project Settings > Graphics |
 | Shader variants exceed the limit | "Shader variant limit exceeded" (this message is shown in Japanese; 8,192 per Pass and stage, 100,000 in total) | "Settings to keep the same across quality levels" in [Render pipeline settings](/en/omni/docs/user-guide/rendering-pipeline/) |
 | The override Pass of Render Objects does not meet the Scene BRG contract | "Omni stopped the Player build: ... Render Objects" | Disable that feature, or set Layer Mask to Nothing |
-| BRG Materials are missing or outdated | "Open Omni Manager > Scene BRG, press "Generate Scene BRG sidecars" ..." | In the "Scene BRG" tab of the Omni Manager, press "Generate Scene BRG sidecars", then build again |
+| BRG Materials are missing or outdated | "Open Omni Manager > Scene BRG, press "Generate Scene BRG sidecars" ..." | In the "Batched rendering (BRG)" tab of the Omni Manager, press "Generate Scene BRG sidecars", then build again |
 | A logarithmic Scene and a DOTS SubScene are in the same build | "cannot build logarithmic rendering together with DOTS SubScenes" | Separate the Scenes, or treat it as out of scope ([Limitations](/en/omni/docs/user-guide/limitations/)) |
 
 Messages appear in the Editor's display language. The English clues above are the wording shown when the display language is English.

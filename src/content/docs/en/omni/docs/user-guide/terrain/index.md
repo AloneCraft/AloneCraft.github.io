@@ -8,6 +8,12 @@ description: How Unity Terrain is drawn with Logarithmic Rendering (patches that
 
 This page explains how to draw the ground surface of Unity Terrain with Logarithmic Rendering, and how trees and grass are handled.
 
+## Inspect terrain and tree coverage separately
+
+Seeing terrain patches does not establish that trees or their shadows are present. Identify the surface and vegetation separately, then check patches, trees and details in your scene.
+
+![Inspect terrain and tree coverage separately](/omni/docs/shared/Images/terrain-near.webp)
+
 ## Purpose
 
 To draw a Terrain with a Logarithmic Rendering camera while keeping the same look as standard URP. The ground surface of a standard Terrain cannot interpret vertex mapping. So Omni draws the ground surface with "small Mesh pieces (patches) that are not saved".

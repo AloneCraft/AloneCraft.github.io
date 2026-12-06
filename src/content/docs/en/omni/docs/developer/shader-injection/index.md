@@ -19,6 +19,12 @@ There are four entry points you can touch.
 
 The list of specifications is in the [Shader Injection API](/en/omni/docs/api/shaderinjection/).
 
+## Locate where a conversion stops
+
+Trace a failed shader from input analysis through pass processing to generated-output checks. Locate the diagnostic before deciding to register a substitute.
+
+![Locate where a conversion stops](/omni/docs/shared/Diagrams/shader-conversion-pipeline.svg)
+
 ## How originals and generated files relate
 
 - The references to the original shaders, Shader Graphs, Materials, and Scenes are the **source of truth**.
@@ -106,7 +112,7 @@ Aliases for old names are not added.
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
-| The conversion path, managing generated files, substitute shaders | `Docs/RadialGenerator.md` | "Managing generated files", "Conversion path" |
+| The conversion path, managing generated files, substitute shaders | `DevelopmentDocs/RadialGenerator.md` | "Managing generated files", "Conversion path" |
 | Registering substitute shaders | `Assets/Omni/Core/Converter/OmniRadialShaderSubstitutes.cs` | `TryGetSubstitute`, `Select`, `TryMatchProperties` |
 | The confirmation record | `Assets/Omni/Core/Converter/OmniCustomShaderConversionConfirmations.cs` | `Confirm`, `Evaluate`, `ApproveSilentHit`, `DefaultAssetPath` |
 | The view-direction warning record | `Assets/Omni/Core/Converter/OmniRadialGraphWarningAcknowledgements.cs` | `DefaultAssetPath` |

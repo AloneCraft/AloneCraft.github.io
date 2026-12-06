@@ -165,7 +165,7 @@ Decal Projector と Screen Space Shadows は、深度バッファの写像後の
 | 仮数と指数への分け方 | `Assets/Omni/Core/Runtime/Rendering/Radial/DrawTransform.cs` | `TryCreate`、`TryEncodeVector`、`TryEncodeMatrix`、`ExponentFor`、`ZeroExponent` |
 | 安全域 | `Assets/Omni/Core/Runtime/Render/Logical/PhysicalSafety.cs` | `DefaultLimit`(10 000 m) |
 | 安全域の外の Camera の位置 | `Assets/Omni/Core/Runtime/Render/RadialCameraPhysicalOrigin.cs` | `OriginGridSize`($2^{16}$ m)、`TryResolveOrigin` |
-| データの流れと責務 | `Docs/Architecture.md` | 「データフロー」 |
+| データの流れと責務 | `DevelopmentDocs/Architecture.md` | 「データフロー」 |
 
 ## 関連
 

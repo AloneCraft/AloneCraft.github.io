@@ -12,6 +12,12 @@ This page describes **only what was learned from reading the implementation**. T
 
 Unity physics (PhysX) works with `float` coordinates. Omni keeps the source of truth for position in Logical coordinates. This page shows what is known and what is not known when you use the two together.
 
+## From logical position to the display Transform
+
+The collider reads the Unity Transform. Seeing geometry at a large logical position does not establish equally precise collisions there. Check the safe-region boundary below.
+
+![From logical position to the display Transform](/omni/docs/shared/Diagrams/logical-and-proxy.svg)
+
 ## Key points
 
 - **Do not put a Logical Transform and a non-kinematic `Rigidbody` on the same GameObject.** Both would write the Transform, and they conflict. Omni shows an error.
@@ -123,7 +129,7 @@ public static class LogicalProximity
 | The Validator's report | `Assets/Omni/Core/Editor/Manager/OmniValidator.cs` | The checks for a non-kinematic `Rigidbody` and `CharacterController` |
 | The safe range | `Assets/Omni/Core/Runtime/Render/Logical/PhysicalSafety.cs` | `DefaultLimit`, `Evaluate`, `PhysicalSafetyResult.IsSafe` |
 | Disabling Colliders | `Assets/Omni/Core/Runtime/Render/Logical/RenderProxyRegistry.cs` | `FindOwnedColliders`, `AcquireColliders`, `ReleaseColliders` |
-| That selection does not use Colliders | `Docs/OmniUniversalInvariants.md` | The item on Scene View hover and selection |
+| That selection does not use Colliders | `DevelopmentDocs/OmniUniversalInvariants.md` | The item on Scene View hover and selection |
 
 ## Related
 

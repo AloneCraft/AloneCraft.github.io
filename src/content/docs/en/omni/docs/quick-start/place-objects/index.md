@@ -65,7 +65,7 @@ Turn on the lock button on the left of `Scale`. Then, when you change one axis, 
 
 The Material of a new sphere is the standard URP Lit. While `RadialCamera` is enabled, an object under `Logical Transform` with a standard Material is not shown, for safety. Add a logarithmic Material.
 
-1. In the Project window, open `Assets/Samples/Omni Samples/<version>/Quick Start/Materials`.
+1. In the Project window, open `Assets/Samples/Omni/<version>/Quick Start/Materials`.
 2. Drag `Star_sized_1_light_year` onto `My Star` in the Hierarchy.
 
 If you keep the standard Material, apply [Switch to logarithmic rendering (convert materials)](/en/omni/docs/quick-start/switch-to-radial/) again. The new Material is switched to the logarithmic version.

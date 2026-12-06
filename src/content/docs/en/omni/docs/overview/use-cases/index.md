@@ -10,6 +10,14 @@ Omni is best for **works that show the difference in size itself**. It is not su
 
 This page does not list customer case studies. The only examples are the demos included with Omni.
 
+## Cross scales with one camera
+
+Compare the camera image with the outside view while near and distant objects remain visible. Try this when deciding whether a shot in your project needs both scales at once.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-world-explorer/index.html" title="Cross scales with one camera" loading="lazy" height="820"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/radial-world-explorer/index.html)
+
 ## Good fits
 
 | Use | What you can do | Example (included demo) |

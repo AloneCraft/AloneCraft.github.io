@@ -8,6 +8,14 @@ description: What RadialObserverRig is for, how to place it, its layouts and set
 
 The observer camera is a Rig (a group of cameras) for viewing from the outside the world compressed by Logarithmic Rendering. Without changing the picture the main camera sees, you can check with another camera how that world is compressed and placed.
 
+## Distinguish the observer from the mapping centre
+
+Follow the same objects in the camera and outside views. Directions from the mapping centre are preserved, while the outside view reveals compressed spacing.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-world-explorer/index.html" title="Distinguish the observer from the mapping centre" loading="lazy" height="820"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/radial-world-explorer/index.html)
+
 ## Purpose
 
 In Logarithmic Rendering, distant objects are drawn compressed to near the main camera. The observer camera views that compressed world from outside the main camera. It lets you use the same contract as the "Objective" comparison display of the Scene View with a camera in the Game View or a Player.
@@ -32,7 +40,7 @@ To run the Rig, you need the following.
 
 | Requirement | Version |
 | --- | --- |
-| Cinemachine (`com.unity.cinemachine`) | 3.0.0 or later. Added automatically as a dependency of the Omni package |
+| Cinemachine (`com.unity.cinemachine`) | 3.0.0 or later. Install it in the project when using observer cameras |
 | Input System (`com.unity.inputsystem`) | 1.0.0 or later |
 | A main camera with a RadialCamera | It becomes the source to observe |
 

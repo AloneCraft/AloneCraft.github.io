@@ -14,7 +14,11 @@ Unity の標準の Transform は、位置を float で持つので、原点か�
 
 原点から 1,000 万 m(1 万 km)離れた場所に、机、コップ、本のある部屋があります。コップや本の輪郭が、原点の近くに置いたときと同じ形で見えます。
 
-(画面の画像は準備中です。)
+物体の大きさを固定して配置だけを遠くします。標準側で輪郭が崩れ始めたら、座標を単精度に丸めた間隔と物体の幅を比べてください。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/far-small-object/index.html" title="大きさを保ったまま原点から遠ざける" loading="lazy" height="820"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/far-small-object/index.html)
 
 この例は、Omni の検証用の Scene `Precision_FarFromOrigin`(パッケージの `Verification/Examples`)と同じ構成です。標準の Unity では、原点から 1,000 万 m の位置は、float の刻みが約 1 m なので、机・コップ・本の頂点が 1 m 刻みに丸まります。Omni は、同じ部屋を、Logical の位置で描きます。
 
@@ -121,7 +125,7 @@ Unity のベイクは、Unity の Transform(float)の位置で計算するので
 - [チュートリアルの一覧と実現できる範囲](/ja/omni/docs/advanced/)
 - [Logical Transform](/ja/omni/docs/user-guide/logical-transform/)
 - [Scene BRG(一括描画)](/ja/omni/docs/user-guide/scene-brg/)
-- [Bake タブ](/ja/omni/docs/user-guide/omni-manager-bake/)
+- [事前計算(ベイク)のタブ](/ja/omni/docs/user-guide/omni-manager-bake/)
 - [論理座標と描画座標を扱う](/ja/omni/docs/developer/logical-and-render-coordinates/)
 - [数値と幾何の限界](/ja/omni/docs/technical/limits/)
 - [天文学的な距離を扱う](/ja/omni/docs/advanced/astronomical-distances/)

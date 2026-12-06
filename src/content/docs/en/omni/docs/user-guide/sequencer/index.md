@@ -8,6 +8,14 @@ description: How to bake the poses of the camera and lights of a fixed performan
 
 `PoseBake` is an asset that bakes the poses of a fixed performance, as a series of samples at evenly spaced times, keeping them as Logical coordinates. You play it with the Timeline `PoseBakeTrack` and `LightBakeTrack`.
 
+## Read a value between samples
+
+Scrub across the two samples, then just past each endpoint. Compare how the Timeline position and clip distance behave before baking your own data.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/rendering-examples/index.html?case=pose" title="Read a value between samples" loading="lazy" height="585"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/rendering-examples/index.html?case=pose)
+
 ## Purpose
 
 If a performance is fixed, processing such as finding the targets, redoing the parent-child composition, rebuilding the camera's distance and look-at point, and working out the direction of the main light is decided by time alone. If you bake it, you do not need to compute these every frame during playback.
@@ -22,7 +30,7 @@ If a performance is fixed, processing such as finding the targets, redoing the p
 
 ## What you need
 
-It uses Unity's Timeline (`com.unity.timeline`). It is included as a dependency of Omni itself.
+It uses Unity's Timeline (`com.unity.timeline`). Install the matching Omni Timeline extension. It brings in Unity Timeline as a dependency.
 
 **There is no Editor window or menu for making a `PoseBake`.** You make a `PoseBake` with a script (see "Bake with a script" below).
 

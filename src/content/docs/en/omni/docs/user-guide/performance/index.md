@@ -54,7 +54,7 @@ Among URP settings, those that affect the number of variants and those that do n
 
 ## How to investigate
 
-1. **Look at the Scene BRG state**: in the Scene BRG tab of the Omni Manager, look at whether batched rendering is enabled, the number of Materials included, and the reason it is stopped ([Scene BRG](/en/omni/docs/user-guide/scene-brg/)).
+1. **Look at the Scene BRG state**: in the Batched rendering (BRG) tab of the Omni Manager, look at whether batched rendering is enabled, the number of Materials included, and the reason it is stopped ([Scene BRG](/en/omni/docs/user-guide/scene-brg/)).
 2. **Use the Profiler**: Omni's markers appear in Unity's Profiler. Their names start with Omni. The main ones are below. The markers are defined in code. It has not been fully confirmed which marker appears under which conditions (unverified).
 
    ```text

@@ -8,6 +8,12 @@ description: 標準と対数を切り替えたとき、Material に何が起き�
 
 対数レンダリングへ切り替えると、Omni は、Material の Shader を、対数版へ入れ替えます。このページは、そのとき Material に何が起き、どうすれば元へ戻せるかを説明します。
 
+## 元の材質と現在の Shader の対応
+
+一覧から一つの Material を選び、その行の状態と詳細の元シェーダーを対応させます。標準に戻ったか調べるときも同じ行を見ます。
+
+![元の材質と現在の Shader の対応](/omni/docs/shared/Images/materials-tab.png)
+
 ## 目的
 
 自分の Material を壊さずに、標準と対数を行き来できるようにします。何が保たれ、何が変わり、どこに記録が残るかを、先に知っておくための説明です。
@@ -23,8 +29,8 @@ description: 標準と対数を切り替えたとき、Material に何が起き�
 
 操作は、Omni Manager の上部の切り替えだけです([Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/))。
 
-1. 「対象」と「使いたい描画方式」を選びます。
-2. 「変更内容を確認」で、対象の Material の数と、共有の Material への影響を確かめます。
+1. 「対象」を選び、「対数レンダリングへ切り替える」(戻すときは「標準レンダリングへ戻す」)を押します。
+2. 確認の画面で、対象の Material の数と、共有の Material への影響を確かめます。
 3. 「対数レンダリングを適用」か「標準レンダリングを適用」を押します。
 
 状態の確認は、[Materials タブ](/ja/omni/docs/user-guide/omni-manager-materials/)で行います。
@@ -41,7 +47,7 @@ Material には、切り替えのための設定の項目はありません。�
 | 自作 Shader の対数版 | `Assets/Radial/User` | 自作の Shader と Shader Graph の対数版 | 切り替えで再生成できます。`Assets/Radial` ごと入れておくと安全です |
 | 変換した独自の HLSL | `Assets/Radial/Hlsl` | 元の論理パスを保った HLSL の写し | 同上 |
 | BRG 用の Material | `Assets/Radial/BRG` | Scene BRG が使う Material | 同上 |
-| ベイクの結果 | `Assets/Radial/Bake` | [Bake タブ](/ja/omni/docs/user-guide/omni-manager-bake/)の結果 | 同上 |
+| ベイクの結果 | `Assets/Radial/Bake` | [事前計算(ベイク)のタブ](/ja/omni/docs/user-guide/omni-manager-bake/)の結果 | 同上 |
 
 標準の URP の Shader の対数版は、Omni は同梱しません。切り替えのときと、対数を使うビルドの前に、お使いのプロジェクトの URP の Shader から、`Assets/Radial` へ作ります。
 
@@ -92,7 +98,7 @@ Material には、切り替えのための設定の項目はありません。�
 
 - Shader を作る処理は、[シェーダーの変換](/ja/omni/docs/user-guide/shader-conversion/)です。
 - どの Shader に対数版があるかは、[シェーダーの管理](/ja/omni/docs/user-guide/shaders/)にあります。
-- Scene BRG は、Material ごとに、BRG 用の Material を作ります([Scene BRG タブ](/ja/omni/docs/user-guide/omni-manager-scene-brg/))。
+- Scene BRG は、Material ごとに、BRG 用の Material を作ります([一括描画のタブ](/ja/omni/docs/user-guide/omni-manager-scene-brg/))。
 
 ## 注意
 

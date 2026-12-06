@@ -14,11 +14,13 @@ For the ground of the Earth and the Moon, the demo uses VirtualGeometry and Stre
 
 You take off from the surface of the Earth, the Earth shrinks as you gain height, and you approach the Moon until it fills the sky. The distance is about 384 million m (384,000 km), and it stays unbroken in one Scene with one camera.
 
-(The screenshot is in preparation.)
+In the captured demo the station wall and the receding Earth share the frame. The walkthrough below isolates the flight using spheres and a camera.
+
+![Earth during the climb to orbit](/omni/docs/shared/Images/demo-earth-to-moon.png)
 
 ## What the demo does
 
-The demo's Scene (`Assets/Omni/Demos/EarthToMoon/EarthToMoon.unity`) is put together as follows.
+The demo's Scene (`Assets/Samples/Omni/<version>/Demos/EarthToMoon/EarthToMoon.unity`) is put together as follows.
 
 | Part | How the demo builds it |
 | --- | --- |
@@ -35,7 +37,7 @@ The main sequence is 360 seconds long and is divided into 11 chapters.
 
 - Omni core is installed ([Install](/en/omni/docs/quick-start/install/)).
 - You can switch the rendering mode to Logarithmic Rendering ([Switch to logarithmic rendering](/en/omni/docs/quick-start/switch-to-radial/)).
-- The demo used as teaching material is in a separate download, `Omni.Demo-<version>.zip` (a Unity project). When you open the Scene, rendering is still Standard, so switch to Logarithmic Rendering in the Omni Manager before you watch it.
+- For an existing project, follow [the demo installation steps](/en/omni/docs/quick-start/install/) and import `Omni-Demos-<version>.unitypackage`. To open the complete project instead, use `Omni.Demo-<version>.zip`. Open the Scene and [switch to logarithmic rendering](/en/omni/docs/quick-start/switch-to-radial/).
 
 ## Steps
 

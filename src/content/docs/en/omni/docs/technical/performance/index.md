@@ -54,7 +54,7 @@ For none of these has the size of the effect been measured. Measure before and a
 | Method | Purpose |
 | --- | --- |
 | Use Forward+ for the URP Renderer | While any camera is drawn with a Forward Renderer, Scene BRG is not used and regular Renderers draw. With Forward+, Scene BRG can draw ([Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/)) |
-| Bake in Omni Manager | Baking is optional processing to make drawing lighter. Drawing works unbaked ([Bake tab](/en/omni/docs/user-guide/omni-manager-bake/)) |
+| Bake in Omni Manager | Baking is optional processing to make drawing lighter. Drawing works unbaked ([Precompute (Bake) tab](/en/omni/docs/user-guide/omni-manager-bake/)) |
 | Make the URP settings that affect variants the same across quality levels | URP keeps variants for the union of all quality levels of the build target. Render Scale, shadow resolution, distance and cascade count, Soft Shadows quality, MSAA and HDR precision do not add variants. Whether Soft Shadows is on, additional light shadows, Light Layers, Terrain Holes, LOD Cross Fade, Rendering Path and Renderer Features should be made the same |
 | Split large faces only as much as needed | Splitting is to fix the appearance ([Numerical and geometric limits](/en/omni/docs/technical/limits/)). Splitting too much adds vertices |
 | Take out objects that do not suit Scene BRG | Keep them on the regular path with [RadialSceneBatchRendererExclusion](/en/omni/docs/api/csharp/runtime/components/radial-scene-batch-renderer-exclusion/) |
@@ -131,9 +131,9 @@ Omni's development plans the following measurements. When results are available,
 | --- | --- | --- |
 | Names of the Profiler markers | `Assets/Omni/Core/Runtime/Diagnostics/OmniPerformanceMarkers.cs` | `RadialCameraPreparation`, `RadialCameraContextResolve`, `RadialCameraProjection`, `RadialCameraRelativeFrame`, `RadialViewPublish`, `TransformWorld`, `RenderPose` and others |
 | The processing where markers are placed | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `PrepareCamera`, `OnBeginCameraRenderingCore` |
-| Candidates for cost (`SV_Depth`, per-pixel recomputation), why Radial is not a keyword, how the number of shaders grows | `Docs/ShaderVariantPolicy.md` | "Radial drawing", "Structure of the increase", "Measurement plan" |
+| Candidates for cost (`SV_Depth`, per-pixel recomputation), why Radial is not a keyword, how the number of shaders grows | `DevelopmentDocs/ShaderVariantPolicy.md` | "Radial drawing", "Structure of the increase", "Measurement plan" |
 | The relation between quality settings and variants | Same file | "Division among quality, capability and content" |
-| Not using past performance values as pass thresholds, and how to keep records | `Docs/Verification.md` | "Principles of evidence", "Run records" |
+| Not using past performance values as pass thresholds, and how to keep records | `DevelopmentDocs/Verification.md` | "Principles of evidence", "Run records" |
 | Scene BRG is not used with a Forward camera | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | Item 1 |
 
 ## Related

@@ -71,7 +71,7 @@ The plan is that the VFX path that passes from an Entity to a VisualEffect is sh
 | The check that stops 0.1 | `Assets/Omni/Core/Editor/Build/OmniDotsRadialGuard.cs` | `OmniDotsRadialGuard`, `IDetector` |
 | The description of known behavior | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | "Using DOTS / Entities Graphics stops the switch" |
 | The research demos, VoidDebris | `Assets/Omni/Core/Documentation/ExperimentalFeatures.md` | "DOTS Radial research demos", "VoidDebris demo" |
-| The 0.2.0 plan | `Docs/Plans/0.2.0/OmniEntitiesGraphicsIntegration.md` | "Required connections", "Acceptance conditions" |
+| The 0.2.0 plan | `DevelopmentDocs/Plans/0.2.0/OmniEntitiesGraphicsIntegration.md` | "Required connections", "Acceptance conditions" |
 
 ## Related
 

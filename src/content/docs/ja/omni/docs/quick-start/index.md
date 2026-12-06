@@ -17,7 +17,7 @@ description: Omni を入れてから、標準の描画と対数レンダリン�
 | 3 | [初期設定](/ja/omni/docs/quick-start/initial-setup/) | URP の Renderer を Forward+ にする(推奨) |
 | 4 | [サンプルの Scene を開く](/ja/omni/docs/quick-start/sample-scene/) | Quick Start を取り込み、`QuickStart.unity` を開く |
 | 5 | [Omni Manager を開く](/ja/omni/docs/quick-start/omni-manager/) | Scene View の Omni の Overlay から Omni Manager を開く |
-| 6 | [対数レンダリングへ切り替える](/ja/omni/docs/quick-start/switch-to-radial/) | 描画方式を選び、変更内容を確認して適用する |
+| 6 | [対数レンダリングへ切り替える](/ja/omni/docs/quick-start/switch-to-radial/) | 切り替えのボタンを押し、変更内容を確認して適用する |
 | 7 | [対応シェーダーを確かめる](/ja/omni/docs/quick-start/supported-shaders/) | 変換できなかった Material がないかを見る |
 | 8 | [カメラを設定する](/ja/omni/docs/quick-start/camera/) | `RadialCamera` の論理 Near と論理 Far を見る |
 | 9 | [物体を置く](/ja/omni/docs/quick-start/place-objects/) | 球に Logical Transform を付け、1 光年先へ置く |
@@ -34,9 +34,9 @@ description: Omni を入れてから、標準の描画と対数レンダリン�
 ## 始める前に
 
 - Unity `6000.6.0f1` 以上で、URP(Universal Render Pipeline)のプロジェクトを用意します。
-- 配布物は GitHub Releases にあります。`Omni-<version>.tgz` と `Omni.Samples-<version>.tgz` を使います。
+- 配布物は GitHub Releases にあります。本体の `Omni-<version>.tgz` に Quick Start が入っています。
 
-デモ(EarthToMoon、SolarSystem、CosmicScale)は、別のプロジェクトとして配ります。先にデモを見たい場合は、[インストール](/ja/omni/docs/quick-start/install/#デモのプロジェクトを開く)を読んでください。
+EarthToMoon、SolarSystem、CosmicScale は、追加の Samples の `.unitypackage` に収録しています。必要な連携と導入順は[大型デモ](/ja/omni/docs/quick-start/install/#大型デモ)を参照してください。
 
 ## つまずいたとき
 

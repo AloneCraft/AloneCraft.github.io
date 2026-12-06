@@ -33,8 +33,6 @@ description: ユーザーガイドの構成(8 つの区分)、機能のページ
 
 ## ページの一覧
 
-準備中のページは、まだ本文が書かれていないことがあります。
-
 ### 基本
 
 - [基本操作](/ja/omni/docs/user-guide/basic-operations/)
@@ -45,8 +43,8 @@ description: ユーザーガイドの構成(8 つの区分)、機能のページ
 - [Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/)
 - [Materials タブ](/ja/omni/docs/user-guide/omni-manager-materials/)
 - [Shaders タブ](/ja/omni/docs/user-guide/omni-manager-shaders/)
-- [Scene BRG タブ](/ja/omni/docs/user-guide/omni-manager-scene-brg/)
-- [Bake タブ](/ja/omni/docs/user-guide/omni-manager-bake/)
+- [一括描画のタブ](/ja/omni/docs/user-guide/omni-manager-scene-brg/)
+- [事前計算(ベイク)のタブ](/ja/omni/docs/user-guide/omni-manager-bake/)
 
 ### カメラと空間
 

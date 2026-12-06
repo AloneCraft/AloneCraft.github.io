@@ -1,27 +1,20 @@
 ---
 title: 移行ガイド
 editUrl: false
-description: Omni の版を上げるとき、Unity と URP の版を上げるときの手順。0.1.0 は最初の版なので、Omni の版の間の移行は該当なし。
+description: 既存の Timeline 資産を引き継ぐ手順と Unity・URP を更新するときの確認事項。
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/support/">サポート</a></nav>
 
-このページは、版を上げるときの手順をまとめます。2 つの場合を分けて書きます。
-
-- **Omni の版を上げるとき**: 0.1.0 が最初の版なので、版の間の移行は、**該当なし**です。
-- **Unity と URP の版を上げるとき**: 手順があります。
-
 ## Omni の版を上げるとき
 
-**該当なし(0.1.0 が最初の版です)。** 0.1.0 から次の版へ上げた実績は、まだありません。移行が要る変更(生成物の作り直しの必要など)が出たら、この節へ、版ごとの手順を書きます。変更の内容は、変更履歴(`CHANGELOG.md`)にも書きます。
-
-次の 3 つは、現在の仕様で、版を上げるときに前提になるものです。
+旧本体に含まれていた Timeline トラックを使う場合、更新時に同じ版の Omni Timeline を追加します。[導入手順](/ja/omni/docs/quick-start/install/) に従い、Core と連携を一緒に解決してください。次の表は生成シェーダーを更新するときの確認項目です。
 
 | 前提 | 内容 |
 | --- | --- |
 | 生成物は、パッケージ本体と分かれている | Omni が、プロジェクトの URP の Shader から作った対数版は、`Assets/Radial` に保存されます。購入したパッケージ本体とは別の場所なので、パッケージを更新しても、上書きされません |
 | 生成物の GUID を、マニフェストが保つ | `ProjectSettings/Omni/Generated.manifest.json` が、生成物の GUID と、元の Asset の対応を記録します。Scene が、生成した Material などを参照しているプロジェクトでは、このファイルを、バージョン管理とバックアップに含めてください。生成フォルダを消しても、マニフェストが残っていれば、再生成のときに同じ GUID を復元します。古い `Assets/Radial/Generated.manifest.json` は、最初の移行の読み取り元として残りますが、Omni は、書き換えたり消したりしません |
-| 古い生成物は、「要再生成」と表示される | Omni Manager のシェーダータブで、Shader の生成物の状態が、`生成済`、`対応済`、`未生成`、`要再生成` のどれかで表示されます。`要再生成` は、生成物が、現在の生成器の出力と食い違う状態です |
+| 古い生成物は、「要再生成」と表示される | Omni Manager のシェーダータブで、Shader の生成物の状態が、`対数版あり`、`対応済`、`未生成`、`要再生成` のどれかで表示されます。`要再生成` は、生成物が、現在の生成器の出力と食い違う状態です |
 
 ## Unity と URP の版を上げるとき
 
@@ -44,8 +37,8 @@ Omni の変換は、URP の Shader のソースを文字列として書き換え
 3. Omni Manager を開き、シェーダータブで、生成物の状態を確かめます。
    - 変換の保証の段階が、「保証済み」、「検査のみ合格」、「変換不能」のどれかで表示されます([Shader の変換](/ja/omni/docs/user-guide/shader-conversion/))。
    - 開発側の記録(2026-11-14)では、保証の行がそのまま合うのは、Unity 6000.6.8f1 だけです。ほかのパッチ版では、「検査のみ合格」の警告が出ますが、描画と Build は止まりません。保証は、Shader の中身の指紋で照合するので、同じ版の文字列でも、パッチ版で中身が変わると、「検査のみ合格」になることがあります。
-4. `要再生成` の生成物を、対数への切替(「対数レンダリング」を選び、「変更内容を確認」から適用)で作り直します。
-5. Scene BRG を使うときは、Omni Manager の Scene BRG タブの「ロード済みSceneのBRG用Materialを再確認・再生成」を押します。
+4. `要再生成` の生成物を、対数への切替(「対数レンダリングへ切り替える」を押し、確認の画面から適用)で作り直します。
+5. Scene BRG を使うときは、Omni Manager の一括描画(BRG)のタブの「開いているシーンを確かめ、必要なら一括描画用の Material を作り直す」を押します。
 6. SSAO を使うときは、シェーダータブの「Camera MotionVectors / SSAO」の欄で、SSAO の Omni 版が接続されていることを確かめます。URP の内部の型が変わっていると、接続できず、止まります(Fail Closed)。そのときは、Console の案内に従ってください。
 7. 描画経路を、Verification Hub で確かめます([Verification Hub](/ja/omni/docs/user-guide/verification-hub/))。
 8. Player Build を作り、起動して確かめます。
@@ -59,7 +52,7 @@ Omni の変換は、URP の Shader のソースを文字列として書き換え
 
 ### 初回の Play が止まるとき
 
-版を上げたあと、最初の Play だけ、「BRG sidecar is stale」または「BRG sidecar is incomplete」で止まることがあります。もう一度 Play してください。繰り返し止まるときは、Scene BRG タブで再生成します([操作と状態の症状](/ja/omni/docs/support/troubleshooting/operation-and-state/))。
+版を上げたあと、最初の Play だけ、「BRG sidecar is stale」または「BRG sidecar is incomplete」で止まることがあります。もう一度 Play してください。繰り返し止まるときは、一括描画(BRG)のタブで再生成します([操作と状態の症状](/ja/omni/docs/support/troubleshooting/operation-and-state/))。
 
 ## 確かめていないこと
 

@@ -8,6 +8,12 @@ description: The directives that Omni's converter reads (statements that reject 
 
 This is a list of the specifications that users can touch for Shader conversion and injection. For how to use them, see [Use the Shader conversion and injection mechanism](/en/omni/docs/developer/shader-injection/). For the rules, see [Make a custom Shader compatible](/en/omni/docs/developer/custom-shaders/).
 
+## Match source assets to generated output
+
+Before looking up a registration field, identify which side will be regenerated. Edit the authoring shader or graph on the source side.
+
+![Match source assets to generated output](/omni/docs/shared/Diagrams/shader-conversion-before-after.svg)
+
 ## Assets to register
 
 These assets are created from the Create menu. The detailed fields of each type are in the generated API reference.
@@ -130,7 +136,7 @@ The ledger records a GUID for each generated file path, and fixes the GUID by wr
 | Records of confirmations | `Assets/Omni/Core/Converter/OmniCustomShaderConversionConfirmations.cs` | `DefaultAssetPath` |
 | Records of line-of-sight warnings | `Assets/Omni/Core/Converter/OmniRadialGraphWarningAcknowledgements.cs` | `DefaultAssetPath` |
 | Rejection statements and diagnostics | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | "Statements that reject a conversion", "Per-pass diagnostics", "Cases that remain silently" |
-| Conversion path and generated files | `Docs/RadialGenerator.md` | "Managing generated files", "Conversion path" |
+| Conversion path and generated files | `DevelopmentDocs/RadialGenerator.md` | "Managing generated files", "Conversion path" |
 | Defines | `Assets/Omni/Core/Runtime/Sharders/RadialVertexInject.hlsl`, `RadialWarpNode.hlsl`, `RadialWarp.hlsl` | `OMNI_RADIAL_HOOKS_DISABLED`, `OMNI_RADIAL_EXPECT_ACTIVE`, `OMNI_RADIAL_MODE_*` |
 
 ## Related

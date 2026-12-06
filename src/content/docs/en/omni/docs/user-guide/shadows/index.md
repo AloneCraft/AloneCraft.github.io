@@ -8,6 +8,14 @@ description: How far real-time shadows reach, how to use Virtual Shadows to keep
 
 Even in logarithmic rendering (Radial), shadows appear with the URP shadow settings. If you want fine shadows even far away, you can add Omni's Virtual Shadows (virtual shadow maps). This page explains in which space shadows are decided, and how to use Virtual Shadows and its limits.
 
+## Trace a shadow from the light
+
+Move the camera back and watch the footprint on the floor. The caster and receiver need to agree on physical coordinates.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit&amp;topic=shadow" title="Trace a shadow from the light" loading="lazy" height="1100"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit&topic=shadow)
+
 ## Purpose
 
 - To produce shadows with the same settings as standard URP (shadow distance, Cascade and so on).

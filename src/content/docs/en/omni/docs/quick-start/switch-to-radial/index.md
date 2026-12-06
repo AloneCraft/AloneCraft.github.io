@@ -8,6 +8,12 @@ description: How to choose logarithmic rendering in the Omni Manager, review the
 
 Choose the rendering mode in the Omni Manager, review the changes, and apply them. Omni switches the Materials in the Scene to logarithmic Shaders, and adds a `RadialCamera` to the Camera and enables it.
 
+## Omni Manager before switching render modes
+
+Choose the rendering mode at the top and inspect material rows below after applying. These are the control and the evidence of the switch.
+
+![Omni Manager before switching render modes](/omni/docs/shared/Images/omni-manager-first-open.png)
+
 ## Prerequisites
 
 - The Omni Manager is open. See [Open the Omni Manager](/en/omni/docs/quick-start/omni-manager/).
@@ -16,11 +22,12 @@ Choose the rendering mode in the Omni Manager, review the changes, and apply the
 
 ## Steps
 
-### 1. Choose the rendering mode
+### 1. Press the switch button
+
+`Available now` at the top of the Omni Manager tells whether this project can switch to logarithmic rendering. When Omni cannot settle on one Omni converter, `Switch to Logarithmic Rendering` cannot be pressed, and the cause appears in short. Press `Reasons and fixes` to read in the notifications why you cannot switch and what to do. Standard rendering still works as it is, and Omni does not change any assets.
 
 1. Set `Target scope` in the Omni Manager to `Open Scenes`.
-2. Set `Desired rendering mode` to `Logarithmic Rendering`.
-3. Press `Review changes`.
+2. Press `Switch to Logarithmic Rendering`.
 
 ### 2. Review the changes
 
@@ -41,11 +48,11 @@ To close the review window, press `Back`.
 
 ### 3. Apply
 
-1. Press `Apply Logarithmic Rendering`.
+1. Review the changes and press `Apply Logarithmic Rendering`. If the selected targets include Shaders that need conversion and the converter is not yet ready for this environment, the button reads `Apply converter and switch`.
 2. Wait until the process finishes. During the process, the Omni Manager shows `Processing...`.
-3. When it finishes, `Current rendering state` changes to `Logarithmic`. If some Materials cannot be converted, it shows `Logarithmic (warnings N)`.
+3. When it finishes, the `Open Scenes` row changes to `Logarithmic`. If some Materials cannot be converted, it shows `Logarithmic (warnings N)`.
 
-The first time you apply, Omni creates logarithmic versions of the project's URP Shaders, so it takes some time. Wait without operating the Editor.
+Omni checks Unity and the URP and related packages resolved for the project. When bundled Shaders cover the selected targets, switching needs no converter C# compilation. If both the converter and Grass need preparation, Unity compiles them together and the switch continues automatically after reload. If the scope, scenes or converter changes, review the updated changes.
 
 ### 4. Check the Console
 
@@ -56,33 +63,32 @@ After applying, check that the Console has no errors or warnings. If there is a 
 Applying runs the following steps in one sequence.
 
 1. Analyze the Cameras, Renderers, Terrains, Decals, VFX and Materials.
-2. Generate only the Shaders that are needed.
-3. Compile the generated files and check the logarithmic rendering contract again.
+2. Unpack the bundled Shaders for this environment and generate any additional Shaders that need conversion.
+3. Check that Shaders import successfully and meet the logarithmic rendering requirements.
 4. After everything is ready, add `RadialCamera` and enable it, and apply the logarithmic Shaders to the Materials.
 5. Check the Cameras, Materials and VFX, and the ledger used for restoring, and then update the completion status.
 
 | Location | Contents |
 | --- | --- |
-| `Assets/Radial` | Logarithmic Shaders and other files generated from your project's URP |
+| `Assets/Radial` | Logarithmic Shaders and related files unpacked or generated for this environment |
 | `Assets/Radial/Mappings` | Ledger for restoring each Material's Shader to the original |
 | `ProjectSettings/Omni/RenderingMode.json` | Record of the chosen rendering mode (`Logarithmic` or `Standard`) |
 | `ProjectSettings/Omni/Generated.manifest.json` | GUIDs of the generated files, and their mapping to the original assets |
 
-- Omni does not include logarithmic versions of the standard URP Shaders. They are created from the URP Shaders in your environment.
+- Omni bundles logarithmic Shaders for standard URP in supported environments. It converts custom and other uncovered Shaders for the project's URP.
 - `Assets/Radial` is separate from the purchased package. Updating the package does not overwrite it.
 - In a project where a Scene refers to Materials that Omni generated, include `ProjectSettings/Omni/Generated.manifest.json` in version control and backups.
 
 ## Return to standard rendering
 
-1. Set `Desired rendering mode` in the Omni Manager to `Standard Rendering`.
-2. Press `Review changes`.
-3. Press `Apply Standard Rendering`.
+1. Press `Restore Standard Rendering` in the Omni Manager.
+2. In the confirmation window, press `Apply Standard Rendering`.
 
 This puts back the original Shaders of the Materials, and disables `RadialCamera`. A `RadialCamera` that you added by hand is not deleted.
 
 ## Result
 
-- `Current rendering state` is `Logarithmic`.
+- The `Open Scenes` row is `Logarithmic`.
 - The Scene View and the Game View show the nearby spheres and the distant bodies.
 
 To check how it looks, see [Check the result](/en/omni/docs/quick-start/check-result/). To check for Materials that could not be converted, see the next page, [Check that your shaders are supported](/en/omni/docs/quick-start/supported-shaders/).

@@ -96,7 +96,7 @@ For a Material that uses your own Shader, an "Ask AI to Convert in Shaders Tab" 
 
 ## Relationship to other features
 
-- When all the "Current Shader state" values are in place, the "Current rendering state" at the top becomes "Standard" or "Radial". If there is at least one Material with the diagnostic display, it is "Logarithmic (warnings N)".
+- When all the "Current Shader state" values are in place, the row for the target scope at the top becomes "Standard" or "Logarithmic". If there is at least one Material with the diagnostic display, it is "Logarithmic (warnings N)".
 - The preparation state of Cameras, VFX and Renderers appears in the confirmation and the warnings of a switch. What the display at the top of this tab shows is only the Shader state of the Materials in the range you chose.
 - How Materials are rewritten and restored is described in [Managing materials](/en/omni/docs/user-guide/materials/).
 

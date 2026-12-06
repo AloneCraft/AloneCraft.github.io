@@ -8,6 +8,12 @@ description: "The Omni Overlay in the Scene View: moving and focusing (the F key
 
 Omni adds to the Scene View a viewpoint that moves in Logical coordinates, and a comparison display of Standard and Logarithmic. Each Scene View keeps its own state separately.
 
+## The Omni overlay in Scene View
+
+Look in the overlay for camera and coordinate fields. To pick a scene object, move the pointer off the overlay before clicking.
+
+![The Omni overlay in Scene View](/omni/docs/shared/Images/scene-view-omni-overlay.png)
+
 ## Purpose
 
 It lets you move around and select huge coordinates and small objects in the Scene View without getting lost. It lets you compare how Standard Rendering and Logarithmic Rendering look, inside the same Scene View.

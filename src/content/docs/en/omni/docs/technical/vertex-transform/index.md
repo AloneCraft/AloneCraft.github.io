@@ -143,7 +143,7 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 | Face-plane method | `Assets/Omni/Core/Runtime/Sharders/RadialFacePlane.hlsl` | The header comment, `OmniFacePlaneIntersect`, `OmniFacePlaneViewRay`, `OmniFacePlaneDirectionToObject`, `OmniFacePlaneDepth`, `OmniFacePlaneRasterClip` |
 | Environments that can use the face-plane method, how a SubShader is selected | `Assets/Omni/Core/Runtime/Render/OmniFacePlaneCapability.cs` | `IsSupported`, `FacePlaneTagName`, `LogActiveSubShaderOnce` |
 | Near-patch extraction | `Assets/Omni/Core/Runtime/Render/OmniNearPatch.cs` | `Reach`, `LongEdge`, `MaxTriangles`, `Bake` |
-| A case where depth broke down on long triangles, and the investigation of the cause | `Docs/CurrentWork.md` | "Depth breaks down on long triangles" |
+| A case where depth broke down on long triangles, and the investigation of the cause | `DevelopmentDocs/CurrentWork.md` | "Depth breaks down on long triangles" |
 
 ## Related
 

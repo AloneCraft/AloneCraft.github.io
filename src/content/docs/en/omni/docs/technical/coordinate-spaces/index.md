@@ -165,7 +165,7 @@ An object 1 astronomical unit ($1.496\times10^{11}$ m) from the origin, seen fro
 | Splitting into mantissa and exponent | `Assets/Omni/Core/Runtime/Rendering/Radial/DrawTransform.cs` | `TryCreate`, `TryEncodeVector`, `TryEncodeMatrix`, `ExponentFor`, `ZeroExponent` |
 | Safe zone | `Assets/Omni/Core/Runtime/Render/Logical/PhysicalSafety.cs` | `DefaultLimit` (10 000 m) |
 | Camera position outside the safe zone | `Assets/Omni/Core/Runtime/Render/RadialCameraPhysicalOrigin.cs` | `OriginGridSize` ($2^{16}$ m), `TryResolveOrigin` |
-| Data flow and responsibilities | `Docs/Architecture.md` | "Data flow" |
+| Data flow and responsibilities | `DevelopmentDocs/Architecture.md` | "Data flow" |
 
 ## Related
 

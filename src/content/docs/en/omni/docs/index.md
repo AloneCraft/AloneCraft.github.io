@@ -4,9 +4,9 @@ editUrl: false
 description: The entry point of the Omni user documentation. Start from the chapter that fits your goal.
 ---
 
-Omni is a Unity asset that keeps positions and orientations, from very small scales to astronomical ones, in Logical coordinates and passes them to the Unity Scene View, Game View, Player and GPU as finite-precision display coordinates.
+Place a rock on the Moon and Earth in the distance in one Unity scene. Omni stores their positions in high-precision Logical coordinates and compresses distances from the camera for rendering. Move the [logarithmic ruler](/en/omni/docs/overview/radial-log-rendering/) to see what fits in one view.
 
-You can start reading from any chapter. Each chapter is written so that it is usable on its own, without reading the earlier ones.
+If you write shaders, start with the [before-and-after conversion example](/en/omni/docs/technical/shader-conversion/). If overlapping surfaces flicker, try the [two-plate depth test](/en/omni/docs/technical/depth/).
 
 ## Choose by goal
 
@@ -24,7 +24,5 @@ You can start reading from any chapter. Each chapter is written so that it is us
 ## How to read this documentation
 
 - It covers Omni 0.1.0.
-- Pages marked "Planned" are not written yet.
-- Pages marked "Draft" are written, but some statements have not yet been checked against the implementation.
 - Types, members and signatures in the API Reference are generated from the source code.
 - The meanings of terms are in the [Glossary](/en/omni/docs/support/glossary/).

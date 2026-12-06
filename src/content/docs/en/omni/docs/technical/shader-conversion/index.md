@@ -10,6 +10,15 @@ Omni converts URP shaders for logarithmic rendering **inside the user's project*
 
 For the steps to operate it, read [Shader conversion](/en/omni/docs/user-guide/shader-conversion/) (User Guide). For how to write your own shaders, read [Make your own shaders work](/en/omni/docs/developer/custom-shaders/).
 
+## Trace the conversion of your shader
+
+Start with **Lit → Lighting**. Pull the camera back while the lamp and sphere stay put. If the sphere dims under naive mapping, open **Lighting position** to see the generated code. Switch to Omni and check the distance at the same surface point. To inspect your material, search for its shader and select a pass under **Input and generated result for this entry**.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit" title="Trace the conversion of your shader" loading="lazy" height="830"></iframe>
+
+[Open the shader index on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Lit)
+
+Under **Compare fixed-condition Unity captures**, select **Use the captured point-light layout** to restore the sphere, eye and lamp to their relative positions in the capture. Inspect the sphere and floor, then move the camera in the diagram and watch the attenuation. Explore the [long triangle from the camera](/omni/docs/shared/Interactive/long-triangle/index.html) or [move the light itself](/omni/docs/shared/Interactive/lighting-space/index.html) for a different view.
 ## Key points
 
 - Conversion happens when you switch to Logarithmic Rendering and before a Player Build that uses it. Nothing is generated ahead of time at import or at Editor startup.
@@ -59,6 +68,8 @@ A Material that is unconvertible is not replaced by a similar shader by guesswor
 | Shaders that cannot be converted | A replacement URP shader can be specified in the registry [OmniRadialShaderSubstitutes](/en/omni/docs/api/csharp/editor/conversion/omni-radial-shader-substitutes/) | The replacement shader must have all of the source's Properties with the same names and types |
 | Your own shaders and Graphs | Outside the conversion guarantee. A machine verdict is given instead (see "Machine verdict for your own shaders" below) | — |
 
+When switching open scenes, Omni also checks serialized references on MonoBehaviour components. If a reference points to a material embedded in a Fullscreen Shader Graph, Omni switches that reference to the logarithmic material and restores the original reference when switching back to standard rendering.
+
 ### What is rewritten
 
 | Target | Content |
@@ -94,7 +105,9 @@ A verdict is given only to conversions that go through the generator. The target
 
 A **URP profile** is a verified converter together with the converted URP shaders, for one pair of a full Unity version and a URP version. The pairs that ship are listed in the JSON under `VersionedUrp~/Compatibility` in the package (at the time this page was written, one pair: `6000.6.8f1-URP17.6.0`).
 
-In the "URP profiles" section of the "Shaders" tab in Omni Manager, you check the candidates and activate one. The candidates are ordered as follows.
+When switching rendering in Omni Manager, Omni uses the detected Unity version and the project's URP to resolve exactly one verified candidate. Review the converter setup and rendering changes on the first switch and when the environment or candidate changes.
+
+Use "For developers: choose an Omni converter manually" under "Compatibility details" in the "Shaders" tab to inspect and manually activate candidates. The candidates are ordered as follows.
 
 | Rank | Display | Meaning |
 | --- | --- | --- |
@@ -107,7 +120,7 @@ In the "URP profiles" section of the "Shaders" tab in Omni Manager, you check th
 | — | Unavailable | Cannot be chosen (the reason is shown) |
 
 - A profile is chosen automatically only when there is no record of a manual choice and exactly one candidate is "Exact match and rendering verified". With zero or two or more, nothing is chosen automatically.
-- A profile is activated only when you press "Activate selected profile". For a candidate whose rendering has not been verified, one confirmation is shown.
+- To activate a profile manually, press "Activate selected profile". For a candidate whose rendering has not been verified, one confirmation is shown.
 - "Restore previous URP profile" returns the converter and shaders to the previous state. Material references are restored by switching the rendering method.
 
 ### Generated files and GUIDs
@@ -148,7 +161,7 @@ For a custom shader that fails the verdict, there is a procedure for asking an A
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
-| The conversion flow, targets, rewriting of depth and lighting, locations of generated files | `Docs/RadialGenerator.md` | "Conversion path", "What Shader Graph conversion covers", "Drawing, depth and lighting" |
+| The conversion flow, targets, rewriting of depth and lighting, locations of generated files | `DevelopmentDocs/RadialGenerator.md` | "Conversion path", "What Shader Graph conversion covers", "Drawing, depth and lighting" |
 | Kinds of verdicts and their reasons | `Assets/Omni/Core/Converter/Guarantees/OmniConversionTypes.cs` | `OmniConversionVerdictKind`, `OmniVerdictReason` |
 | Rule set ids and ranges | `Assets/Omni/Core/Converter/Guarantees/OmniConversionRules.cs` | `UrpRuleId`, `GraphRuleId`, `VfxRuleId`, `TmpRuleId` |
 | The sentence that gives the meaning of the guarantee | `Assets/Omni/Core/Converter/Guarantees/OmniConversionReport.cs` | `GuaranteeMeaningText` |
@@ -158,8 +171,8 @@ For a custom shader that fails the verdict, there is a procedure for asking an A
 | The conversion result for each Pass | `Assets/Omni/Core/Editor/VersionedConversion/ShaderConversionContract.cs` | `ShaderPassOutcome` |
 | The GUID ledger | `Assets/Omni/Core/Converter/OmniGuidManifest.cs` | `PinGuidIfKnown` |
 | Registering replacement shaders | `Assets/Omni/Core/Converter/OmniRadialShaderSubstitutes.cs` | `TryGetSubstitute` |
-| Why shipping was dropped, and the idea of the guarantee | `Docs/Plans/0.1.0/ShaderConversionGuarantee.md` | "Decision", "Design" |
-| Words on screen | `Assets/Omni/Core/Localization~/ja.po` | "URP profiles", "Activate selected profile" and others |
+| Why shipping was dropped, and the idea of the guarantee | `DevelopmentDocs/Plans/0.1.0/ShaderConversionGuarantee.md` | "Decision", "Design" |
+| Words on screen | `Assets/Omni/Core/Localization~/ja.po` | "For developers: choose an Omni converter manually", "Activate selected profile" and others |
 
 ## Related
 

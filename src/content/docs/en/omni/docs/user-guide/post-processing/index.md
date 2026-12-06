@@ -8,6 +8,14 @@ description: How Motion Vectors (objects and camera), the depth-reading Motion B
 
 Post-processing is the effects applied to the drawn screen afterwards. Among them, the effects that read **depth** (the distance to a pixel) and **Motion Vectors** (how far a pixel moved on the screen in one frame) are replaced by Omni under logarithmic rendering (Radial), so that they read the same values as standard URP. This page explains what is installed automatically, what you set yourself, and what has not been checked.
 
+## Inspect the depth input to a fullscreen effect
+
+An effect driven by distance needs physical depth at the sampled pixel. Compare that requirement with an effect that only reads and writes colour.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Fullscreen" title="Inspect the depth input to a fullscreen effect" loading="lazy" height="1100"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Fullscreen)
+
 ## Purpose
 
 - To make the effects that read depth or Motion Vectors work correctly with logarithmic rendering too.
@@ -35,8 +43,8 @@ Post-processing is the effects applied to the drawn screen afterwards. Among the
 ### Motion Vectors and SSAO
 
 1. Open the Omni Manager, choose "Logarithmic Rendering" and apply it ([Switching to logarithmic rendering](/en/omni/docs/quick-start/switch-to-radial/)).
-2. The Omni versions of the camera Motion Vectors and of SSAO are installed automatically by this switch. They are also put back by the switch when you return.
-3. To check them by hand or install them again, use the "Camera MotionVectors / SSAO" section in the Shaders tab of the Omni Manager. For each of Camera MotionVectors and SSAO there is an operation to install the Omni Shader and an operation to restore the URP Shader. A Shader set by another owner is not overwritten.
+2. Switching to Logarithmic Rendering connects the Omni shaders for camera Motion Vectors and SSAO automatically. Restoring Standard Rendering puts SSAO back to the URP default where Omni connected it and keeps the current camera Motion Vectors connection.
+3. To check or change the connections manually, open **Shaders**, then **Rendering effects** → **Change manually** in Omni Manager. Once the project no longer uses logarithmic rendering in any scene, use **Restore URP Shader** on the **Camera motion vectors** row to restore the shared reference. You can install or restore the camera Motion Vectors and SSAO shaders separately here.
 4. If the Omni version of SSAO is not connected in a Renderer that uses SSAO, the Player Build stops. Install it following the guidance in the Console.
 
 ### Use OmniMotionBlur (Motion Blur that looks at depth)

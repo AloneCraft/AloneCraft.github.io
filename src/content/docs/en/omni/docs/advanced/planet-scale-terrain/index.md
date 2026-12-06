@@ -14,7 +14,9 @@ VirtualGeometry (VG) is a mechanism in which the GPU chooses, for each small chu
 
 A sphere with a radius of 1,737,400 m is displayed as terrain with relief. When the camera approaches, only the parts you can see become finer.
 
-(The screenshot is in preparation.)
+The Moon demo shows a distant horizon and local relief at different levels of detail. The height provider below receives both the direction on the sphere and the required sample spacing.
+
+![Relief and horizon near the lunar surface](/omni/docs/shared/Images/moon-ground.webp)
 
 ## Prerequisites
 

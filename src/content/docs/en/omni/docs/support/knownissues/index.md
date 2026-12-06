@@ -12,6 +12,14 @@ This page lists the bugs in Omni 0.1.0 that are not fixed yet, and the areas who
 - **Behavior as designed** that often looks like a bug (such as the yellow-and-black stripe display, or nothing appearing when you open the demo) is not listed here. It is in [Troubleshooting](/en/omni/docs/support/troubleshooting/).
 - When an item is fixed, it is removed from this page and recorded in the changelog (`CHANGELOG.md`).
 
+## Try a depth-order reversal on a large face
+
+Inspect the pixels where the floor meets the wall. Locate the disagreement, then match the depth method to the workarounds below.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/long-triangle/index.html" title="Try a depth-order reversal on a large face" loading="lazy" height="820"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/long-triangle/index.html)
+
 ## Status terms
 
 | Status | Meaning |

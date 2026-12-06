@@ -8,6 +8,14 @@ description: The conditions and limits under which Soft Particles (fading a part
 
 A Soft Particle fades the edge of a particle where it meets the surface behind it. It keeps smoke and fog from making a hard line where they meet a floor or a wall. With logarithmic rendering (Radial), this effect converts the depth it reads back to a **physical (unmapped) distance** before using it.
 
+## Test whether only the smoke–floor gap controls the fade
+
+Leave the gap at 0.30 m and pull the camera back. With the fixture’s 0.50 m fade width, opacity calculated in metres stays at 60%.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/rendering-examples/index.html?case=fade" title="Test whether only the smoke–floor gap controls the fade" loading="lazy" height="585"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/rendering-examples/index.html?case=fade)
+
 ## Purpose
 
 - To fade the line where a particle meets the surface behind it over the same "fade distance (in metres)" as standard URP.

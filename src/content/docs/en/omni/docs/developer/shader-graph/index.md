@@ -55,6 +55,14 @@ The warning appears in the Console at every conversion, and also in the Shaders 
 
 The logical view vector assumes a perspective camera (with an orthographic camera the direction is not constant).
 
+## Trace the distance a node receives
+
+This example applies an effect only within eight metres at the centre pixel. Move the surface beyond that boundary and switch between naive mapping and Omni. Watch what happens to the mask when the units change. Select Fullscreen to inspect the screen-depth path, or Decal to test whether the sample lies inside the projector volume.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=SceneDepth" title="Trace the distance a node receives" loading="lazy" height="830"></iframe>
+
+[Open the Graph experiment on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=SceneDepth)
+
 ## Scene Depth
 
 The depth buffer holds **mapped** depth. If a Graph reads Scene Depth, it cannot be compared with the depth of a physical position, so the converter inserts a replacement that **turns Scene Depth back into physical depth**.
@@ -117,7 +125,7 @@ Each scene lines up three columns: the Graph before conversion, Radial identity 
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | Custom Function entry points, depth, view vector | `Assets/Omni/Core/Runtime/Sharders/RadialWarpNode.hlsl` | `RadialKeepObjectPosition_float`, `RadialFullscreenDepth_float`, `OmniRadialGraphPhysicalSceneDepth` |
-| The range of Graph conversion, view-vector warnings | `Docs/RadialGenerator.md` | "What Shader Graph conversion can do" |
+| The range of Graph conversion, view-vector warnings | `DevelopmentDocs/RadialGenerator.md` | "What Shader Graph conversion can do" |
 | The list of contracts | `Assets/Omni/Core/Documentation/ShaderApi.md` | "Existing includes and entry points" |
 | Samples and the limits on depth | `Assets/Omni/Core/Documentation/ShaderGraphSamples.md` | "Limits on depth" |
 | How to write a Graph | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | "How to write a Shader Graph" |

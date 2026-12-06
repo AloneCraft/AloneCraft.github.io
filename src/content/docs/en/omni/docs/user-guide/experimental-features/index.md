@@ -70,7 +70,7 @@ It draws by choosing on the GPU, for each small chunk of triangles (a cluster), 
 | A procedurally made Mesh | `VirtualGeometryGeometryRenderer` | Things whose shape is made by code, such as the ground surface of the Earth |
 
 1. In the URP Renderer, add `Virtual Geometry` from "Add Renderer Feature". For the Depth Copy shader, enter `Hidden/Universal Render Pipeline/CopyDepth`.
-2. Open the Moon demo (`Assets/Omni/Demos/Moon/Moon.unity`) and switch to logarithmic rendering, and the terrain is drawn.
+2. Open the Moon demo (`Assets/Samples/Omni/<version>/Demos/Moon/Moon.unity`) and switch to logarithmic rendering, and the terrain is drawn.
 
 Examples of limits: if there is even one Renderer Feature whose compatibility has not been checked, VirtualGeometry does not draw. An imported model does not support transparency, Skinned Mesh or Deferred. If you exceed the amount that can be drawn in one frame (16 Mi index by default), black holes may open without any warning.
 

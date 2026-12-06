@@ -10,6 +10,14 @@ Omni's Scene View **draws a per-object ID on the GPU with the same projection an
 
 For the operations, see [Working in the Scene View](/en/omni/docs/user-guide/scene-view/) (User Guide).
 
+## Compare an empty click with an unavailable result
+
+Start with A selected. Try a background click, an unreadable ID and an overlay click. Only a confirmed miss without a modifier clears the selection.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/rendering-examples/index.html?case=pick" title="Compare an empty click with an unavailable result" loading="lazy" height="585"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/rendering-examples/index.html?case=pick)
+
 ## Key points
 
 - Unity's standard picking tests hits at the position of the Unity Transform. An object after the mapping appears at a position different from its Transform, so the standard test cannot select it. Omni draws IDs with the same shader processing as the display and tests with that.
@@ -100,8 +108,8 @@ Because the display and the selection use the same formulas, an object that is v
 | Kinds of GPU results, reasons for leaving out candidates, handling of 0 candidates | `Assets/Omni/Core/Editor/Overlay/OmniSelfCenteredRadialGpuPicker.cs` | `PickStatus`, `CandidateRejection`, `ResolveNoCandidateResult` |
 | How `Hit`, `Miss` and `Unavailable` are decided and applied to the selection | `Assets/Omni/Core/Editor/Overlay/Logical/LinearReferenceMeshRenderer.cs` | `ResolveSelfCenteredRadialClick`, `ApplySelfCenteredClickResolution` |
 | The vertex limit for outlines | `Assets/Omni/Core/Editor/Viewport/OmniSelectionOutline.cs` | `HighDensityVertexLimit` (20000) |
-| Hover, middle-button drag, outline conditions | `Docs/SceneViewNavigation.md` | "Picking and selection", "Operations" |
-| Rules for clearing the selection and UI covering | `Docs/OmniUniversalInvariants.md` | "Picking and input" |
+| Hover, middle-button drag, outline conditions | `DevelopmentDocs/SceneViewNavigation.md` | "Picking and selection", "Operations" |
+| Rules for clearing the selection and UI covering | `DevelopmentDocs/OmniUniversalInvariants.md` | "Picking and input" |
 
 ## Related
 

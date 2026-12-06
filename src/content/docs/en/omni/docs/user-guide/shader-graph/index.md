@@ -8,6 +8,14 @@ description: "How to use Materials made with Shader Graph in Logarithmic Renderi
 
 Omni converts Shader Graphs (URP Lit, Unlit, Fullscreen and Decal) into copies for Logarithmic Rendering in your environment. When you make your own effects, we recommend starting from Shader Graph rather than a hand-written `.shader`. This is because conversion can work mechanically from the structure of the Graph (which node uses which value).
 
+## Compare view vectors in a graph
+
+Move the observing eye sideways. Compare the physical view vector with the difference between two mapped positions before inspecting a reflection or rim effect.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=SpeedTree9_URP" title="Compare view vectors in a graph" loading="lazy" height="1100"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=SpeedTree9_URP)
+
 ## Purpose
 
 It lets Materials made with Shader Graph be drawn correctly in Logarithmic Rendering, even at far distances. It explains in advance the kinds of Graph that can be converted, and what conversion does not add (depth specification).

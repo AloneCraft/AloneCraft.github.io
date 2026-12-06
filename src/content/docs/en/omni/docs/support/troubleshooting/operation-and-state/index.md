@@ -8,6 +8,12 @@ description: The causes and fixes for when the Scene returns to standard after s
 
 This page covers symptoms where the state after an operation is not what you expected.
 
+## Distinguish selecting a mode from applying it
+
+Check the active scene and rendering mode before choosing a symptom below. Compare temporary Play mode experiments separately from saved Editor settings.
+
+![Distinguish selecting a mode from applying it](/omni/docs/shared/Images/omni-manager-first-open.png)
+
 ## I selected logarithmic rendering, but after saving it returns to standard / the Camera settings disappear
 
 - **Symptom**: You switched, but when you reopen the Scene it returns to standard rendering. Or the RadialCamera settings are lost when Play ends.
@@ -21,7 +27,7 @@ This page covers symptoms where the state after an operation is not what you exp
 - **Symptom**: Only the first Play right after a conversion or a Shader change may stop with "BRG sidecar is stale" or "BRG sidecar is incomplete".
 - **Cause**: Right after a conversion, saving or importing the BRG Materials may not finish in time for the check at Play.
 - **How to check**: The two messages above appear in the Console. If it stops repeatedly, the reason is shown, such as the saved Hash and the current Hash.
-- **Fix**: Press Play again. If it keeps stopping, regenerate in the "Scene BRG" tab of the Omni Manager. When Play starts, Omni runs the same check while still in edit mode, and rebuilds if the check does not pass (up to 2 times).
+- **Fix**: Press Play again. If it keeps stopping, regenerate in the "Batched rendering (BRG)" tab of the Omni Manager. When Play starts, Omni runs the same check while still in edit mode, and rebuilds if the check does not pass (up to 2 times).
 - **In standard Unity**: This is a mechanism specific to Omni and does not exist in standard Unity.
 
 ## Keys do not work when I open the demo without Play
@@ -35,7 +41,7 @@ This page covers symptoms where the state after an operation is not what you exp
 ## The Verification Hub shows many "Unsupported" results
 
 - **Symptom**: When you open the Verification Hub, more "Unsupported" items are listed than "Passed".
-- **Cause**: "Unsupported" means the selected Renderer or execution path cannot be checked in the current environment. It is not a bug. The count increases when optional dependencies are not installed, such as Entities, VFX Graph and Cinemachine.
+- **Cause**: "Unsupported" means the selected Renderer or execution path cannot be checked in the current environment. It is not a bug. The count increases when optional dependencies are not installed, such as Entities and Cinemachine.
 - **How to check**: For each Case, the reason it cannot be checked is shown.
 - **Fix**: Install only the dependencies of the features you use. You can ignore the Unsupported results for features you do not use.
 - **In standard Unity**: The Verification Hub is a verification tool of Omni. It does not exist in standard Unity.
@@ -44,6 +50,6 @@ This page covers symptoms where the state after an operation is not what you exp
 
 - [Troubleshooting](/en/omni/docs/support/troubleshooting/)
 - [Omni Manager](/en/omni/docs/user-guide/omni-manager/)
-- [Scene BRG tab](/en/omni/docs/user-guide/omni-manager-scene-brg/)
+- [Batched rendering tab](/en/omni/docs/user-guide/omni-manager-scene-brg/)
 - [Verification Hub](/en/omni/docs/user-guide/verification-hub/)
 - [Report an issue](/en/omni/docs/support/troubleshooting/report-an-issue/)

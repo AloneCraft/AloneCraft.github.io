@@ -8,14 +8,20 @@ description: Open the Quick Start sample and check what is in the Scene, in the 
 
 Open `QuickStart.unity`, the Quick Start Scene that you imported. This Scene is saved in the standard rendering state. You will switch it to logarithmic rendering on the next page, so first look at the screen before the switch.
 
+## Locate QuickStart and Bodies in the Hierarchy
+
+The four sample spheres are under Bodies. My Star at the root was added in the placement walkthrough and will not be present yet.
+
+![Locate QuickStart and Bodies in the Hierarchy](/omni/docs/shared/Images/place-hierarchy-my-star.png)
+
 ## Prerequisites
 
-- In [Install](/en/omni/docs/quick-start/install/), you installed `Omni` and `Omni Samples`, and imported `Quick Start`.
+- In [Install](/en/omni/docs/quick-start/install/), you installed `Omni`, and imported `Quick Start`.
 - The project uses URP.
 
 ## Steps
 
-1. In the Project window, open `Assets/Samples/Omni Samples/<version>/Quick Start`.
+1. In the Project window, open `Assets/Samples/Omni/<version>/Quick Start`.
 2. Double-click `QuickStart.unity` to open it.
 3. Check that the Hierarchy has `Main Camera`, `Directional Light` and `Bodies`.
 4. Expand `Bodies`, and check that it contains four spheres.

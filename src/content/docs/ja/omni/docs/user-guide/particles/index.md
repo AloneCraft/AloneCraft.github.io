@@ -8,6 +8,14 @@ description: Particle System が使う URP のシェーダー(Particles Lit、Si
 
 Unity の Particle System(`ParticleSystem`)を、対数レンダリングで描く方法を説明します。VFX Graph は別のページです([VFX Graph](/ja/omni/docs/user-guide/vfx-graph/))。
 
+## Particle System の Pass を開く
+
+Particles/Unlit を選んだ例です。頂点を Far 面の奥へ移し、次に「この項目の入力と生成結果」で粒子用の include を確認します。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=ParticlesUnlit" title="Particle System の Pass を開く" loading="lazy" height="1100"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=ParticlesUnlit)
+
 ## 目的
 
 URP の Particle 用シェーダーの Material を、対数レンダリングへ切り替えたとき、粒子の形と陰影が標準と同じに見えるようにすることです。
@@ -20,7 +28,7 @@ URP の Particle 用シェーダーの Material を、対数レンダリング�
 ## 操作
 
 1. Particle System の Renderer に、URP の Particle 用の Material を割り当てます(Particles/Lit、Particles/Simple Lit、Particles/Unlit)。
-2. Omni Manager で「対数レンダリング」を選び、「変更内容を確認」から適用します。Material が対数版のシェーダーに切り替わります([Omni Manager の Material](/ja/omni/docs/user-guide/omni-manager-materials/))。
+2. Omni Manager で「対数レンダリングへ切り替える」を押し、確認の画面から適用します。Material が対数版のシェーダーに切り替わります([Omni Manager の Material](/ja/omni/docs/user-guide/omni-manager-materials/))。
 3. `RadialCamera` のあるカメラで Play して確かめます。
 
 ## 対応の状況

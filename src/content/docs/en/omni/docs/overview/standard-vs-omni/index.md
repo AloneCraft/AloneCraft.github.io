@@ -41,9 +41,9 @@ Logarithmic rendering adds the calculation that compresses objects to the vertex
 
 You can compare the same Scene in standard and logarithmic rendering by using the Quick Start Scene.
 
-1. In the Package Manager, import Quick Start from Omni Samples and open `QuickStart.unity`.
+1. In the Package Manager, import Quick Start from `In Project > Omni > Samples` and open `QuickStart.unity`.
 2. Press "Show the Omni Overlay location" in the guidance in the Scene View, and open the Omni Manager shown in the frame.
-3. Under "Desired rendering mode" at the top, select "Logarithmic Rendering" and apply it from "Review changes".
+3. Press "Switch to Logarithmic Rendering" at the top and apply it from the confirmation window.
 4. Compare a nearby object with a distant star. When you are done, select "Standard Rendering" and go back using the same steps.
 
 For detailed steps, see [Quick Start](/en/omni/docs/quick-start/).

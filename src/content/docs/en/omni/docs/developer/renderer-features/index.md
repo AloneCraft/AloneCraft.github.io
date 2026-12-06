@@ -8,6 +8,14 @@ description: "The rules for when your own Renderer Feature or full-screen Pass r
 
 When your own Renderer Feature or full-screen Pass (post-processing, or a screen-space effect such as SSAO) reads the scene depth, Radial puts **values different from the standard** in it. This page describes the rules, and how to turn the values back into physical (logical) positions.
 
+## Use physical scene depth in a fullscreen effect
+
+Move the surface past the 8 m boundary. The fullscreen vertices still cover the screen while the effect must read the physical depth behind its pixel.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Fullscreen" title="Use physical scene depth in a fullscreen effect" loading="lazy" height="1100"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Fullscreen)
+
 ## Key points
 
 - For a Radial camera, the depth buffer holds **mapped (render space) depth**. It is not the physical depth in logical space (unmapped).
@@ -104,7 +112,7 @@ In Shader Graph's Fullscreen, Scene Depth is returned as depth on the **physical
 | A real example of use | `Assets/Omni/Core/Runtime/Render/VirtualShadows/OmniVirtualShadows.shader` | `VsmCameraRelative` |
 | The SSAO rewrite | `Assets/Omni/Core/Editor/Manager/Hlsl/HlslSsaoFamilyRewrite.cs` | The calls to `OmniRadialScreen*` |
 | Replacing Fullscreen's Scene Depth | `Assets/Omni/Core/Runtime/Sharders/RadialWarpNode.hlsl` | `OmniRadialGraphPhysicalSceneDepth` |
-| The conversion rules | `Docs/RadialGenerator.md` | "Fullscreen" |
+| The conversion rules | `DevelopmentDocs/RadialGenerator.md` | "Fullscreen" |
 
 ## Related
 

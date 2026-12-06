@@ -17,7 +17,7 @@ In this Quick Start, you install Omni, switch the sample Scene to logarithmic re
 | 3 | [Initial setup](/en/omni/docs/quick-start/initial-setup/) | Set the URP Renderer to Forward+ (recommended) |
 | 4 | [Open the sample scene](/en/omni/docs/quick-start/sample-scene/) | Import the Quick Start and open `QuickStart.unity` |
 | 5 | [Open the Omni Manager](/en/omni/docs/quick-start/omni-manager/) | Open the Omni Manager from the Omni Overlay in the Scene View |
-| 6 | [Switch to logarithmic rendering (convert materials)](/en/omni/docs/quick-start/switch-to-radial/) | Choose the rendering mode, review the changes and apply them |
+| 6 | [Switch to logarithmic rendering (convert materials)](/en/omni/docs/quick-start/switch-to-radial/) | Press the switch button, review the changes and apply them |
 | 7 | [Check that your shaders are supported](/en/omni/docs/quick-start/supported-shaders/) | Check for any Materials that could not be converted |
 | 8 | [Set up the camera](/en/omni/docs/quick-start/camera/) | Check the logical near and logical far values of `RadialCamera` |
 | 9 | [Place objects](/en/omni/docs/quick-start/place-objects/) | Add a Logical Transform to a sphere and place it 1 light year away |
@@ -34,9 +34,9 @@ The time it takes depends on your computer and on the number of Shaders that nee
 ## Before you start
 
 - Prepare a project that uses URP (Universal Render Pipeline) in Unity `6000.6.0f1` or later.
-- The packages are on GitHub Releases. Use `Omni-<version>.tgz` and `Omni.Samples-<version>.tgz`.
+- The packages are on GitHub Releases. Quick Start is included in `Omni-<version>.tgz`.
 
-The demos (EarthToMoon, SolarSystem and CosmicScale) are distributed as separate projects. If you want to see the demos first, read [Install](/en/omni/docs/quick-start/install/#open-the-demo-project).
+EarthToMoon, SolarSystem and CosmicScale are available in the optional Samples `.unitypackage`. See [Large demos](/en/omni/docs/quick-start/install/#large-demos) for prerequisites and installation order.
 
 ## If something goes wrong
 

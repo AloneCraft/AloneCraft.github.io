@@ -6,13 +6,32 @@ description: Why the mapped depth is written per pixel (SV_Depth), the rule that
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
 
-Omni's logarithmic rendering writes into the depth buffer "the value obtained by mapping a point on the pixel's surface and turning it into depth with the Camera's projection". This page shows the definition of that depth, the rule that every pass writes the same value, how code that reads depth converts it back to a physical position, and the precision of depth.
+Omni's logarithmic rendering maps a point on the surface for each pixel and writes its render-space depth. An independent Direct3D 12 Game camera centered on the mapping uses linear depth when the render attachment is D24 and the camera uses a finite perspective projection with standard URP Forward or Forward+. D32 float, Identity, stacked cameras, and observer views use projected perspective depth. Direct3D 12 uses Reversed-Z for perspective depth.
 
 ## Key points
 
 - The depth the rasterizer interpolates is the depth of a flat triangle after mapping. The true surface bends under the mapping, so Omni recomputes the point on the surface in the pixel shader, maps it and projects it, and writes that depth to `SV_Depth`.
 - Every pass that writes depth (DepthOnly, DepthNormals, the color pass, Picking) computes the same formula in the same order and writes bit-for-bit the same value. This is so that no pixels are lost under URP's Depth Priming (depth is drawn first, and the color pass uses `ZTest Equal`).
-- The depth value is a projection of the mapped distance $F(d)$, so however many orders of magnitude the distance changes, the ratio $\Delta d / d$ of distinguishable distance differences stays nearly constant.
+- Linear D24 stores render-space depth at uniform intervals. The step size of D32 float varies with the depth value. Precision in logical space depends on both the logarithmic mapping and the depth format.
+
+## How close can two plates be before they tie?
+
+Imagine two plates covering the same pixel. To keep the nearer one visible, the GPU needs distinct depths. First hold the plate still and change Far, then open the GPU captures and swap which plate was drawn last.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/depth-format-test/index.html" title="How close can two plates be before they tie?" loading="lazy" height="940"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/depth-format-test/index.html)
+
+This worked example fixes render Near at 0.1 m and the plate at a compressed view depth of 11.75 m. Lengths are in render space, with linear reversed Z.
+
+| Render Far | Encoded depth | One D24 step | One D32 float step |
+| --- | ---: | ---: | ---: |
+| 20 m | 0.4146 | 1.19 µm | 0.59 µm |
+| 100 m | 0.8834 | 5.95 µm | 5.95 µm |
+
+At Far 20 m, D24 divides 19.9 m into 16,777,215 equal intervals. D32 has numerical spacing `2⁻²⁵` around 0.4146, so multiply that step by 19.9 m. Extending Far to 100 m moves the same plate above 0.5 in depth and the two formats have almost identical spacing there.
+
+The GPU plate test held diagnostic Far at 101. Swapping draw order changed 238 pixels with D32 perspective and 911 with D32 linear, versus 1,070 with D24 perspective and 911 with D24 linear. When the plates were drawn individually, blue was one D32 step closer at pixel B under perspective and tied with red under linear encoding. In custom passes, use the same camera encoding when reading and writing depth.
 
 ## Symbols
 
@@ -28,6 +47,14 @@ Omni's logarithmic rendering writes into the depth buffer "the value obtained by
 ## Definition
 
 ### The depth that is written
+
+Direct3D 12 uses reversed Z. Linear depth assigns 1 to the effective near plane $n_{hw}$ and 0 to the far plane $f_{hw}$.
+
+$$
+D_{\text{linear, reversed Z}}=\operatorname{saturate}\!\left(\frac{f_{hw}-z}{f_{hw}-n_{hw}}\right)
+$$
+
+Perspective depth uses the following expression.
 
 $$
 \mathbf{x} = P_{\text{proj}}\begin{pmatrix} R\,\mathbf{p}' \\ 1 \end{pmatrix}, \qquad D = \operatorname{saturate}\!\left(\frac{x_z}{x_w}\right)
@@ -70,7 +97,7 @@ The rule for the transform that writes depth is applied to a set of passes. It i
 
 ### Code that reads depth
 
-The depth buffer contains the mapped depth. Converting back to a physical position the standard URP way gives wrong results, so the code that reads it is replaced.
+The depth buffer contains mapped depth. On a linear-depth camera, Omni keeps the attachment for depth tests and provides a perspective-encoded sampling texture for standard URP effects. Omni readers that need a physical position reconstruct the mapped position and then apply the inverse mapping.
 
 | Reader | How it converts back |
 | --- | --- |
@@ -113,7 +140,7 @@ $$
 D = \operatorname{saturate}\!\left(\frac{x_z}{x_w}\right)
 $$
 
-It is built directly from the values of the same projection, not by multiplying `SV_Position.z` by a ratio. The test of the projection range (the test that discards at near and far) and the final depth share the same `precise` values.
+Perspective depth comes directly from the projected values. Linear depth comes from the pixel's view-space depth and the camera's coefficients. Near and far clipping use the projected values.
 
 ### Conservative depth (selected Materials only)
 
@@ -123,7 +150,7 @@ An object whose Material enables it explicitly sets the clip-space $z$ of its ve
 
 ### Distinguishable distance difference
 
-If the step of the depth value is $\Delta D$, the distinguishable depth difference is:
+For linear depth, a depth value step of $\Delta D$ resolves a render-space difference of $\Delta D\,(f_{hw}-n_{hw})$. D32 float has a value-dependent $\Delta D$. For perspective depth, the difference is:
 
 $$
 \Delta z = \frac{\Delta D}{\lvert dD/dz \rvert} = \Delta D\,\frac{z^2\,(f_{hw} - n_{hw})}{n_{hw}\,f_{hw}}
@@ -135,9 +162,9 @@ $$
 \Delta d = \frac{\Delta z}{F'(d)}, \qquad \frac{\Delta d}{d} = \frac{\Delta z}{z}\cdot\frac{(1 + d\,M)\ln(1 + d\,M)}{d\,M}
 $$
 
-With reversed-Z float32, $\Delta z / z$ is nearly constant regardless of distance. The second factor grows only like $\ln(d\,M)$, so Omni's $\Delta d / d$ stays within a range of a few times from 1 m to $2^{95}$ m. Standard perspective projection cannot draw beyond $f_{hw}$.
+With reversed-Z float32 perspective depth, $\Delta z / z$ is nearly constant across distance. Linear depth changes how precision is distributed along the view. Standard perspective projection cannot draw beyond $f_{hw}$.
 
-### Numerical examples
+### Numerical examples for perspective depth
 
 The ratio $\Delta d / d$ of distinguishable distance differences, computed with the formulas above in double precision. Conditions: $n_c = 0.3$, $f_c = 1000$, $N = 0.3$ m ($M = 1$), default logical far, vertical field of view 60° and 16:9 (Omni's $n_{hw} = 0.3556$, $f_{hw} = 1000$), along the line of sight at the center of the screen. $\Delta D$ is an estimate taken as the larger of the storage step and the rounding when the depth value is computed once in float (the larger term of the formula × $2^{-24}$). It does not include rounding in the mapping computation.
 
@@ -178,7 +205,7 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 | Physical depth for Fullscreen Graph | `Assets/Omni/Core/Runtime/Sharders/RadialScenePhysicalDepth.hlsl` | `OmniRadialPhysicalZBufferParams`, `OMNI_RADIAL_PHYSICAL_FAR` |
 | Shader Graph depth and how Decals convert back | `Assets/Omni/Core/Runtime/Sharders/RadialWarpNode.hlsl` | `OmniRadialGraphFragmentDepth`, `OmniRadialDecalComputeWorldSpacePosition` |
 | The depth contract (the same depth in every pass) | `Assets/Omni/Core/Documentation/ShaderApi.md` | The "Fragment depth" row |
-| The design that gathers depth computation into one place in Core | `Docs/Plans/0.1.0/RadialDepthUnification.md` | "Proposed design" |
+| The design that gathers depth computation into one place in Core | `DevelopmentDocs/Plans/0.1.0/RadialDepthUnification.md` | "Proposed design" |
 
 ## Related
 

@@ -14,7 +14,11 @@ The standard Unity Transform holds positions as floats, so the farther you are f
 
 Ten million meters (10,000 km) from the origin, there is a room with a desk, a cup and a book. The outlines of the cup and the book look the same as when they were placed near the origin.
 
-(The screenshot is in preparation.)
+Hold object size fixed and increase its distance from the origin. When the standard outline breaks up, compare its width with the spacing of adjacent float coordinates.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/far-small-object/index.html" title="Move away from the origin without resizing the object" loading="lazy" height="820"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/far-small-object/index.html)
 
 This example has the same structure as Omni's verification Scene `Precision_FarFromOrigin` (in the package's `Verification/Examples`). In standard Unity, at a position 10 million m from the origin the float step is about 1 m, so the vertices of the desk, cup and book are rounded to 1 m steps. Omni draws the same room at its Logical position.
 
@@ -121,7 +125,7 @@ Unity's baking computes with the positions of the Unity Transform (float), so if
 - [Tutorials and what is feasible today](/en/omni/docs/advanced/)
 - [Logical Transform](/en/omni/docs/user-guide/logical-transform/)
 - [Scene BRG (batched drawing)](/en/omni/docs/user-guide/scene-brg/)
-- [Bake tab](/en/omni/docs/user-guide/omni-manager-bake/)
+- [Precompute (Bake) tab](/en/omni/docs/user-guide/omni-manager-bake/)
 - [Work with logical and render coordinates](/en/omni/docs/developer/logical-and-render-coordinates/)
 - [Numeric and geometric limits](/en/omni/docs/technical/limits/)
 - [Work with astronomical distances](/en/omni/docs/advanced/astronomical-distances/)

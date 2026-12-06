@@ -33,8 +33,6 @@ The names, types and default values of settings are not duplicated on these page
 
 ## List of pages
 
-Pages marked as in preparation may not have any text yet.
-
 ### Basics
 
 - [Basic workflow](/en/omni/docs/user-guide/basic-operations/)
@@ -45,8 +43,8 @@ Pages marked as in preparation may not have any text yet.
 - [Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)
 - [Materials tab](/en/omni/docs/user-guide/omni-manager-materials/)
 - [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/)
-- [Scene BRG tab](/en/omni/docs/user-guide/omni-manager-scene-brg/)
-- [Bake tab](/en/omni/docs/user-guide/omni-manager-bake/)
+- [Batched rendering tab](/en/omni/docs/user-guide/omni-manager-scene-brg/)
+- [Precompute (Bake) tab](/en/omni/docs/user-guide/omni-manager-bake/)
 
 ### Cameras and space
 

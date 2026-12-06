@@ -8,6 +8,14 @@ description: "The causes and fixes for five symptoms: lights do not light object
 
 This page lists five symptoms that often look like bugs in rendering and lighting, with their causes and fixes. Behaviors that also occur in standard Unity are not changed on the Omni side. So these pages describe workarounds.
 
+## Isolate a distance-space error in shading
+
+Compare the same geometry on both sides and read its distance to the lamp. Distinguish this space-mixing example from the renderer settings and light limits discussed below.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/lighting-space/index.html" title="Isolate a distance-space error in shading" loading="lazy" height="820"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/lighting-space/index.html)
+
 ## With Forward, point lights, spotlights and their shadows do not light objects
 
 - **Symptom**: With the URP Renderer set to Forward, point lights, spotlights and their shadows do not light objects drawn in batches (Scene BRG). Only the main directional light (and its shadow) lights them.
@@ -37,7 +45,7 @@ For details, see [Forward and Forward+](/en/omni/docs/user-guide/forward-and-for
 
 - **Symptom**: In a Scene where the display Root has been moved away from where the Light Probes were baked, the brightness of objects lit by Light Probes differs from standard Unity.
 - **Cause**: The process that maps the Light Probe interpolation back to the position in the baked space exists only for MeshRenderers drawn with Scene BRG. Normal rendering (Legacy) keeps the standard Unity interpolation.
-- **How to check**: Check whether the object is drawn with Scene BRG, in the "Scene BRG" tab of the Omni Manager.
+- **How to check**: Check whether the object is drawn with Scene BRG, in the "Batched rendering (BRG)" tab of the Omni Manager.
 - **Fix**: In a Scene that has objects lit by Light Probes, draw them with Scene BRG (Forward+). When you bake Reflection Probes, bake them with Omni's Scene BRG too. In a Scene that moves its display Root, check the correspondence between the Root and the baked space before the Player Build, and stop the build if they do not match. Extending the correspondence for Light Probes is planned for ver0.2. This is a plan and is not implemented yet.
 - **Where to bake**: Bake Lightmaps, Light Probes and Reflection Probes with the placements near the origin (inside the 10,000 m safety zone). Unity bakes with positions in its Transform (float), so baking far from the origin rounds the positions, and the light positions and shadows shift. Moving the baked objects far away later with a display Root is not a problem.
 - **In standard Unity**: Standard Unity does not use this way of moving Roots, so the symptom does not occur. It is specific to Omni.

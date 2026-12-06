@@ -14,7 +14,11 @@ PcgWfc is a foundation for procedural generation that places things from rules. 
 
 A giant nested box structure floats in the void. From far away it is a 10 km mass, as you approach it splits into fine shapes, and closer still you can see chips 0.5 m across. With the same version and seed, the same structure appears every time you come back.
 
-(The screenshot is in preparation.)
+These captures of Void Megastructure show faint clusters at a distance and individual faces and gaps up close. It is this arrangement that should repeat when you return with the same version and seed.
+
+![Clusters of structures at 10 km](/omni/docs/shared/Images/procedural-far.webp)
+
+![Structure faces and gaps at 50 m](/omni/docs/shared/Images/procedural-near.webp)
 
 ## Prerequisites
 

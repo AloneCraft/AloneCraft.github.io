@@ -6,13 +6,32 @@ description: 画素ごとに写像した深度(SV_Depth)を書く理由、深度
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
 
-Omni の対数描画は、深度バッファへ「画素の面上の点を写像し、Camera の投影で深度にした値」を書きます。このページは、その深度の定義、すべての Pass で同じ値を書く約束、深度を読む側が物理の位置へ戻す方法、深度の精度を示します。
+Omni の対数描画は、画素ごとに面上の点を写像し、描画空間での奥行きを深度バッファへ書きます。Direct3D 12 の独立した自己中心 Game カメラが標準 URP の Forward または Forward+ と有限の透視投影を使う場合、描画用アタッチメントが D24 のときに奥行きを直線に割り当てます。D32 float、Identity、カメラスタック、客観表示では透視投影の深度を使います。Direct3D 12 の透視深度は Reversed-Z です。
 
 ## 要点
 
 - ラスタライザが補間する深度は、写像後の平らな三角形の深度です。本当の面は写像で曲がるので、Omni は画素シェーダーで面上の点を求め直し、写像して投影した深度を `SV_Depth` に書きます。
 - 深度を書くすべての Pass(DepthOnly、DepthNormals、色の Pass、Picking)は、同じ式を同じ順で計算し、ビット単位で同じ値を書きます。URP の Depth Priming(深度を先に描き、色の Pass で `ZTest Equal` にする)で画素が欠けないためです。
-- 深度の値は写像後の距離 $F(d)$ を投影したものなので、距離が何桁変わっても、区別できる距離の差の比 $\Delta d / d$ がほぼ一定にそろいます。
+- 直線深度の D24 は、描画空間の奥行きを等間隔に保存します。D32 float の刻みは深度値によって変わります。論理空間で区別できる距離は、対数写像と深度形式の両方で決まります。
+
+## 赤と青の薄板をどこまで見分けられるか
+
+2 枚の板を画面の同じ位置に重ねたとします。手前だけを表示するには、GPU に渡る奥行きに違いが残っていなければなりません。まず板の位置を固定して Far を変え、そのあと「GPU の撮影結果」で赤と青の描画順を逆にしてください。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/depth-format-test/index.html" title="赤と青の薄板をどこまで見分けられるか" loading="lazy" height="940"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/depth-format-test/index.html)
+
+描画 Near を 0.1 m、板を圧縮後の 11.75 m に固定し、逆 Z の直線深度で比べた計算例です。長さは描画空間の値です。
+
+| 描画 Far | 板を割り当てる深度 | D24 の 1 刻み | D32 float の 1 刻み |
+| --- | ---: | ---: | ---: |
+| 20 m | 0.4146 | 1.19 µm | 0.59 µm |
+| 100 m | 0.8834 | 5.95 µm | 5.95 µm |
+
+Far が 20 m なら、D24 は 19.9 m を 16,777,215 等分します。D32 は深度 0.4146 の付近で数値の刻みが `2⁻²⁵` なので、長さはその刻みに 19.9 m を掛けた値です。Far を 100 m に広げると板の深度が 0.5 を越え、両形式の刻みはほぼ並びます。
+
+GPU の二枚板試験では診断用 Far を 101 に固定しました。描画順を逆にして色が変わった画素は、D32 で透視 238 → 直線 911、D24 で透視 1,070 → 直線 911 でした。薄板を別々に描いたとき、画素 B の D32 透視深度では青が赤より 1 刻み手前にあり、直線深度では同値でした。自作の Pass が深度を読むときも書くときも、同じカメラの符号化を使ってください。
 
 ## 記号
 
@@ -28,6 +47,14 @@ Omni の対数描画は、深度バッファへ「画素の面上の点を写像
 ## 定義
 
 ### 書く深度
+
+直線深度の Direct3D 12 は逆 Z です。実効 Near $n_{hw}$ に 1、Far $f_{hw}$ に 0 を割り当てます。
+
+$$
+D_{\text{直線、逆 Z}}=\operatorname{saturate}\!\left(\frac{f_{hw}-z}{f_{hw}-n_{hw}}\right)
+$$
+
+透視深度には次の式を使います。
 
 $$
 \mathbf{x} = P_{\text{proj}}\begin{pmatrix} R\,\mathbf{p}' \\ 1 \end{pmatrix}, \qquad D = \operatorname{saturate}\!\left(\frac{x_z}{x_w}\right)
@@ -70,7 +97,7 @@ URP の Depth Priming は、先に深度だけを描き、色の Pass では `ZT
 
 ### 深度を読む側
 
-深度バッファには写像後の深度が入っています。標準の URP の書き方で物理の位置へ戻すと誤るので、読む側を差し替えます。
+深度バッファには写像後の深度が入っています。直線深度のカメラでは、Omni が深度テスト用のアタッチメントを保持し、標準 URP の画面効果には透視深度へ換算した読み取り用テクスチャを渡します。物理の位置を必要とする Omni の処理は、復元した描画位置から逆写像します。
 
 | 読む側 | 戻し方 |
 | --- | --- |
@@ -113,7 +140,7 @@ $$
 D = \operatorname{saturate}\!\left(\frac{x_z}{x_w}\right)
 $$
 
-`SV_Position.z` に比を掛けるのではなく、同じ投影の値から直接作ります。投影の範囲の判定(Near・Far で捨てる判定)と最後の深度は、同じ `precise` の値を共有します。
+透視深度は投影済みの値から直接求め、直線深度は画素のビュー奥行きとカメラの係数から求めます。Near・Far の範囲判定には投影済みの値を使います。
 
 ### 保守的な深度(選んだ Material だけ)
 
@@ -123,7 +150,7 @@ Material で明示的に有効にした物は、頂点の clip 座標の $z$ を
 
 ### 区別できる距離の差
 
-深度の値の刻みを $\Delta D$ とすると、区別できる奥行きの差は次のとおりです。
+深度の値の刻みを $\Delta D$ とすると、直線深度で区別できる描画空間の奥行きの差は $\Delta D\,(f_{hw}-n_{hw})$ です。D32 float の $\Delta D$ は値によって変わります。透視深度の場合は次の式です。
 
 $$
 \Delta z = \frac{\Delta D}{\lvert dD/dz \rvert} = \Delta D\,\frac{z^2\,(f_{hw} - n_{hw})}{n_{hw}\,f_{hw}}
@@ -135,9 +162,9 @@ $$
 \Delta d = \frac{\Delta z}{F'(d)}, \qquad \frac{\Delta d}{d} = \frac{\Delta z}{z}\cdot\frac{(1 + d\,M)\ln(1 + d\,M)}{d\,M}
 $$
 
-逆 Z の float32 では、$\Delta z / z$ が距離によらずほぼ一定です。2 つ目の因子は $\ln(d\,M)$ の程度でしか増えないので、Omni の $\Delta d / d$ は、1 m から $2^{95}$ m まで数倍の範囲に収まります。標準の透視投影は、$f_{hw}$ より遠くを描けません。
+透視深度の逆 Z float32 では、$\Delta z / z$ が距離によらずほぼ一定です。直線深度では、距離による精度の分布が変わります。標準の透視投影は、$f_{hw}$ より遠くを描けません。
 
-### 数値の例
+### 透視深度での数値の例
 
 上の式を倍精度で計算した、区別できる距離の差の比 $\Delta d / d$ です。条件: $n_c = 0.3$、$f_c = 1000$、$N = 0.3$ m($M = 1$)、論理 Far は既定、縦の視野 60°・16:9(Omni の $n_{hw} = 0.3556$、$f_{hw} = 1000$)、画面の中央の視線。$\Delta D$ は、保存の刻みと、深度の値を float で 1 回計算するときの丸め(式の大きい方の項 × $2^{-24}$)の大きい方とした目安で、写像の計算の丸めは含みません。
 
@@ -178,7 +205,7 @@ $$
 | Fullscreen Graph の物理の深度 | `Assets/Omni/Core/Runtime/Sharders/RadialScenePhysicalDepth.hlsl` | `OmniRadialPhysicalZBufferParams`、`OMNI_RADIAL_PHYSICAL_FAR` |
 | Shader Graph の深度と Decal の戻し方 | `Assets/Omni/Core/Runtime/Sharders/RadialWarpNode.hlsl` | `OmniRadialGraphFragmentDepth`、`OmniRadialDecalComputeWorldSpacePosition` |
 | 深度の契約(全 Pass で同じ深度) | `Assets/Omni/Core/Documentation/ShaderApi.md` | 「Fragment深度」の行 |
-| 深度の計算を Core の 1 つへまとめた設計 | `Docs/Plans/0.1.0/RadialDepthUnification.md` | 「提案設計」 |
+| 深度の計算を Core の 1 つへまとめた設計 | `DevelopmentDocs/Plans/0.1.0/RadialDepthUnification.md` | 「提案設計」 |
 
 ## 関連
 

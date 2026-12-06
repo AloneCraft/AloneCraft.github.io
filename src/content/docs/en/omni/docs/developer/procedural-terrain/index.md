@@ -10,6 +10,12 @@ description: How to use the entry point (IPlanetHeightProvider) that passes your
 
 The experimental VirtualGeometry (VG) feature draws a planet's surface only as finely as the screen needs. The **height** of the surface is returned by the function `IPlanetHeightProvider` that you pass in. With this entry point, you can connect your own procedural generation (noise, measured data, rules) to VG terrain.
 
+## Why neighbouring terrain cells must agree on height
+
+Imagine two terrain cells meeting at the lunar horizon. A query at their common boundary must return the same height from either cell, including after the camera returns and just one cell is rebuilt.
+
+![Relief and horizon near the lunar surface](/omni/docs/shared/Images/moon-ground.webp)
+
 ## Prerequisites
 
 - Experimental features are distributed as a separate package from Omni itself, `com.omni.rendering.experimental`. Install Omni itself first, and then install `Omni.Experimental-<version>.tgz` of the same version from Package Manager with "Add package from tarball".
@@ -123,7 +129,7 @@ The reasons do not appear in the Console. You read them yourself.
 | The contract for heights | `Assets/Omni/Experimental/Core/VirtualGeometry/Runtime/World/PlanetHeightProvider.cs` | `IPlanetHeightProvider`, `IThreadSafePlanetHeightProvider`, `IPlanetShadingHeightProvider`, `PlanetAmplifiedHeightProvider` |
 | The spherical terrain | `Assets/Omni/Experimental/Core/VirtualGeometry/Runtime/World/PlanetHeightTerrainSource.cs` | `Configure` |
 | Placement | `Assets/Omni/Experimental/Core/VirtualGeometry/Runtime/Omni/OmniPlanetPlacement.cs` | `OmniPlanetPlacement` |
-| Usage and limits | `Docs/VirtualGeometryUsage.md` | "Terrain created at run time" |
+| Usage and limits | `DevelopmentDocs/VirtualGeometryUsage.md` | "Terrain created at run time" |
 | How experimental features are positioned | `Assets/Omni/Core/Documentation/ExperimentalFeatures.md` | "VirtualGeometry" |
 
 ## Related

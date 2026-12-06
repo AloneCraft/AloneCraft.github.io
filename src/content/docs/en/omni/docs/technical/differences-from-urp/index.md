@@ -10,6 +10,14 @@ This page puts the differences between standard URP rendering and Omni's logarit
 
 Omni's mapping **keeps the direction from the camera and maps only the distance, logarithmically** ([The radial logarithmic mapping](/en/omni/docs/technical/radial-mapping/)). So the silhouettes and overlaps in the picture seen from a camera at the center of the mapping are the same as standard. The differences appear in depth, the position used for lighting, culling, and the mechanisms that handle them.
 
+## Compare subtraction at large world coordinates
+
+Keep camera and object close to one another far from the origin. Compare rounding before subtraction with computing the small offset first.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/camera-relative/index.html" title="Compare subtraction at large world coordinates" loading="lazy" height="820"></iframe>
+
+[Open the interactive example on its own](/omni/docs/shared/Interactive/camera-relative/index.html)
+
 ## Key points
 
 - The position of a mapped object (render space) differs from the position of the Unity Transform. Standard mechanisms that depend on position (culling, picking, restoring position from depth, `Renderer.bounds`) cannot be used as they are, so Omni replaces them.
@@ -77,10 +85,10 @@ Not applicable. The formulas are on the pages for each row.
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
-| Division of modules, draw paths, mapping values | `Docs/Architecture.md` | "Draw paths", "Data flow" |
+| Division of modules, draw paths, mapping values | `DevelopmentDocs/Architecture.md` | "Draw paths", "Data flow" |
 | Space contracts per Pass, depth, Motion Vectors, lighting | `Assets/Omni/Core/Documentation/ShaderApi.md` | The table at the top |
-| Depth Priming and the Passes that write depth, ShadowCaster and Meta, replacing Motion Vectors | `Docs/RadialGenerator.md` | "Drawing, depth and lighting" |
-| Shadows, Screen Space Shadows, SSAO, Motion Blur, Light Probes, and that the inside of the safe zone matches standard | `Docs/OmniUniversalInvariants.md` | "Drawing and lighting" |
+| Depth Priming and the Passes that write depth, ShadowCaster and Meta, replacing Motion Vectors | `DevelopmentDocs/RadialGenerator.md` | "Drawing, depth and lighting" |
+| Shadows, Screen Space Shadows, SSAO, Motion Blur, Light Probes, and that the inside of the safe zone matches standard | `DevelopmentDocs/OmniUniversalInvariants.md` | "Drawing and lighting" |
 | Scene BRG culling | `Assets/Omni/Core/Runtime/BatchRendering/RadialSceneBatchBackend.Culling.cs` | `ShouldFailOpenCullingView` |
 | Orthographic cameras are not mapped | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `OnBeginCameraRenderingCore` |
 | Picking | `Assets/Omni/Core/Runtime/Sharders/RadialPickingPass.hlsl` | `OmniPickingVert` |

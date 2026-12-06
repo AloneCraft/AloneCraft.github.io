@@ -8,6 +8,14 @@ description: Shader Graph で作った Material を対数レンダリングで�
 
 Omni は、Shader Graph(URP の Lit、Unlit、Fullscreen、Decal)を、お使いの環境で、対数レンダリング用の写しへ変換します。自分の効果を作るときは、手書きの `.shader` より、Shader Graph から始めることを勧めます。変換が、Graph の構造(どのノードがどの値を使うか)を使って、機械的に作れるためです。
 
+## Graph の視線を見比べる
+
+観察する目を横にずらし、物理の視線と写像後の2点を引いた方向を比べます。視線で反射や縁の色を決める Graph を調べる入口です。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=SpeedTree9_URP" title="Graph の視線を見比べる" loading="lazy" height="1100"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/shader-conversion/index.html?shader=SpeedTree9_URP)
+
 ## 目的
 
 Shader Graph で作った Material を、対数レンダリングで、遠い距離でも正しく描かれるようにします。変換できる Graph の種類と、変換で足されない物(深度の指定)を、先に知っておくための説明です。

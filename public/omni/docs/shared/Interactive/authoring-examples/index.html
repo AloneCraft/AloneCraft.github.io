@@ -14,7 +14,7 @@ try { if(parent!==window)locale=parent.document.documentElement.lang||locale; } 
 let ja=(query.get('lang')||locale).startsWith('ja');
 const t=(a,b)=>ja?a:b;
 const mode=query.get('case')||'probe';
-const s={offset:8,basis:'same',diameter:10,revision:1,cachedRevision:1,snapshot:10,used:false,layout:'Combined',corner:'BottomRight',area:40};
+const s={offset:8,basis:'same',diameter:10,revision:1,snapshot:10,catalogStatus:'initial',layout:'Combined',corner:'BottomRight',area:40};
 const teal='#73daca',gold='#ffd37d',muted='#98b1b7';
 function node(tag,attrs={},content) {
   const item=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -25,49 +25,102 @@ function node(tag,attrs={},content) {
 function label(x,y,content,anchor='start'){node('text',{x,y,'text-anchor':anchor},content);}
 function box(x,y,width,height,fill){node('rect',{x,y,width,height,rx:3,fill});}
 function dot(cx,cy,r,fill){node('circle',{cx,cy,r,fill});}
-function control(name,key,options){
+function control(name,key,options,onChange){
   const wrap=document.createElement('label');wrap.append(name);
   const field=document.createElement(Array.isArray(options)?'select':'input');field.id=key;
   if(Array.isArray(options)){for(const [value,txt] of options)field.add(new Option(txt,value));}
   else {field.type='range';field.min=options.min;field.max=options.max;field.step=1;}
   field.value=s[key];wrap.append(field);el('controls').append(wrap);
-  field.addEventListener('input',()=>{s[key]=field.type==='range'?Number(field.value):field.value;draw();});
+  field.addEventListener('input',()=>{s[key]=field.type==='range'?Number(field.value):field.value;onChange?.();draw();});
 }
-function action(key,txt,fn){const b=document.createElement('button');b.type='button';b.id=key;b.textContent=txt;b.onclick=()=>{fn();draw()};el('controls').append(b);}
+function action(key,txt,fn,parent=el('controls')){const b=document.createElement('button');b.type='button';b.id=key;b.textContent=txt;b.onclick=()=>{fn();draw()};parent.append(b);}
 function headings(title,task,scope){el('title').textContent=title;el('task').textContent=task;el('scope').textContent=scope;}
 function probeControls(){
- headings(t('表示した位置と、光を焼いた位置','Where it appears and where the light was baked'),t('部屋を右へ移動してください。部屋の中の物は、同じ光を読めるでしょうか。','Move the room to the right. Which probe location should still light the object?'),t('平行移動を横から見た1次元の例。回転差の選択はAPVの適用条件だけを示します。','One axis illustrates translation. The rotation option tests only whether the APV offset applies.'));
+ headings(t('部屋が動いても、光を読む場所は同じ？','Does the light lookup move with the room?'),t('スライダーで下の部屋を動かします。上の部屋のどのProbeから光を読むか、矢印を追ってください。','Move the lower room with the slider. Follow the arrow to the probe in the upper room.'));
+ el('plot').setAttribute('viewBox','0 0 540 350');
+ el('scope').textContent=t('APVの座標対応を示す模式図です。球の色は読み取る光を表します。','This 3D diagram illustrates the APV coordinate lookup. The sphere colour represents the sampled light.');
  control(t('表示Rootの移動量 (m)','Display root shift (m)'),'offset',{min:0,max:12});
  control(t('2つのRootの向き','Orientation of the two roots'),'basis',[['same',t('同じ','Matching')],['turned',t('表示Rootだけ回転','Only the display root turns')]]);
 }
-function probe(){
- const x0=94,unit=27; const display=s.offset+2;
- for(const [y,name,pos,root,color] of [[62,t('焼込','Baked'),2,0,teal],[135,t('表示','Display'),display,s.offset,gold]]){
-   label(8,y+5,name);box(x0,y-2,14*unit+4,3,muted);
-   for(let i=0;i<=14;i+=2){box(x0+i*unit,y-5,1.5,10,muted);label(x0+i*unit,y+26,i+'','middle');}
-   box(x0+root*unit-3,y-13,6,24,'white');dot(x0+pos*unit,y,8,color);
+function probeRoom(floor, offset, turned, baked){
+ const project=(x,y,z)=>[104+23*x+9*z,floor-6*z-25*y];
+ // Rotate around the room root, then apply the world-space translation.
+ const local=(x,y,z)=>turned?project(offset-z,y,x):project(offset+x,y,z);
+ const face=(corners,fill)=>node('polygon',{points:corners.map(p=>local(...p).join(',')).join(' '),fill,stroke:'#709298','stroke-width':1.3});
+ const line=(a,b,stroke,width=1)=>node('path',{d:'M'+a.join(',')+' L'+b.join(','),stroke,'stroke-width':width,fill:'none'});
+ line(project(0,0,0),project(16,0,0),'#769298');
+ for(let x=0;x<=16;x+=2){
+   line(project(x,0,0),project(x,-.18,0),'#769298');
+   label(...project(x,-.85,0),String(x),'middle');
  }
+ label(...project(17,-.85,0),'X (m)');
+ face([[0,0,0],[4,0,0],[4,0,3],[0,0,3]],baked?'#336563':'#315468');
+ for(let x=1;x<4;x++)line(local(x,0,0),local(x,0,3),'#52777c');
+ for(let z=1;z<3;z++)line(local(0,0,z),local(4,0,z),'#52777c');
+ face([[0,0,3],[4,0,3],[4,2,3],[0,2,3]],baked?'#26504f':'#244758');
+ face([[0,0,0],[0,0,3],[0,2,3],[0,2,0]],baked?'#315d5c':'#2d5566');
+ // The lamp, mat and floor grid give both rooms the same local landmarks.
+ line(local(3.25,0,2.4),local(3.25,1.65,2.4),'#c5d9dc',2);
+ face([[2.94,1.65,2.4],[3.56,1.65,2.4],[3.48,1.93,2.4],[3.02,1.93,2.4]],'#c0ced0');
+ face([[1.3,.03,0],[2.7,.03,0],[2.7,.03,1.4],[1.3,.03,1.4]],'#427e7a');
+ const root=local(0,0,0);
+ node('rect',{x:root[0]-4,y:root[1]-4,width:8,height:8,rx:1,fill:'white'});
+ return {object:local(2,.43,0),root};
+}
+function probe(){
  const valid=s.basis==='same';
+ const display=s.offset+2;
+ label(14,29,t('焼き込んだ部屋 · 固定','Baked room · fixed'));
+ label(14,214,t('表示する部屋 · 移動','Displayed room · moves'));
+ const baked=probeRoom(121,0,false,true);
+ const shown=probeRoom(306,s.offset,!valid,false);
+ for(const [point,color] of [[baked.object,gold],[shown.object,valid?gold:'#a4b9be']]){
+   dot(point[0],point[1],11,color);
+   dot(point[0]-3,point[1]-4,3,'#fff1cc');
+ }
+ label(baked.object[0]+17,baked.object[1]-16,t('参照するProbe','Baked probe'));
+ if(valid){
+   const [fromX,fromY]=shown.object,[toX,toY]=baked.object;
+   node('path',{d:`M${fromX} ${fromY-13} V237 Q${fromX} 186 ${toX} 180 V${toY+15}`,stroke:gold,'stroke-width':2.5,'stroke-dasharray':'6 5',fill:'none'});
+   node('path',{d:`M${toX-5} ${toY+23} L${toX} ${toY+15} L${toX+5} ${toY+23}`,stroke:gold,'stroke-width':2.5,fill:'none'});
+   label(525,186,t('光を読む','Light lookup'),'end');
+ }
  el('result').textContent=valid?t('表示 '+display+' m − World Offset '+s.offset+' m ＝ 焼いた位置 2 m','Display '+display+' m − world offset '+s.offset+' m = baked position 2 m'):t('APVに適用できません。2つのRootの基底が異なります。','APV offset unavailable. The two root bases differ.');
- el('why').textContent=valid?t('白い目盛りがRoot、丸が物です。表示位置が変わっても、読むべき光は焼いた部屋の2 m地点にあります。','The white marks are roots and the dots are the object. Its lighting belongs to the 2 m point in the baked room as the display moves.'):t('図は移動分を示しています。回転が加わると、平行移動ひとつでは全地点を戻せません。APVは向きとスケールの基底が一致する場合にWorld Offsetを使えます。','The plot shows the translation component. A single translation cannot undo a rotation for every point. APV requires matching orientation and scale bases.');
+ el('why').textContent=valid?t('白い四角は部屋のRootです。下の球は部屋と一緒に動きますが、矢印の先は上の部屋のX = 2 mに留まります。','White squares mark the room roots. The lower sphere moves with its room and the arrow still points to X = 2 m in the baked room.'):t('表示する部屋を上から見て90°回しました。平行移動だけで部屋の角を重ねても、球は元の位置に戻りません。APVでWorld Offsetを使うには、両方のRootで向きとスケールの基底を揃えます。','The displayed room has turned 90° around its vertical axis. Aligning the roots by translation leaves their spheres in different places. APV requires matching orientation and scale bases.');
 }
 function catalogControls(){
- headings(t('編集した直径は、いつ反映される？','When does the edited diameter take effect?'),t('直径を変え、「読み込む」を押します。次にRevisionを増やして、もう一度読み込んでください。','Edit the diameter and read the catalog. Then increase Revision and read it again.'),t('同じ資産の1件を使う教材です。他の入力項目は有効とします。','Model of one record in the same asset. All other inputs are assumed valid.'));
- control(t('編集中の直径 (m)','Edited diameter (m)'),'diameter',{min:0,max:30});
- action('advance',t('Revisionを増やす','Increase revision'),()=>s.revision++);
- action('read',t('読み込む','Read catalog'),()=>{
-   s.used=s.revision===s.cachedRevision;
-   if(!s.used){s.cachedRevision=s.revision;s.snapshot=s.diameter>0?s.diameter:null;}
+ headings(t('カタログの直径を実行中のコードに反映する','Apply the catalog diameter at runtime'),t('直径を変えると左の球がすぐ変わります。「Revisionを増やして読み込む」を押すと、右の球にも新しい直径が反映されます。','Edit the diameter to change the sphere on the left immediately. Then increase the revision and read it to update the sphere on the right.'),t('Revisionは資産の内容を変えたことを実行側に伝える改訂番号です。','Revision is the number that tells the runtime the asset has changed.'));
+ control(t('Inspectorで編集する直径 (m)','Diameter in the Inspector (m)'),'diameter',{min:0,max:30},()=>{s.catalogStatus='edited';});
+ action('advance',t('Revisionを増やして読み込む','Increase revision and read'),()=>{
+   s.revision++;
+   s.snapshot=s.diameter>0?s.diameter:null;
+   s.catalogStatus='updated';
  });
+ const details=document.createElement('details');
+ const summary=document.createElement('summary');
+ summary.textContent=t('Revisionを増やし忘れた場合','What if I forget to increase Revision?');
+ details.append(summary);
+ action('read',t('Revisionを変えずに読み込む','Read without increasing revision'),()=>{s.catalogStatus='reused';},details);
+ el('controls').append(details);
 }
 function catalog(){
  const val=s.snapshot===null?t('検証失敗','Invalid'):s.snapshot+' m';
- for(const [x,d,v,color,txt,revision] of [[140,s.diameter,s.diameter+' m',gold,t('編集中','Editing'),s.revision],[400,s.snapshot,val,teal,t('前回の読み込み','Last read'),s.cachedRevision]]){
-   label(x,32,txt+' · rev '+revision,'middle');if(d>0)dot(x,92,d*1.65,color);else {box(x-14,91,28,3,color);}
+ for(const [x,d,v,color,txt] of [[140,s.diameter,s.diameter+' m',gold,t('Inspectorの値','Inspector value')],[400,s.snapshot,val,teal,t('実行側が読んだ値','Runtime read result')]]){
+   label(x,32,txt,'middle');if(d>0)dot(x,92,d*1.65,color);else {box(x-14,91,28,3,color);}
    label(x,172,v,'middle');
  }
- el('result').textContent=(s.used?t('前回の結果を再利用','Reused the cached result'):t('検証した結果','Validated result'))+' · rev '+s.cachedRevision+' · '+val;
- el('why').textContent=s.snapshot===null?t('0 mは無効です。正の直径に直しても、同じRevisionで再び読むと同じエラーになります。','Zero is invalid. Even after you enter a positive diameter, reading the same revision returns the cached error.'):t('左は書きかけの値、右は呼び出し側が最後に受け取った値です。直径を0にして、新しいRevisionで失敗する場合も試せます。','The left value is editable. The right is what the caller last received. Try zero at a fresh revision to see a validation failure.');
+ catalogMessage();
+}
+function catalogMessage(){
+ const val=s.snapshot===null?t('検証失敗','Invalid'):s.snapshot+' m';
+ const state={
+   initial:t('読み込み済み','Loaded'),
+   edited:t('Inspectorを編集しました','Inspector value edited'),
+   updated:t('新しいRevisionを検証しました','Validated the new revision'),
+   reused:t('同じRevisionの結果を再利用しました','Reused the result for the same revision')
+ };
+ el('result').textContent=state[s.catalogStatus]+' · rev '+s.revision+' · '+val;
+ el('why').textContent=s.snapshot===null?t('直径には正の値が必要です。直径を直し、Revisionを増やして読み込んでください。','Enter a positive diameter, increase the revision, and read again.'):t('Unityでは内容を変更したら、InspectorでRevisionを増やして資産を保存します。次にカタログを取得する処理が、新しい内容を検証して読み込みます。','In Unity, increase Revision in the Inspector and save the asset after editing. The next call to read the catalog validates and loads the new contents.');
 }
 function observerControls(){
  headings(t('観察カメラの枠を並べる','Arrange the observer cameras'),t('同じ隅でFixedGridとCombinedを切り替え、Frontの位置を見つけてください。','Keep the corner fixed, switch between FixedGrid and Combined, and find the Front view.'),t('枠は画面の幅・高さに対する割合。細い枠の F / R / T / I は Front / Right / Top / Iso。','Dimensions are fractions of the viewport. Small slots use F / R / T / I for Front / Right / Top / Iso.'));

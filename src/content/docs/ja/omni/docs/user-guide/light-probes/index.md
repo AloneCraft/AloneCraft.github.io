@@ -14,7 +14,7 @@ Light Probe と APV は、空間に置いた明るさのメモです。メモは
 
 ## 部屋を動かして光を読む
 
-焼いた部屋では、物はRootから右へ2 mです。部屋を8 m移すと表示は10 m。光を読む場所は、そこから8 mを引いた2 mです。
+図の上段は光を焼いたときの部屋、下段は画面に表示する部屋です。スライダーを動かすと、下の部屋と中の球が一緒に移動します。たとえば部屋を8 m移すと球は10 mに見えます。矢印の先にあるProbeは、焼いた部屋の2 m地点に留まります。「表示Rootだけ回転」を選ぶと、平行移動だけでは対応する位置に戻せないことも確かめられます。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/authoring-examples/index.html?case=probe" title="部屋を動かして光を読む" loading="lazy" height="570"></iframe>
 

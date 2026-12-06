@@ -47,15 +47,17 @@ function plot(){
  const fmt=v=>v<.01?v.toExponential(2):v.toFixed(2);
  put('numbers',l('保存する深度 ','Stored depth ')+r.d.toFixed(5)+'　·　D24 '+fmt(r.d24)+' µm　·　D32 '+fmt(r.d32)+' µm');
  const svg=el('plot'), ns='http://www.w3.org/2000/svg';svg.replaceChildren();svg.setAttribute('aria-label',el('intro').textContent);
+ const width=Math.max(250,Math.min(620,svg.clientWidth)), left=56, right=width-12;
+ svg.setAttribute('viewBox','0 0 '+width+' 240');
  function draw(tag,attrs,text){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(text!=null)node.textContent=text;svg.append(node);}
  const lo=.1,hi=f-.05, samples=Array.from({length:481},(_,i)=>spacing(lo+(hi-lo)*i/480,f,lin));
  const min=Math.floor(Math.log10(Math.min(...samples.map(a=>Math.min(a.d32,a.d24))))), max=Math.ceil(Math.log10(Math.max(...samples.map(a=>Math.max(a.d32,a.d24)))));
- const y=v=>190-155*(Math.log10(v)-min)/(max-min), x=i=>64+528*i;
+ const y=v=>190-155*(Math.log10(v)-min)/(max-min), x=i=>left+(right-left)*i;
  draw('text',{x:8,y:17},l('深度 1 刻みの長さ (µm・対数目盛)','Length of one depth step (µm, log scale)'));
- for(let p=min;p<=max;p+=Math.max(1,Math.ceil((max-min)/5))){const at=y(10**p);draw('line',{x1:64,x2:592,y1:at,y2:at,stroke:'#577078'});draw('text',{x:59,y:at+4,'text-anchor':'end'},String(10**p));}
+ for(let p=min;p<=max;p+=Math.max(1,Math.ceil((max-min)/5))){const at=y(10**p);draw('line',{x1:left,x2:right,y1:at,y2:at,stroke:'#577078'});draw('text',{x:left-5,y:at+4,'text-anchor':'end'},p < -3?'1e'+p:String(10**p));}
  for(const [key,color,dash] of [['d24','#ffd075','none'],['d32','#7ae5de','6 4']])draw('polyline',{points:samples.map((a,i)=>x(i/480)+','+y(a[key])).join(' '),fill:'none',stroke:color,'stroke-width':3,'stroke-dasharray':dash});
  const cursor=x((z-lo)/(hi-lo));draw('line',{x1:cursor,x2:cursor,y1:27,y2:193,stroke:'white','stroke-dasharray':'2 4'});for(const [v,c] of [[r.d24,'#ffd075'],[r.d32,'#7ae5de']])draw('circle',{cx:cursor,cy:y(v),r:4,fill:c});
- draw('text',{x:64,y:214},'0.1 m');draw('text',{x:318,y:227,'text-anchor':'middle'},l('板の描画奥行き (m)','Plate distance in render space (m)'));draw('text',{x:592,y:214,'text-anchor':'end'},f+' m');
+ draw('text',{x:left,y:210},'0.1 m');draw('text',{x:width/2,y:232,'text-anchor':'middle'},l('板の描画奥行き (m)','Plate distance in render space (m)'));draw('text',{x:right,y:210,'text-anchor':'end'},f+' m');
 }
 function trial(){
  const fmt=el('format').value.toLowerCase(),enc=el('testEncoding').value,key=fmt+'-'+enc,pt=el('point').value,order=el('order').value,o=observations[key];
@@ -69,5 +71,7 @@ function refresh(){el('model').hidden=test;el('experiment').hidden=!test;el('the
 el('theory').onclick=()=>{test=false;refresh()};el('trial').onclick=()=>{test=true;refresh()};el('lang').onclick=()=>{ja=!ja;labels()};
 for(const id of ['far','encoding','z','format','testEncoding','order','point'])el(id).addEventListener('input',refresh);
 new ResizeObserver(()=>{try{if(frameElement)frameElement.style.height=Math.ceil(document.querySelector('main').getBoundingClientRect().height+2)+'px';}catch{}}).observe(document.querySelector('main'));
+let plottedWidth=0;
+new ResizeObserver(()=>{const w=el('plot').clientWidth;if(!test&&w>0&&w!==plottedWidth){plottedWidth=w;plot();}}).observe(el('plot'));
 labels();
 </script></body></html>

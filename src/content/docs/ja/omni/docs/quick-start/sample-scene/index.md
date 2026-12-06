@@ -10,9 +10,9 @@ description: Quick Start のサンプルを開き、標準の描画の状態で�
 
 ## Hierarchy で探す QuickStart と Bodies
 
-画像の Bodies の下がサンプルにある4つの球です。ルートの My Star は後の配置手順で足した物なので、この時点で見つける必要はありません。
+Hierarchy で `Bodies` の左の三角を押すと、サンプルにある4つの球が表示されます。
 
-![Hierarchy で探す QuickStart と Bodies](/omni/docs/shared/Images/place-hierarchy-my-star.png)
+![開いた直後の QuickStart の Hierarchy。Bodies の下にサンプルの4つの球が並ぶ。](/omni/docs/shared/Images/quickstart-hierarchy.png)
 
 ## 前提
 

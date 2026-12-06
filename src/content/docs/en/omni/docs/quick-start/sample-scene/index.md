@@ -10,9 +10,9 @@ Open `QuickStart.unity`, the Quick Start Scene that you imported. This Scene is 
 
 ## Locate QuickStart and Bodies in the Hierarchy
 
-The four sample spheres are under Bodies. My Star at the root was added in the placement walkthrough and will not be present yet.
+In the Hierarchy, click the arrow next to `Bodies` to reveal the four sample spheres.
 
-![Locate QuickStart and Bodies in the Hierarchy](/omni/docs/shared/Images/place-hierarchy-my-star.png)
+![The initial QuickStart Hierarchy with the four sample spheres listed under Bodies.](/omni/docs/shared/Images/quickstart-hierarchy.png)
 
 ## Prerequisites
 

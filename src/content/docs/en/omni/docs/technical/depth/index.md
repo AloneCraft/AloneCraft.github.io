@@ -14,7 +14,21 @@ Omni's logarithmic rendering maps a point on the surface for each pixel and writ
 - Every pass that writes depth (DepthOnly, DepthNormals, the color pass, Picking) computes the same formula in the same order and writes bit-for-bit the same value. This is so that no pixels are lost under URP's Depth Priming (depth is drawn first, and the color pass uses `ZTest Equal`).
 - Linear D24 stores render-space depth at uniform intervals. The step size of D32 float varies with the depth value. Precision in logical space depends on both the logarithmic mapping and the depth format.
 
-## How close can two plates be before they tie?
+## Why thin plates swap order in LargeWorld.unity
+
+In `LargeWorld.unity`, a nearer red plate and a farther blue plate cover the same pixels. When both depths round to the same value, the Reversed-Z `GreaterEqual` test lets the last draw determine the visible color. A GPU trace taken after the origin shift found red and blue swapping in the pair placed roughly 50 km ahead with a 5 cm gap. In some pixels, single-precision calculations of the mapped position lost or reversed the depth difference before the depth buffer stored it.
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/largeworld-plate-gap/index.html" title="RadialCamera logical Near and Far and depth precision for thin plates" loading="lazy" height="940"></iframe>
+
+[Open the chart on its own](/omni/docs/shared/Interactive/largeworld-plate-gap/index.html)
+
+### How much space to leave between the plates
+
+The horizontal axis spans RadialCamera's logical Near and Far distances. The vertical axis shows the gap between the plates in centimeters. Enter logical Near and Far at the ends of the axis or drag the fields left and right to update the render-time Camera Near and Far and both curves. Move the round handle horizontally for distance and vertically for the gap. The red and blue noise illustrates the region below one depth step for the selected format, where the two depths can round to the same value in some pixels.
+
+Each curve shows the plate gap equivalent to one depth-buffer step at the center of the screen. At 50 km with the initial LargeWorld settings, the step is about **20.2 cm** for D24 linear depth and **4.73 cm** for D32 float perspective Reversed-Z. If you target both formats, **25 cm** is a starting point for testing above both curves. This estimate accounts for storage precision. Single-precision calculations before storage and off-center viewing rays can also affect the result. Test with your actual camera and depth format and check that the nearer plate remains visible when you swap the draw order.
+
+## Compare GPU captures of the red and blue plates
 
 Imagine two plates covering the same pixel. To keep the nearer one visible, the GPU needs distinct depths. First hold the plate still and change Far, then open the GPU captures and swap which plate was drawn last.
 

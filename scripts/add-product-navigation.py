@@ -37,13 +37,23 @@ def main(dist):
     if 'id="uno-body"' not in read(studio):
         raise ValueError("Studio のアプリ領域が見つかりません")
     add_header(studio, "/AIGameEngine/", header)
-    for product in ("Seamless", "ApexPack"):
-        docs = dist / product
-        if 'id="autocollapse"' not in read(docs / "index.html"):
-            raise ValueError(f"{product} の文書ナビゲーションが見つかりません")
-        for path in docs.rglob("*.html"):
-            if 'id="autocollapse"' in read(path):
-                add_header(path, f"https://alonecraft.com/{product}/", header)
+    seamless = dist / "Seamless"
+    if 'id="autocollapse"' not in read(seamless / "index.html"):
+        raise ValueError("Seamless の文書ナビゲーションが見つかりません")
+    for path in seamless.rglob("*.html"):
+        if 'id="autocollapse"' in read(path):
+            add_header(path, "https://alonecraft.com/Seamless/", header)
+
+    apexpack = dist / "ApexPack"
+    apexpack_index = apexpack / "index.html"
+    if 'class="hero"' not in read(apexpack_index):
+        raise ValueError("ApexPack のトップページが見つかりません")
+    add_header(apexpack_index, "https://alonecraft.com/ApexPack/", header)
+    for path in apexpack.rglob("*.html"):
+        if path == apexpack_index:
+            continue
+        if 'id="autocollapse"' in read(path):
+            add_header(path, "https://alonecraft.com/ApexPack/", header)
 
 
 

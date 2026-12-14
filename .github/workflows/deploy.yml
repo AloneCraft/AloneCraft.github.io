@@ -118,11 +118,13 @@ jobs:
         working-directory: apexpack-source
         run: |
           docfx="$RUNNER_TEMP/seamless-tools/docfx"
-          "$docfx" metadata docs/docfx.json
-          "$docfx" build docs/docfx.json --warningsAsErrors
+          dotnet workload install wasm-tools wasm-tools-net10
+          pwsh -File tools/Build-GitHubPages.ps1 -DocfxPath "$docfx" -WasmFramework net10.0-browserwasm
           test -s docs/_site/index.html
-          test -s docs/_site/api/ApexPack.ApexPackSerializer.html
-          test -s docs/_site/data/runtime-benchmarks.csv
+          test -s docs/_site/api/index.html
+          test -s docs/_site/api/ApexPack.Serializer.html
+          test -s docs/_site/WireFormat.html
+          test -s docs/_site/demo/index.html
           mkdir -p ../dist/ApexPack
           cp -a docs/_site/. ../dist/ApexPack/
           git rev-parse HEAD > ../dist/ApexPack/source-revision.txt

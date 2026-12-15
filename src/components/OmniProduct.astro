@@ -8,7 +8,7 @@ import milkyWay from '../assets/omni/milky-way-disk.jpg';
 
 const { lang } = Astro.props as { lang: Lang };
 const docs = `/${lang}/omni/docs/`;
-const requirements = `/${lang}/omni/docs/getting-started/requirements/`;
+const requirements = `/${lang}/omni/docs/overview/requirements/`;
 
 const features = [
 	['omni.f1.title', 'omni.f1.body'],
@@ -121,7 +121,7 @@ const demos = [
 			<li>{t(lang, 'omni.req.input')}</li>
 			<li>{t(lang, 'omni.req.targets')}</li>
 		</ul>
-		<p><a href={requirements}>{t(lang, 'omni.req.more')} →</a></p>
+		<p><a href={`/${lang}/omni/docs/support/compatibility/`}>{t(lang, 'omni.req.more')} →</a></p>
 	</section>
 </SiteLayout>
 

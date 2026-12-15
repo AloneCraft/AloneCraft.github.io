@@ -95,12 +95,12 @@ export const ui = {
 		'omni.demo.caption.fall': 'いて座A* へ落ちるカメラから見た、曲げられた円盤の光（CosmicHierarchy）',
 		'omni.demo.caption.mw': '天の川銀河の円盤の外へ（CosmicHierarchy）',
 
-		'omni.req.title': '動作環境（0.1）',
-		'omni.req.unity': 'Unity 6000.6.0f1',
+		'omni.req.title': '動作環境（0.1.0）',
+		'omni.req.unity': '開発・検証は Unity 6000.6.12f1。導入最低版は Unity 6000.6.0f1',
 		'omni.req.urp': 'URP 17.6.0（Forward、Forward+）',
-		'omni.req.input': 'Input System 1.20.0',
-		'omni.req.targets': '受入済みのビルド対象: Windows（Direct3D 12）、Web（WebGPU）',
-		'omni.req.more': '詳しい対応表',
+		'omni.req.input': 'Input System 1.20.1',
+		'omni.req.targets': 'Windows（Direct3D 12）と Web（WebGPU）で確認。WebGL 2、Android、iOS は未対応',
+		'omni.req.more': '変換器と動作環境の対応表',
 	},
 	en: {
 		'nav.products': 'Products',
@@ -187,11 +187,11 @@ export const ui = {
 		'omni.demo.caption.fall': 'The bent light of the disk, seen by a camera falling into Sagittarius A* (CosmicHierarchy)',
 		'omni.demo.caption.mw': 'Leaving the disk of the Milky Way (CosmicHierarchy)',
 
-		'omni.req.title': 'Requirements (0.1)',
-		'omni.req.unity': 'Unity 6000.6.0f1',
+		'omni.req.title': 'Requirements (0.1.0)',
+		'omni.req.unity': 'Developed and tested with Unity 6000.6.12f1. Minimum for installation is Unity 6000.6.0f1',
 		'omni.req.urp': 'URP 17.6.0 (Forward, Forward+)',
-		'omni.req.input': 'Input System 1.20.0',
-		'omni.req.targets': 'Accepted build targets: Windows (Direct3D 12), Web (WebGPU)',
+		'omni.req.input': 'Input System 1.20.1',
+		'omni.req.targets': 'Tested on Windows (Direct3D 12) and Web (WebGPU). WebGL 2, Android and iOS are unsupported.',
 		'omni.req.more': 'Full support table',
 	},
 } as const;

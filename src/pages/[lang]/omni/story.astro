@@ -1,0 +1,9 @@
+---
+import OmniStory from '../../../components/OmniStory.astro';
+
+export function getStaticPaths() {
+	return [{ params: { lang: 'en' } }];
+}
+---
+
+<OmniStory lang="en" />

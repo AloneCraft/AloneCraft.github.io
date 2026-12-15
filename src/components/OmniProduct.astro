@@ -79,6 +79,15 @@ const demos = [
 		</div>
 	</section>
 
+	<aside class="wrap section">
+		<div class="card">
+			<p class="kicker">Omni · {lang === 'ja' ? '対数描画の開発史' : 'Rendering diary'}</p>
+			<h2>{lang === 'ja' ? '銀河を描くために、なぜ7画素を追いかけたのか' : 'Why chase seven pixels when rendering a galaxy?'}</h2>
+			<p class="lead">{lang === 'ja' ? '歩くと滑る影。4m先で欠ける長さ100万kmの柱。そして、文字の縁に残ったわずかな色の違い。宇宙を作る人のために、足元の景色をどう磨いてきたかをお話しします。' : 'Sliding shadows, a hole in a million-kilometre column and a few shades of gray along a letter. How building worlds at cosmic scale led us back to the details at our feet.'}</p>
+			<div class="button-row"><a class="button secondary" href={lang === 'ja' ? '/Omni/story/' : '/en/omni/story/'}>{lang === 'ja' ? '開発の歩みを読む' : 'Read the story'} →</a></div>
+		</div>
+	</aside>
+
 	<section class="wrap section">
 		<h2>{t(lang, 'omni.demos.title')}</h2>
 		<p class="lead">{t(lang, 'omni.demos.lead')}</p>

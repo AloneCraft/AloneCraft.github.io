@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import type { Lang } from '../i18n/ui';
+import milkyWay from '../assets/omni/milky-way-disk.jpg';
+import chapters from './omniStory.json';
+
+const { lang } = Astro.props as { lang: Lang };
+const ja = lang === 'ja';
+const home = ja ? '/Omni/' : '/en/omni/';
+const title = ja ? '銀河を描くために、なぜ7画素を追いかけたのか' : 'Why chase seven pixels when rendering a galaxy?';
+const intro = ja
+	? '星を見上げ、足元に視線を戻す。さっきまでそこにあった影が一歩ごとに滑ったら、どれだけ遠くの星が見えても、その世界を信じるのは難しくなります。'
+	: 'Look up at the stars, then down at your feet. If your shadow slides across the ground with every step, even the most distant stars will struggle to make that world feel real.';
+const rows = [
+	[ja ? 'RGBが異なる画素' : 'Pixels with any RGB difference', '1,038', '367'],
+	[ja ? '色差の大きい画素' : 'Pixels with large color differences', '7', '2'],
+	[ja ? '平均色差 ΔE00' : 'Mean ΔE00', '0.00558', '0.00189'],
+	[ja ? '最大色差 ΔE00' : 'Peak ΔE00', '42.48', '42.48'],
+];
+---
+<SiteLayout lang={lang} title={title + ' | Omni | AloneCraft'} description={intro} path="omni/story/" theme="omni">
+	<article class="wrap section">
+		<a href={home}>← Omni</a>
+		<p class="kicker">{ja ? '対数描画の開発史' : 'Rendering diary'} · 2026.07 – 12</p>
+		<h1>{title}</h1>
+		<p class="lead">{intro}</p>
+		<Image src={milkyWay} alt={ja ? 'Omniで描いた天の川銀河の円盤' : 'The disk of the Milky Way rendered in Omni'} widths={[480,800,1200]} sizes="(max-width: 48rem) 92vw, 46rem" loading="eager" />
+		<p>{ja ? 'Omniは、Unityで宇宙のように広い世界を作るためのツールです。私たちが目指すのは、遠くに銀河を描きながら、皆さんが手をかけた手元の質感や光を、いつものUnityと同じように見せることです。開発記録をたどると、最後に虫眼鏡を向けたのは、文字の縁でした。' : 'Omni helps you build worlds on an astronomical scale in Unity. Our goal is to put a galaxy in the distance while preserving the materials and light you carefully crafted up close. Our development notes lead from the stars all the way to the edge of a letter.'}</p>
+		{chapters.map(([date,refs,jh,eh,jp,en]) => (
+			<section>
+				<p class="date">2026.{date}</p>
+				<h2>{ja ? jh : eh}</h2>
+				{(ja ? jp : en).split('\n').map(p => <p>{p}</p>)}
+				{refs && <small>Git · {refs}</small>}
+			</section>
+		))}
+		<table>
+			<caption>{ja ? '3D文字の実験で、標準描画との差はどう変わったか' : '3D text experiment compared with standard rendering'}</caption>
+			<thead><tr><th>{ja ? '測定項目' : 'Measure'}</th><th>{ja ? '変更前' : 'Before'}</th><th>{ja ? '実験版' : 'Experiment'}</th></tr></thead>
+			<tbody>{rows.map(([label,before,after]) => <tr><th scope="row">{label}</th><td>{before}</td><td>{after}</td></tr>)}</tbody>
+		</table>
+		<p class="note">{ja ? '2026年12月16日、Unity 6000.7.0f1、URP 17.7.0、Direct3D 12。Litの検証シーンを同じカメラで撮影。色差は小さいほど近い色を示し、ここではΔE00が12.7876を超えた画素を数えました。' : '16 December 2026 · Unity 6000.7.0f1 · URP 17.7.0 · Direct3D 12. Same camera in the Lit test scene. Lower ΔE00 means closer colors. We counted pixels above 12.7876 as large differences.'}</p>
+		<p>{ja ? '平均色差は約66%減りました。一方で最大色差は変わらず、あと2画素が残っています。これは一つの場面で原因を切り分けた実験結果です。ほかの場面でも同じ効果が得られるかは、これからの課題です。' : 'Mean color difference fell by about 66%. The largest difference stayed the same, and two outliers remain. This experiment isolated a cause in one scene. We still need to establish how well the change carries over to others.'}</p>
+		<section>
+			<h2>{ja ? '銀河から、足元へ' : 'From the galaxy back to the ground'}</h2>
+			<p>{ja ? '街の看板にどの書体を使うか。夕方の光で柱の影をどこまで伸ばすか。遠くに星を置いたあとも、その一つひとつを決めるのは、世界を作る皆さんであってほしい。私たちが7画素を追いかけた理由です。' : 'Which typeface belongs on a shop sign? How far should a column’s shadow stretch in the evening light? Even after you add the stars, we want those choices to stay yours. That is why we followed seven pixels.'}</p>
+			<div class="button-row">
+				<a class="button primary" href={home}>{ja ? 'Omniの機能を見る' : 'Explore Omni'}</a>
+				<a class="button secondary" href={`/${lang}/omni/docs/`}>{ja ? 'マニュアルを読む' : 'Read the manual'}</a>
+			</div>
+		</section>
+	</article>
+</SiteLayout>
+<style>
+	article.wrap { max-width: 46rem; line-height: 1.95; overflow-wrap: anywhere; }
+	.kicker { margin-top: 2.5rem; }
+	h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.32; text-wrap: balance; margin: 1rem 0; }
+	article :global(img) { width: 100%; height: auto; border-radius: .6rem; margin: 1rem 0; }
+	section { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem; }
+	.date, small { font: .82rem/1.6 var(--font-mono); color: var(--muted); }
+	.date { color: var(--warm); margin: 0 0 .8rem; }
+	table { width: 100%; background: var(--surface); border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(.8rem, 2.5vw, 1rem); }
+	caption { text-align: left; margin: 1.25rem 0 .6rem; font-weight: bold; }
+	th, td { text-align: right; border-bottom: 1px solid var(--border); padding: .55rem 1.5%; white-space: nowrap; }
+	th:first-child { text-align: left; white-space: normal; font-weight: 400; }
+	td:last-child { color: var(--accent); }
+</style>

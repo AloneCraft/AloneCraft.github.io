@@ -1,0 +1,66 @@
+[
+  [
+    "07.31",
+    "820f1fdb2",
+    "遠くの星を、向きを変えずに近づける",
+    "Bringing stars closer without moving them across the sky",
+    "カメラから星に向かって、まっすぐに糸を張ったと想像してください。その糸に沿って星をカメラの方へ引き寄せても、空のどの方角に星が見えるかは変わりません。OmniのGit履歴で確認できる最初の対数シェーダーには、すでにこの発想がありました。\n遠いものほど距離を強く縮める。そうすれば、限られた描画範囲に、手元のものと遠くの星を一緒に収められます。では、三角形の三つの頂点をそれぞれ違う割合で引き寄せたとき、その間に描かれる模様や影はどうなるでしょうか。",
+    "Imagine a thread stretched tight from the camera to a star. Slide the star toward you along the thread and it stays in the same spot in the sky. That idea was already present in the earliest logarithmic shader we can trace in Omni’s Git history.\nCompress greater distances more aggressively and a nearby object and a distant star can fit inside the same rendering range. But pull the three corners of a triangle toward you by different amounts and a question arises. What happens to the texture and shadows between them?"
+  ],
+  [
+    "08.01 – 08.12",
+    "2e61d9d6f · 9ead23598 · c4459cc97",
+    "一歩歩くと、地面の影まで動いた",
+    "One step forward and the shadow moved too",
+    "最初に苦労したのは、作り込んだマテリアルをそのまま使えるようにすることでした。変換すると画面がピンクになり、作り直すとマテリアルの参照が切れる。動いていたプロジェクトから復旧し、再生成しても参照を保つようにしました。\nさらに、奥行きや面の向きを先に描く処理を調べると、色を描くときとは違う関数を通る箇所が26か所。ここを取りこぼすと、画面に見える面と、手前にあると判定される面がずれます。そこで変換器が扱う座標変換の入口を三つに広げました。\nそれでも歩くと影が滑りました。光源は地面の本来の位置で影を記録し、カメラは距離を縮めた後の位置でその影を探していたのです。シェーダーが読み込む別ファイルの中まで解析し、影を探すときに元の位置を渡す仕組みを作りました。",
+    "We wanted artists to keep the materials they had already built. Early conversions turned the scene pink. Regenerating shaders broke material references. We recovered from a working project and changed regeneration to preserve those references.\nWe found 26 places where depth and normal passes took a different route from the color pass. Missing them could put the visible surface and the surface that wins the depth test in different places. We expanded the converter to handle three paths through the vertex code.\nThen the shadows slid as we walked. The light had recorded the shadow at the physical position of the ground. The camera looked it up at a compressed position that changed with every step. We traced the shader into its included files and built a way to supply the original position for shadow lookups."
+  ],
+  [
+    "08.17 – 09.22",
+    "74867e986 · fd77f985d · 5bae8336e · 9726fb64e",
+    "星をクリックする。照明を置く。",
+    "Selecting a star and lighting a room",
+    "遠くの天体が見えたら、次はそれをクリックして動かしたくなります。遠方の物体を選び、移動用のハンドルを表示できるようにしました。シーンビューで飛び回るときは、巨大な座標で細かな移動が丸められるのを防ぐため、視点の移動を独立して計算し、毎フレーム表示に反映するようにしました。\n9月には、三角形の内側の一点が元の空間のどこにあったかを求める計算も見直しました。駅のサンプルでは、表示のために建物を動かすと、あらかじめ記録した照明を別の場所で読んでしまいます。そこで建物を表示する位置から、光を記録したときの位置へ戻って明るさを読み取るようにしました。",
+    "Once you can see a distant body, you want to click it and move it. We added selection and transform handles at long distances. To keep small movements from rounding away at huge coordinates, we tracked flight through the Scene view independently and rebuilt the view each frame.\nIn September we revisited how to recover the original position of a point inside a triangle. In our terminal scene, moving the building for display meant sampling baked lighting in the wrong place. We mapped the sample point back to where the lighting had been recorded."
+  ],
+  [
+    "10.05 – 10.06",
+    "2d22aba14 · d4463aa07",
+    "煙は床のどこで消えるか",
+    "Where should smoke fade into the floor?",
+    "床に触れる煙を自然に消すには、煙と床の間がどれだけ空いているかを知る必要があります。床までの距離だけが圧縮されていては、引き算ができません。煙やデカールが画面の奥行きを読むときに、元の距離に戻してから比べるようにしました。\n翌日には、Shader Graphで色や奥行き、面の向きを描く複数の処理で、画素ごとに奥行きを計算するようにしました。ひとつの床を、どの処理から見ても同じ場所に置くためです。",
+    "To fade smoke gently into the floor, you need the gap between the smoke and the surface. Subtracting two distances makes little sense if only one has been compressed. We converted scene depth back to physical distance for soft particles and decals.\nThe next day we brought per-pixel depth calculations to multiple Shader Graph passes covering color, depth and normals. Each pass needs to agree on where that floor is."
+  ],
+  [
+    "11.14",
+    "a13b96d92 · 96acca8c3 · 1e478ba4c · bfcc1722f",
+    "100万kmの柱を、4m先から見る",
+    "Four metres from a million-kilometre column",
+    "長さ100万kmの柱を30度傾け、わずか4m先から見たとき、手前の面が三角形に欠け、柱の内側が見えました。これだけ桁が違えば、計算の途中で小さな値が消えたのではないか。まずそう考えました。\nGPUに渡した値を使い、CPU上で18通りの計算を再現しました。視線が面に当たる位置も、そこが三角形の内側かどうかも合っています。ところが画面を調べると、描画用の三角形は左半分にしか届いていませんでした。右半分では、正しい計算を実行する機会すらなかったのです。\nそこで、視点の近くにある部分をCPUで切り出し、三角形を組み直しました。切り出しには、二つの倍精度の数を組み合わせて約106ビットの精度を得る方法を採用。この条件で画像の差分率は約15%から8.8%に下がりました。",
+    "We tilted a million-kilometre column by 30 degrees and viewed it from just four metres away. A triangular hole opened in the front face, exposing the interior. With scales that far apart, our first suspect was loss of numerical precision.\nWe replayed 18 cases on the CPU using the values sent to the GPU. The ray hit the right spot. The test for whether that spot lay inside the triangle worked too. Then we checked coverage. The triangle reached only the left half of the screen. On the right, the calculations never got a chance to run.\nWe clipped the nearby portion on the CPU and rebuilt the triangles. Pairing two double-precision numbers gave us about 106 bits of precision for the cut. In this view, the image difference fell from roughly 15% to 8.8%."
+  ],
+  [
+    "12.12",
+    "8eb12c802",
+    "重なるエフェクトで、文字が黒くなる",
+    "When overlapping effects turned text black",
+    "エフェクトが重なると文字が黒くなり、立方体の色が入れ替わる場面がありました。前後関係を画素ごとにそろえ、模様を貼るときに遠近感を決める重みには、距離を縮める前の値を使うようにしました。\nこの展示で対数描画を再適用したとき、差が出た画素は画面全体で6,670から17へ。文字の部分は475からゼロになりました。数日後、別のシェーダーで再び文字が手がかりになります。",
+    "In one exhibit, overlapping effects turned text black and swapped the colors of cubes. We aligned depth per pixel and used the original projection to weight how textures stretch into the distance.\nWhen we reapplied logarithmic rendering in this exhibit, the number of differing pixels fell from 6,670 to 17 across the frame and from 475 to zero on the lettering. A few days later, lettering would turn up again in a different shader."
+  ],
+  [
+    "12.14 – 12.15",
+    "f9b44f1d9 · d57b33531",
+    "同じ街を二度撮っても、絵が違う",
+    "Two captures of the same town",
+    "Fantasy Kingdomで対数描画を二度起動し、4秒後の画像を比べると、RGBの差が16を超えた画素が16,093もありました。調べてみると、照明データは全46区画のうち、一方は20区画、もう一方は22区画しか読み込まれていませんでした。\n7.4秒後にはどちらも46区画がそろい、差は617画素に減りました。ただし、標準描画との色差はまだ基準を超えています。撮影を遅らせるだけの変更は見送りました。\n翌日には、設定を切り替えたときに地面などに模様を投影するデカールが再登録されない問題を修正。検証に使ったペンキの飛沫は6個すべてが再び表示されました。",
+    "We launched Fantasy Kingdom twice with logarithmic rendering. Four seconds in, 16,093 pixels differed by more than 16 RGB levels between the two runs. One had loaded 20 of the 46 lighting cells. The other had loaded 22.\nAt 7.4 seconds both had loaded all 46 cells and the count fell to 617. Color differences against standard rendering still exceeded our limits, so we ruled out simply delaying the capture.\nThe next day we fixed a case where switching settings skipped re-registering decals that project details onto surfaces. All six paint splatters in the test came back into view."
+  ],
+  [
+    "12.16",
+    "",
+    "23万400画素のうち、7画素を追う",
+    "Following seven pixels out of 230,400",
+    "今度は、標準描画と対数描画で同じ場面を撮りました。640×360の画像のうち、色の違いが大きい画素は7個。そのうち5個が、立体空間に置いた文字の縁にありました。\nたとえば、座標（281, 302）の灰色は標準描画でRGB（171, 172, 173）、対数描画で（119, 121, 125）。文字の位置を決める横と縦の座標を標準描画に合わせても、7画素は残りました。\nそこで、文字を描くシェーダーだけで、画面上の位置を保ちながら、三角形の内側で模様の位置を決める重みを元に戻してみました。奥行きに応じて変わる、投影計算の「W」という値です。すると、文字の縁の5画素すべてが標準描画と同じRGBになりました。変更を外すと差が戻り、もう一度適用すると同じ5画素がそろいました。",
+    "This time we captured the same scene with standard and logarithmic rendering. Seven pixels in a 640 × 360 image stood out for their large color differences. Five fell along the edges of text placed in the 3D world.\nAt (281, 302), for example, standard rendering gave a gray of RGB (171, 172, 173). Logarithmic rendering gave (119, 121, 125). Matching the horizontal and vertical coordinates of the text to the standard projection left all seven outliers in place.\nIn the 3D text shader alone, we kept the projected position fixed and restored the original weight used to locate the texture inside each triangle. That weight depends on W, a value in the projection that varies with depth. All five edge pixels matched the standard RGB values exactly. Removing the change brought the differences back. Repeating it restored the same five matches."
+  ]
+]

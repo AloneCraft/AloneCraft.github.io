@@ -19,8 +19,8 @@ const omniHref = lang === 'ja' ? '/Omni/' : '/en/omni/';
 const localizedHome = { ja: '/', en: '/en/' };
 const alternateHref = path === ''
 	? localizedHome[alt]
-	: alt === 'ja' && path === 'omni/'
-		? '/Omni/'
+	: alt === 'ja' && path.startsWith('omni/')
+		? '/Omni/' + path.slice('omni/'.length)
 		: `/${alt}/${path}`;
 const docsHref = `/${lang}/omni/docs/`;
 ---

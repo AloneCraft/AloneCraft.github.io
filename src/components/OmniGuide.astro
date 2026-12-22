@@ -1,0 +1,169 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import type { Lang } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const ja = lang === 'ja';
+const docs = `/${lang}/omni/docs/`;
+/** 日本語が正本。英語はその翻訳。 */
+const T = (japanese: string, english: string) => (ja ? japanese : english);
+---
+
+<GuideLayout
+	lang={lang}
+	product="Omni"
+	productHref={ja ? '/Omni/' : '/en/omni/'}
+	path="omni/guide/"
+	updated="2026-12-22"
+	lead={T('Omni は、足元の石から遠くの銀河までを、1 つの世界と 1 台のカメラで描くための Unity の部品です。', 'Omni is a Unity package for drawing everything from a pebble at your feet to a distant galaxy in one world, with one camera.')}
+	description={T('Omni が何を解決するか、なぜ広い世界を描けるのか、何をあきらめたのかを、動かせる図で説明します。', 'What Omni solves, how it draws very large worlds, and what it gives up, explained with figures you can operate.')}
+>
+	<Fragment slot="what">
+		<p>{T('Unity は、ゲームや映像を作る道具です。物の場所は「原点から何メートルか」という数で持ちます。', 'Unity is a tool for making games and visuals. It stores where things are as a number: how many meters from the origin.')}</p>
+		<p><strong>{T('困りごと 1:', 'Problem 1:')}</strong> {T('その数は、有効な桁が 7 桁ほどです。原点から離れるほど、場所の目盛りが粗くなります。遠くの星の上では、物がガタガタ震えます。', 'That number keeps only about 7 significant digits. The farther from the origin, the coarser the grid of possible positions, so things shake on a distant planet.')}</p>
+		<p><strong>{T('困りごと 2:', 'Problem 2:')}</strong> {T('カメラが見分けられる前後の細かさにも、限りがあります。足元と星を一緒に描くと、前後を間違えることがあります。', 'A camera can also tell only so many depths apart. Drawing the ground and the stars together can put them in the wrong order.')}</p>
+		<p><strong>{T('Omni の答え:', "Omni's answer:")}</strong> {T('場所は桁の多い数で持ちます。描くときは、遠い物ほど強く手前へ引き寄せます。', 'Keep positions in a number with many more digits. When drawing, pull things toward the eye, more strongly the farther away they are.')}</p>
+
+		<figure class="fig" id="fig-grid">
+			<figcaption><strong>{T('原点から離れると、場所の目盛りはどうなるか', 'What happens to the position grid far from the origin')}</strong><span>{T('場所を選び、つまみで物を少しずつ動かしてください。', 'Pick a place, then move the object a little at a time.')}</span></figcaption>
+			<div class="seg-buttons" role="group" aria-label={T('原点からの距離', 'Distance from the origin')} data-role="places"></div>
+			<label class="slider">{T('動かした長さ', 'Distance moved')} <output data-role="value"></output>
+				<input type="range" min="0" max="200" value="70" data-role="range" /></label>
+			<div data-role="stage"></div>
+			<p class="detail" data-role="detail" aria-live="polite"></p>
+			<p class="note">{T('上の段は、Unity がふだん使う 32 ビットの小数（float）で計算した目盛りです。下の段は Omni の目盛りで、細かすぎるため線は描いていません。', 'The upper lane uses the grid of the 32-bit float that Unity normally uses. The lower lane is Omni; its grid is too fine to draw.')}</p>
+		</figure>
+	</Fragment>
+
+	<Fragment slot="first">
+		<p>{T('必要な言葉は 3 つだけです。', 'You need only three terms.')}</p>
+		<dl class="terms">
+			<div><dt>{T('論理座標', 'Logical coordinates')}</dt><dd>{T('Omni が持つ本当の場所です。どこでも同じ細かさです。', 'The true position kept by Omni. The precision is the same everywhere.')}</dd></div>
+			<div><dt>{T('対数', 'Logarithm')}</dt><dd>{T('「何回 2 倍すると届くか」を数える物差しです。とても大きな差を、小さな差に縮めます。', 'A ruler that counts how many doublings it takes to get there. It turns huge differences into small ones.')}</dd></div>
+			<div><dt>View Scale</dt><dd>{T('どのくらいの距離から強く縮めるかを決める、ただ 1 つの調整です。', 'The one setting. It decides the distance at which strong compression begins.')}</dd></div>
+		</dl>
+
+		<figure class="fig" id="fig-ruler">
+			<figcaption><strong>{T('2 本の物差しに並べてみる', 'Place things on two rulers')}</strong><span>{T('並べる物を、押して増やしたり減らしたりしてください。', 'Press the names to add or remove things.')}</span></figcaption>
+			<div class="seg-buttons" role="group" aria-label={T('並べる物', 'Things to place')} data-role="things"></div>
+			<div data-role="stage"></div>
+			<div data-role="table"></div>
+			<p class="detail" data-role="detail" aria-live="polite"></p>
+			<p class="note">{T('View Scale が 1 のときの計算です。距離はおおよその値です。', 'Computed with a View Scale of 1. Distances are approximate.')}</p>
+		</figure>
+
+		<h3>{T('自分のパソコンで試す', 'Try it on your computer')}</h3>
+		<ol class="steps">
+			<li>{T('Unity 6000.6 で、URP のプロジェクトを開きます。URP は、Unity に付いている描画の仕組みです。', "Open a URP project in Unity 6000.6. URP is one of Unity's built-in rendering systems.")}</li>
+			<li><a href="https://github.com/AloneCraft/Omni/releases/latest">{T('公開ページ', 'Get the package')}</a>{T('から Omni の .tgz を取り込み、Package Manager の「Add package from tarball」で選びます。', ' (.tgz) from the release page and choose it with “Add package from tarball” in the Package Manager.')}</li>
+			<li>{T('見本の Quick Start を取り込み、「対数レンダリングへ切り替える」を押します。', 'Import the Quick Start sample and switch to logarithmic rendering.')}</li>
+		</ol>
+		<p><a href={`${docs}quick-start/`}>{T('手順の詳しい説明', 'Step-by-step instructions')}</a></p>
+	</Fragment>
+
+	<Fragment slot="how">
+		<p>{T('目から物へ、まっすぐな線を引きます。Omni は、その線の上で物を手前へ動かします。向きを変えないので、画面に映る位置は変わりません。', 'Draw a straight line from the eye to an object. Omni moves the object toward the eye along that line. The direction does not change, so its place on the screen does not change either.')}</p>
+
+		<figure class="fig" id="fig-rays">
+			<figcaption><strong>{T('引き寄せても、画面の位置は同じ', 'Pulled closer, yet in the same place on screen')}</strong><span>{T('つまみを右へ動かすと、物が手前へ集まります。', 'Move the slider to the right to gather the objects.')}</span></figcaption>
+			<label class="slider">{T('引き寄せる量', 'Amount of pull')} <output data-role="value"></output>
+				<input type="range" min="0" max="100" value="0" data-role="range" /></label>
+			<div data-role="stage"></div>
+			<p class="detail" data-role="detail" aria-live="polite"></p>
+			<p class="note">{T('横から見た図です。白抜きは本当の場所、色付きは描く場所です。縮め方は説明用に弱くしてあります。', 'Seen from the side. Outlined circles are the true positions; filled circles are where they are drawn. The compression is weakened for illustration.')}</p>
+		</figure>
+
+		<ol class="flow" aria-label={T('描くまでの流れ', 'From position to picture')}>
+			<li><b>{T('本当の場所', 'True position')}</b><span>{T('桁の多い数で持つ', 'kept with many digits')}</span></li>
+			<li><b>{T('カメラとの差', 'Offset from camera')}</b><span>{T('先に引き算する', 'subtract first')}</span></li>
+			<li><b>{T('距離を縮める', 'Compress distance')}</b><span>{T('向きは変えない', 'keep the direction')}</span></li>
+			<li><b>{T('画面に描く', 'Draw')}</b><span>{T('光は縮める前の場所で計算', 'light uses the original position')}</span></li>
+		</ol>
+		<p>{T('式と逆の計算は、', 'For the formula and its inverse, see the ')}<a href={`${docs}technical/radial-mapping/`}>{T('技術仕様', 'technical specification')}</a>{T('にあります。', '.')}</p>
+	</Fragment>
+
+	<Fragment slot="trick">
+		<p>{T('絵を描く部品（GPU）は、桁の多い数をそのままでは扱えません。どこかで桁を減らす必要があります。工夫は、その順番です。', 'The graphics processor cannot use the long numbers directly, so digits must be dropped somewhere. The key idea is the order.')}</p>
+		<p>{T('先に「カメラから見て何メートル先か」を引き算します。答えは小さい数なので、桁を減らしても細かさが残ります。', 'Omni first subtracts the camera position. The answer is a small number, so little is lost when digits are dropped.')}</p>
+
+		<figure class="fig" id="fig-order">
+			<figcaption><strong>{T('引き算と、桁を減らす順番を入れ替える', 'Swap the order of subtracting and dropping digits')}</strong><span>{T('カメラの 30 cm 先に物があります。何 cm 先に描かれるでしょうか。', 'An object is 30 cm in front of the camera. How far away is it drawn?')}</span></figcaption>
+			<div class="seg-buttons" role="group" aria-label={T('原点からカメラまでの距離', 'Camera distance from the origin')} data-role="places"></div>
+			<div class="result-grid" data-role="result" aria-live="polite"></div>
+			<p class="note">{T('ブラウザーの中で、32 ビットの小数を使って実際に計算しています。', 'Computed live in your browser with 32-bit floats.')}</p>
+		</figure>
+
+		<h3>{T('分からないときは、描かない', 'When unsure, do not draw')}</h3>
+		<p>{T('正しく描けると確かめられない材質や設定では、Omni はそれらしい絵を出しません。目立つ印を出すか、組み立てを止めます。間違いに気付かないまま進むのを防ぐためです。', 'When Omni cannot confirm that a material or setting will be drawn correctly, it does not guess. It shows a conspicuous marker or stops the build, so mistakes do not go unnoticed.')} <a href={`${docs}technical/fail-closed/`}>{T('止まる条件の一覧', 'List of conditions')}</a></p>
+	</Fragment>
+
+	<Fragment slot="tradeoff">
+		<p>{T('いちばん大きな妥協は、縮めた世界では', 'The biggest trade-off is that in the compressed world, ')}<strong>{T('遠い物が、奥行きの向きに薄くなる', 'distant objects become thin along the depth direction')}</strong>{T('ことです。目の位置から見れば同じ形ですが、大きな球に近づくと角ばって見えることがあります。', '. They look the same from the eye, but a huge sphere can look angular when you get close.')}</p>
+
+		<figure class="fig" id="fig-thin">
+			<figcaption><strong>{T('同じ球を、目と外から見比べる', 'The same sphere from the eye and from outside')}</strong><span>{T('球までの距離を変えてください。', 'Change the distance to the sphere.')}</span></figcaption>
+			<label class="slider">{T('球までの距離', 'Distance to the sphere')} <output data-role="value"></output>
+				<input type="range" min="0" max="160" value="30" data-role="range" /></label>
+			<div data-role="stage"></div>
+			<p class="detail" data-role="detail" aria-live="polite"></p>
+			<p class="note">{T('球が距離に比べて十分小さい場合の計算です。View Scale は 1 です。', 'Computed for a sphere much smaller than its distance, with a View Scale of 1.')}</p>
+		</figure>
+
+		<table class="pairs">
+			<caption>{T('得たものと、あきらめたもの', 'What you gain and what it costs')}</caption>
+			<thead><tr><th scope="col">{T('得たもの', 'Gain')}</th><th scope="col">{T('そのために、あきらめたもの', 'Cost')}</th></tr></thead>
+			<tbody>
+				<tr><td>{T('近くと遠くを、1 台のカメラで描ける', 'Near and far in one camera')}</td><td>{T('点と画素ごとに計算が増える。どのくらい重くなるかは、まだ公開していない', 'More work per vertex and pixel. We have not published how much slower it is')}</td></tr>
+				<tr><td>{T('前後を正しく比べられる', 'Correct front-to-back order')}</td><td>{T('隠れる画素を早めに省く GPU の近道（early-Z）が使えない', 'The GPU shortcut that skips hidden pixels early (early-Z) is unavailable')}</td></tr>
+				<tr><td>{T('どこでも同じ細かさで場所を持てる', 'Same precision everywhere')}</td><td>{T('Unity の物理演算は、ふつうの小数のまま。つなぎ方は検証中', "Unity's physics still uses ordinary floats. The connection is being tested")}</td></tr>
+				<tr><td>{T('いつもの材質と光を使える', 'Use familiar materials and lights')}</td><td>{T('変換した材質のファイルが増える。変換できない自作の材質もある', 'Converted files are added to the project, and some custom shaders cannot be converted')}</td></tr>
+			</tbody>
+		</table>
+	</Fragment>
+
+	<Fragment slot="limit">
+		<p>{T('どこでも動くわけではありません。作り始める前に、動かしたい機械と描き方を確かめてください。', 'Omni does not run everywhere. Check your target device and rendering path before you start.')}</p>
+
+		<figure class="fig" id="fig-compat">
+			<figcaption><strong>{T('自分の組み合わせは使えるか', 'Will my combination work?')}</strong><span>{T('動かす場所と、描き方を選んでください。', 'Choose a target and a rendering path.')}</span></figcaption>
+			<h4>{T('動かす場所', 'Target')}</h4>
+			<div class="seg-buttons" role="group" aria-label={T('動かす場所', 'Target')} data-role="targets"></div>
+			<h4>{T('URP の描き方', 'URP rendering path')}</h4>
+			<div class="seg-buttons" role="group" aria-label={T('URP の描き方', 'URP rendering path')} data-role="paths"></div>
+			<p class="verdict" data-role="verdict" aria-live="polite"></p>
+			<p class="note">{T('Omni 0.1.0 の範囲です。', 'For Omni 0.1.0.')} <a href={`${docs}support/compatibility/`}>{T('詳しい対応表', 'Full support table')}</a></p>
+		</figure>
+
+		<h3>{T('使う前に知っておくこと', 'Know before you use it')}</h3>
+		<div class="limits">
+			<details><summary>{T('Unity の版', 'Unity version')}</summary><p>{T('Unity 6000.6 と URP 17.6 が対象です。新しい版では、材質の変換が止まることがあります。Unity 6000.7 と URP 17.7 は検証中です。', 'Omni targets Unity 6000.6 with URP 17.6. Shader conversion may stop on newer versions. Unity 6000.7 with URP 17.7 is being tested.')}</p></details>
+			<details><summary>{T('とても大きな面、とても長い物', 'Very large surfaces and very long objects')}</summary><p>{T('大きな 1 枚の面は、近くの物を覆ってしまうことがあります。細かく分けて作ってください。長さが 10²⁴ m を超える柱などは、形が崩れます。', 'One huge surface can cover nearby objects, so split it into smaller pieces. Objects longer than about 10²⁴ m lose their shape.')}</p></details>
+			<details><summary>{T('2D と DOTS', '2D and DOTS')}</summary><p>{T('Sprite などの 2D は、対数の描き方になりません。DOTS（Entities Graphics）の対数描画は、0.1 では未対応です。', 'Sprites and other 2D graphics are not drawn logarithmically. Logarithmic rendering with DOTS (Entities Graphics) is not supported in 0.1.')}</p></details>
+			<details><summary>{T('描画の重さ', 'Rendering cost')}</summary><p>{T('ふつうの描き方と比べた実測値を、まだ公開していません。自分の作品で切り替えて測ってください。', 'We have not published measurements against standard rendering. Please switch modes in your own project and measure.')} <a href={`${docs}technical/performance/`}>{T('測り方', 'How to measure')}</a></p></details>
+		</div>
+		<p><a href={`${docs}overview/limitations/`}>{T('できないことの一覧', 'Full list of limitations')}</a></p>
+	</Fragment>
+
+	<Fragment slot="future">
+		<p>{T('確かめたことと、まだ決まっていないことを分けて示します。「検証中」は、対応の約束ではありません。', 'Verified facts are kept apart from open questions. “Being tested” is not a promise of support.')}</p>
+		<figure class="fig" id="fig-map">
+			<figcaption><strong>{T('いまの立ち位置', 'Where things stand')}</strong><span>{T('知りたい状態だけを選べます。', 'Filter by status.')}</span></figcaption>
+			<div class="seg-buttons" role="group" aria-label={T('状態で絞り込む', 'Filter by status')} data-role="filters"></div>
+			<ul class="map" data-role="items"></ul>
+		</figure>
+		<h3>{T('次に読むページ', 'Read next')}</h3>
+		<ul class="next">
+			<li><a href={`${docs}quick-start/`}>{T('クイックスタート', 'Quick start')}</a></li>
+			<li><a href={ja ? '/Omni/story/' : '/en/omni/story/'}>{T('開発の歩み', 'The development story')}</a></li>
+			<li><a href={`${docs}overview/problems/`}>{T('解決する問題の詳しい説明', 'The problems in more detail')}</a></li>
+			<li><a href={`${docs}technical/`}>{T('技術仕様', 'Technical specification')}</a></li>
+		</ul>
+	</Fragment>
+
+	<Fragment slot="script">
+		<script>
+			import '../scripts/guide-kit.js';
+			import '../scripts/omni-guide.js';
+		</script>
+	</Fragment>
+</GuideLayout>

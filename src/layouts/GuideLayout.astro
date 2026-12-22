@@ -1,0 +1,71 @@
+---
+// 「図で分かる」ページの共通の枠。7 つの章の順は、どの製品でも同じにする。
+import '../styles/page-design-tokens.css';
+import '../styles/guide.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import { alternate, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	product: string;
+	productHref: string;
+	description: string;
+	lead: string;
+	/** ほかの言語の同じページを作るためのパス。ほかの言語がないページは空にする。 */
+	path: string;
+	updated: string;
+}
+
+const { lang, product, productHref, description, lead, path, updated } = Astro.props;
+const ja = lang === 'ja';
+const { alt, alternateHref } = alternate(lang, path);
+const heading = ja ? `図で分かる ${product}` : `${product} in pictures`;
+const chapters = ja
+	? [['what', '何をする物か'], ['first', 'はじめての一歩'], ['how', '仕組み'], ['trick', '工夫'], ['tradeoff', '妥協したこと'], ['limit', '限界'], ['future', 'これから']]
+	: [['what', 'What it is'], ['first', 'First steps'], ['how', 'How it works'], ['trick', 'The key idea'], ['tradeoff', 'Trade-offs'], ['limit', 'Limits'], ['future', 'What comes next']];
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{ja ? `${heading} — 仕組み・工夫・妥協・限界` : `${heading} — how it works, trade-offs and limits`}</title>
+		<meta name="description" content={description} />
+		{path && <link rel="alternate" hreflang={alt} href={alternateHref} />}
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="/site-navigation.css" />
+	</head>
+	<body>
+		<SiteHeader lang={lang} path={path} />
+		<div class="guide-head">
+			<div class="wrap">
+				<p class="crumb"><a href={productHref}>{product}</a> › {heading}</p>
+				<h1>{heading}</h1>
+				<p class="lead">{lead}</p>
+				<p>{ja ? 'このページでは、はじめての人に向けて、仕組みから限界までを順に説明します。どの章にも、動かせる図があります。' : 'This page is for newcomers. It goes from the basic idea to the limits, and every chapter has a figure you can operate.'}</p>
+				<nav class="toc" aria-label={ja ? 'このページの章' : 'Chapters on this page'}>
+					{chapters.map(([id, title], i) => <a href={`#${id}`}>{i + 1}. {title}</a>)}
+				</nav>
+			</div>
+		</div>
+		<main class="wrap">
+			{chapters.map(([id, title], i) => (
+				<section id={id} class="chapter">
+					<h2>{i + 1}. {title}</h2>
+					{i === 0 && <slot name="what" />}
+					{i === 1 && <slot name="first" />}
+					{i === 2 && <slot name="how" />}
+					{i === 3 && <slot name="trick" />}
+					{i === 4 && <slot name="tradeoff" />}
+					{i === 5 && <slot name="limit" />}
+					{i === 6 && <slot name="future" />}
+				</section>
+			))}
+		</main>
+		<footer class="guide-foot">
+			<div class="wrap">{ja ? 'ページの更新日' : 'Page updated'}: <time datetime={updated}>{updated}</time> · <a href={productHref}>{product}</a> · <a href={ja ? '/' : '/en/'}>{ja ? 'AloneCraft の製品一覧' : 'All AloneCraft products'}</a></div>
+		</footer>
+		<slot name="script" />
+	</body>
+</html>

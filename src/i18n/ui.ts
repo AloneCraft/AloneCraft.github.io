@@ -9,6 +9,19 @@ export function otherLang(lang: Lang): Lang {
 	return lang === 'ja' ? 'en' : 'ja';
 }
 
+export const homes: Record<Lang, string> = { ja: '/', en: '/en/' };
+
+/** 同じページの、もう 1 つの言語の住所。path は言語の後ろの部分（例: "omni/"）。空ならトップへ向ける。 */
+export function alternate(lang: Lang, path: string) {
+	const alt = otherLang(lang);
+	const alternateHref = path === ''
+		? homes[alt]
+		: alt === 'ja' && path.startsWith('omni/')
+			? '/Omni/' + path.slice('omni/'.length)
+			: `/${alt}/${path}`;
+	return { alt, alternateHref };
+}
+
 export const ui = {
 	ja: {
 		'nav.products': '製品',
@@ -19,6 +32,7 @@ export const ui = {
 
 		'home.title': 'AloneCraft',
 		'home.lead': 'Unity で大規模な世界を描く技術や、C# でゲームをつくるための開発ツールを開発しています。',
+		'home.pictures': '図で分かる説明',
 		'home.guide': '導入ガイド',
 		'home.reference': '技術リファレンス',
 		'home.demo': '月面デモを開く',
@@ -36,7 +50,7 @@ export const ui = {
 		'home.omni.tagline': '陽子から観測可能な宇宙まで、ひとつの空間で。',
 		'home.omni.body':
 			'位置を 192 bit の Logical 座標で持ち、対数の写像で 1 台のカメラに描く Unity アセット。',
-		'home.omni.status': '販売準備中 · 0.1.0',
+		'home.omni.status': '0.1.0 公開中 · 販売準備中',
 		'home.omni.more': '詳しく見る',
 
 		'omni.title': 'Omni',
@@ -46,9 +60,10 @@ export const ui = {
 		'omni.hero.headline': '陽子から、観測可能な宇宙まで。',
 		'omni.hero.lead':
 			'Omni は位置を 192 bit の Logical 座標で持ち、Unity の float へは表示の直前でだけ変換します。対数の写像（Radial）によって、10⁻¹⁵ m の細部から 10²⁷ m の距離までを、1 台のカメラで途切れずに描きます。',
+		'omni.hero.guide': '図で分かる Omni',
 		'omni.hero.docs': 'ドキュメント',
 		'omni.hero.start': 'はじめる',
-		'omni.status': '販売準備中。公開日と価格は決まりしだい掲載します。',
+		'omni.status': '0.1.0 を GitHub で公開しています。販売は準備中で、公開日と価格は決まりしだい掲載します。',
 
 		'omni.numbers.title': '数字で見る Omni',
 		'omni.numbers.range': '座標の範囲',
@@ -111,6 +126,7 @@ export const ui = {
 
 		'home.title': 'AloneCraft',
 		'home.lead': 'We build large-world rendering technology for Unity and tools for making games in C#.',
+		'home.pictures': 'Explained in pictures',
 		'home.guide': 'Installation guide',
 		'home.reference': 'Technical reference',
 		'home.demo': 'Open the Moon demo',
@@ -128,7 +144,7 @@ export const ui = {
 		'home.omni.tagline': 'From a proton to the observable universe, in one space.',
 		'home.omni.body':
 			'A Unity asset that keeps positions in 192-bit Logical coordinates and draws them with one camera through a logarithmic mapping.',
-		'home.omni.status': 'Coming soon · 0.1.0',
+		'home.omni.status': '0.1.0 available · Store release in preparation',
 		'home.omni.more': 'Learn more',
 
 		'omni.title': 'Omni',
@@ -138,9 +154,10 @@ export const ui = {
 		'omni.hero.headline': 'From a proton to the observable universe.',
 		'omni.hero.lead':
 			'Omni keeps positions in 192-bit Logical coordinates and converts them to Unity floats only at the moment of display. Its logarithmic mapping (Radial) lets a single camera draw everything from 10⁻¹⁵ m details to 10²⁷ m distances without seams.',
+		'omni.hero.guide': 'Omni in pictures',
 		'omni.hero.docs': 'Documentation',
 		'omni.hero.start': 'Get started',
-		'omni.status': 'Coming soon. Release date and price will be announced here.',
+		'omni.status': 'Version 0.1.0 is available on GitHub. The store release is in preparation; its date and price will be announced here.',
 
 		'omni.numbers.title': 'Omni in numbers',
 		'omni.numbers.range': 'Coordinate range',

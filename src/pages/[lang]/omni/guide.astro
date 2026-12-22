@@ -1,0 +1,9 @@
+---
+import OmniGuide from '../../../components/OmniGuide.astro';
+
+export function getStaticPaths() {
+	return [{ params: { lang: 'en' } }];
+}
+---
+
+<OmniGuide lang="en" />

@@ -25,6 +25,19 @@ AloneCraft の製品紹介とドキュメントのサイト。Astro + Starlight 
 
 日本語のページを変えたら、同じ作業で英語のページも直す。
 
+## 「図で分かる」ページ
+
+4 つの製品に、同じ 7 章（何をする物か、はじめての一歩、仕組み、工夫、妥協したこと、限界、これから）のページを置きます。毎章に、動かせる図を 1 つ以上入れます。
+
+| 製品 | URL | 正本 |
+| --- | --- | --- |
+| Omni | `/Omni/guide/`、`/en/omni/guide/` | この場所の `src/components/OmniGuide.astro`、`src/scripts/omni-guide.js` |
+| AIGameEngine | `/AIGameEngine/docs/` | この場所の `src/pages/AIGameEngine/docs/index.astro`、`src/scripts/aigameengine-guide.js` |
+| Seamless | `/Seamless/guide.html` | `AloneCraft/Seamless` の `Document/guide.html` |
+| ApexPack | `/ApexPack/guide.html` | `AloneCraft/ApexPack` の `docs/guide.html` |
+
+見た目（`guide.css`）と共通の部品（`guide-kit.js`）は、ApexPack の `docs/` が正本です。直すときは正本を直し、`src/styles/guide.css`、`src/scripts/guide-kit.js`、Seamless の `Document/` へ同じ内容を写します。`src/styles/page-design-tokens.css` は `AloneCraft/PageDesign` v0.1.0 の `tokens/tokens.css` の写しです。
+
 ## Omni のドキュメント
 
 `/<lang>/omni/docs/` の本文は、Omni のリポジトリ（`AloneCraft/Omni`、`Documentation/`）が正本です。この場所で直接は直しません。Omni 側で次を実行して、この場所へ書き出します。
@@ -50,5 +63,5 @@ node Documentation/Tools/docs.mjs export-site <このリポジトリのフォル
 
 GitHub Actions は公開済みの AIGameEngine ソースを指定のコミットから取得し、Release の `net10.0-browserwasm` を `-p:WasmShellWebAppBasePath=/AIGameEngine/` 付きで発行します。SharpGLTF が使う型を発行物に含めるため、Web 版 Studio の発行では `-p:PublishTrimmed=false` を指定します。
 ローカルで確認するときは、`npm run build` の後に `python3 scripts/install-studio.py <発行先>/wwwroot` を実行すると、同じ配置の `dist/AIGameEngine/` に展開されます。
-説明書が完成したら `public/AIGameEngine/docs/index.html` を配置すると Studio の上部にリンクが出ます。
+Studio の説明書（`/AIGameEngine/docs/`）は `src/pages/AIGameEngine/docs/index.astro` で作ります。このページがあると、Studio の上部にリンクが出ます。
 配布可能な TopDown デモも同様に `public/AIGameEngine/demo/index.html` を入口とするファイル一式を配置するとリンクが出ます。

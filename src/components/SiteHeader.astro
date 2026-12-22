@@ -1,0 +1,25 @@
+---
+// 全ページで同じ見出し。公開の組み立て（scripts/add-product-navigation.py）も、トップに出たこの見出しをほかの製品へ写す。
+import { alternate, homes, type Lang, t } from '../i18n/ui';
+
+const { lang, path } = Astro.props as { lang: Lang; path: string };
+const { alt, alternateHref } = alternate(lang, path);
+const current = Astro.url.pathname;
+const omniHref = lang === 'ja' ? '/Omni/' : '/en/omni/';
+const docsHref = `/${lang}/omni/docs/`;
+---
+
+<header id="alonecraft-header">
+	<div class="wrap">
+		<a class="brand" href={homes[lang]}>AloneCraft</a>
+		<nav class="site-nav" aria-label={t(lang, 'nav.products')}>
+			<a href={omniHref} aria-current={current === omniHref ? 'page' : undefined}>Omni</a>
+			<a href="/AIGameEngine/">AIGameEngine Studio</a>
+			<a href="https://alonecraft.com/Seamless/">Seamless</a>
+			<a href="https://alonecraft.com/ApexPack/">ApexPack</a>
+			<a href={docsHref}>Omni {t(lang, 'nav.docs')}</a>
+			<a href={`/${lang}/support/`} aria-current={current === `/${lang}/support/` ? 'page' : undefined}>{t(lang, 'nav.support')}</a>
+			<a class="lang-switch" href={alternateHref} hreflang={alt} lang={alt}>{t(lang, 'nav.lang')}</a>
+		</nav>
+	</div>
+</header>

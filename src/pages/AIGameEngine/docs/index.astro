@@ -1,0 +1,167 @@
+---
+import GuideLayout from '../../../layouts/GuideLayout.astro';
+
+const readme = 'https://github.com/AloneCraft/AIGameEngine/blob/main/README.md';
+---
+
+<GuideLayout
+	lang="ja"
+	product="AIGameEngine"
+	productHref="/AIGameEngine/"
+	path=""
+	updated="2026-12-22"
+	lead="AIGameEngine は、人と AI が同じファイルを編集してゲームを作るための、C# のゲームエンジンです。"
+	description="AIGameEngine が何を解決するか、AI とどう作業を分けるのか、何をあきらめたのかを、動かせる図で説明します。"
+>
+	<Fragment slot="what">
+		<p>ゲームエンジンは、絵を描く、音を鳴らす、ぶつかりを調べる、といった共通の仕事を引き受ける道具です。作る人は、ゲームの中身に集中できます。</p>
+		<p><strong>困りごと:</strong> ゲームの場面が、専用の画面でしか開けない形で保存されていると、AI は中身を読めません。人の手直しと、AI の手直しを見比べることも難しくなります。</p>
+		<p><strong>AIGameEngine の答え:</strong> 場面を <strong>JSON</strong>、動きを <strong>C#</strong> という、どちらも文字のファイルで持ちます。画面で動かしても、文字を書き換えても、同じファイルが変わります。</p>
+
+		<figure class="fig" id="fig-scene">
+			<figcaption><strong>画面と文字は、同じ物を指している</strong><span>つまみを動かすと、文字も変わります。</span></figcaption>
+			<div class="seg-buttons" role="group" aria-label="動かす物" data-role="objects"></div>
+			<div class="sliders">
+				<label class="slider">右へ（R） <output data-role="r-value"></output>
+					<input type="range" min="-5" max="5" step="0.5" data-role="r" /></label>
+				<label class="slider">前へ（F） <output data-role="f-value"></output>
+					<input type="range" min="-3" max="3" step="0.5" data-role="f" /></label>
+			</div>
+			<div data-role="stage"></div>
+			<pre class="code"><code data-role="code"></code></pre>
+			<p class="note">場面を真上から見た図です。文字は、実際の場面のファイルから、場所の部分だけを抜き出した形です。R は右、U は上、F は前を表します。</p>
+		</figure>
+	</Fragment>
+
+	<Fragment slot="first">
+		<p>必要な言葉は 3 つだけです。</p>
+		<dl class="terms">
+			<div><dt>シーン</dt><dd>ゲームの 1 つの場面です。置いてある物の一覧を、JSON のファイルで持ちます。</dd></div>
+			<div><dt>Entity</dt><dd>場面に置く「物」です。それだけでは、何もしません。</dd></div>
+			<div><dt>コンポーネント</dt><dd>物に付ける部品です。「見える」「ぶつかる」などの役目を、1 つずつ足します。</dd></div>
+		</dl>
+
+		<figure class="fig" id="fig-parts">
+			<figcaption><strong>床に部品を付けて、玉を落とす</strong><span>部品を付け外ししてから、「落とす」を押してください。</span></figcaption>
+			<p><label><input type="checkbox" data-role="mesh" checked /> 見える形（StaticMesh）</label></p>
+			<p><label><input type="checkbox" data-role="collider" /> ぶつかる形（Collider）</label></p>
+			<button type="button" data-role="drop">落とす</button>
+			<div data-role="stage"></div>
+			<p class="detail" data-role="detail" aria-live="polite"></p>
+			<p class="note">考え方を示す図です。このページの中で、エンジンは動いていません。</p>
+		</figure>
+
+		<h3>ブラウザーで触ってみる</h3>
+		<ol class="steps">
+			<li>WebGPU に対応したブラウザーで、<a href="/AIGameEngine/">Studio</a> を開きます。WebGPU は、ブラウザーで 3D を描く仕組みです。</li>
+			<li>「フォルダーを取り込む」で、手元のプロジェクトを選びます。ファイルは、ブラウザーの中の保存場所へ写します。</li>
+			<li>場面や C# を編集し、「保存」を押します。「ZIP を保存」で、手元に戻せます。</li>
+		</ol>
+		<p>ゲームを新しく作って動かすには、Windows のパソコンで<a href={readme}>デスクトップ版</a>を組み立てます。</p>
+	</Fragment>
+
+	<Fragment slot="how">
+		<p>AI には、エンジンの操作を「道具」として渡します。AI は場面の一部だけを読み、直し、組み立て、試し遊びの絵を見て確かめます。</p>
+
+		<figure class="fig" id="fig-loop">
+			<figcaption><strong>「歩く速さを 1.5 倍にして」と頼むと</strong><span>「次へ」で 1 段ずつ進みます。</span></figcaption>
+			<div class="seg-buttons">
+				<button type="button" data-role="prev">戻る</button>
+				<button type="button" data-role="next">次へ</button>
+				<span class="step-count" data-role="count"></span>
+			</div>
+			<ol class="flow" data-role="flow"></ol>
+			<p class="detail" data-role="title" aria-live="polite"></p>
+			<p data-role="explain"></p>
+			<pre class="code"><code data-role="code"></code></pre>
+			<p class="note">道具の名前は実物です。数字は説明用の例です。</p>
+		</figure>
+		<p>デスクトップ版のチャットでは、AI は写しの中で作業します。あなたは差分を見て、入れるファイルを選べます。</p>
+	</Fragment>
+
+	<Fragment slot="trick">
+		<p>人と AI が同時に直すと、あとから保存した側が、先の変更を消してしまうことがあります。AIGameEngine は、ファイルの中身から作る<strong>合い札</strong>（リビジョン）で防ぎます。</p>
+		<p>読むときに合い札を受け取り、保存するときに返します。いまの中身の合い札と違えば、保存を断ります。</p>
+
+		<figure class="fig" id="fig-revision">
+			<figcaption><strong>あなたの変更は残るか</strong><span>合い札のあり・なしを切り替えて、最後まで進めてください。</span></figcaption>
+			<div class="seg-buttons" role="group" aria-label="合い札のあり・なし" data-role="modes"></div>
+			<div class="seg-buttons">
+				<button type="button" data-role="prev">戻る</button>
+				<button type="button" data-role="next">次へ</button>
+				<span class="step-count" data-role="count"></span>
+			</div>
+			<div class="result-grid" data-role="panels"></div>
+			<p class="verdict" data-role="verdict" aria-live="polite"></p>
+			<p class="note">合い札は、ファイルの中身から計算した長い文字列です（SHA-256）。図では短くしています。</p>
+		</figure>
+	</Fragment>
+
+	<Fragment slot="tradeoff">
+		<p>物の動きは、決まった間隔で計算します。物の場所には、どこでも同じ細かさの数（固定小数点）を使います。細かく計算するほど動きは正確になりますが、<strong>計算の回数が増えます</strong>。</p>
+
+		<figure class="fig" id="fig-tick">
+			<figcaption><strong>投げた玉を、何回に分けて計算するか</strong><span>1 秒の回数と、1 回をさらに分ける数を変えてください。</span></figcaption>
+			<div class="seg-buttons" role="group" aria-label="1 秒の回数" data-role="ticks"></div>
+			<label class="slider">1 回をさらに分ける数 <output data-role="value"></output>
+				<input type="range" min="0" max="6" value="0" data-role="range" /></label>
+			<div data-role="stage"></div>
+			<div class="result-grid" data-role="result" aria-live="polite"></div>
+			<p class="note">0.25 秒間の動きを、大きくして描いています。点は計算した場所、線は本当の道すじです。はじめの設定は、1 秒に 60 回、分割なしです。</p>
+		</figure>
+
+		<table class="pairs">
+			<caption>得たものと、あきらめたもの</caption>
+			<thead><tr><th scope="col">得たもの</th><th scope="col">そのために、あきらめたもの</th></tr></thead>
+			<tbody>
+				<tr><td>場面が文字なので、AI も人も読める</td><td>大きな場面は、ファイルも長くなる。そこで、必要な物だけを読む道具を用意している</td></tr>
+				<tr><td>合い札で、変更の消し合いを防ぐ</td><td>断られたら、読み直して直しをまとめる手間がかかる</td></tr>
+				<tr><td>原点から離れても、場所の細かさが変わらない</td><td>ふつうの小数より、計算の手間と場所が増える</td></tr>
+				<tr><td>部品のつなぎ方を、組み立てのときに調べる</td><td>部品の形を変えたら、ゲームも組み立て直す</td></tr>
+			</tbody>
+		</table>
+	</Fragment>
+
+	<Fragment slot="limit">
+		<p>どの機械でも同じ絵になるわけではありません。いちばん多くの機能を使えるのは Windows です。</p>
+
+		<figure class="fig" id="fig-target">
+			<figcaption><strong>動かす場所で、できることが変わる</strong><span>場所を選んでください。</span></figcaption>
+			<div class="seg-buttons" role="group" aria-label="動かす場所" data-role="targets"></div>
+			<div class="result-grid" data-role="result" aria-live="polite"></div>
+			<p class="note">公開しているコード（2026-11-26）の説明書にもとづきます。</p>
+		</figure>
+
+		<h3>使う前に知っておくこと</h3>
+		<div class="limits">
+			<details><summary>ブラウザー版の Studio でできること</summary><p>ファイルの編集、場面の 3D 表示、物の移動ができます。ゲームの新規作成と組み立ては、デスクトップ版で行います。</p></details>
+			<details><summary>ブラウザー版の AI チャット</summary><p>このサイトの Studio には、AI の送り先を用意していません。使うには、手元で配信用のプログラムを動かし、自分の API キーを設定します。</p></details>
+			<details><summary>デスクトップ版の AI チャット</summary><p>自分でサインインした Codex CLI を使います。ほかの AI の道具からは、MCP という共通の決まりでつなげます。</p></details>
+			<details><summary>AI の直しは、必ず正しいか</summary><p>正しいとは限りません。差分を読み、組み立てと試し遊びの結果を見てから入れてください。</p></details>
+			<details><summary>素材</summary><p>見本のゲームに使う素材の一部は、別に用意する必要があります。<code>.blend</code> と FBX の取り込みには、Blender が必要です。</p></details>
+			<details><summary>速さの数字</summary><p>ほかのエンジンと比べた測定は、まだ公開していません。</p></details>
+		</div>
+	</Fragment>
+
+	<Fragment slot="future">
+		<p>できていることと、まだのことを分けて示します。</p>
+		<figure class="fig" id="fig-map">
+			<figcaption><strong>いまの立ち位置</strong><span>知りたい状態だけを選べます。</span></figcaption>
+			<div class="seg-buttons" role="group" aria-label="状態で絞り込む" data-role="filters"></div>
+			<ul class="map" data-role="items"></ul>
+		</figure>
+		<h3>次に読むページ</h3>
+		<ul class="next">
+			<li><a href="/AIGameEngine/">ブラウザーで Studio を開く</a></li>
+			<li><a href={readme}>使い方と組み立て方（README）</a></li>
+			<li><a href="https://github.com/AloneCraft/AIGameEngine">ソースコード</a></li>
+		</ul>
+	</Fragment>
+
+	<Fragment slot="script">
+		<script>
+			import '../../../scripts/guide-kit.js';
+			import '../../../scripts/aigameengine-guide.js';
+		</script>
+	</Fragment>
+</GuideLayout>

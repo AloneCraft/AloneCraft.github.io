@@ -27,6 +27,13 @@ def add_header(path, product_href, header):
     path.write_text(html, encoding="utf-8")
 
 
+def add_guide_header(product, product_href, header):
+    """DocFX の見出しを持たない「図で分かる」ページにも、共通ヘッダーを付ける。"""
+    guide = product / "guide.html"
+    if guide.is_file():
+        add_header(guide, product_href, header)
+
+
 def main(dist):
     home = read(dist / "index.html")
     matches = re.findall(r'<header id="alonecraft-header">.*?</header>', home, re.DOTALL)
@@ -43,12 +50,14 @@ def main(dist):
     for path in seamless.rglob("*.html"):
         if 'id="autocollapse"' in read(path):
             add_header(path, "https://alonecraft.com/Seamless/", header)
+    add_guide_header(seamless, "https://alonecraft.com/Seamless/", header)
 
     apexpack = dist / "ApexPack"
     apexpack_index = apexpack / "index.html"
     if 'class="hero"' not in read(apexpack_index):
         raise ValueError("ApexPack のトップページが見つかりません")
     add_header(apexpack_index, "https://alonecraft.com/ApexPack/", header)
+    add_guide_header(apexpack, "https://alonecraft.com/ApexPack/", header)
     for path in apexpack.rglob("*.html"):
         if path == apexpack_index:
             continue

@@ -37,7 +37,8 @@ const demos = [
 			<p class="hero-headline">{t(lang, 'omni.hero.headline')}</p>
 			<p class="lead">{t(lang, 'omni.hero.use')} {t(lang, 'omni.hero.lead')}</p>
 			<div class="button-row">
-				<a class="button primary" href={requirements}>{t(lang, 'omni.hero.requirements')}</a>
+				<a class="button primary" href={lang === 'ja' ? '/Omni/guide/' : '/en/omni/guide/'}>{t(lang, 'omni.hero.guide')}</a>
+				<a class="button secondary" href={requirements}>{t(lang, 'omni.hero.requirements')}</a>
 				<a class="button secondary" href={docs}>{t(lang, 'omni.hero.docs')}</a>
 			</div>
 			<p class="note status">{t(lang, 'omni.status')}</p>

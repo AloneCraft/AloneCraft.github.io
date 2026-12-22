@@ -123,7 +123,9 @@
 | `/TopPage/` | 旧トップから共通トップへの転送 | `astro.config.mjs` |
 | `/en/` | AloneCraft の英語トップ | `src/pages/en/index.astro` |
 | `/Omni/`、`/en/omni/` | Omni の製品紹介 | `src/pages/Omni/index.astro`、`src/pages/[lang]/omni/index.astro` |
+| `/Omni/guide/`、`/en/omni/guide/` | 図で分かる Omni | `src/components/OmniGuide.astro` |
 | `/AIGameEngine/` | Web 版 Studio | `scripts/install-studio.py` |
+| `/AIGameEngine/docs/` | 図で分かる AIGameEngine | `src/pages/AIGameEngine/docs/index.astro` |
 | `/<lang>/omni/docs/` | 概要 | `src/content/docs/<lang>/omni/docs/index.md` |
 | `/<lang>/omni/docs/<章>/*` | 製品紹介（overview）、クイックスタート、ユーザーガイド、応用ガイド、開発者ガイド、技術仕様、API リファレンス（api）、サポート | `src/content/docs/<lang>/omni/docs/`（Omni から書き出す） |
 | `/<lang>/omni/docs/getting-started/*`、`/concepts/*`、`/guides/*`、`/<lang>/omni/reference/*` | 旧 URL。新しいページへ転送する | `src/generated/omni-old-redirects.json` |

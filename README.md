@@ -27,7 +27,7 @@ AloneCraft の製品紹介とドキュメントのサイト。Astro + Starlight 
 
 ## 「図で分かる」ページ
 
-4 つの製品に、同じ 7 章（何をする物か、はじめての一歩、仕組み、工夫、妥協したこと、限界、これから）のページを置きます。毎章に、動かせる図を 1 つ以上入れます。
+5 つの製品に、同じ 7 章（何をする物か、はじめての一歩、仕組み、工夫、妥協したこと、限界、これから）のページを置きます。毎章に、動かせる図を 1 つ以上入れます。
 
 | 製品 | URL | 正本 |
 | --- | --- | --- |
@@ -35,8 +35,9 @@ AloneCraft の製品紹介とドキュメントのサイト。Astro + Starlight 
 | AIGameEngine | `/AIGameEngine/docs/` | この場所の `src/pages/AIGameEngine/docs/index.astro`、`src/scripts/aigameengine-guide.js` |
 | Seamless | `/Seamless/guide.html` | `AloneCraft/Seamless` の `Document/guide.html` |
 | ApexPack | `/ApexPack/guide.html` | `AloneCraft/ApexPack` の `docs/guide.html` |
+| ContextEncDec | `/ContextEncDec/guide.html` | `AloneCraft/ContextEncDec` の `docs/guide.html` |
 
-見た目（`guide.css`）と共通の部品（`guide-kit.js`）は、ApexPack の `docs/` が正本です。直すときは正本を直し、`src/styles/guide.css`、`src/scripts/guide-kit.js`、Seamless の `Document/` へ同じ内容を写します。`src/styles/page-design-tokens.css` は `AloneCraft/PageDesign` v0.1.0 の `tokens/tokens.css` の写しです。
+見た目（`guide.css`）と共通の部品（`guide-kit.js`）は、ApexPack の `docs/` が正本です。直すときは正本を直し、`src/styles/guide.css`、`src/scripts/guide-kit.js`、Seamless の `Document/`、ContextEncDec の `docs/` へ同じ内容を写します。`src/styles/page-design-tokens.css` は `AloneCraft/PageDesign` v0.1.0 の `tokens/tokens.css` の写しです。
 
 ## Omni のドキュメント
 

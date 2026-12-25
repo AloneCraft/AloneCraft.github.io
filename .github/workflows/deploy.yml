@@ -1,5 +1,5 @@
 # 検査してビルドし、Cloudflare Workers(静的アセット)へ公開する。
-#   - サイトの更新時と、30分ごとの確認で Seamless または ApexPack の main に変更があったときに公開する。
+#   - サイトの更新時と、30分ごとの確認で Seamless、ApexPack、ContextEncDec の main に変更があったときに公開する。
 # Cloudflare の資格情報は、このリポジトリの Secrets に入れる: CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID。
 name: Deploy
 
@@ -23,6 +23,7 @@ jobs:
     outputs:
       seamless: ${{ steps.resolve.outputs.seamless }}
       apexpack: ${{ steps.resolve.outputs.apexpack }}
+      contextencdec: ${{ steps.resolve.outputs.contextencdec }}
       deploy: ${{ steps.resolve.outputs.deploy }}
     steps:
       - id: resolve
@@ -30,7 +31,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           deploy=false
-          for product in Seamless ApexPack; do
+          for product in Seamless ApexPack ContextEncDec; do
             sha=$(git ls-remote --exit-code "https://github.com/AloneCraft/$product.git" refs/heads/main | cut -f 1)
             [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
             echo "${product,,}=$sha" >> "$GITHUB_OUTPUT"
@@ -128,6 +129,21 @@ jobs:
           mkdir -p ../dist/ApexPack
           cp -a docs/_site/. ../dist/ApexPack/
           git rev-parse HEAD > ../dist/ApexPack/source-revision.txt
+      - uses: actions/checkout@v4
+        with:
+          repository: AloneCraft/ContextEncDec
+          ref: ${{ needs.documentation-revisions.outputs.contextencdec }}
+          path: contextencdec-source
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Build and place ContextEncDec docs under /ContextEncDec/
+        working-directory: contextencdec-source
+        run: |
+          pwsh -File tools/Build-Pages.ps1 -DocfxPath "$RUNNER_TEMP/seamless-tools/docfx"
+          mkdir -p ../dist/ContextEncDec
+          cp -a docs/_site/. ../dist/ContextEncDec/
+          git rev-parse HEAD > ../dist/ContextEncDec/source-revision.txt
       - run: python3 scripts/add-product-navigation.py dist
       - uses: actions/upload-artifact@v4
         with:

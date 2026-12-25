@@ -64,6 +64,15 @@ def main(dist):
         if 'id="autocollapse"' in read(path):
             add_header(path, "https://alonecraft.com/ApexPack/", header)
 
+    contextencdec = dist / "ContextEncDec"
+    contextencdec_index = contextencdec / "index.html"
+    if 'id="contextencdec-top"' not in read(contextencdec_index):
+        raise ValueError("ContextEncDec のトップページが見つかりません")
+    add_header(contextencdec_index, "https://alonecraft.com/ContextEncDec/", header)
+    add_guide_header(contextencdec, "https://alonecraft.com/ContextEncDec/", header)
+    for path in contextencdec.rglob("*.html"):
+        if 'id="autocollapse"' in read(path):
+            add_header(path, "https://alonecraft.com/ContextEncDec/", header)
 
 
 if __name__ == "__main__":

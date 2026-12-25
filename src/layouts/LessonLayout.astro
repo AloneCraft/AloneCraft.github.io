@@ -1,0 +1,76 @@
+---
+// 「しくみを見る」ページの共通の枠。1 つの話を、章ごとの動く図で説明する。
+import '../styles/page-design-tokens.css';
+import '../styles/guide.css';
+import '../styles/lesson.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import { alternate, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	product: string;
+	productHref: string;
+	/** 一覧のページの住所。一覧のページ自身では空にする。 */
+	listHref?: string;
+	title: string;
+	description: string;
+	lead: string;
+	intro: string;
+	/** 言語の後ろの部分。例: "omni/how/culling/" */
+	path: string;
+	updated: string;
+	/** 章の目印と、目次に出す名前 */
+	toc?: [string, string][];
+	/** 前後のページ。[住所, 名前] */
+	prev?: [string, string];
+	next?: [string, string];
+}
+
+const { lang, product, productHref, listHref, title, description, lead, intro, path, updated, toc = [], prev, next } = Astro.props;
+const ja = lang === 'ja';
+const { alt, alternateHref } = alternate(lang, path);
+const list = ja ? 'しくみを見る' : 'See how it works';
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{listHref ? `${title} — ${ja ? `${product} のしくみ` : `How ${product} works`}` : `${title} — ${product}`}</title>
+		<meta name="description" content={description} />
+		<link rel="alternate" hreflang={alt} href={alternateHref} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="/site-navigation.css" />
+	</head>
+	<body>
+		<SiteHeader lang={lang} path={path} />
+		<div class="guide-head">
+			<div class="wrap">
+				<p class="crumb"><a href={productHref}>{product}</a> › {listHref ? <a href={listHref}>{list}</a> : list}</p>
+				<h1>{title}</h1>
+				<p class="lead">{lead}</p>
+				<p>{intro}</p>
+				{toc.length > 0 && (
+					<nav class="toc" aria-label={ja ? 'このページの内容' : 'On this page'}>
+						{toc.map(([id, name], i) => <a href={`#${id}`}>{i + 1}. {name}</a>)}
+					</nav>
+				)}
+			</div>
+		</div>
+		<main class="wrap">
+			<slot />
+			{(prev || next) && (
+				<nav class="pager" aria-label={ja ? '前後のページ' : 'Previous and next'}>
+					{prev ? <a href={prev[0]}>← {prev[1]}</a> : <span />}
+					{next ? <a href={next[0]}>{next[1]} →</a> : <span />}
+				</nav>
+			)}
+		</main>
+		<footer class="guide-foot">
+			<div class="wrap">{ja ? 'ページの更新日' : 'Page updated'}: <time datetime={updated}>{updated}</time> · {listHref && <><a href={listHref}>{list}</a> · </>}<a href={productHref}>{product}</a></div>
+		</footer>
+		<noscript><p class="wrap">{ja ? '図を動かすには、JavaScript を有効にしてください。文章は、このままで読めます。' : 'Turn on JavaScript to operate the figures. The text can be read as it is.'}</p></noscript>
+		<slot name="script" />
+	</body>
+</html>

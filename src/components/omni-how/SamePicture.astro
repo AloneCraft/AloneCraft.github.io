@@ -1,0 +1,84 @@
+---
+import LessonLayout from '../../layouts/LessonLayout.astro';
+import { frame } from './pages';
+import type { Lang } from '../../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const T = (japanese: string, english: string) => (lang === 'ja' ? japanese : english);
+const docs = `/${lang}/omni/docs/`;
+---
+
+<LessonLayout
+	{...frame(lang, 'same-picture')}
+	description={T('宇宙の端までを 89 の長さに縮めても、目から見た絵が変わらない理由を、動く図で説明します。', 'Why the picture seen by the eye does not change even when the whole universe is compressed into a length of 89, explained with moving figures.')}
+	lead={T('Omni は、宇宙の端までを、長さ 89 の中にしまいます。それでも、目から見た絵は変わりません。', 'Omni packs everything up to the edge of the universe into a length of 89. The picture you see still does not change.')}
+	intro={T('絵を守る 2 つの工夫を、動かして確かめます。式を知らなくても読めます。', 'Two ideas protect the picture. Try them by moving the controls. No formulas needed.')}
+	toc={[['eye', T('いつも、目を中心に縮める', 'Always compress around the eye')], ['dish', T('遠くの球は、凹んだ皿になる', 'A far sphere becomes a hollow dish')], ['more', T('もっと試す', 'Try more')]]}
+>
+	<section id="eye" class="chapter">
+		<h2>1. {T('いつも、目を中心に縮める', 'Always compress around the eye')}</h2>
+		<p>{T('写真では、遠くの大きな山と、近くの小さな模型が同じ大きさに写ります。', 'In a photo, a big mountain far away and a small model nearby can look the same size. ')}<strong>{T('目から同じ向きにある物は、画面の同じ場所に映る', 'Things in the same direction from the eye land on the same spot of the screen.')}</strong>{T('からです。', '')}</p>
+		<p>{T('そこで Omni は、向きを変えずに、目へ近づけるだけにします。では、縮めた世界を作り置きして、目だけを動かしたらどうなるでしょうか。', 'So Omni keeps the direction and only pulls things closer to the eye. But what if you compress the world once, keep it, and then move only the eye?')}</p>
+		<figure class="fig" id="fig-eye">
+			<figcaption><strong>{T('縮めた世界の中で、目を動かす', 'Move the eye inside the compressed world')}</strong><span>{T('つまみで目を左右へ動かしてください。次に、ボタンを押して比べてください。', 'Move the eye left and right. Then press the other button and compare.')}</span></figcaption>
+			<h4>{T('立体で見る', 'In 3D')}</h4>
+			<iframe class="eye-view" name="omni-eye-view" data-role="solid" src="/omni/docs/shared/Interactive/radial-world-explorer/index.html" title={T('縮めた世界の立体の絵。左が目から見た絵、右が外から見た絵', 'The compressed world in 3D. Left: from the eye. Right: from outside')}></iframe>
+			<div class="two flat">
+				<div><h4>{T('目から見た絵を、線で比べる', 'The view from the eye, compared by outlines')}</h4><div data-role="picture"></div></div>
+				<div><h4>{T('真上から見る', 'From above')}</h4><div data-role="map"></div></div>
+			</div>
+			<p class="note">{T('点線は、縮めない世界を見た正しい絵です。立体と線の図は、同じ人・木・家・塔・山・球を描いています。', 'The dashed lines show the correct picture of the uncompressed world. The 3D view and the outlines show the same person, tree, house, tower, mountain and sphere.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<p class="dock-state" data-role="state" aria-live="polite"></p>
+				<label class="knob"><span>{T('目の位置', 'Eye position')}</span><input type="range" min="-50" max="50" value="0" data-role="range" /><output data-role="value"></output></label>
+				<div class="seg-buttons" role="group" aria-label={T('縮め方', 'How to compress')}><button type="button" data-role="keep">{T('作り置きの世界', 'Compressed once')}</button><button type="button" data-role="follow">{T('毎回、縮め直す(Omni)', 'Every frame (Omni)')}</button></div>
+			</div>
+		</figure>
+		<p class="big-answer"><b>{T('いつも目を中心にして、縮め直します。', 'Compress again around the eye, every time.')}</b><br />{T('作り置きの世界では、遠くの山まで横に動いてしまいます。Omni は、描くたびに今の目の位置から縮めます。', 'In a world compressed once, even the distant mountain slides sideways. Omni compresses from the current eye position each time it draws.')}</p>
+	</section>
+
+	<section id="dish" class="chapter">
+		<h2>2. {T('遠くの球は、凹んだ皿になる', 'A far sphere becomes a hollow dish')}</h2>
+		<p>{T('遠くでは、1,000 m 先も 2,000 m 先も、縮めるとほぼ同じ距離です。だから、球の手前の面は、どこも', 'Far away, 1,000 m and 2,000 m end up at almost the same compressed distance. So every point on the near side of the sphere lies ')}<strong>{T('目からほぼ同じ距離', 'at almost the same distance from the eye')}</strong>{T('に並びます。', '.')}</p>
+		<p>{T('目から同じ距離に並ぶ面は、目を囲む丸い壁の一部です。', 'A surface at one distance from the eye is part of a round wall that surrounds the eye. ')}<strong>{T('目の側から見ると、ふちが手前で、中央が奥にある皿', 'From the eye it is a dish: the rim is near and the center is far')}</strong>{T('になります。大きく見える球ほど、深い皿です。小さく見える球は、ほぼ平らになります。', '. The larger the sphere looks, the deeper the dish. A sphere that looks small becomes almost flat.')}</p>
+		<figure class="fig" id="fig-dish">
+			<figcaption><strong>{T('縮めた球の形と、光の当たり方', 'The compressed sphere and its light')}</strong><span>{T('球を遠ざけて、形と影を見てください。', 'Move the sphere away and watch its shape and shading.')}</span></figcaption>
+			<div class="two flat">
+				<div><h4>{T('元の球を、横から見る', 'Original, from the side')}</h4><div data-role="before"></div></div>
+				<div><h4>{T('縮めた球を、横から見る', 'Compressed, from the side')}</h4><div data-role="after"></div></div>
+			</div>
+			<div class="three">
+				<div><h4>{T('縮めた球の立体(なぞると回る)', 'Compressed, in 3D (drag to turn)')}</h4><canvas class="shell" data-role="shell" width="260" height="260" role="img" aria-label={T('縮めた球の立体の絵', 'The compressed sphere in 3D')}></canvas></div>
+				<div><h4>{T('縮めた形に光を当てる', 'Light on the compressed shape')}</h4><canvas data-role="wrong" width="260" height="260" role="img" aria-label={T('縮めた形に光を当てた絵', 'Shading of the compressed shape')}></canvas></div>
+				<div><h4>{T('元の形に光を当てる(Omni)', 'Light on the original shape (Omni)')}</h4><canvas data-role="right" width="260" height="260" role="img" aria-label={T('元の形に光を当てた絵', 'Shading of the original shape')}></canvas></div>
+			</div>
+			<p class="detail" data-role="detail"></p>
+			<p class="note">{T('青い面が、目に見える側です。明るさは、面の向きと光の向きだけで決めた簡単な計算です。実際の Omni は、Unity の材質と光をそのまま使います。', 'The blue side faces the eye. Brightness here depends only on the direction of the surface and the light. The real Omni uses Unity materials and lights as they are.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<p class="dock-state" data-role="state" aria-live="polite"></p>
+				<label class="knob"><span>{T('球までの距離', 'Distance')}</span><input type="range" min="3" max="160" value="160" data-role="range" /><output data-role="value"></output></label>
+				<label class="knob"><span>{T('見かけの大きさ', 'Apparent size')}</span><input type="range" min="4" max="60" value="50" data-role="size" /><output data-role="sizeValue"></output></label>
+				<label class="knob"><span>{T('光の向き', 'Light from')}</span><input type="range" min="-80" max="80" value="55" data-role="lamp" /><output data-role="lampValue"></output></label>
+			</div>
+		</figure>
+		<p class="big-answer"><b>{T('置く場所は縮めた世界、光は元の世界。', 'Place things in the compressed world, light them in the original one.')}</b><br />{T('皿の形で光を計算すると、影が逆の側に付きます。Omni は元の丸い形で計算するので、遠くの球も丸く見えます。', 'Lighting the dish would put the shadow on the wrong side. Omni uses the original round shape, so far spheres still look round.')}</p>
+	</section>
+
+	<section id="more" class="chapter">
+		<h2>3. {T('もっと試す', 'Try more')}</h2>
+		<ul>
+			<li><a href={`${docs}overview/radial-log-rendering/`}>{T('身近な物から宇宙の端までを、物差しに並べる', 'Line up everything from daily things to the edge of the universe')}</a></li>
+			<li><a href={`${docs}technical/vertex-transform/`}>{T('大きな床を縮めると、奥行きがずれる', 'Compress a large floor and its depth goes wrong')}</a></li>
+			<li><a href={`${docs}technical/lighting-space/`}>{T('近くの光源で、光の計算を比べる', 'Compare lighting with a nearby light source')}</a></li>
+		</ul>
+	</section>
+
+	<Fragment slot="script">
+		<script>
+			import '../../scripts/guide-kit.js';
+			import '../../scripts/omni-how/lesson-kit.js';
+			import '../../scripts/omni-how/shrink.js';
+			import '../../scripts/omni-how/same-picture.js';
+		</script>
+	</Fragment>
+</LessonLayout>

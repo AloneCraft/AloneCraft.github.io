@@ -162,6 +162,7 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 		</figure>
 		<h3>{T('次に読むページ', 'Read next')}</h3>
 		<ul class="next">
+			<li><a href={ja ? '/Omni/how/' : '/en/omni/how/'}>{T('しくみを見る(触って確かめるページ)', 'See how it works (hands-on pages)')}</a></li>
 			<li><a href={`${docs}quick-start/`}>{T('クイックスタート', 'Quick start')}</a></li>
 			<li><a href={ja ? '/Omni/story/' : '/en/omni/story/'}>{T('開発の歩み', 'The development story')}</a></li>
 			<li><a href={`${docs}overview/problems/`}>{T('解決する問題の詳しい説明', 'The problems in more detail')}</a></li>

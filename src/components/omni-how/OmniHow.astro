@@ -1,0 +1,14 @@
+---
+import type { Lang } from '../../i18n/ui';
+import List from './List.astro';
+import SamePicture from './SamePicture.astro';
+import OnePoint from './OnePoint.astro';
+import Culling from './Culling.astro';
+
+const { lang, page } = Astro.props as { lang: Lang; page?: string };
+---
+
+{!page && <List lang={lang} />}
+{page === 'same-picture' && <SamePicture lang={lang} />}
+{page === 'one-point' && <OnePoint lang={lang} />}
+{page === 'culling' && <Culling lang={lang} />}

@@ -1,0 +1,51 @@
+/* 「しくみを見る」ページだけで使う見た目。共通の見た目は ../guide.css。 */
+.big-answer { font-size: 1.15rem; padding: 1rem 1.2rem; border-left: 5px solid var(--accent); background: var(--panel); margin: 1.2rem 0; }
+.big-answer b { color: var(--strong); }
+.fig h4 { margin: 0.9rem 0 0.4rem; }
+.draw .t-mid { text-anchor: middle; }
+.draw .t-end { text-anchor: end; }
+.draw .ground { fill: var(--soft); }
+.draw .edge { stroke: var(--ink); stroke-width: 1; }
+.draw .truth { fill: none; stroke: var(--strong); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.draw .bar-line { fill: none; stroke-width: 6; stroke-linecap: round; }
+.draw .l-front { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.draw .l-back { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.three > div { display: grid; grid-template-rows: 1fr auto; }
+.fig canvas { width: 100%; max-width: 260px; height: auto; display: block; margin: 0.4rem auto; }
+.fig canvas.shell { touch-action: pan-y; cursor: grab; }
+.eye-view { display: block; width: 100%; aspect-ratio: 12 / 5; border: 0; border-radius: 8px; background: #0e1420; }
+@media (max-width: 30rem) {
+  .eye-view { aspect-ratio: 4 / 5; }
+  .two.flat { grid-template-columns: 1fr; }
+  .three { grid-template-columns: 1fr 1fr; }
+  .three > :first-child { grid-column: 1 / -1; }
+  .fig canvas.shell { max-width: 180px; }
+}
+.fig canvas.shell { cursor: grab; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 2rem 0 0; }
+.lessons { padding: 0; margin: 2rem 0; list-style: none; counter-reset: lesson; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.9rem; }
+.lessons li { counter-increment: lesson; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 0.9rem 1.1rem; font-size: 0.94rem; }
+.lessons a { display: block; font-size: 1.1rem; margin-bottom: 0.2rem; }
+.lessons a::before { content: counter(lesson) ". "; }
+.cells { display: grid; gap: 2px; margin: 0.5rem 0; }
+.cells i { height: 0.85rem; border-radius: 2px; background: var(--soft); }
+.cells i.is-one { background: var(--accent); }
+.cells i.is-moved { box-shadow: 0 0 0 2px var(--bad); }
+.cells i.is-point { margin-left: 3px; }
+.numbers { width: 100%; border-collapse: collapse; }
+.numbers th, .numbers td { text-align: left; padding: 0.35rem 0.8rem 0.35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.numbers th { white-space: nowrap; color: var(--muted); font-weight: 400; }
+.numbers td { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.journey { list-style: none; padding: 0; margin: 0.8rem 0; display: grid; gap: 0.4rem; }
+.journey li { border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.8rem; background: var(--bg); }
+.journey li.is-now { border-color: var(--accent); background: var(--value); }
+.journey li.is-later { opacity: 0.45; }
+.journey b { display: block; color: var(--strong); }
+.journey span { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.draw .view { fill: var(--value); opacity: 0.55; }
+.draw .shape { stroke: var(--accent); stroke-width: 4; fill: none; stroke-linecap: round; }
+.draw .shape.is-out { stroke: var(--muted); stroke-width: 3; }
+.draw .shape.is-lost { stroke: var(--bad); stroke-width: 5; }
+.draw .box { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 6 4; }
+.stage-small { max-width: 30rem; margin: 0.6rem auto; }

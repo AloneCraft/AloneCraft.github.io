@@ -28,10 +28,10 @@ def add_header(path, product_href, header):
 
 
 def add_guide_header(product, product_href, header):
-    """DocFX の見出しを持たない「図で分かる」ページにも、共通ヘッダーを付ける。"""
-    guide = product / "guide.html"
-    if guide.is_file():
-        add_header(guide, product_href, header)
+    """DocFX の見出しを持たない「図で分かる」「しくみを見る」ページにも、共通ヘッダーを付ける。"""
+    for path in [product / "guide.html", *sorted((product / "how").glob("*.html"))]:
+        if path.is_file():
+            add_header(path, product_href, header)
 
 
 def main(dist):

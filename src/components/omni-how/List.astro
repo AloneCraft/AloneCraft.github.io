@@ -1,0 +1,63 @@
+---
+import LessonLayout from '../../layouts/LessonLayout.astro';
+import { frame, links } from './pages';
+import type { Lang } from '../../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const T = (japanese: string, english: string) => (lang === 'ja' ? japanese : english);
+const docs = `/${lang}/omni/docs/`;
+
+const about = {
+	'same-picture': T('目を動かしたり、球を遠ざけたりして、絵が変わらない理由を見ます。', 'Move the eye and push a sphere away to see why the picture does not change.'),
+	'one-point': T('192 ビットの位置が、短い数になって画面へ届くまでを追います。', 'Follow a 192-bit position as it becomes short numbers and reaches the screen.'),
+	'culling': T('見えない物を省く調べ方と、目の前の壁を消さない工夫を見ます。', 'See how unseen objects are skipped without losing the wall in front of you.'),
+};
+/** ほかの文書にある、動く図。[知りたいこと, 文書の住所] */
+const figures: [string, [string, string][]][] = [
+	[T('広い世界の位置', 'Positions in a large world'), [
+		[T('遠くへ行くと、float の目盛りはどれだけ粗くなるか', 'How coarse does float get far away?'), 'technical/logical-numbers/'],
+		[T('遠くに置いた小さな物は、どう見えるか', 'What does a small object look like far from the origin?'), 'overview/scale-coexistence/'],
+		[T('大きな位置から、先に目の場所を引くと何が変わるか', 'What changes when the eye is subtracted first?'), 'technical/differences-from-urp/'],
+	]],
+	[T('距離の縮め方', 'Compressing distance'), [
+		[T('身近な物から宇宙までを、物差しに並べる', 'Line up daily things and the universe on a ruler'), 'overview/radial-log-rendering/'],
+		[T('距離を入れて、縮めた値を計算する', 'Enter a distance and compute its compressed value'), 'technical/radial-mapping/'],
+		[T('縮め方の強さと、見え始める距離を変える', 'Change the strength and the nearest visible distance'), 'technical/view-scale-and-clipping/'],
+		[T('大きな三角形は、なぜ奥行きがずれるか', 'Why does the depth of a large triangle go wrong?'), 'technical/vertex-transform/'],
+	]],
+	[T('前と後ろの見分け', 'Telling front from back'), [
+		[T('2 枚の板を、どこまで見分けられるか', 'How far away can two plates be told apart?'), 'technical/depth/'],
+	]],
+	[T('光・影・霧', 'Light, shadow and fog'), [
+		[T('光は、どの場所で計算するべきか', 'Where should light be computed?'), 'technical/lighting-space/'],
+		[T('カメラを動かすと、影はずれるか', 'Do shadows slide when the camera moves?'), 'technical/shadows/'],
+		[T('標準の霧と、対数の霧を比べる', 'Compare standard and logarithmic fog'), 'user-guide/fog/'],
+		[T('日食の、濃い影と薄い影', 'The dark and light shadows of an eclipse'), 'advanced/solar-eclipse/'],
+	]],
+	[T('材質と操作', 'Materials and editing'), [
+		[T('シェーダーを変換すると、どこが変わるか', 'What does shader conversion change?'), 'technical/shader-conversion/'],
+		[T('押した物を選んでよいか、決められないとき', 'When is it safe to select what you clicked?'), 'technical/picking/'],
+	]],
+];
+---
+
+<LessonLayout
+	{...frame(lang)}
+	description={T('Omni のしくみを、触って確かめるページの一覧です。ほかの文書にある動く図も、知りたいことから探せます。', 'Hands-on pages that show how Omni works, plus a guide to the moving figures in the other documents.')}
+	lead={T('足元から宇宙の端までを 1 つの世界に描くしくみを、触りながら確かめるページです。', 'Hands-on pages that show how Omni draws one world from your feet to the edge of the universe.')}
+	intro={T('どのページからでも読めます。はじめての方は、1 番から順にどうぞ。', 'Start anywhere. If you are new, begin with number 1.')}
+>
+	<ol class="lessons">
+		{links(lang).map(({ slug, href, title }) => <li><a href={href}><b>{title}</b></a>{about[slug]}</li>)}
+	</ol>
+	<section class="chapter">
+		<h2>{T('知りたいことから、動く図を探す', 'Find a figure by question')}</h2>
+		<p>{T('くわしい文書の中にも、動く図があります。', 'The detailed documents have moving figures, too.')}</p>
+		{figures.map(([group, items]) => (
+			<>
+				<h3>{group}</h3>
+				<ul>{items.map(([question, href]) => <li><a href={docs + href}>{question}</a></li>)}</ul>
+			</>
+		))}
+	</section>
+</LessonLayout>

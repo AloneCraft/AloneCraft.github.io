@@ -37,6 +37,14 @@ AloneCraft の製品紹介とドキュメントのサイト。Astro + Starlight 
 | ApexPack | `/ApexPack/guide.html` | `AloneCraft/ApexPack` の `docs/guide.html` |
 | ContextEncDec | `/ContextEncDec/guide.html` | `AloneCraft/ContextEncDec` の `docs/guide.html` |
 
+1 つの話を深く説明する「しくみを見る」のページは、次の場所にあります。
+
+| 製品 | 公開先 | 正本 |
+| --- | --- | --- |
+| Omni | `/Omni/how/`、`/en/omni/how/` | この場所の `src/components/omni-how/`、`src/scripts/omni-how/`、`src/layouts/LessonLayout.astro` |
+| ApexPack | `/ApexPack/how/index.html` | `AloneCraft/ApexPack` の `docs/how/` |
+| ContextEncDec | `/ContextEncDec/how/index.html` | `AloneCraft/ContextEncDec` の `docs/how/` |
+
 見た目（`guide.css`）と共通の部品（`guide-kit.js`）は、ApexPack の `docs/` が正本です。直すときは正本を直し、`src/styles/guide.css`、`src/scripts/guide-kit.js`、Seamless の `Document/`、ContextEncDec の `docs/` へ同じ内容を写します。`src/styles/page-design-tokens.css` は `AloneCraft/PageDesign` v0.1.0 の `tokens/tokens.css` の写しです。
 
 ## Omni のドキュメント

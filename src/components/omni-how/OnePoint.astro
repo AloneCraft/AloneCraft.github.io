@@ -1,0 +1,75 @@
+---
+import LessonLayout from '../../layouts/LessonLayout.astro';
+import { frame } from './pages';
+import type { Lang } from '../../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const T = (japanese: string, english: string) => (lang === 'ja' ? japanese : english);
+const docs = `/${lang}/omni/docs/`;
+---
+
+<LessonLayout
+	{...frame(lang, 'one-point')}
+	description={T('Omni が 1 つの点の位置を持ち、目から見た差に直し、縮めて画面に映すまでを、本物と同じ数の形で追いかけます。', 'Follow one point as Omni stores its position, turns it into an offset from the eye, compresses it and draws it, using the same number formats.')}
+	lead={T('宇宙の端にある物を、1 mm 単位で置けます。その位置は、どうやって画面まで届くのでしょうか。', 'You can place an object at the edge of the universe to the millimeter. How does that position reach the screen?')}
+	intro={T('画面を描く部品(GPU)は、長い数を扱えません。どこで、何を短くするのかを見ます。', 'The graphics processor (GPU) cannot handle long numbers. See where they get shorter, and which part is dropped.')}
+	toc={[['bits', T('長い数で持つ', 'Keep a long number')], ['journey', T('画面までの 6 歩', 'Six steps to the screen')], ['quiz', T('確かめる', 'Check')]]}
+>
+	<section id="bits" class="chapter">
+		<h2>1. {T('長い数で持つ', 'Keep a long number')}</h2>
+		<p>{T('Unity がふだん使う数(float)は、0 と 1 が 32 個です。Omni の位置は、', 'The numbers Unity normally uses (float) have 32 zeros and ones. Omni positions have ')}<strong>{T('192 個', '192')}</strong>{T('です。長いだけでなく、小数点の場所を動かしません。', '. They are not only longer: the decimal point never moves.')}</p>
+		<figure class="fig" id="fig-bits">
+			<figcaption><strong>{T('遠い場所で、少しだけ動かす', 'Move a little, far away')}</strong><span>{T('場所と、動かす長さを選んでください。赤い枠は、変わったけたです。', 'Choose a place and a move. Red frames mark the digits that changed.')}</span></figcaption>
+			<h4>{T('Omni の位置(192 ビット)', 'Omni position (192 bits)')}</h4>
+			<div data-role="omni"></div>
+			<p class="detail" data-role="omni-text"></p>
+			<h4>{T('float(32 ビット)', 'float (32 bits)')}</h4>
+			<div data-role="float"></div>
+			<p class="detail" data-role="float-text"></p>
+			<p class="note">{T('青が 1、灰色が 0 です。Omni は、上の 3 段が整数、下の 3 段が小数です。最初の 1 個は、正か負かの印です。', 'Blue is 1 and gray is 0. For Omni, the upper three rows are the whole part and the lower three rows are the fraction. The first one is the sign.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="knob is-buttons"><span>{T('場所', 'Place')}</span><div class="seg-buttons" role="group" aria-label={T('場所', 'Place')} data-role="place"></div></div>
+				<div class="knob is-buttons"><span>{T('動かす長さ', 'Move')}</span><div class="seg-buttons" role="group" aria-label={T('動かす長さ', 'Move')} data-role="add"></div></div>
+			</div>
+		</figure>
+		<p>{T('float は、大きな数ほど目盛りが粗くなります。Omni の数は、', 'With float, larger numbers have a coarser grid. With Omni, ')}<strong>{T('どこでも同じ細かさ', 'the grid is equally fine everywhere')}</strong>{T('です。数の決まりは', '. The number format is defined in ')}<a href={`${docs}technical/logical-numbers/`}>{T('論理数値のページ', 'Logical numbers')}</a>{T('にあります。', '.')}</p>
+	</section>
+
+	<section id="journey" class="chapter">
+		<h2>2. {T('画面までの 6 歩', 'Six steps to the screen')}</h2>
+		<p>{T('GPU が一度に大量に計算できるのは、短い数だけです。そこで、', 'A GPU can only process short numbers in bulk. So the ')}<strong>{T('長い数のうちに、目の場所を引いておきます。', 'eye position is subtracted while the numbers are still long.')}</strong></p>
+		<figure class="fig" id="fig-journey">
+			<figcaption><strong>{T('1 つの点を追いかける', 'Follow one point')}</strong><span>{T('「次へ」で 1 歩ずつ進みます。場所と距離も変えられます。', 'Press Next to take one step. You can also change the place and the distance.')}</span></figcaption>
+			<ol class="journey" data-role="journey"></ol>
+			<p class="note">{T('点は、目の前より少し右上にあります。小さな数と回数の分け方は、説明用の一例です。縮め方の強さ(View Scale)は 1 です。', 'The point is slightly to the upper right. The split into small numbers and doublings is one example. The compression setting (View Scale) is 1.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="knob is-buttons"><span>{T('目の場所', 'Eye at')}</span><div class="seg-buttons" role="group" aria-label={T('目の場所', 'Eye at')} data-role="place"></div></div>
+				<label class="knob"><span>{T('点までの距離', 'Distance')}</span><input type="range" min="0" max="72" value="3" data-role="range" /><output data-role="value"></output></label>
+				<div class="seg-buttons"><button type="button" data-role="prev">{T('戻る', 'Back')}</button><button type="button" data-role="next">{T('次へ', 'Next')}</button><span class="step-count" data-role="count"></span></div>
+			</div>
+		</figure>
+		<p>{T('順番を逆にして、先に短くすると、どうなるでしょうか。それは', 'What if you shorten first and subtract later? Try it in the ')}<a href={`${lang === 'ja' ? '/Omni/' : '/en/omni/'}guide/#trick`}>{T('図で分かる Omni の「工夫」', '“key idea” chapter of Omni in pictures')}</a>{T('で試せます。', '.')}</p>
+		<p class="big-answer"><b>{T('差を取ってから、短くする。', 'Subtract first, shorten after.')}</b><br />{T('短くした後の細かさは、原点からではなく、目からの距離で決まります。近くの物は、宇宙のどこにいても細かく描けます。', 'After that, precision depends on the distance from the eye, not from the origin. Nearby things stay sharp anywhere in the universe.')}</p>
+	</section>
+
+	<section id="quiz" class="chapter">
+		<h2>3. {T('確かめる', 'Check')}</h2>
+		<p>{T('目から 1 光年先の物を、1 mm だけ動かしました。', 'You move an object by 1 mm. It is one light-year from the eye. ')}<strong>{T('何が変わるでしょうか。', 'What changes?')}</strong></p>
+		<figure class="fig" id="fig-quiz">
+			<figcaption><strong>{T('遠くの 1 mm', 'One millimeter, far away')}</strong><span>{T('選ぶと、答えが出ます。', 'Choose one to see the answer.')}</span></figcaption>
+			<p data-role="verdict" aria-live="polite"></p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="seg-buttons" role="group" aria-label={T('答え', 'Answer')} data-role="choices"></div>
+			</div>
+		</figure>
+	</section>
+
+	<Fragment slot="script">
+		<script>
+			import '../../scripts/guide-kit.js';
+			import '../../scripts/omni-how/lesson-kit.js';
+			import '../../scripts/omni-how/shrink.js';
+			import '../../scripts/omni-how/one-point.js';
+		</script>
+	</Fragment>
+</LessonLayout>

@@ -124,6 +124,7 @@
 | `/en/` | AloneCraft の英語トップ | `src/pages/en/index.astro` |
 | `/Omni/`、`/en/omni/` | Omni の製品紹介 | `src/pages/Omni/index.astro`、`src/pages/[lang]/omni/index.astro` |
 | `/Omni/guide/`、`/en/omni/guide/` | 図で分かる Omni | `src/components/OmniGuide.astro` |
+| `/Omni/how/*`、`/en/omni/how/*` | しくみを見る（触って確かめる説明） | `src/components/omni-how/` |
 | `/AIGameEngine/` | Web 版 Studio | `scripts/install-studio.py` |
 | `/AIGameEngine/docs/` | 図で分かる AIGameEngine | `src/pages/AIGameEngine/docs/index.astro` |
 | `/<lang>/omni/docs/` | 概要 | `src/content/docs/<lang>/omni/docs/index.md` |

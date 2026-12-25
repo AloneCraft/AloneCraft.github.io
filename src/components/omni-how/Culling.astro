@@ -1,0 +1,71 @@
+---
+import LessonLayout from '../../layouts/LessonLayout.astro';
+import { frame } from './pages';
+import type { Lang } from '../../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const T = (japanese: string, english: string) => (lang === 'ja' ? japanese : english);
+const docs = `/${lang}/omni/docs/`;
+---
+
+<LessonLayout
+	{...frame(lang, 'culling')}
+	description={T('画面に入らない物を描かずに済ませる調べ方と、縮めた世界で物が消えないようにする工夫を、動く図で説明します。', 'How objects outside the view are skipped, and how Omni keeps visible objects from vanishing in the compressed world, with moving figures.')}
+	lead={T('後ろにある物は、描いても見えません。先に外せば、その分だけ速くなります。', 'Things behind you cannot be seen. Skipping them early saves time.')}
+	intro={T('でも、縮めた世界で調べ方を間違えると、目の前の壁が消えます。間違いを見てから、安全な方法を試します。', 'But a careless check in the compressed world makes the wall in front of you vanish. See the mistake first, then try the safe ways.')}
+	toc={[['corner', T('壁が消える', 'The vanishing wall')], ['safe', T('安全な 2 つの調べ方', 'Two safe checks')], ['quiz', T('迷ったら', 'When in doubt')]]}
+>
+	<section id="corner" class="chapter">
+		<h2>1. {T('壁が消える', 'The vanishing wall')}</h2>
+		<p>{T('細かい形を 1 つずつ調べると、時間がかかります。そこで、物を囲む', 'Checking every detail takes time. So a ')}<strong>{T('箱', 'box')}</strong>{T('を 1 つ用意し、箱が見える範囲に入るかだけを調べます。', ' is put around each object, and only the box is compared with the view.')}</p>
+		<p>{T('では、縮めた後の箱を、壁の両端だけから作るとどうなるでしょうか。', 'What if the compressed box is made from the two ends of a wall only?')}</p>
+		<figure class="fig" id="fig-corner">
+			<figcaption><strong>{T('3 m 先にある、長い壁', 'A long wall, 3 m ahead')}</strong><span>{T('壁を長くしてください。真上から見た、縮めた後の世界です。', 'Make the wall longer. This is the compressed world from above.')}</span></figcaption>
+			<div class="stage-small" data-role="stage"></div>
+			<p class="note">{T('青い三角が見える範囲、点線が両端から作った箱です。見える範囲は、目から少し離れた所から始まります。', 'The blue triangle is the view. The dashed line is the box made from the ends. The view starts slightly in front of the eye.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<p class="dock-state" data-role="state" aria-live="polite"></p>
+				<label class="knob"><span>{T('壁の長さ', 'Wall length')}</span><input type="range" min="0" max="30" value="4" data-role="range" /><output data-role="value"></output></label>
+			</div>
+		</figure>
+		<p>{T('縮めると、まっすぐな壁は', 'After compression, a straight wall becomes a ')}<strong>{T('曲がった線', 'curve')}</strong>{T('になります。中央は、両端から作った箱の外へ大きくふくらみます。', '. Its middle bulges far outside the box made from the ends.')}</p>
+	</section>
+
+	<section id="safe" class="chapter">
+		<h2>2. {T('安全な 2 つの調べ方', 'Two safe checks')}</h2>
+		<p>{T('Omni は、条件に合わせて 2 つの調べ方を使い分けます。', 'Omni uses one of two checks, depending on the situation.')}</p>
+		<figure class="fig" id="fig-safe">
+			<figcaption><strong>{T('どれを描くことになるか', 'Which objects get drawn')}</strong><span>{T('目の向きと、調べ方を変えてください。濃い線が、描く物です。', 'Turn the eye and switch the check. Bold outlines are drawn.')}</span></figcaption>
+			<div class="stage-small" data-role="stage"></div>
+			<table class="numbers"><tbody data-role="count"></tbody></table>
+			<p class="detail" data-role="note"></p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="knob is-buttons"><span>{T('調べ方', 'Check')}</span><div class="seg-buttons" role="group" aria-label={T('調べ方', 'Check')} data-role="way"></div></div>
+				<label class="knob"><span>{T('目の向き', 'Eye turned')}</span><input type="range" min="0" max="360" value="0" data-role="range" /><output data-role="value"></output></label>
+			</div>
+		</figure>
+		<p>{T('縮める前の箱は、URP の Forward という描き方で、ふつうの不透明な物に使います。それ以外では、目を囲む箱を渡します。物を描くまでの全体の流れは', 'The original box is used for ordinary opaque objects in the Forward rendering path of URP. Otherwise Omni passes the box around the eye. The whole flow is described in ')}<a href={`${docs}technical/rendering-pipeline/`}>{T('レンダリングパイプライン', 'Rendering pipeline')}</a>{T('にあります。', '.')}</p>
+	</section>
+
+	<section id="quiz" class="chapter">
+		<h2>3. {T('迷ったら', 'When in doubt')}</h2>
+		<p>{T('数が大きすぎるなどの理由で、箱を計算できないことがあります。', 'Sometimes the box cannot be computed, for example because a number is too large. ')}<strong>{T('その物を、どうするのがよいでしょうか。', 'What should happen to the object?')}</strong></p>
+		<figure class="fig" id="fig-quiz">
+			<figcaption><strong>{T('箱が分からない物', 'An object without a box')}</strong><span>{T('選ぶと、答えが出ます。', 'Choose one to see the answer.')}</span></figcaption>
+			<p data-role="verdict" aria-live="polite"></p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="seg-buttons" role="group" aria-label={T('答え', 'Answer')} data-role="choices"></div>
+			</div>
+		</figure>
+		<p class="big-answer"><b>{T('遅くなる間違いは許す。消える間違いは許さない。', 'Being slower is acceptable. Losing an object is not.')}</b><br />{T('どちらに間違えるかを先に決めておくと、困ったときも絵は正しいままです。', 'Decide in advance which way to err, and the picture stays right even when something goes wrong.')}</p>
+	</section>
+
+	<Fragment slot="script">
+		<script>
+			import '../../scripts/guide-kit.js';
+			import '../../scripts/omni-how/lesson-kit.js';
+			import '../../scripts/omni-how/shrink.js';
+			import '../../scripts/omni-how/culling.js';
+		</script>
+	</Fragment>
+</LessonLayout>

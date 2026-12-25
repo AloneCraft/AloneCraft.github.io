@@ -61,6 +61,7 @@ export const ui = {
 		'omni.hero.lead':
 			'Omni は位置を 192 bit の Logical 座標で持ち、Unity の float へは表示の直前でだけ変換します。対数の写像（Radial）によって、10⁻¹⁵ m の細部から 10²⁷ m の距離までを、1 台のカメラで途切れずに描きます。',
 		'omni.hero.guide': '図で分かる Omni',
+		'omni.hero.how': 'しくみを見る',
 		'omni.hero.docs': 'ドキュメント',
 		'omni.hero.start': 'はじめる',
 		'omni.status': '0.1.0 を GitHub で公開しています。販売は準備中で、公開日と価格は決まりしだい掲載します。',
@@ -155,6 +156,7 @@ export const ui = {
 		'omni.hero.lead':
 			'Omni keeps positions in 192-bit Logical coordinates and converts them to Unity floats only at the moment of display. Its logarithmic mapping (Radial) lets a single camera draw everything from 10⁻¹⁵ m details to 10²⁷ m distances without seams.',
 		'omni.hero.guide': 'Omni in pictures',
+		'omni.hero.how': 'See how it works',
 		'omni.hero.docs': 'Documentation',
 		'omni.hero.start': 'Get started',
 		'omni.status': 'Version 0.1.0 is available on GitHub. The store release is in preparation; its date and price will be announced here.',

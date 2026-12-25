@@ -1,0 +1,10 @@
+---
+import OmniHow from '../../../components/omni-how/OmniHow.astro';
+import { slugs } from '../../../components/omni-how/pages';
+
+export function getStaticPaths() {
+	return [undefined, ...slugs].map((page) => ({ params: { page } }));
+}
+---
+
+<OmniHow lang="ja" page={Astro.params.page} />

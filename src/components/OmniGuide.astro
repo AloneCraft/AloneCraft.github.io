@@ -104,13 +104,13 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 	</Fragment>
 
 	<Fragment slot="tradeoff">
-		<p>{T('いちばん大きな妥協は、縮めた世界では', 'The biggest trade-off is that in the compressed world, ')}<strong>{T('遠い物が、奥行きの向きに薄くなる', 'distant objects become thin along the depth direction')}</strong>{T('ことです。目の位置から見れば同じ形ですが、大きな球に近づくと角ばって見えることがあります。', '. They look the same from the eye, but a huge sphere can look angular when you get close.')}</p>
+		<p>{T('いちばん大きな妥協は、縮めた世界では', 'The biggest trade-off is that in the compressed world, ')}<strong>{T('遠い物が、奥行きの向きに薄くなる', 'distant objects become thin along the depth direction')}</strong>{T('ことです。大きな球は、目の側がへこんだ皿のような形になります。目の位置から見れば同じ形ですが、大きな球に近づくと角ばって見えることがあります。', '. A large sphere becomes a dish, hollow on the side facing the eye. It looks the same from the eye, but a huge sphere can look angular when you get close.')}</p>
 
 		<figure class="fig" id="fig-thin">
-			<figcaption><strong>{T('同じ球を、目と外から見比べる', 'The same sphere from the eye and from outside')}</strong><span>{T('球までの距離を変えてください。', 'Change the distance to the sphere.')}</span></figcaption>
+			<figcaption><strong>{T('同じ大きさに見える球を、目と外から見比べる', 'A sphere that always looks the same size, from the eye and from outside')}</strong><span>{T('球までの距離を変えてください。遠くするほど、球も大きくします。', 'Change the distance to the sphere. The sphere grows with the distance.')}</span></figcaption>
 			<div data-role="stage"></div>
 			<p class="detail" data-role="detail" aria-live="polite"></p>
-			<p class="note">{T('球が距離に比べて十分小さい場合の計算です。View Scale は 1 です。', 'Computed for a sphere much smaller than its distance, with a View Scale of 1.')}</p>
+			<p class="note">{T('球の直径は、球までの距離と同じにしています。右は、球を真ん中で切った断面です。View Scale は 1 です。', 'The diameter of the sphere equals its distance. The right side is a cross-section through its center. View Scale is 1.')}</p>
 			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
 				<label class="knob"><span>{T('球までの距離', 'Distance to the sphere')}</span><input type="range" min="0" max="160" value="30" data-role="range" /><output data-role="value"></output></label>
 			</div>

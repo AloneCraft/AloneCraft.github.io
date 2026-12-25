@@ -170,21 +170,51 @@
 		}, 2);
 	}
 
-	// 5. 奥行きの向きに薄くなる
+	// 5. 遠くの大きな球は、皿の形になる
 	{
 		const f = fig('fig-thin');
 		const range = part(f, 'range');
+		const F = (d) => Math.log2(1 + d);
+		const angle = Math.PI / 6; // 目から見た、球の半径の角度
+		const eye = [395, 140]; // 右の絵での、目の場所
+		const half = 80; // 球のふちの高さ(絵の上の長さ)。ふちの向きは縮めても変わらないので、いつも同じ所に来る。
+		const at = (x, y) => `${(eye[0] + x).toFixed(2)},${(eye[1] - y).toFixed(2)}`;
 		function render() {
 			const d = 10 ** (Number(range.value) / 10);
-			const ratio = (Math.log(1 + d) * (1 + d)) / d;
+			const rim = F(d * Math.cos(angle));
+			const scale = half / (rim * Math.sin(angle));
+			// 目から同じ向きに見える、球の手前の点と奥の点を、それぞれ縮める。
+			const front = [];
+			const back = [];
+			for (let i = -60; i <= 60; i++) {
+				const a = Math.asin(Math.sin(angle) * Math.sin((i / 60) * (Math.PI / 2)));
+				const h = Math.sqrt(Math.max(0, Math.sin(angle) ** 2 - Math.sin(a) ** 2));
+				const put = (r) => at(F(r) * scale * Math.cos(a), F(r) * scale * Math.sin(a));
+				front.push(put(d * (Math.cos(a) - h)));
+				back.unshift(put(d * (Math.cos(a) + h)));
+			}
+			const center = half / (Math.sin(angle) * Math.cos(angle));
+			const radius = center * Math.sin(angle);
+			const nearest = F(d * (1 - Math.sin(angle)));
+			const thick = (2 * rim * Math.sin(angle)) / (F(d * (1 + Math.sin(angle))) - nearest);
+			const dent = (nearest - rim * Math.cos(angle)) / (2 * rim * Math.sin(angle));
 			part(f, 'value').textContent = d < 1e5 ? length(d) : power(d);
-			part(f, 'stage').replaceChildren(s('svg', { viewBox: '0 0 700 230', class: 'draw', role: 'img', 'aria-label': T('目から見た球と、外から見た球', 'The sphere from the eye and from outside') },
+			part(f, 'stage').replaceChildren(s('svg', { viewBox: '0 0 700 256', class: 'draw', role: 'img', 'aria-label': T('目から見た球と、縮めた世界で切った断面', 'The sphere from the eye, and its cross-section in the compressed world') },
 				s('text', { x: 175, y: 24, 'text-anchor': 'middle' }, T('目から見た形', 'From the eye')),
-				s('circle', { cx: 175, cy: 128, r: 80, class: 'f-value' }),
-				s('text', { x: 525, y: 24, 'text-anchor': 'middle' }, T('縮めた世界を、横から見た形', 'Compressed world, from the side')),
-				s('ellipse', { cx: 525, cy: 128, rx: 80 / ratio, ry: 80, class: 'f-mark' }),
-				s('text', { x: 410, y: 224, class: 't-muted' }, T('← 目の側', '← toward the eye'))));
-			part(f, 'detail').textContent = T(`奥行きの厚みは、縦の約 ${ratio.toFixed(1)} 分の 1 です。目から見た形は変わりません。`, `Its depth is about 1/${ratio.toFixed(1)} of its height. The shape from the eye does not change.`);
+				s('circle', { cx: 175, cy: eye[1], r: radius, class: 'f-value' }),
+				s('text', { x: 535, y: 24, 'text-anchor': 'middle' }, T('縮めた世界を、横から切った形', 'Compressed world, cut from the side')),
+				s('path', { d: `M${at(half / Math.tan(angle), half)}L${at(0, 0)}L${at(half / Math.tan(angle), -half)}`, class: 'l-line' }),
+				s('circle', { cx: eye[0] + center, cy: eye[1], r: radius, class: 'l-line', 'stroke-dasharray': '4 4' }),
+				s('polygon', { points: [...front, ...back].join(' '), class: 'f-mark' }),
+				s('circle', { cx: eye[0], cy: eye[1], r: 5, class: 'f-value' }),
+				s('text', { x: eye[0], y: eye[1] + 26, 'text-anchor': 'middle', class: 't-muted' }, T('目', 'Eye')),
+				s('text', { x: 535, y: 251, 'text-anchor': 'middle', class: 't-muted' }, T('点線は、縮める前の球', 'Dashed: before compression'))));
+			const shape = dent < -0.03
+				? T('手前の面は、まだ目の側へふくらんでいます。', 'The near side still bulges toward the eye.')
+				: dent < 0.03
+					? T('手前の面が、ほとんど平らになりました。', 'The near side is now almost flat.')
+					: T('ふちが目の側へ出て、真ん中がへこんだ皿の形です。', 'The rim comes toward the eye and the middle is hollow, like a dish.');
+			part(f, 'detail').textContent = T(`${shape}厚みは、縦の約 ${thick.toFixed(1)} 分の 1 です。目から見た形は変わりません。`, `${shape} Its thickness is about 1/${thick.toFixed(1)} of its height. The shape from the eye does not change.`);
 		}
 		range.addEventListener('input', render);
 		render();

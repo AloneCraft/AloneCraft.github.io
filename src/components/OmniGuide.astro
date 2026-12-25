@@ -26,12 +26,13 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 
 		<figure class="fig" id="fig-grid">
 			<figcaption><strong>{T('原点から離れると、場所の目盛りはどうなるか', 'What happens to the position grid far from the origin')}</strong><span>{T('場所を選び、つまみで物を少しずつ動かしてください。', 'Pick a place, then move the object a little at a time.')}</span></figcaption>
-			<div class="seg-buttons" role="group" aria-label={T('原点からの距離', 'Distance from the origin')} data-role="places"></div>
-			<label class="slider">{T('動かした長さ', 'Distance moved')} <output data-role="value"></output>
-				<input type="range" min="0" max="200" value="70" data-role="range" /></label>
 			<div data-role="stage"></div>
 			<p class="detail" data-role="detail" aria-live="polite"></p>
 			<p class="note">{T('上の段は、Unity がふだん使う 32 ビットの小数（float）で計算した目盛りです。下の段は Omni の目盛りで、細かすぎるため線は描いていません。', 'The upper lane uses the grid of the 32-bit float that Unity normally uses. The lower lane is Omni; its grid is too fine to draw.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="seg-buttons" role="group" aria-label={T('原点からの距離', 'Distance from the origin')} data-role="places"></div>
+				<label class="knob"><span>{T('動かした長さ', 'Distance moved')}</span><input type="range" min="0" max="200" value="70" data-role="range" /><output data-role="value"></output></label>
+			</div>
 		</figure>
 	</Fragment>
 
@@ -45,11 +46,13 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 
 		<figure class="fig" id="fig-ruler">
 			<figcaption><strong>{T('2 本の物差しに並べてみる', 'Place things on two rulers')}</strong><span>{T('並べる物を、押して増やしたり減らしたりしてください。', 'Press the names to add or remove things.')}</span></figcaption>
-			<div class="seg-buttons" role="group" aria-label={T('並べる物', 'Things to place')} data-role="things"></div>
 			<div data-role="stage"></div>
 			<div data-role="table"></div>
 			<p class="detail" data-role="detail" aria-live="polite"></p>
 			<p class="note">{T('View Scale が 1 のときの計算です。距離はおおよその値です。', 'Computed with a View Scale of 1. Distances are approximate.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="seg-buttons" role="group" aria-label={T('並べる物', 'Things to place')} data-role="things"></div>
+			</div>
 		</figure>
 
 		<h3>{T('自分のパソコンで試す', 'Try it on your computer')}</h3>
@@ -66,11 +69,12 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 
 		<figure class="fig" id="fig-rays">
 			<figcaption><strong>{T('引き寄せても、画面の位置は同じ', 'Pulled closer, yet in the same place on screen')}</strong><span>{T('つまみを右へ動かすと、物が手前へ集まります。', 'Move the slider to the right to gather the objects.')}</span></figcaption>
-			<label class="slider">{T('引き寄せる量', 'Amount of pull')} <output data-role="value"></output>
-				<input type="range" min="0" max="100" value="0" data-role="range" /></label>
 			<div data-role="stage"></div>
 			<p class="detail" data-role="detail" aria-live="polite"></p>
 			<p class="note">{T('横から見た図です。白抜きは本当の場所、色付きは描く場所です。縮め方は説明用に弱くしてあります。', 'Seen from the side. Outlined circles are the true positions; filled circles are where they are drawn. The compression is weakened for illustration.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<label class="knob"><span>{T('引き寄せる量', 'Amount of pull')}</span><input type="range" min="0" max="100" value="0" data-role="range" /><output data-role="value"></output></label>
+			</div>
 		</figure>
 
 		<ol class="flow" aria-label={T('描くまでの流れ', 'From position to picture')}>
@@ -88,9 +92,11 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 
 		<figure class="fig" id="fig-order">
 			<figcaption><strong>{T('引き算と、桁を減らす順番を入れ替える', 'Swap the order of subtracting and dropping digits')}</strong><span>{T('カメラの 30 cm 先に物があります。何 cm 先に描かれるでしょうか。', 'An object is 30 cm in front of the camera. How far away is it drawn?')}</span></figcaption>
-			<div class="seg-buttons" role="group" aria-label={T('原点からカメラまでの距離', 'Camera distance from the origin')} data-role="places"></div>
 			<div class="result-grid" data-role="result" aria-live="polite"></div>
 			<p class="note">{T('ブラウザーの中で、32 ビットの小数を使って実際に計算しています。', 'Computed live in your browser with 32-bit floats.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="seg-buttons" role="group" aria-label={T('原点からカメラまでの距離', 'Camera distance from the origin')} data-role="places"></div>
+			</div>
 		</figure>
 
 		<h3>{T('分からないときは、描かない', 'When unsure, do not draw')}</h3>
@@ -102,11 +108,12 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 
 		<figure class="fig" id="fig-thin">
 			<figcaption><strong>{T('同じ球を、目と外から見比べる', 'The same sphere from the eye and from outside')}</strong><span>{T('球までの距離を変えてください。', 'Change the distance to the sphere.')}</span></figcaption>
-			<label class="slider">{T('球までの距離', 'Distance to the sphere')} <output data-role="value"></output>
-				<input type="range" min="0" max="160" value="30" data-role="range" /></label>
 			<div data-role="stage"></div>
 			<p class="detail" data-role="detail" aria-live="polite"></p>
 			<p class="note">{T('球が距離に比べて十分小さい場合の計算です。View Scale は 1 です。', 'Computed for a sphere much smaller than its distance, with a View Scale of 1.')}</p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<label class="knob"><span>{T('球までの距離', 'Distance to the sphere')}</span><input type="range" min="0" max="160" value="30" data-role="range" /><output data-role="value"></output></label>
+			</div>
 		</figure>
 
 		<table class="pairs">
@@ -126,12 +133,12 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 
 		<figure class="fig" id="fig-compat">
 			<figcaption><strong>{T('自分の組み合わせは使えるか', 'Will my combination work?')}</strong><span>{T('動かす場所と、描き方を選んでください。', 'Choose a target and a rendering path.')}</span></figcaption>
-			<h4>{T('動かす場所', 'Target')}</h4>
-			<div class="seg-buttons" role="group" aria-label={T('動かす場所', 'Target')} data-role="targets"></div>
-			<h4>{T('URP の描き方', 'URP rendering path')}</h4>
-			<div class="seg-buttons" role="group" aria-label={T('URP の描き方', 'URP rendering path')} data-role="paths"></div>
 			<p class="verdict" data-role="verdict" aria-live="polite"></p>
 			<p class="note">{T('Omni 0.1.0 の範囲です。', 'For Omni 0.1.0.')} <a href={`${docs}support/compatibility/`}>{T('詳しい対応表', 'Full support table')}</a></p>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="knob is-buttons"><span>{T('動かす場所', 'Target')}</span><div class="seg-buttons" role="group" aria-label={T('動かす場所', 'Target')} data-role="targets"></div></div>
+				<div class="knob is-buttons"><span>{T('URP の描き方', 'URP rendering path')}</span><div class="seg-buttons" role="group" aria-label={T('URP の描き方', 'URP rendering path')} data-role="paths"></div></div>
+			</div>
 		</figure>
 
 		<h3>{T('使う前に知っておくこと', 'Know before you use it')}</h3>
@@ -148,8 +155,10 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 		<p>{T('確かめたことと、まだ決まっていないことを分けて示します。「検証中」は、対応の約束ではありません。', 'Verified facts are kept apart from open questions. “Being tested” is not a promise of support.')}</p>
 		<figure class="fig" id="fig-map">
 			<figcaption><strong>{T('いまの立ち位置', 'Where things stand')}</strong><span>{T('知りたい状態だけを選べます。', 'Filter by status.')}</span></figcaption>
-			<div class="seg-buttons" role="group" aria-label={T('状態で絞り込む', 'Filter by status')} data-role="filters"></div>
 			<ul class="map" data-role="items"></ul>
+			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
+				<div class="seg-buttons" role="group" aria-label={T('状態で絞り込む', 'Filter by status')} data-role="filters"></div>
+			</div>
 		</figure>
 		<h3>{T('次に読むページ', 'Read next')}</h3>
 		<ul class="next">

@@ -214,7 +214,7 @@
 						? T('ただし、まとめて描く速い方法（Scene BRG）は使わず、ふつうの方法で描きます。', 'However, the faster batched path (Scene BRG) is not used; objects are drawn the normal way.')
 						: T('まとめて描く速い方法（Scene BRG）も使えます。', 'The faster batched path (Scene BRG) is also available.')];
 			verdict.className = `verdict ${kind}`;
-			verdict.replaceChildren(el('b', {}, title), text);
+			verdict.replaceChildren(el('b', {}, title), `${targets[target][0]} × ${paths[path][0]}${T('。', '. ')}${text}`);
 		}
 		choices(part(f, 'targets'), targets.map((x) => x[0]), (i) => { target = i; render(); });
 		choices(part(f, 'paths'), paths.map((x) => x[0]), (i) => { path = i; render(); });

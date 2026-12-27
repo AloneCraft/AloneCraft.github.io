@@ -40,28 +40,30 @@
 		const f = fig('fig-grid');
 		const range = part(f, 'range');
 		let at = 2;
-		const X = (m) => 40 + m * 310;
 		function render() {
-			const moved = Number(range.value) / 100;
 			const step = spacing(places[at][1]);
+			// 目盛りが粗い場所では、物差しとつまみの幅を目盛り 4 つ分に広げる。2 m のままだと上の丸が一度も動かない。
+			const span = Math.max(2, step * 4);
+			const moved = (Number(range.value) / Number(range.max)) * span;
+			const X = (m) => 40 + (m / span) * 620;
 			const snapped = Math.round(moved / step) * step;
-			part(f, 'value').textContent = `${range.value} cm`;
+			part(f, 'value').textContent = length(moved);
 			const ticks = [];
-			if (step >= 0.02) for (let m = 0; m <= 2.0001; m += step) ticks.push(s('line', { x1: X(m), x2: X(m), y1: 48, y2: 72, class: 'l-ink' }));
+			if (step / span >= 0.01) for (let m = 0; m <= span * 1.0001; m += step) ticks.push(s('line', { x1: X(m), x2: X(m), y1: 48, y2: 72, class: 'l-ink' }));
 			part(f, 'stage').replaceChildren(s('svg', { viewBox: '0 0 700 190', class: 'draw', role: 'img', 'aria-label': T('動かした物の位置', 'Position of the moved object') },
 				s('text', { x: 40, y: 24 }, T('ふつうの小数（float）', 'Ordinary float')),
-				s('line', { x1: X(0), x2: X(2), y1: 60, y2: 60, class: 'l-line' }), ...ticks,
-				s('circle', { cx: X(Math.min(snapped, 2)), cy: 60, r: 12, class: 'f-mark' }),
+				s('line', { x1: X(0), x2: X(span), y1: 60, y2: 60, class: 'l-line' }), ...ticks,
+				s('circle', { cx: X(Math.min(snapped, span)), cy: 60, r: 12, class: 'f-mark' }),
 				s('text', { x: 40, y: 122 }, 'Omni'),
-				s('line', { x1: X(0), x2: X(2), y1: 152, y2: 152, class: 'l-line' }),
+				s('line', { x1: X(0), x2: X(span), y1: 152, y2: 152, class: 'l-line' }),
 				s('circle', { cx: X(moved), cy: 152, r: 12, class: 'f-value' }),
 				s('text', { x: X(0), y: 184, class: 't-muted', 'text-anchor': 'middle' }, '0'),
-				s('text', { x: X(1), y: 184, class: 't-muted', 'text-anchor': 'middle' }, '1 m'),
-				s('text', { x: X(2), y: 184, class: 't-muted', 'text-anchor': 'middle' }, '2 m')));
+				s('text', { x: X(span / 2), y: 184, class: 't-muted', 'text-anchor': 'middle' }, length(span / 2)),
+				s('text', { x: X(span), y: 184, class: 't-muted', 'text-anchor': 'middle' }, length(span))));
 			const gap = Math.abs(snapped - moved);
 			part(f, 'detail').textContent = T(
-				`float の目盛りは ${length(step)} おきです。${gap < 0.005 ? 'この動きなら、ほとんどずれません。' : `${length(gap)} ずれました。`}`,
-				`Float positions are ${length(step)} apart here. ${gap < 0.005 ? 'This movement is almost exact.' : `The object is off by ${length(gap)}.`}`);
+				`float の目盛りは ${length(step)} おきです。${gap < 0.005 ? 'この動きなら、ほとんどずれません。' : `${length(gap)} ずれました。`}${span > 2 ? `目盛りが粗いので、物差しを ${length(span)} に広げています。` : ''}`,
+				`Float positions are ${length(step)} apart here. ${gap < 0.005 ? 'This movement is almost exact.' : `The object is off by ${length(gap)}.`}${span > 2 ? ` The ruler is widened to ${length(span)} because the grid is coarse.` : ''}`);
 		}
 		choices(part(f, 'places'), places.map((p) => p[0]), (i) => { at = i; render(); }, at);
 		range.addEventListener('input', render);
@@ -177,44 +179,56 @@
 		const F = (d) => Math.log2(1 + d);
 		const angle = Math.PI / 6; // 目から見た、球の半径の角度
 		const eye = [395, 140]; // 右の絵での、目の場所
-		const half = 80; // 球のふちの高さ(絵の上の長さ)。ふちの向きは縮めても変わらないので、いつも同じ所に来る。
+		const near = 25, far = 85; // 球のふちの高さ(絵の上の長さ)の、いちばん小さい値と大きい値
+		const eyeRadius = 92; // 左の「目から見た形」の半径。距離を変えても変わらない。
 		const at = (x, y) => `${(eye[0] + x).toFixed(2)},${(eye[1] - y).toFixed(2)}`;
 		function render() {
 			const d = 10 ** (Number(range.value) / 10);
 			const rim = F(d * Math.cos(angle));
+			// 縮めた後の距離が遠いほど、目から遠くに描く。近い球も見えるように、下駄をはかせる。
+			const half = near + (far - near) * (F(d) / F(10 ** (Number(range.max) / 10)));
 			const scale = half / (rim * Math.sin(angle));
+			let top = 0;
 			// 目から同じ向きに見える、球の手前の点と奥の点を、それぞれ縮める。
 			const front = [];
 			const back = [];
 			for (let i = -60; i <= 60; i++) {
 				const a = Math.asin(Math.sin(angle) * Math.sin((i / 60) * (Math.PI / 2)));
 				const h = Math.sqrt(Math.max(0, Math.sin(angle) ** 2 - Math.sin(a) ** 2));
-				const put = (r) => at(F(r) * scale * Math.cos(a), F(r) * scale * Math.sin(a));
+				const put = (r) => {
+					top = Math.max(top, F(r) * Math.sin(a));
+					return at(F(r) * scale * Math.cos(a), F(r) * scale * Math.sin(a));
+				};
 				front.push(put(d * (Math.cos(a) - h)));
 				back.unshift(put(d * (Math.cos(a) + h)));
 			}
 			const center = half / (Math.sin(angle) * Math.cos(angle));
 			const radius = center * Math.sin(angle);
 			const nearest = F(d * (1 - Math.sin(angle)));
-			const thick = (2 * rim * Math.sin(angle)) / (F(d * (1 + Math.sin(angle))) - nearest);
+			const thick = (2 * top) / (F(d * (1 + Math.sin(angle))) - nearest);
 			const dent = (nearest - rim * Math.cos(angle)) / (2 * rim * Math.sin(angle));
 			part(f, 'value').textContent = d < 1e5 ? length(d) : power(d);
 			part(f, 'stage').replaceChildren(s('svg', { viewBox: '0 0 700 256', class: 'draw', role: 'img', 'aria-label': T('目から見た球と、縮めた世界で切った断面', 'The sphere from the eye, and its cross-section in the compressed world') },
 				s('text', { x: 175, y: 24, 'text-anchor': 'middle' }, T('目から見た形', 'From the eye')),
-				s('circle', { cx: 175, cy: eye[1], r: radius, class: 'f-value' }),
+				s('circle', { cx: 175, cy: eye[1], r: eyeRadius, class: 'f-value' }),
 				s('text', { x: 535, y: 24, 'text-anchor': 'middle' }, T('縮めた世界を、横から切った形', 'Compressed world, side view')),
-				s('path', { d: `M${at(half / Math.tan(angle), half)}L${at(0, 0)}L${at(half / Math.tan(angle), -half)}`, class: 'l-line' }),
+				s('path', { d: `M${at(far / Math.tan(angle), far)}L${at(0, 0)}L${at(far / Math.tan(angle), -far)}`, class: 'l-line' }),
 				s('circle', { cx: eye[0] + center, cy: eye[1], r: radius, class: 'l-line', 'stroke-dasharray': '4 4' }),
 				s('polygon', { points: [...front, ...back].join(' '), class: 'f-value' }),
 				s('circle', { cx: eye[0], cy: eye[1], r: 5, class: 'f-value' }),
 				s('text', { x: eye[0], y: eye[1] + 26, 'text-anchor': 'middle', class: 't-muted' }, T('目', 'Eye')),
-				s('text', { x: 535, y: 251, 'text-anchor': 'middle', class: 't-muted' }, T('点線は、縮める前の球', 'Dashed: before compression'))));
-			const shape = dent < -0.03
+				s('text', { x: 535, y: 251, 'text-anchor': 'middle', class: 't-muted' }, T('点線は、縮めない場合の形', 'Dashed: uncompressed'))));
+			const shape = thick < 1.05
+				? T('近いので、元の球とほとんど同じ形です。', 'It is near, so the shape is almost the original sphere.')
+				: dent < -0.03
 				? T('手前の面は、まだ目の側へふくらんでいます。', 'The near side still bulges toward the eye.')
 				: dent < 0.03
 					? T('手前の面が、ほとんど平らになりました。', 'The near side is now almost flat.')
 					: T('ふちが目の側へ出て、真ん中がへこんだ皿の形です。', 'The rim comes toward the eye and the middle is hollow, like a dish.');
-			part(f, 'detail').textContent = T(`${shape}厚みは、縦の約 ${thick.toFixed(1)} 分の 1 です。目から見た形は変わりません。`, `${shape} Its thickness is about 1/${thick.toFixed(1)} of its height. The shape from the eye does not change.`);
+			const real = d < 1e5 ? length(d) : power(d);
+			part(f, 'detail').textContent = T(
+				`${shape}${thick < 1.05 ? '' : `厚みは、縦の約 ${thick.toFixed(1)} 分の 1 です。`}目から球の中心までは ${real}、縮めた世界では ${length(F(d))} です。`,
+				`${shape} ${thick < 1.05 ? '' : `Its thickness is about 1/${thick.toFixed(1)} of its height. `}The center is ${real} from the eye; in the compressed world, ${length(F(d))}.`);
 		}
 		range.addEventListener('input', render);
 		render();

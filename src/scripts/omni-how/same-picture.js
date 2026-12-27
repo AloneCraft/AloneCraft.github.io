@@ -134,7 +134,7 @@
 				const p = sphereAt(d, a, t).front, real = [p * u[0] / r, p * u[1] / r, (p * u[2] - d) / r];
 				const bright = 0.1 + 0.9 * Math.max(0, dot(shrunk ? shrunkNormal(real, u, p) : real, light));
 				const k = (j * n + i) * 4;
-				[240, 150, 70].forEach((c, q) => { image.data[k + q] = c * Math.sqrt(bright); });
+				[214, 222, 232].forEach((c, q) => { image.data[k + q] = c * Math.sqrt(bright); });
 				image.data[k + 3] = 255 * Math.min(1, (1 - far) * R);
 			}
 			ctx.putImageData(image, 0, 0);

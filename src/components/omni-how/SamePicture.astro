@@ -27,11 +27,11 @@ const docs = `/${lang}/omni/docs/`;
 				<div><h4>{T('目から見た絵を、線で比べる', 'The view from the eye, compared by outlines')}</h4><div data-role="picture"></div></div>
 				<div><h4>{T('真上から見る', 'From above')}</h4><div data-role="map"></div></div>
 			</div>
-			<p class="note">{T('点線は、縮めない世界を見た正しい絵です。立体と線の図は、同じ人・木・家・塔・山・球を描いています。', 'The dashed lines show the correct picture of the uncompressed world. The 3D view and the outlines show the same person, tree, house, tower, mountain and sphere.')}</p>
+			<p class="note" data-tip>{T('点線は、縮めない世界を見た正しい絵です。立体と線の図は、同じ人・木・家・塔・山・球を描いています。', 'The dashed lines show the correct picture of the uncompressed world. The 3D view and the outlines show the same person, tree, house, tower, mountain and sphere.')}</p>
 			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
 				<p class="dock-state" data-role="state" aria-live="polite"></p>
 				<label class="knob"><span>{T('目の位置', 'Eye position')}</span><input type="range" min="-50" max="50" value="0" data-role="range" /><output data-role="value"></output></label>
-				<div class="seg-buttons" role="group" aria-label={T('縮め方', 'How to compress')}><button type="button" data-role="keep">{T('作り置きの世界', 'Compressed once')}</button><button type="button" data-role="follow">{T('毎回、縮め直す(Omni)', 'Every frame (Omni)')}</button></div>
+				<div class="seg-buttons" role="group" aria-label={T('縮め方', 'How to compress')}><button type="button" class="key-standard" data-role="keep">{T('作り置きの世界', 'Compressed once')}</button><button type="button" class="key-omni" data-role="follow">{T('毎回、縮め直す(Omni)', 'Every frame (Omni)')}</button></div>
 			</div>
 		</figure>
 		<p class="big-answer"><b>{T('いつも目を中心にして、縮め直します。', 'Compress again around the eye, every time.')}</b><br />{T('作り置きの世界では、遠くの山まで横に動いてしまいます。Omni は、描くたびに今の目の位置から縮めます。', 'In a world compressed once, even the distant mountain slides sideways. Omni compresses from the current eye position each time it draws.')}</p>
@@ -49,11 +49,11 @@ const docs = `/${lang}/omni/docs/`;
 			</div>
 			<div class="three">
 				<div><h4>{T('縮めた球の立体(なぞると回る)', 'Compressed, in 3D (drag to turn)')}</h4><canvas class="shell" data-role="shell" width="260" height="260" role="img" aria-label={T('縮めた球の立体の絵', 'The compressed sphere in 3D')}></canvas></div>
-				<div><h4>{T('縮めた形に光を当てる', 'Light on the compressed shape')}</h4><canvas data-role="wrong" width="260" height="260" role="img" aria-label={T('縮めた形に光を当てた絵', 'Shading of the compressed shape')}></canvas></div>
-				<div><h4>{T('元の形に光を当てる(Omni)', 'Light on the original shape (Omni)')}</h4><canvas data-role="right" width="260" height="260" role="img" aria-label={T('元の形に光を当てた絵', 'Shading of the original shape')}></canvas></div>
+				<div><h4 class="key-standard">{T('縮めた形に光を当てる', 'Light on the compressed shape')}</h4><canvas data-role="wrong" width="260" height="260" role="img" aria-label={T('縮めた形に光を当てた絵', 'Shading of the compressed shape')}></canvas></div>
+				<div><h4 class="key-omni">{T('元の形に光を当てる(Omni)', 'Light on the original shape (Omni)')}</h4><canvas data-role="right" width="260" height="260" role="img" aria-label={T('元の形に光を当てた絵', 'Shading of the original shape')}></canvas></div>
 			</div>
 			<p class="detail" data-role="detail"></p>
-			<p class="note">{T('青い面が、目に見える側です。明るさは、面の向きと光の向きだけで決めた簡単な計算です。実際の Omni は、Unity の材質と光をそのまま使います。', 'The blue side faces the eye. Brightness here depends only on the direction of the surface and the light. The real Omni uses Unity materials and lights as they are.')}</p>
+			<p class="note" data-tip>{T('青い面が、目に見える側です。明るさは、面の向きと光の向きだけで決めた簡単な計算です。実際の Omni は、Unity の材質と光をそのまま使います。', 'The blue side faces the eye. Brightness here depends only on the direction of the surface and the light. The real Omni uses Unity materials and lights as they are.')}</p>
 			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
 				<p class="dock-state" data-role="state" aria-live="polite"></p>
 				<label class="knob"><span>{T('球までの距離', 'Distance')}</span><input type="range" min="3" max="160" value="160" data-role="range" /><output data-role="value"></output></label>
@@ -79,6 +79,7 @@ const docs = `/${lang}/omni/docs/`;
 			import '../../scripts/omni-how/lesson-kit.js';
 			import '../../scripts/omni-how/shrink.js';
 			import '../../scripts/omni-how/same-picture.js';
+			import '../../scripts/omni-figures.js';
 		</script>
 	</Fragment>
 </LessonLayout>

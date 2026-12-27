@@ -47,6 +47,8 @@ AloneCraft の製品紹介とドキュメントのサイト。Astro + Starlight 
 
 見た目（`guide.css`）と共通の部品（`guide-kit.js`）は、ApexPack の `docs/` が正本です。直すときは正本を直し、`src/styles/guide.css`、`src/scripts/guide-kit.js`、Seamless の `Document/`、ContextEncDec の `docs/` へ同じ内容を写します。`src/styles/page-design-tokens.css` は `AloneCraft/PageDesign` v0.1.0 の `tokens/tokens.css` の写しです。
 
+Omni の図だけの決まり（青は Omni、橙は従来の方法、数は右そろえ、備考は図の題の横の (i)）は、`src/styles/omni-figures.css` と `src/scripts/omni-figures.js` に置きます。(i) へ移す段落には `data-tip` を付けます。元の決まりは `AloneCraft/Omni` の `Documentation/Shared/Interactive/figure-kit.js` です。
+
 ## Omni のドキュメント
 
 `/<lang>/omni/docs/` の本文は、Omni のリポジトリ（`AloneCraft/Omni`、`Documentation/`）が正本です。この場所で直接は直しません。Omni 側で次を実行して、この場所へ書き出します。

@@ -1,0 +1,41 @@
+/* Omni の図だけに足す見た目。ほかの製品と共有する guide.css は変えない。
+   決まりは AloneCraft/Omni の Documentation/Shared/Interactive/figure-kit.js と同じ。
+   青 = Omni、橙 = 標準・従来の比較相手。数は右にそろえる。備考は (i) に入れる。 */
+:root { --standard: #c2410c; }
+@media (prefers-color-scheme: dark) { :root { --standard: #f0c27a; } }
+
+/* 見出しの前の色の印 */
+.key-omni::before, .key-standard::before { content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.4rem; border-radius: 50%; background: var(--accent); }
+.key-standard::before { background: var(--standard); }
+.cells [data-none] { display: none; }
+[data-role="float"] .cells i.is-one { background: var(--standard); }
+
+/* どれか 1 つを選ぶ部品 */
+.dock .seg-buttons[role="group"] { display: inline-flex; justify-self: start; width: fit-content; max-width: 100%; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.dock .seg-buttons[role="group"] button { border-color: transparent; background: none; }
+.dock .seg-buttons[role="group"] button:hover:not(:disabled) { background: var(--soft); }
+.dock .seg-buttons[role="group"] button[aria-pressed="true"] { background: var(--bg); color: var(--strong); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); font-weight: 600; }
+.dock .seg-buttons[role="group"] + .knob, .dock .knob + .seg-buttons[role="group"] { margin-top: 0.5rem; }
+
+/* 数は右にそろえる */
+.bits th:nth-child(n + 2), .bits td:nth-child(n + 2), table.numbers td { text-align: right; font-variant-numeric: tabular-nums; }
+.knob output { text-align: right; }
+
+/* 絵の印の見方 */
+.legend i.mark-view { background: var(--value); border-color: var(--value); }
+.legend i.mark-box { background: none; border: 2px dashed var(--bad); }
+.legend i.mark-true { border-radius: 50%; background: var(--bg); border: 2px solid var(--line); }
+.legend i.mark-drawn { border-radius: 50%; background: var(--value); border: 1.5px solid var(--accent); }
+.legend i.mark-omni { background: var(--accent); }
+.legend i.mark-standard { background: var(--standard); }
+.legend i.mark-zero { background: var(--soft); }
+
+/* 備考 */
+.k-info { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin: 0 0 0 0.3rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); float: right; }
+.k-info:hover:not(:disabled), .k-info[aria-expanded="true"] { color: var(--accent); background: var(--soft); }
+.k-info svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.k-tip { position: absolute; z-index: 60; width: max-content; max-width: min(22rem, calc(100vw - 1rem)); padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); box-shadow: 0 6px 20px rgb(0 0 0 / 0.2); font-size: 0.85rem; line-height: 1.6; pointer-events: none; }
+@media (pointer: coarse) { .k-info { width: 2rem; height: 2rem; } }
+
+/* 横幅 700 の絵は、狭い画面では縮んで文字が読めなくなるので、絵の中の文字を大きくする。 */
+@media (max-width: 40rem) { #fig-grid .draw text, #fig-ruler .draw text, #fig-rays .draw text, #fig-thin .draw text { font-size: 22px; } }

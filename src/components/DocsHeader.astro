@@ -1,0 +1,67 @@
+---
+// 文書のページの上の帯。ほかの製品のページと同じく、左に AloneCraft、右に製品のリンクを 1 段で並べる。
+import config from 'virtual:starlight/user-config';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const shouldRenderSearch =
+	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+---
+
+<div class="ac-header">
+	<div class="title sl-flex"><SiteTitle /></div>
+	<div class="search sl-flex print:hidden">{shouldRenderSearch && <Search />}</div>
+	<div class="products sl-hidden md:sl-flex print:hidden"><SocialIcons /></div>
+	<div class="tools sl-hidden md:sl-flex print:hidden"><ThemeSelect /><LanguageSelect /></div>
+</div>
+
+<style>
+	@layer starlight.core {
+		.ac-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--sl-nav-gap);
+			height: 100%;
+		}
+
+		.title {
+			min-width: 0;
+			overflow: clip;
+			padding: 0.25rem;
+			margin: -0.25rem;
+		}
+
+		.products {
+			margin-inline-start: auto;
+		}
+
+		.tools {
+			gap: 1rem;
+			align-items: center;
+		}
+
+		/* 中ほどの幅では、製品のリンクを 2 段目に送る。 */
+		@media (min-width: 50rem) and (max-width: 71.99rem) {
+			:global(:root) {
+				--sl-nav-height: 5.75rem;
+			}
+			.ac-header {
+				flex-wrap: wrap;
+				align-content: center;
+				row-gap: 0.4rem;
+			}
+			.search {
+				margin-inline-start: auto;
+			}
+			.products {
+				order: 1;
+				flex-basis: 100%;
+				justify-content: flex-end;
+			}
+		}
+	}
+</style>

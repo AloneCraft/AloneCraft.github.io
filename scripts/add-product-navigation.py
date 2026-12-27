@@ -2,6 +2,8 @@ from pathlib import Path
 import re
 from sys import argv
 
+from docs_menu import add_menus
+
 
 def read(path):
     return path.read_text(encoding="utf-8")
@@ -73,6 +75,12 @@ def main(dist):
     for path in contextencdec.rglob("*.html"):
         if 'id="autocollapse"' in read(path):
             add_header(path, "https://alonecraft.com/ContextEncDec/", header)
+
+    # 共通の帯を付けた後で、その下に左の目次を差し込む。
+    tokens = Path(__file__).resolve().parent.parent / "src/styles/page-design-tokens.css"
+    (dist / "page-design-tokens.css").write_text(tokens.read_text(encoding="utf-8"), encoding="utf-8")
+    for folder, count in add_menus(dist).items():
+        print(f"目次を付けたページ: {folder} {count}")
 
 
 if __name__ == "__main__":

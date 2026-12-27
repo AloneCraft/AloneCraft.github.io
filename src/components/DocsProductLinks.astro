@@ -1,0 +1,39 @@
+---
+// 文書のページの上の帯と、狭い画面の目次の下に出す製品のリンク。名前と順は SiteHeader.astro にそろえる。
+import { t, type Lang } from '../i18n/ui';
+
+const lang: Lang = Astro.locals.starlightRoute.locale === 'en' ? 'en' : 'ja';
+const links = [
+	[lang === 'ja' ? '/Omni/' : '/en/omni/', 'Omni'],
+	['/AIGameEngine/', 'AIGameEngine Studio'],
+	['https://alonecraft.com/Seamless/', 'Seamless'],
+	['https://alonecraft.com/ApexPack/', 'ApexPack'],
+	['https://alonecraft.com/ContextEncDec/', 'ContextEncDec'],
+	[`/${lang}/omni/docs/`, `Omni ${t(lang, 'nav.docs')}`],
+	[`/${lang}/support/`, t(lang, 'nav.support')],
+];
+---
+
+<nav class="product-nav" aria-label={t(lang, 'nav.products')}>
+	{links.map(([href, label]) => <a href={href} aria-current={href.endsWith('/omni/docs/') ? 'page' : undefined}>{label}</a>)}
+</nav>
+
+<style>
+	.product-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 1rem;
+		font-size: var(--sl-text-sm);
+	}
+
+	.product-nav a {
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+	}
+
+	.product-nav a:is(:hover, :focus-visible, [aria-current='page']) {
+		color: var(--sl-color-white);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+</style>

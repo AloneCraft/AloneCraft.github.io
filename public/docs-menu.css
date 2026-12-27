@@ -1,0 +1,135 @@
+/* 全製品で同じ形の左の目次と、DocFX で作るページの色と文字。
+   目次の中身は公開の組み立て(scripts/docs_menu.py)が書き込む。 */
+@import url("/page-design-tokens.css");
+
+:root {
+	--ac-menu-width: 16rem;
+	--ac-menu-top: 3.5rem;
+}
+
+#ac-menu {
+	--menu-bg: var(--ac-docs-light-gray-7);
+	--menu-text: var(--ac-docs-light-gray-2);
+	--menu-strong: var(--ac-docs-light-white);
+	--menu-line: var(--ac-docs-light-gray-5);
+	--menu-accent: var(--ac-docs-light-accent);
+	--menu-current: var(--ac-docs-light-accent-low);
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0.75rem 0.6rem 2rem;
+	border: 0;
+	border-right: 1px solid var(--menu-line);
+	background: var(--menu-bg);
+	color: var(--menu-text);
+	overflow: auto;
+	overscroll-behavior: contain;
+	font: 0.9rem/1.45 var(--ac-font-sans);
+	text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-bs-theme="light"]) #ac-menu {
+		--menu-bg: var(--ac-docs-dark-gray-7);
+		--menu-text: var(--ac-docs-dark-gray-2);
+		--menu-strong: var(--ac-docs-dark-white);
+		--menu-line: var(--ac-docs-dark-gray-5);
+		--menu-accent: var(--ac-docs-dark-accent);
+		--menu-current: var(--ac-docs-dark-accent-low);
+	}
+}
+
+:root[data-bs-theme="dark"] #ac-menu {
+	--menu-bg: var(--ac-docs-dark-gray-7);
+	--menu-text: var(--ac-docs-dark-gray-2);
+	--menu-strong: var(--ac-docs-dark-white);
+	--menu-line: var(--ac-docs-dark-gray-5);
+	--menu-accent: var(--ac-docs-dark-accent);
+	--menu-current: var(--ac-docs-dark-accent-low);
+}
+
+#ac-menu ul { margin: 0; padding: 0; list-style: none; }
+#ac-menu li { position: relative; margin: 0; padding: 0; }
+#ac-menu li ul { margin-left: 0.85rem; padding-left: 0.4rem; border-left: 1px solid var(--menu-line); }
+#ac-menu :is(a, summary, .ac-group) { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.45rem; border-radius: 6px; color: var(--menu-text); text-decoration: none; overflow-wrap: anywhere; }
+#ac-menu :is(a, summary):hover { color: var(--menu-strong); background: color-mix(in srgb, var(--menu-line) 45%, transparent); }
+#ac-menu a[aria-current="page"] { color: var(--menu-strong); background: var(--menu-current); font-weight: 600; }
+#ac-menu summary { cursor: pointer; list-style: none; }
+#ac-menu summary::-webkit-details-marker { display: none; }
+#ac-menu summary::after { content: ""; margin-left: auto; width: 0.4rem; height: 0.4rem; flex: none; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+#ac-menu details[open] > summary::after { transform: rotate(45deg); }
+#ac-menu a.ac-more::after { content: ""; margin-left: auto; width: 0.4rem; height: 0.4rem; flex: none; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+#ac-menu svg { width: 1.05rem; height: 1.05rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#ac-menu .ac-menu-title { margin: 0 0 0.5rem; font-size: 1.05rem; font-weight: 700; }
+#ac-menu .ac-menu-title a { color: var(--menu-strong); }
+.ac-menu-open { display: inline-flex; align-self: flex-start; width: max-content; align-items: center; gap: 0.4rem; margin: 0.6rem 0 0 1rem; padding: 0.4rem 0.8rem; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ac-menu-open svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+@media (max-width: 63.99rem) {
+	#ac-menu:popover-open { position: fixed; inset: 0 auto 0 0; width: min(20rem, 85vw); height: 100%; max-height: 100%; box-shadow: 0 0 2rem rgb(0 0 0 / 0.35); }
+	#ac-menu::backdrop { background: rgb(0 0 0 / 0.35); }
+}
+
+@media (min-width: 64rem) {
+	#ac-menu { display: block; position: fixed; inset: var(--ac-menu-top) auto 0 0; width: var(--ac-menu-width); height: auto; z-index: 1030; }
+	.ac-menu-open { display: none; }
+	body[data-ac-menu] { padding-left: var(--ac-menu-width); }
+	body[data-ac-menu] > #alonecraft-header { position: sticky; top: 0; z-index: 1040; margin-left: calc(-1 * var(--ac-menu-width)); }
+	body[data-ac-menu] :is([id]) { scroll-margin-top: calc(var(--ac-menu-top) + 0.5rem); }
+}
+
+/* ここから下は DocFX で作るページだけ。上の帯は製品の帯 1 段にして、章の移動は左の目次に任せる。 */
+body[data-ac-docfx] > header:not(#alonecraft-header),
+body[data-ac-docfx] .toc-offcanvas { display: none !important; }
+#ac-menu .ac-tools:empty { display: none; }
+#ac-menu .ac-tools { margin-bottom: 0.75rem; }
+/* 検索と明暗の切り替えは、1 行に並べる。 */
+#ac-menu .ac-tools #navpanel { display: flex !important; flex-direction: row-reverse; align-items: center; gap: 0.4rem; width: 100%; }
+#ac-menu .ac-tools #navbar { display: flex; flex: 1; min-width: 0; align-items: center; gap: 0.4rem; margin: 0; }
+#ac-menu .ac-tools #navbar .navbar-nav,
+#ac-menu .ac-tools .bi-search { display: none; }
+#ac-menu .ac-tools #navbar form.icons { display: flex; gap: 0.25rem; margin: 0; }
+#ac-menu .ac-tools #search { flex: 1 1 0; width: 0; min-width: 0; margin: 0; }
+#ac-menu .ac-tools #search input { width: 100%; padding-left: 0.6rem; }
+
+html[data-bs-theme="light"] body[data-ac-docfx],
+html:not([data-bs-theme]) body[data-ac-docfx] {
+	--bs-body-bg: var(--ac-docs-light-black);
+	--bs-body-color: var(--ac-docs-light-gray-1);
+	--bs-emphasis-color: var(--ac-docs-light-white);
+	--bs-secondary-color: var(--ac-docs-light-gray-3);
+	--bs-border-color: var(--ac-docs-light-gray-5);
+	--bs-link-color: var(--ac-docs-light-accent);
+	--bs-link-color-rgb: 36, 80, 122;
+	--bs-link-hover-color: var(--ac-docs-light-accent-high);
+	--bs-code-color: var(--ac-docs-light-accent-high);
+}
+
+html[data-bs-theme="dark"] body[data-ac-docfx] {
+	--bs-body-bg: var(--ac-docs-dark-black);
+	--bs-body-color: var(--ac-docs-dark-gray-1);
+	--bs-emphasis-color: var(--ac-docs-dark-white);
+	--bs-secondary-color: var(--ac-docs-dark-gray-3);
+	--bs-border-color: var(--ac-docs-dark-gray-5);
+	--bs-link-color: var(--ac-docs-dark-accent);
+	--bs-link-color-rgb: 143, 184, 222;
+	--bs-link-hover-color: var(--ac-docs-dark-accent-high);
+	--bs-code-color: var(--ac-docs-dark-accent-high);
+}
+
+body[data-ac-docfx] {
+	--bs-body-font-family: var(--ac-font-sans);
+	--bs-font-monospace: var(--ac-font-mono);
+	font-family: var(--ac-font-sans);
+	background-color: var(--bs-body-bg);
+	color: var(--bs-body-color);
+}
+
+body[data-ac-docfx] article a { color: var(--bs-link-color); }
+
+/* 共通の帯も、ページ側の明暗の切り替えに合わせる。 */
+:root[data-bs-theme="dark"] #alonecraft-header { --ac-nav-bg: #111214; --ac-nav-text: #e9eaec; --ac-nav-muted: #a0a4ab; --ac-nav-border: #2c2f34; }
+:root[data-bs-theme="light"] #alonecraft-header { --ac-nav-bg: #f6f6f4; --ac-nav-text: #1b1c1e; --ac-nav-muted: #5e6166; --ac-nav-border: #dcdcd8; }
+
+/* 右側の「このページの見出し」の名前と形は、Omni の文書と同じにする。 */
+body[data-ac-docfx] .affix h5 { font-size: 0; letter-spacing: 0; text-transform: none; border: 0; }
+body[data-ac-docfx] .affix h5::after { content: "目次"; font-size: 1.05rem; font-weight: 700; color: var(--bs-emphasis-color); }

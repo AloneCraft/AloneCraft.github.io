@@ -19,6 +19,7 @@ export default defineConfig({
 			title: 'AloneCraft',
 			defaultLocale: 'ja',
 			routeMiddleware: './src/starlightRouteData.ts',
+			components: { Header: './src/components/DocsHeader.astro', SocialIcons: './src/components/DocsProductLinks.astro' },
 			locales: {
 				ja: { label: '日本語', lang: 'ja' },
 				en: { label: 'English', lang: 'en' },

@@ -81,10 +81,10 @@
 		];
 		const host = part(f, 'things');
 		const X = (p) => 30 + p * 6.4;
-		const lane = (y, title, points) => [
+		const lane = (y, title, mark, points) => [
 			s('text', { x: 30, y: y - 34 }, title),
 			s('line', { x1: X(0), x2: X(100), y1: y, y2: y, class: 'l-ink' }),
-			...points.map(([, p]) => s('circle', { cx: X(p), cy: y, r: 11, class: 'f-value' })),
+			...points.map(([, p]) => s('circle', { cx: X(p), cy: y, r: 11, class: mark })),
 			// 重なった物は、番号を「1・2」のようにまとめて書く。
 			...points.reduce((groups, [n, p]) => {
 				const last = groups.at(-1);
@@ -98,8 +98,8 @@
 			const far = Math.max(...shown.map((t) => t[2]));
 			const rows = shown.map(([n, name, d]) => [n, name, d, (d / far) * 100, (F(d) / F(far)) * 100]);
 			part(f, 'stage').replaceChildren(s('svg', { viewBox: '0 0 700 190', class: 'draw', role: 'img', 'aria-label': T('2 本の物差し', 'Two rulers') },
-				...lane(60, T('ふつうの物差し', 'Ordinary ruler'), rows.map((r) => [r[0], r[3]])),
-				...lane(155, T('Omni の物差し（対数）', "Omni's ruler (logarithmic)"), rows.map((r) => [r[0], r[4]]))));
+				...lane(60, T('ふつうの物差し', 'Ordinary ruler'), 'f-mark', rows.map((r) => [r[0], r[3]])),
+				...lane(155, T('Omni の物差し（対数）', "Omni's ruler (logarithmic)"), 'f-value', rows.map((r) => [r[0], r[4]]))));
 			const pct = (p) => (p > 0 && p < 0.1 ? T('ほぼ 0%', 'almost 0%') : `${p.toFixed(1)}%`);
 			part(f, 'table').replaceChildren(el('table', { class: 'bits' },
 				el('thead', {}, el('tr', {}, ...[T('物', 'Thing'), T('長さ', 'Length'), T('ふつう', 'Ordinary'), 'Omni'].map((h) => el('th', { scope: 'col' }, h)))),
@@ -159,14 +159,14 @@
 			const d = places[i][1];
 			const wrong = Math.fround(d + 0.3) - Math.fround(d);
 			const right = Math.fround(0.3);
-			const card = (title, value) => {
+			const card = (key, title, value) => {
 				const good = Math.abs(value - 0.3) < 0.001;
-				return el('div', { class: `result ${good ? 'is-good' : 'is-bad'}` }, el('span', {}, title), el('b', {}, cm(value)),
+				return el('div', { class: `result ${good ? 'is-good' : 'is-bad'}` }, el('span', { class: key }, title), el('b', {}, cm(value)),
 					el('span', {}, good ? T('ほぼ正しい', 'Nearly exact') : T(`${cm(Math.abs(value - 0.3))} ずれた`, `Off by ${cm(Math.abs(value - 0.3))}`)));
 			};
 			part(f, 'result').replaceChildren(
-				card(T('桁を減らしてから、引く', 'Drop digits, then subtract'), wrong),
-				card(T('引いてから、桁を減らす（Omni）', 'Subtract, then drop digits (Omni)'), right));
+				card('key-standard', T('桁を減らしてから、引く', 'Drop digits, then subtract'), wrong),
+				card('key-omni', T('引いてから、桁を減らす（Omni）', 'Subtract, then drop digits (Omni)'), right));
 		}, 2);
 	}
 
@@ -202,10 +202,10 @@
 			part(f, 'stage').replaceChildren(s('svg', { viewBox: '0 0 700 256', class: 'draw', role: 'img', 'aria-label': T('目から見た球と、縮めた世界で切った断面', 'The sphere from the eye, and its cross-section in the compressed world') },
 				s('text', { x: 175, y: 24, 'text-anchor': 'middle' }, T('目から見た形', 'From the eye')),
 				s('circle', { cx: 175, cy: eye[1], r: radius, class: 'f-value' }),
-				s('text', { x: 535, y: 24, 'text-anchor': 'middle' }, T('縮めた世界を、横から切った形', 'Compressed world, cut from the side')),
+				s('text', { x: 535, y: 24, 'text-anchor': 'middle' }, T('縮めた世界を、横から切った形', 'Compressed world, side view')),
 				s('path', { d: `M${at(half / Math.tan(angle), half)}L${at(0, 0)}L${at(half / Math.tan(angle), -half)}`, class: 'l-line' }),
 				s('circle', { cx: eye[0] + center, cy: eye[1], r: radius, class: 'l-line', 'stroke-dasharray': '4 4' }),
-				s('polygon', { points: [...front, ...back].join(' '), class: 'f-mark' }),
+				s('polygon', { points: [...front, ...back].join(' '), class: 'f-value' }),
 				s('circle', { cx: eye[0], cy: eye[1], r: 5, class: 'f-value' }),
 				s('text', { x: eye[0], y: eye[1] + 26, 'text-anchor': 'middle', class: 't-muted' }, T('目', 'Eye')),
 				s('text', { x: 535, y: 251, 'text-anchor': 'middle', class: 't-muted' }, T('点線は、縮める前の球', 'Dashed: before compression'))));

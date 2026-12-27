@@ -22,7 +22,11 @@ const docs = `/${lang}/omni/docs/`;
 		<figure class="fig" id="fig-corner">
 			<figcaption><strong>{T('3 m 先にある、長い壁', 'A long wall, 3 m ahead')}</strong><span>{T('壁を長くしてください。真上から見た、縮めた後の世界です。', 'Make the wall longer. This is the compressed world from above.')}</span></figcaption>
 			<div class="stage-small" data-role="stage"></div>
-			<p class="note">{T('青い三角が見える範囲、点線が両端から作った箱です。見える範囲は、目から少し離れた所から始まります。', 'The blue triangle is the view. The dashed line is the box made from the ends. The view starts slightly in front of the eye.')}</p>
+			<ul class="legend">
+				<li><i class="mark-view"></i>{T('見える範囲', 'View')}</li>
+				<li><i class="mark-box"></i>{T('両端から作った箱', 'Box made from the ends')}</li>
+			</ul>
+			<p class="note" data-tip>{T('見える範囲は、目から少し離れた所から始まります。', 'The view starts slightly in front of the eye.')}</p>
 			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
 				<p class="dock-state" data-role="state" aria-live="polite"></p>
 				<label class="knob"><span>{T('壁の長さ', 'Wall length')}</span><input type="range" min="0" max="30" value="4" data-role="range" /><output data-role="value"></output></label>
@@ -66,6 +70,7 @@ const docs = `/${lang}/omni/docs/`;
 			import '../../scripts/omni-how/lesson-kit.js';
 			import '../../scripts/omni-how/shrink.js';
 			import '../../scripts/omni-how/culling.js';
+			import '../../scripts/omni-figures.js';
 		</script>
 	</Fragment>
 </LessonLayout>

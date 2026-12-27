@@ -16,7 +16,7 @@ export function frame(lang: Lang, slug?: Slug) {
 	const i = slug ? slugs.indexOf(slug) : -1;
 	const link = (s?: Slug): [string, string] | undefined => (s ? [`${list}${s}/`, titles[s][lang]] : undefined);
 	return {
-		lang, product: 'Omni', productHref: base, updated: '2026-12-26',
+		lang, product: 'Omni', productHref: base, updated: '2026-12-27',
 		listHref: slug ? list : undefined, path: `omni/how/${slug ? `${slug}/` : ''}`,
 		title: slug ? titles[slug][lang] : lang === 'ja' ? 'しくみを見る' : 'See how it works',
 		prev: slug && link(slugs[i - 1]), next: slug && link(slugs[i + 1]),

@@ -20,13 +20,17 @@ const docs = `/${lang}/omni/docs/`;
 		<p>{T('Unity がふだん使う数(float)は、0 と 1 が 32 個です。Omni の位置は、', 'The numbers Unity normally uses (float) have 32 zeros and ones. Omni positions have ')}<strong>{T('192 個', '192')}</strong>{T('です。長いだけでなく、小数点の場所を動かしません。', '. They are not only longer: the decimal point never moves.')}</p>
 		<figure class="fig" id="fig-bits">
 			<figcaption><strong>{T('遠い場所で、少しだけ動かす', 'Move a little, far away')}</strong><span>{T('場所と、動かす長さを選んでください。赤い枠は、変わったけたです。', 'Choose a place and a move. Red frames mark the digits that changed.')}</span></figcaption>
-			<h4>{T('Omni の位置(192 ビット)', 'Omni position (192 bits)')}</h4>
+			<h4 class="key-omni">{T('Omni の位置(192 ビット)', 'Omni position (192 bits)')}</h4>
 			<div data-role="omni"></div>
 			<p class="detail" data-role="omni-text"></p>
-			<h4>{T('float(32 ビット)', 'float (32 bits)')}</h4>
+			<h4 class="key-standard">{T('float(32 ビット)', 'float (32 bits)')}</h4>
 			<div data-role="float"></div>
 			<p class="detail" data-role="float-text"></p>
-			<p class="note">{T('青が 1、灰色が 0 です。Omni は、上の 3 段が整数、下の 3 段が小数です。最初の 1 個は、正か負かの印です。', 'Blue is 1 and gray is 0. For Omni, the upper three rows are the whole part and the lower three rows are the fraction. The first one is the sign.')}</p>
+			<ul class="legend">
+				<li><i class="mark-omni"></i><i class="mark-standard"></i>1</li>
+				<li><i class="mark-zero"></i>0</li>
+			</ul>
+			<p class="note" data-tip>{T('Omni は、上の 3 段が整数、下の 3 段が小数です。最初の 1 個は、正か負かの印です。', 'For Omni, the upper three rows are the whole part and the lower three rows are the fraction. The first one is the sign.')}</p>
 			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
 				<div class="knob is-buttons"><span>{T('場所', 'Place')}</span><div class="seg-buttons" role="group" aria-label={T('場所', 'Place')} data-role="place"></div></div>
 				<div class="knob is-buttons"><span>{T('動かす長さ', 'Move')}</span><div class="seg-buttons" role="group" aria-label={T('動かす長さ', 'Move')} data-role="add"></div></div>
@@ -41,7 +45,7 @@ const docs = `/${lang}/omni/docs/`;
 		<figure class="fig" id="fig-journey">
 			<figcaption><strong>{T('1 つの点を追いかける', 'Follow one point')}</strong><span>{T('「次へ」で 1 歩ずつ進みます。場所と距離も変えられます。', 'Press Next to take one step. You can also change the place and the distance.')}</span></figcaption>
 			<ol class="journey" data-role="journey"></ol>
-			<p class="note">{T('点は、目の前より少し右上にあります。小さな数と回数の分け方は、説明用の一例です。縮め方の強さ(View Scale)は 1 です。', 'The point is slightly to the upper right. The split into small numbers and doublings is one example. The compression setting (View Scale) is 1.')}</p>
+			<p class="note" data-tip>{T('点は、目の前より少し右上にあります。小さな数と回数の分け方は、説明用の一例です。', 'The point is slightly to the upper right. The split into small numbers and doublings is one example.')}</p>
 			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
 				<div class="knob is-buttons"><span>{T('目の場所', 'Eye at')}</span><div class="seg-buttons" role="group" aria-label={T('目の場所', 'Eye at')} data-role="place"></div></div>
 				<label class="knob"><span>{T('点までの距離', 'Distance')}</span><input type="range" min="0" max="72" value="3" data-role="range" /><output data-role="value"></output></label>
@@ -70,6 +74,7 @@ const docs = `/${lang}/omni/docs/`;
 			import '../../scripts/omni-how/lesson-kit.js';
 			import '../../scripts/omni-how/shrink.js';
 			import '../../scripts/omni-how/one-point.js';
+			import '../../scripts/omni-figures.js';
 		</script>
 	</Fragment>
 </LessonLayout>

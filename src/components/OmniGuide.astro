@@ -115,9 +115,9 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 			<figcaption><strong>{T('同じ大きさに見える球を、目と外から見比べる', 'A sphere that always looks the same size, from the eye and from outside')}</strong><span>{T('球までの距離を変えてください。遠くするほど、球も大きくします。', 'Change the distance to the sphere. The sphere grows with the distance.')}</span></figcaption>
 			<div data-role="stage"></div>
 			<p class="detail" data-role="detail" aria-live="polite"></p>
-			<p class="note" data-tip>{T('球の直径は、球までの距離と同じにしています。右は、球を真ん中で切った断面です。', 'The diameter of the sphere equals its distance. The right side is a cross-section through its center.')}</p>
+			<p class="note" data-tip>{T('球の直径は、球までの距離と同じにしています。右は、球を真ん中で切った断面です。遠くするほど目から遠くに描きます。遠さは、縮めた後の距離に合わせた目安です。', 'The diameter of the sphere equals its distance. The right side is a cross-section through its center. It is drawn farther from the eye as it moves away; that gap roughly follows the compressed distance.')}</p>
 			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
-				<label class="knob"><span>{T('球までの距離', 'Distance to the sphere')}</span><input type="range" min="0" max="160" value="30" data-role="range" /><output data-role="value"></output></label>
+				<label class="knob"><span>{T('球までの距離', 'Distance to the sphere')}</span><input type="range" min="-20" max="160" value="30" data-role="range" /><output data-role="value"></output></label>
 			</div>
 		</figure>
 

@@ -82,9 +82,9 @@
 			const ring = (key) => Array.from({ length: 81 }, (_, i) => { const t = a * Math.sin((i / 40 - 1) * Math.PI / 2), p = scale(sphereAt(d, a, t)[key]); return [p * Math.cos(t), p * Math.sin(t)]; });
 			return { front: ring("front"), back: ring("back") };
 		};
-		const drawSide = (host, label, { front, back }) => {
+		const drawSide = (host, label, { front, back }, depth = 1) => {
 			const all = [...front, ...back], reach = Math.max(...all.map((p) => p[0])), tall = Math.max(...all.map((p) => p[1]));
-			const k = Math.min((W - 40) / reach, (H - 24) / 2 / tall), spot = ([z, y]) => [18 + z * k, H / 2 - y * k];
+			const k = Math.min((W - 40) / reach, (H - 24) / 2 / tall) * depth, spot = ([z, y]) => [18 + z * k, H / 2 - y * k];
 			const rays = [front[0], front[40], front[80]].map((p) => { const [x, y] = spot(p); return ["line", { x1: 18, y1: H / 2, x2: x, y2: y, class: "l-line" }]; });
 			host.replaceChildren(svg(W, H, label, ...rays, ["path", { d: line(back.map(spot)), class: "l-back" }], ["path", { d: line(front.map(spot)), class: "l-front" }],
 				["circle", { cx: 18, cy: H / 2, r: 7, class: "f-accent" }], ["text", { x: 10, y: H / 2 + 26 }, T("目", "Eye")]));
@@ -146,13 +146,15 @@
 			part(fig, "sizeValue").textContent = T(`${size.value} 度`, `${size.value}°`);
 			part(fig, "lampValue").textContent = angle === 0 ? T("正面", "Front") : T(`${angle < 0 ? "左" : "右"}から ${Math.abs(angle)} 度`, `${Math.abs(angle)}° ${angle < 0 ? "left" : "right"}`);
 			drawSide(part(fig, "before"), T("元の球を横から見た図", "The original sphere from the side"), side(d, a, (x) => x));
-			drawSide(part(fig, "after"), T("縮めた球を横から見た図", "The compressed sphere from the side"), side(d, a, (x) => F(x)));
+			// 縮めた後の距離が遠いほど、目から遠くに描く。近い球も見えるように、下駄をはかせる。
+			const depth = 0.3 + 0.7 * (F(d) / F(10 ** (Number(range.max) / 10)));
+			drawSide(part(fig, "after"), T("縮めた球を横から見た図", "The compressed sphere from the side"), side(d, a, (x) => F(x)), depth);
 			drawShell(d, a);
 			paint(part(fig, "wrong"), d, a, light, true);
 			paint(part(fig, "right"), d, a, light, false);
 			const center = F(sphereAt(d, a, 0).front), edge = F(sphereAt(d, a, a).front) * Math.cos(a), bend = (center - edge) / (edge * Math.tan(a));
-			state(fig, null, bend < -0.08 ? T("まだ、ふくらんでいます。", "Still bulging toward the eye.") : bend <= 0.08 ? T("ほぼ平らです。", "Almost flat.") : T("凹んだ皿です。中央が、ふちより奥にあります。", "A hollow dish. The center lies farther away than the rim."));
-			part(fig, "detail").textContent = T(`縮めた世界での奥行きは、中央が ${center.toFixed(2)}、ふちが ${edge.toFixed(2)} です。球の中心の近くでは、奥行きの向きに約 ${thinness(d).toFixed(1)} 分の 1 に縮んでいます。`, `In the compressed world, the center is at depth ${center.toFixed(2)} and the rim at ${edge.toFixed(2)}. Near the middle, depth is squeezed to about 1/${thinness(d).toFixed(1)}.`);
+			state(fig, null, thinness(d) < 1.05 ? T("近いので、元の球とほとんど同じ形です。", "Near, so almost the original sphere.") : bend < -0.08 ? T("まだ、ふくらんでいます。", "Still bulging toward the eye.") : bend <= 0.08 ? T("ほぼ平らです。", "Almost flat.") : T("凹んだ皿です。中央が、ふちより奥にあります。", "A hollow dish. The center lies farther away than the rim."));
+			part(fig, "detail").textContent = T(`縮めた世界での奥行きは、中央が ${distance(center)}、ふちが ${distance(edge)} です。${thinness(d) < 1.05 ? '' : `球の中心の近くでは、奥行きの向きに約 ${thinness(d).toFixed(1)} 分の 1 に縮んでいます。`}`, `In the compressed world, the center is at depth ${distance(center)} and the rim at ${distance(edge)}. ${thinness(d) < 1.05 ? '' : `Near the middle, depth is squeezed to about 1/${thinness(d).toFixed(1)}.`}`);
 		};
 		let from = null;
 		shell.addEventListener("pointerdown", (e) => { from = e.clientX; shell.setPointerCapture(e.pointerId); });

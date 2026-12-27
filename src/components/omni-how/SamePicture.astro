@@ -56,7 +56,7 @@ const docs = `/${lang}/omni/docs/`;
 			<p class="note" data-tip>{T('青い面が、目に見える側です。明るさは、面の向きと光の向きだけで決めた簡単な計算です。実際の Omni は、Unity の材質と光をそのまま使います。', 'The blue side faces the eye. Brightness here depends only on the direction of the surface and the light. The real Omni uses Unity materials and lights as they are.')}</p>
 			<div class="dock" role="group" aria-label={T('操作', 'Controls')}>
 				<p class="dock-state" data-role="state" aria-live="polite"></p>
-				<label class="knob"><span>{T('球までの距離', 'Distance')}</span><input type="range" min="3" max="160" value="160" data-role="range" /><output data-role="value"></output></label>
+				<label class="knob"><span>{T('球までの距離', 'Distance')}</span><input type="range" min="-20" max="160" value="160" data-role="range" /><output data-role="value"></output></label>
 				<label class="knob"><span>{T('見かけの大きさ', 'Apparent size')}</span><input type="range" min="4" max="60" value="50" data-role="size" /><output data-role="sizeValue"></output></label>
 				<label class="knob"><span>{T('光の向き', 'Light from')}</span><input type="range" min="-80" max="80" value="55" data-role="lamp" /><output data-role="lampValue"></output></label>
 			</div>

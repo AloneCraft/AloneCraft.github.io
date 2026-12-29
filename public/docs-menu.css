@@ -3,7 +3,7 @@
 @import url("/page-design-tokens.css");
 
 :root {
-	--ac-menu-width: 16rem;
+	--ac-menu-width: var(--ac-tree-now, 16rem); /* 幅の調整と長い名前の見せ方は docs-tree.css */
 	--ac-menu-top: 3.5rem;
 }
 

@@ -22,6 +22,8 @@ AloneCraft の製品紹介とドキュメントのサイト。Astro + Starlight 
 | `src/assets/` | 画像（ビルド時に最適化される） |
 | `src/styles/site.css` | ブランドページのスタイル |
 | `src/styles/starlight.css` | ドキュメントの色 |
+| `public/docs-menu.css`、`public/docs-menu.js` | Omni の文書以外の、左の目次。中身は `scripts/docs_menu.py` が書き込む |
+| `public/docs-tree.css`、`public/docs-tree.js` | 左の目次の幅の調整と、長い名前のツールチップ。Omni を含む全製品の文書で使う |
 
 日本語のページを変えたら、同じ作業で英語のページも直す。
 

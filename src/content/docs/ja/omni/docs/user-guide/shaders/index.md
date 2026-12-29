@@ -153,7 +153,7 @@ Shader Graph の 9 本と Decal は、Graph から作った Shader に同じ規�
 | Deferred 専用の Shader、HDRP、Built-in Render Pipeline の Shader | 対象外(例外は、Unity 組み込みの一部の Particle の Material だけ。[既存のプロジェクトを移す](/ja/omni/docs/advanced/migrate-existing-project/)) |
 | CGPROGRAM だけの Built-in 形式の Shader | 変換を拒否する。Shader Graph へ移すか、代わりの Shader を登録する |
 
-霧のように深度から距離を求める Fullscreen の Shader Graph も変換します。H2 が有効なときは、画面効果用の透視深度を Scene Depth で読み、物理的な奥行きへ戻します。変換を省くと、遠方の霧が薄く見える場合があります。
+霧のように深度から距離を求める Fullscreen の Shader Graph も変換します。等比深度が有効なときは、画面効果用の透視深度を Scene Depth で読み、物理的な奥行きへ戻します。変換を省くと、遠方の霧が薄く見える場合があります。
 
 ## 設定を変えたときの結果
 

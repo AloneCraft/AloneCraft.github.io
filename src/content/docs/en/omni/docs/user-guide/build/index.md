@@ -6,7 +6,7 @@ description: The preparation done automatically before a Player build that uses 
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
 
-A Player build that uses Logarithmic Rendering automatically makes the logarithmic shaders before the build. When the preparation cannot be done, or when there is an unsupported setting, it shows the reason and **stops before the build starts** (Fail Closed).
+A Player build that uses Logarithmic Rendering automatically makes the logarithmic shaders before the build. When the preparation cannot be done, or when there is an unsupported setting, it shows the reason and **stops before the build starts**.
 
 ## Purpose
 

@@ -31,7 +31,7 @@ description: 対数レンダリングの機能ごとの制限を 1 か所に集�
 | Deferred、Deferred+ は未対応 | 使うと Player のビルドが止まる | [Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)、[ビルド](/ja/omni/docs/user-guide/build/) |
 | 表示の Root を動かすと Light Probe の照明が標準と違う | 専用の部品を付け、Scene BRG で描く | [Light Probe・APV・Lightmap](/ja/omni/docs/user-guide/light-probes/) |
 | Lightmap・Light Probe・Reflection Probe は原点の近くで焼く | 遠い場所で焼くと光や影がずれる | [ライティング](/ja/omni/docs/user-guide/lighting/)、[Light Probe・APV・Lightmap](/ja/omni/docs/user-guide/light-probes/) |
-| 物理の照明を渡せない描き方は、照明を出さずに止まる | もっともらしい絵を出さない(Fail Closed) | [ライティング](/ja/omni/docs/user-guide/lighting/) |
+| 物理の照明を渡せない描き方は、照明を出さずに止まる | もっともらしい絵を出さない | [ライティング](/ja/omni/docs/user-guide/lighting/) |
 | とても大きな 1 枚の面が、近くの物体を覆う | 細かく分割して作る | [数値と幾何の限界](/ja/omni/docs/technical/limits/)、[描画と照明の症状](/ja/omni/docs/support/troubleshooting/rendering-and-lighting/) |
 | とても長い・遠くにずれた Mesh は崩れる | 長さと頂点のずれに上限がある | [数値と幾何の限界](/ja/omni/docs/technical/limits/) |
 | 木星・土星級の巨大な球が角ばって見える | 確立した回避策はない | [数値と幾何の限界](/ja/omni/docs/technical/limits/) |

@@ -121,7 +121,7 @@ The following values are fixed, not settings (constants in the code).
 ## Notes
 
 - **The target is only the Game main camera (`Camera.main`).** The Scene View and other cameras stay with URP Cascade shadows.
-- **When it cannot be used**, Virtual Shadows does nothing and stays with URP Cascade shadows. The reason appears once in the Console. Reasons include: random writes (UAV) are not available, WebGPU (not supported), no main light or no shadows, and the camera is too far from the origin (more than 2⁴⁰ m). It does not make plausible shadows (Fail Closed).
+- **When it cannot be used**, Virtual Shadows does nothing and stays with URP Cascade shadows. The reason appears once in the Console. Reasons include: random writes (UAV) are not available, WebGPU (not supported), no main light or no shadows, and the camera is too far from the origin (more than 2⁴⁰ m). It does not make plausible shadows.
 - **The target light is only the main light (Directional).** It does not work for the shadows of additional lights.
 - **There is no blurring of the shadow boundary (soft shadows).**
 - **For 1 to 3 frames right after startup, Cascade shadows are used.** This is because the fine shadow pages wait for a readback from the GPU.

@@ -12,7 +12,7 @@ Omni の対数描画では、画素をどこに描くか(ラスタライズ)と�
 
 - ラスタライズは写像後の位置 $\mathbf{p}'$、照明は写像前の物理の位置 $\mathbf{p}_{\text{phys}}$ で行います。法線と視線も写像前の値を使います。写像のヤコビ行列で変えた法線は、照明に使いません。
 - 自己中心の Camera では、写像は視線の向きを保つので、照明の結果は標準の描画と同じになります。安全域の中では、位置・遮蔽・照明・影・Lightmap が標準と同じ画像になることを約束しています。
-- 物理の照明データを正しく渡せない Lit の経路は、もっともらしい照明を作らず止まります(Fail Closed)。
+- 物理の照明データを正しく渡せない Lit の経路は、もっともらしい照明を作らず止まります。
 
 ## 記号
 
@@ -99,7 +99,7 @@ Legacy の経路(Scene BRG を使わない描画)は、Unity 標準の Light Pro
 
 Lightmap の UV は、写像後の clip の $w$ ではなく、写像前の clip の $w$ に基づく透視補間を保ちます。View Scale を変えても、同じ面の模様が滑りません。
 
-## Fail Closed
+## 描かずに止める
 
 物理の照明データを正しく渡せない経路では、照明の結果を作らずに止まります。
 
@@ -162,7 +162,7 @@ Lightmap の UV は、写像後の clip の $w$ ではなく、写像前の clip
 | APV の空間 | `Assets/Omni/Core/Runtime/Lighting/OmniAdaptiveProbeVolumeSpace.cs`、`OmniAdaptiveProbeVolumeSpaceContract.cs` | `TryEvaluate`、`TryRefreshNow`、`DedicatedVolumePriority`、`BasisTolerance` |
 | ベイクの空間と Logical の対応 | `Assets/Omni/Core/Runtime/Lighting/OmniLightingSpace.cs` | `TryToLightingPosition`、`TryToLogicalPosition` |
 | 光源の置き直し、Far の広げ方 | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `ResolveProjectionFarRequirement`、`TryGetPositionalLightFarRequirement`、`ResolveIncludeUnwarpedCullingVolume` |
-| 照明の約束、Fail Closed、Forward の扱い | `DevelopmentDocs/OmniUniversalInvariants.md` | 「描画と照明」 |
+| 照明の約束、止める条件、Forward の扱い | `DevelopmentDocs/OmniUniversalInvariants.md` | 「描画と照明」 |
 | 点光源の距離の減衰(URP) | URP の `ShaderLibrary/RealtimeLights.hlsl` | `DistanceAttenuation` |
 
 </details>
@@ -174,4 +174,4 @@ Lightmap の UV は、写像後の clip の $w$ ではなく、写像前の clip
 - [Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/): Renderer の選び方
 - [シャドウの処理](/ja/omni/docs/technical/shadows/): 影の空間
 - [座標空間](/ja/omni/docs/technical/coordinate-spaces/): 物理の位置の作り方
-- [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 止まる条件の一覧
+- [描かずに止める方針](/ja/omni/docs/technical/fail-closed/): 止まる条件の一覧

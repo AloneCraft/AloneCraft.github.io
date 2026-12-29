@@ -74,7 +74,7 @@ The preparation runs just before URP renders the camera (`beginCameraRendering`)
 
 | Path | Target | How values are received | Main conditions |
 | --- | --- | --- | --- |
-| 5a Regular Renderer | MeshRenderer and others that have a Radial-compatible Material | An ordinary opaque MeshRenderer is drawn with only the values shared by the camera and Unity's object matrix (Renderers are not scanned per camera). Objects under a Logical Transform and special objects get the mantissa and exponent written into a per-Renderer MaterialPropertyBlock | An object under a Logical Transform whose Material is not Radial-compatible is not drawn by a mapping camera ([The fail-closed policy](/en/omni/docs/technical/fail-closed/)) |
+| 5a Regular Renderer | MeshRenderer and others that have a Radial-compatible Material | An ordinary opaque MeshRenderer is drawn with only the values shared by the camera and Unity's object matrix (Renderers are not scanned per camera). Objects under a Logical Transform and special objects get the mantissa and exponent written into a per-Renderer MaterialPropertyBlock | An object under a Logical Transform whose Material is not Radial-compatible is not drawn by a mapping camera ([The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/)) |
 | 5b Scene BRG | Draws the Scene's Renderers together with BatchRendererGroup ([Scene BRG (batched rendering)](/en/omni/docs/user-guide/scene-brg/)) | Per-object values are placed in a GPU buffer and the ViewSnapshot is read at culling time | Not used while any camera is drawn with a URP Forward Renderer; 5a draws instead ([Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/)) |
 | 5c Terrain | The surface of a Terrain | Creates and draws patches that are not saved | A Terrain with five or more layers gets no patches and is drawn as a Unity Terrain. Patches are hidden while no camera maps ([Terrain and vegetation](/en/omni/docs/user-guide/terrain/)) |
 | 5d VFX Graph | The output of a Visual Effect | Code added to the logarithmic copy reads the values shared by the camera. A VFX far from the origin reads its values from a per-camera table (at most 32 entries) | A Renderer's MaterialPropertyBlock does not reach the VFX output ([VFX Graph](/en/omni/docs/user-guide/vfx-graph/)) |
@@ -137,7 +137,7 @@ For a standard Renderer using per-camera bounds with Light Probes set to `Blend 
 
 ## Limits
 
-- The only URP Renderers supported are Forward and Forward+. Deferred and Deferred+ cannot be used ([The fail-closed policy](/en/omni/docs/technical/fail-closed/)).
+- The only URP Renderers supported are Forward and Forward+. Deferred and Deferred+ cannot be used ([The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/)).
 - While any camera is drawn with a URP Forward Renderer, Scene BRG is not used. Forward's additional lights are passed as a per-object list, and BatchRendererGroup objects cannot read that list.
 - Drawing with DOTS and Entities Graphics is outside logarithmic rendering in 0.1.
 - XR camera MotionVectors are not supported.

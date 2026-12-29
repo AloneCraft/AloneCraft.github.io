@@ -74,7 +74,7 @@ Omni は、**カメラ 1 台ごとに写像の値を CPU で 1 回準備し、�
 
 | 経路 | 対象 | 値の受け取り方 | 主な条件 |
 | --- | --- | --- | --- |
-| 5a 通常の Renderer | Radial 対応の Material を持つ MeshRenderer など | 不透明の普通の MeshRenderer は、カメラで共有する値と Unity の物体の行列だけで描く(カメラごとに Renderer を走査しない)。Logical Transform の下の物と特殊な物は、Renderer ごとの MaterialPropertyBlock に仮数と指数を書く | Logical Transform の下で Material が Radial に対応しない物は、写像するカメラでは描かない([Fail Closed の方針](/ja/omni/docs/technical/fail-closed/)) |
+| 5a 通常の Renderer | Radial 対応の Material を持つ MeshRenderer など | 不透明の普通の MeshRenderer は、カメラで共有する値と Unity の物体の行列だけで描く(カメラごとに Renderer を走査しない)。Logical Transform の下の物と特殊な物は、Renderer ごとの MaterialPropertyBlock に仮数と指数を書く | Logical Transform の下で Material が Radial に対応しない物は、写像するカメラでは描かない([描かずに止める方針](/ja/omni/docs/technical/fail-closed/)) |
 | 5b Scene BRG | Scene の Renderer を BatchRendererGroup でまとめて描く([Scene BRG](/ja/omni/docs/user-guide/scene-brg/)) | GPU のバッファに物体ごとの値を置き、カリングのときに ViewSnapshot を読む | URP Forward の Renderer で描くカメラがある間は使わず、5a で描く([Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)) |
 | 5c Terrain | Terrain の地表 | 保存しない区画(patch)を作って描く | 5 レイヤー以上の Terrain は区画を作らず、Unity の Terrain のまま描く。写像しないカメラの間は区画を隠す([Terrain](/ja/omni/docs/user-guide/terrain/)) |
 | 5d VFX Graph | Visual Effect の出力 | 対数用の写しに足した処理が、カメラで共有する値を読む。原点から遠い VFX は、カメラごとの表(最大 32 個)から値を読む | Renderer の MaterialPropertyBlock は VFX の出力に届かない([VFX Graph](/ja/omni/docs/user-guide/vfx-graph/)) |
@@ -137,7 +137,7 @@ URP Forward で、カメラ自身を写像の中心とする単眼の透視投�
 
 ## 限界
 
-- 対応する URP の Renderer は Forward と Forward+ だけです。Deferred と Deferred+ は使えません([Fail Closed の方針](/ja/omni/docs/technical/fail-closed/))。
+- 対応する URP の Renderer は Forward と Forward+ だけです。Deferred と Deferred+ は使えません([描かずに止める方針](/ja/omni/docs/technical/fail-closed/))。
 - URP Forward の Renderer で描くカメラがある間は、Scene BRG を使いません。Forward の追加ライトは物体ごとの一覧で渡り、BatchRendererGroup の物体はその一覧を読めないためです。
 - DOTS と Entities Graphics の描画は、0.1 では対数描画の対象外です。
 - XR の Camera MotionVectors は対象外です。

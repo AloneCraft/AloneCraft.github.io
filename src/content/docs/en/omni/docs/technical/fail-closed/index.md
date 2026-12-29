@@ -1,5 +1,5 @@
 ---
-title: The fail-closed policy
+title: The stop-instead-of-guessing policy
 editUrl: false
 description: Omni's policy of stopping, rather than producing a plausible-looking image, on any path that cannot be confirmed to draw correctly, and the list of stopping conditions (Player Build, switching to logarithmic, drawing, picking).
 ---
@@ -30,7 +30,7 @@ Start with an object selected. Compare confirmed background with insufficient pi
 
 | Term | Meaning |
 | --- | --- |
-| Fail closed | When something cannot be confirmed, leaning toward stopping, not drawing, or not reporting success |
+| Stop instead of guessing | When something cannot be confirmed, leaning toward stopping, not drawing, or not reporting success |
 | Fail open | When something cannot be confirmed, leaning toward letting everything through. In Omni it is used only for processing that reduces how much is drawn (culling) and for the hardware near |
 | A build that uses logarithmic | A build for which the Omni Manager has Logarithmic recorded, or in which any Scene to be built has an enabled RadialCamera, a RadialCameraToggle, a reference such as a Prefab that contains a RadialCamera, or a reference to a generated file under `Assets/Radial` |
 
@@ -141,7 +141,7 @@ Not applicable. This page is a policy and a list of conditions, and has no formu
 ## Limits
 
 - On Direct3D 11 on Windows, which is not supported, and on environments whose support has not been verified (Metal on macOS, Vulkan on Linux and the like), the build is not stopped. It has not been verified that drawing is correct there ([Requirements](/en/omni/docs/overview/requirements/)).
-- Fail closed stops only on conditions that can be checked. Passing every check does not prove that the picture is correct in every Scene.
+- This policy stops only on conditions that can be checked. Passing every check does not prove that the picture is correct in every Scene.
 - The reasons it stopped appear in the build error, the Console, and the top of Omni Manager. The reasons an object cannot be selected in the Scene View are currently not shown on screen.
 
 ## Sources

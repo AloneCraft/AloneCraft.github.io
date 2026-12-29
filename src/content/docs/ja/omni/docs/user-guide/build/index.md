@@ -6,7 +6,7 @@ description: 対数レンダリングを使う Player のビルドの前に自�
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
 
-対数レンダリングを使う Player のビルドは、ビルドの前に、対数版のシェーダーを自動で作ります。準備ができない、または対応外の設定があるときは、理由を示してビルドを**始める前に止めます**(Fail Closed)。
+対数レンダリングを使う Player のビルドは、ビルドの前に、対数版のシェーダーを自動で作ります。準備ができない、または対応外の設定があるときは、理由を示してビルドを**始める前に止めます**。
 
 ## 目的
 

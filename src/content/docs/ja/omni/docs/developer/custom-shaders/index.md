@@ -31,7 +31,7 @@ description: 自分で書いたシェーダー(手書きの ShaderLab / HLSL)を
 | 色を書く固定機能(`SetTexture`、`Lighting`、`Fog`、`GrabPass`) | 同じ Properties の URP HLSL を別に作り、代わりのシェーダーとして登録する | 拒否される |
 | 色を書かない固定機能(Stencil 専用など) | 自動変換に任せ、確認だけ行う | 変換器が頂点と深度のプログラムを足す。条件は後の節 |
 | 画素ごとの深度が要る(レイマーチ、体積) | Shader Graph の Fullscreen(Depth Write)を検討する | 手書きの変換は、利用者の Pass が計算する深度を足さない |
-| 手書きのシェーダーで `SampleSceneDepth` を使う | 物理距離が必要なら変換済み Shader Graph の Scene Depth（Eye）を使う | H2 有効時、標準の読み取り用コピーは写像後の透視深度。手書きの読み取りには Graph の物理距離への変換が入らない |
+| 手書きのシェーダーで `SampleSceneDepth` を使う | 物理距離が必要なら変換済み Shader Graph の Scene Depth（Eye）を使う | 等比深度が有効なとき、標準の読み取り用コピーは写像後の透視深度。手書きの読み取りには Graph の物理距離への変換が入らない |
 | 手書きの全画面(ポスト、Blit) | URP のポスト用ヘッダを使う形は Shader Graph の Fullscreen へ移す | ポスト用ヘッダに届く Pass は変換されず、素通りする |
 | 2D、Deferred 専用、HDRP 専用 | 対応できない | 対象外 |
 | TextMesh Pro の ShaderLab(`TextMeshPro/…`。既定の 3D の文字は[自動で替わる](/ja/omni/docs/user-guide/shader-graph/#textmesh-pro-の文字)) | TMP_SDF-URP の Lit / Unlit の Shader Graph を使うか、代わりのシェーダーを登録する | 案内つきで拒否される |

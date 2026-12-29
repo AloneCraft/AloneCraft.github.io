@@ -108,7 +108,7 @@ The verification Scenes have a mechanism that captures and scores whether the st
 - The copy is rebuilt when the original `.vfx`, a Shader Graph it uses, or the version of Unity or a package changes.
 - After a copy is imported, Omni checks for shader errors, the number and names of the rendering passes, and whether the logarithmic processing is present.
 - The runtime Materials that VFX Graph holds, which are not Assets, do not appear in the Material list of the Omni Manager. Check them by VFX status.
-- When an output or node of an unknown form is found, or the check fails, Omni stops without using the copy and gives the reason (Fail Closed). This can also happen when a Unity update changes the VFX Graph templates.
+- When an output or node of an unknown form is found, or the check fails, Omni stops without using the copy and gives the reason. This can also happen when a Unity update changes the VFX Graph templates.
 
 For VFX that use a Shader Graph with `Output Single Mesh`, only the shader reference inside the copy is pointed to the generated version of that Shader Graph. The same applies to a `.shader`; if it has no logarithmic version yet, the version is created together with the copy. If it cannot be created, the reason is reported. The original `.vfx`, Shader Graph and `.shader` do not change.
 
@@ -131,7 +131,7 @@ The spatial contract of VFX is the same as for logarithmic Lit of a Mesh.
 | Sorting by distance in World space | The "target − viewpoint" distance after the mapping |
 | Processing that uses scene depth (Soft Particle, Decal output) | Converts the depth after the mapping back to physical distance before comparing |
 
-- The URP Lit output lights at the physical position. If a rendering pass without the logarithmic processing is found, that copy is not used, and the reason is reported (Fail Closed).
+- The URP Lit output lights at the physical position. If a rendering pass without the logarithmic processing is found, that copy is not used, and the reason is reported.
 - The Decal output maps the vertices of the volume, and restores the position of the receiving surface back to the physical position with the inverse mapping.
 - With an output that maps only the vertices, the depth inside a quad does not strictly follow the curved surface after the mapping. For this reason the color shifts a little at the edge of a Soft Particle (the line of intersection with the receiving surface).
 

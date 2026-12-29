@@ -67,7 +67,7 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 | シェーダー | URP の元のシェーダー | 標準の URP の Radial 版は同梱し、自作などは利用者の環境で生成する(どちらも `Assets/Radial` に置く)。変換できない Material は診断表示にする | [シェーダーの解析・変換・注入](/ja/omni/docs/technical/shader-conversion/) |
 | Rendering Path | Forward、Forward+、Deferred、Deferred+ | Forward と Forward+ だけ。Forward のカメラがある間は Scene BRG を使わない | [Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/) |
 | 2D(Sprite など) | 通常どおり | 写像しない。Logical Transform の下の 2D は、写像するカメラでは描かない | [制限事項](/ja/omni/docs/user-guide/limitations/) |
-| DOTS／Entities Graphics | 通常どおり | 0.1 では対象外。検出すると切替とビルドを止める | [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/) |
+| DOTS／Entities Graphics | 通常どおり | 0.1 では対象外。検出すると切替とビルドを止める | [描かずに止める方針](/ja/omni/docs/technical/fail-closed/) |
 | 対応環境 | URP が動く環境 | Shader Model 4.5 以上。モバイル、WebGL 2、OpenGL ES 3.0、macOS の OpenGL は、対数を使うビルドを止める | [対応環境](/ja/omni/docs/overview/requirements/) |
 
 ### 同じであること
@@ -116,5 +116,5 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 
 - [標準と Omni の違い(製品紹介)](/ja/omni/docs/overview/standard-vs-omni/): 数式を使わない説明
 - [技術仕様の読み方](/ja/omni/docs/technical/): 記号の約束
-- [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 止まる条件の一覧
+- [描かずに止める方針](/ja/omni/docs/technical/fail-closed/): 止まる条件の一覧
 - [数値と幾何の限界](/ja/omni/docs/technical/limits/): 崩れ始める条件

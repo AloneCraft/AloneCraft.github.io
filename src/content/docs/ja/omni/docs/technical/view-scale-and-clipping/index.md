@@ -15,7 +15,7 @@ Omni の対数描画は、Camera の Near・Far の意味を、論理空間(写�
 - $M = n_c / N$ です。$n_c$ は Camera の Inspector の Near(描画空間)、$N$ は `RadialCamera.nearClip`(論理空間、m)です。Omni は $n_c$ を書き換えません。
 - `RadialCamera` を追加すると、論理 Near はその Camera の Near から始まります。同じコンポーネントを再有効にしたときは、後から設定した論理 Near を使います。シーンに保存した値は、開き直したときも使われます。
 - 写像はごく近い範囲も縮めるので、論理 Near の平面は、1 枚のハードウェアの Near の平面では表せません。Omni はハードウェアの Near を、画面の隅で切りすぎない位置 $n_{hw}$ へ置きます。そのぶん画面の中央では、論理 Near より少し手前まで残ります(中心の under-clip)。
-- 論理 Far $L$ は、物体ごとの判定(論理空間の球)と、ハードウェアの Far(写像後の距離 $F(L)$ をもとに決める)の 2 つで効きます。交点方式のシェーダーと、H2 が有効なカメラでは、画素ごとに論理 Far の平面でも切ります。
+- 論理 Far $L$ は、物体ごとの判定(論理空間の球)と、ハードウェアの Far(写像後の距離 $F(L)$ をもとに決める)の 2 つで効きます。交点方式のシェーダーと、等比深度が有効なカメラでは、画素ごとに論理 Far の平面でも切ります。
 
 ## 記号
 
@@ -108,9 +108,9 @@ $N\,M = n_c$ なので、$F(N/\cos\theta_c) = \log_2(1 + n_c/\cos\theta_c)$ で�
 変換した URP のシェーダー(Lit、Simple Lit、Baked Lit、Unlit とその深度・法線のパス)は、ハードウェアの Near に頼らず、画素シェーダーで論理 Near の平面で切ります。
 
 - 頂点シェーダーは clip 座標の $z$ を $w/2$ にし、ハードウェアが Near と Far で切らないようにします(`OmniRadialLogicalNearRasterClip`、交点方式では `OmniFacePlaneRasterClip`)。
-- 画素シェーダーは、画素の面上の点の論理空間の奥行き $(\mathbf{P}-\mathbf{E})\cdot\hat{\mathbf{f}}$ を求め、$N$ より手前なら捨てます。Far 側は、交点方式と、H2 が有効なカメラでは、論理 Far の平面より奥の画素を捨てます。それ以外では、写像後の深度がハードウェアの Far を越えた画素を捨てます(`OmniRadialResolveFragmentDepth` の第 4 引数 `true`、`OmniFacePlaneDepth`)。
+- 画素シェーダーは、画素の面上の点の論理空間の奥行き $(\mathbf{P}-\mathbf{E})\cdot\hat{\mathbf{f}}$ を求め、$N$ より手前なら捨てます。Far 側は、交点方式と、等比深度が有効なカメラでは、論理 Far の平面より奥の画素を捨てます。それ以外では、写像後の深度がハードウェアの Far を越えた画素を捨てます(`OmniRadialResolveFragmentDepth` の第 4 引数 `true`、`OmniFacePlaneDepth`)。
 
-この処理は、目が写像の中心にある透視投影の Camera で働きます(観察カメラ、正投影、剛体アンカーの物は除く)。この処理を持たないシェーダーと、H2 が無効なときの Shader Graph は、ハードウェアの Near $n_{hw}$ で切られるので、中心の under-clip の分だけ手前が残ります。
+この処理は、目が写像の中心にある透視投影の Camera で働きます(観察カメラ、正投影、剛体アンカーの物は除く)。この処理を持たないシェーダーと、等比深度が無効なときの Shader Graph は、ハードウェアの Near $n_{hw}$ で切られるので、中心の under-clip の分だけ手前が残ります。
 
 ### 論理 Far
 

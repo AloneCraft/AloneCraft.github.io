@@ -15,7 +15,6 @@ Editor の画面に出る言葉は、画面の表記のまま書いています�
 
 | 用語 | 英語 | 意味 |
 | --- | --- | --- |
-| <a id="fail-closed"></a>**Fail Closed** | fail closed | 正しく描けると確かめられない経路では、もっともらしい絵を出さずに止まる方針。 |
 | <a id="logical-transform"></a>**Logical Transform** | Logical Transform | Logical 座標を持つコンポーネント(Omni.Logical.Transform)。Add Component では Omni/Logical Transform。 |
 | <a id="logical-coordinates"></a>**Logical 座標** | Logical coordinates | Omni が位置・回転・Scale の正本として持つ高精度の座標。位置は 192 bit の固定小数点(Q95.96)で持つ。 |
 | <a id="omni-manager"></a>**Omni Manager** | Omni Manager | 描画方式の切替、Material とシェーダーの状態、Scene BRG、ベイクを扱う Editor のウィンドウ。 |
@@ -31,6 +30,7 @@ Editor の画面に出る言葉は、画面の表記のまま書いています�
 | <a id="logarithmic-rendering"></a>**対数レンダリング** | Logarithmic Rendering | Omni Manager で選ぶ描画方式のひとつ。Material を対数版のシェーダーへ切り替え、Radial の写像で描く。 |
 | <a id="center-under-clip"></a>**中心の under-clip** | Center Under-clip | 画面の中央で、クリップの位置が論理 Near よりわずかに手前へずれる量。四隅で切りすぎないよう、ハードウェアの Near を安全側へ倒すために生じる。 |
 | <a id="standard-rendering"></a>**標準レンダリング** | Standard Rendering | Omni Manager で選ぶ描画方式のひとつ。Unity 標準(URP)のシェーダーのまま描く。 |
+| <a id="fail-closed"></a>**描かずに止める方針** | stop instead of guessing | 正しく描けると確かめられない経路では、もっともらしい絵を出さずに止まる方針。 |
 | <a id="mapped-space"></a>**描画空間(写像後)** | render space (mapped) | 写像をかけた後の空間。GPU がラスタライズに使う。遠くほど縮む。単位は Unity の距離の単位。 |
 | <a id="conversion-guarantee"></a>**変換の保証** | conversion guarantee | Omni が、シェーダーごとに対数版の変換と描画をどこまで確かめたかを示す段階(保証済み、検査のみ合格、変換不能)。記録は保証表(guarantee table)にある。 |
 | <a id="unconvertible"></a>**変換不能** | unconvertible | 変換の保証の段階のひとつ。対数版を作れない。その Material は診断表示になる。 |

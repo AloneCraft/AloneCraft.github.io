@@ -65,7 +65,7 @@ URP が Graph へ渡す視線は、Radial では論理視線になりません(�
 
 ## Scene Depth
 
-H2 が有効なとき、深度テスト用のアタッチメントは論理奥行きを H2 で符号化して保持します。変換済みの Graph で Scene Depth を使うと、Omni が読み取り用の透視深度から物理的な奥行きを復元します。メートル単位の比較には **Eye** を選びます。**Raw** も Graph 用に符号化した値なので、H2 の復号を重ねないでください。
+等比深度が有効なとき、深度テスト用のアタッチメントは論理奥行きを等比深度で符号化して保持します。変換済みの Graph で Scene Depth を使うと、Omni が読み取り用の透視深度から物理的な奥行きを復元します。メートル単位の比較には **Eye** を選びます。**Raw** も Graph 用に符号化した値なので、等比深度の復号を重ねないでください。
 
 - Fullscreen では、Scene Depth ノードが無くても働きます。
 - Lit / Unlit では、Graph が深度テクスチャを要求するとき(Scene Depth、Scene Depth Difference、深度を使う Sub Graph があるとき)だけ働きます。
@@ -90,7 +90,7 @@ Custom Function(Type = File)は、重い処理に使います。入口は `Asset
 | `RadialPreserveEmission` | 論理視線と元の Emission | Emission をそのまま通す。論理視線を fragment へ保存する | 変換器(Emission を持つ Lit) |
 | `RadialPreserveDecalAlpha` | 元の Alpha | そのまま通す。Projector の深度の復元を有効にする | 変換器(Decal) |
 | `RadialPreserveFullscreenColor` | 元の色 | そのまま通す。Scene Depth の物理への置き換えを有効にする | 変換器(Fullscreen) |
-| `RadialFullscreenDepth` | 画面位置、物理の深度、Mode(0 = Eye、1 = Linear01、2 = Raw) | 使用中の深度形式で書き込むための値（H2 有効時は物理的な奥行きを H2 で符号化） | 変換器(Depth Write を有効にした Fullscreen) |
+| `RadialFullscreenDepth` | 画面位置、物理の深度、Mode(0 = Eye、1 = Linear01、2 = Raw) | 使用中の深度形式で書き込むための値（等比深度が有効なときは物理的な奥行きを等比深度で符号化） | 変換器(Depth Write を有効にした Fullscreen) |
 
 これらは、**変換器が写しの Graph へ自動で足します。自分で置く必要はありません。** 値をそのまま通す関数があるのは、Graph にこの include を保たせ、include の中の置き換え(頂点フック、深度の復元)を有効にするためです。一覧は [Custom Function(API リファレンス)](/ja/omni/docs/api/shadergraph/custom-functions/)にあります。
 

@@ -90,10 +90,10 @@ function panel(name, color, extra, fn, bound) {
 		svg.setAttribute('aria-label', `${name}. ${len(state.d)}. ${FORMATS.map((f, i) => `${f.name} ${Number.isFinite(values[i]) ? len(values[i]) : '—'}`).join(', ')}`);
 	} };
 }
-const method = K.seg(['Omni の方式', 'Omni method'], [{ value: 'h2', label: 'H2' }, { value: 'legacy', label: ['従来', 'Legacy'] }], state.method, (v) => { state.method = v; draw(); });
+const method = K.seg(['Omni の方式', 'Omni method'], [{ value: 'h2', label: ['等比深度', 'Log-uniform'] }, { value: 'legacy', label: ['従来', 'Legacy'] }], state.method, (v) => { state.method = v; draw(); });
 const panels = [
 	panel(t(['標準の Unity', 'Standard Unity']), 'var(--k-standard)', [], standard, () => state.cf),
-	panel('Omni', 'var(--k-omni)', [method, K.info(['H2 は既定の方式です。どの距離でも、距離に対する細かさが同じです。\n従来の方式は、H2 の条件を満たさないカメラで使います。D24 は直線深度、D16 と D32 は透視深度です。', 'H2 is the default. Its step stays proportional to distance everywhere.\nCameras that do not meet the H2 conditions use the legacy method: linear depth for D24, perspective depth for D16 and D32.'])], (d, i) => (state.method === 'h2' ? h2 : legacy)(d, i), () => Infinity),
+	panel('Omni', 'var(--k-omni)', [method, K.info(['等比深度は既定の方式です。どの距離でも、距離に対する細かさが同じです。\n従来の方式は、等比深度の条件を満たさないカメラで使います。D24 は直線深度、D16 と D32 は透視深度です。', 'log-uniform depth is the default. Its step stays proportional to distance everywhere.\nCameras that do not meet the log-uniform depth conditions use the legacy method: linear depth for D24, perspective depth for D16 and D32.'])], (d, i) => (state.method === 'h2' ? h2 : legacy)(d, i), () => Infinity),
 ];
 const draw = () => { for (const p of panels) p.draw(); };
 const distance = K.ruler(['調べる距離', 'Distance to inspect'], { min: X.min, max: X.max, value: state.d, change: (v) => { state.d = v; draw(); }, marks: [

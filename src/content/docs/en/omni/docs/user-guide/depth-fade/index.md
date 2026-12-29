@@ -29,7 +29,7 @@ Drag the floor left or right to change its gap from the particle. Change "Camera
 
 ## How it works
 
-For a fade width in metres, compare the water surface and the object behind it in the same units. With H2 active, the depth attachment stores encoded logical eye depth. Screen effects receive a texture converted to perspective depth in mapped space. Both values require conversion before you can compare them with a distance in metres.
+For a fade width in metres, compare the water surface and the object behind it in the same units. With log-uniform depth active, the depth attachment stores encoded logical eye depth. Screen effects receive a texture converted to perspective depth in mapped space. Both values require conversion before you can compare them with a distance in metres.
 
 When the Scene Depth node in a converted Graph samples a perspective camera’s depth texture, Omni recovers depth in three steps.
 
@@ -44,7 +44,7 @@ The implementation is `OmniRadialGraphPhysicalSceneDepth` in `RadialWarpNode.hls
 | | Object Graph (Lit, Unlit) | Full-screen Graph (Fullscreen) |
 | --- | --- | --- |
 | Scene Depth value | Regular depth texture sampling uses logical Near and Far. A mesh variant that fetches tile depth directly keeps the original depth parameters | Uses logical Near and Far for a converted perspective camera |
-| Per-pixel depth output | The mesh surface determines depth. Lit and Unlit Graphs have no depth output block | Enable Depth Write to supply Eye, Linear01 or Raw. When H2 is active, Omni encodes physical eye depth with H2 |
+| Per-pixel depth output | The mesh surface determines depth. Lit and Unlit Graphs have no depth output block | Enable Depth Write to supply Eye, Linear01 or Raw. When log-uniform depth is active, Omni encodes physical eye depth with log-uniform depth |
 | Passes where the replacement works | Passes that request Scene Depth, such as the color (Forward) Pass | The Fullscreen Pass |
 | Passes where the replacement does not work | ShadowCaster, Meta, the Decal Projector | None |
 
@@ -87,7 +87,7 @@ Depth Fade has no Omni settings. The following are standard URP settings.
 <summary>Show</summary>
 
 
-- **Raw mode** returns the converted Scene Depth value for the Graph. Do not apply H2 decoding a second time. Use Eye for a fade width in metres.
+- **Raw mode** returns the converted Scene Depth value for the Graph. Do not apply log-uniform depth decoding a second time. Use Eye for a fade width in metres.
 - **Using Linear01 (full-screen Graph)**: if you leave the logical Far Clip at its default, the value is close to 0 at most pixels. To build an effect decided by distance, set the logical Far Clip or use Eye.
 
 </details>

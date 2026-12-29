@@ -133,5 +133,5 @@ A を選択済みとして、背景、ID を読めない場合、Overlay の上�
 
 - [Scene View(ユーザーガイド)](/ja/omni/docs/user-guide/scene-view/): 操作の一覧
 - [深度バッファと深度の精度](/ja/omni/docs/technical/depth/): 選択と表示が共有する深度
-- [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 確かめられない結果を成功にしない考え方
+- [描かずに止める方針](/ja/omni/docs/technical/fail-closed/): 確かめられない結果を成功にしない考え方
 - [Unity 標準の描画との技術的な違い](/ja/omni/docs/technical/differences-from-urp/): 標準の Picking との違い

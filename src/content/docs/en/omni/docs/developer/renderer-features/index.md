@@ -18,7 +18,7 @@ Move the surface past the 8 m boundary. The fullscreen vertices still cover the 
 
 ## Key points
 
-- For a Radial camera, the depth buffer holds **mapped (render space) depth**. It is not the physical depth in logical space (unmapped). The exception is `activeDepthTexture` of a camera with H2 enabled, which holds logical-space eye depth encoded with H2 ([Depth](/en/omni/docs/technical/depth/)).
+- For a Radial camera, the depth buffer holds **mapped (render space) depth**. It is not the physical depth in logical space (unmapped). The exception is `activeDepthTexture` of a camera with log-uniform depth enabled, which holds logical-space eye depth encoded with log-uniform depth ([Depth](/en/omni/docs/technical/depth/)).
 - A distance obtained the standard way (`SampleSceneDepth` → `LinearEyeDepth`) is a mapped distance. If you compare it with physical distances, or use it as a physical position, the result is off.
 - When you need a physical position, reconstruct the **mapped position** from depth, and use the per-camera values to **turn it back into a physical position**.
 - For Shader Graph's Fullscreen, the converter inserts this conversion automatically ([Working with Shader Graph](/en/omni/docs/developer/shader-graph/)). For hand-written full-screen shaders and C# Renderer Features, you do it.

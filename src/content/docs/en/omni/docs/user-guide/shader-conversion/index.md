@@ -70,17 +70,17 @@ Conversion itself has no settings. The settings that change what is converted ar
 
 ### What conversion adds
 
-![Before and after conversion. On the left is the original Shader, with three Passes (P1, P2, P3). On the right is the generated copy, where W, D and L are added to each Pass, and S and G are added.](/omni/docs/shared/Diagrams/shader-conversion-before-after.svg)
+![Before and after conversion. On the left is the original Shader, with three Passes (Pass 1 to 3). On the right is the generated copy, where mapping, depth and lighting are added to each Pass, and selection Passes and properties are added.](/omni/docs/shared/Diagrams/shader-conversion-before-after.svg)
 
-P3 in the figure is an example of a Pass to which nothing is added (such as ShadowCaster). The symbols in the figure are as follows. What is added changes with the shape of the Shader and with what conversion could actually inject.
+Pass 3 in the figure is an example of a Pass to which nothing is added (such as ShadowCaster). The things the figure shows as added are as follows. What is added changes with the shape of the Shader and with what conversion could actually inject.
 
-| Symbol | What is added | Contents |
+| Label | What is added | Contents |
 | --- | --- | --- |
-| W | Vertex mapping | Inserts the logarithmic mapping into the calls of the functions that produce the vertex position (`TransformObjectToHClip`, `GetVertexPositionInputs`). The functions that return the normal and the view direction are also replaced with logarithmic ones |
-| D | Per-pixel depth | Writes the depth after the mapping for each pixel (`SV_Depth`). It goes into the color, DepthOnly and DepthNormals Passes |
-| L | Physical lighting | Calculates lighting at the true position, not after the mapping. It goes into the Passes of Lit, SimpleLit, BakedLit, Particles Lit and SimpleLit, SpeedTree 7 and 8, and TerrainLit |
-| S | Pass for Scene selection | Passes for selecting by clicking in the Scene View (Picking and SceneSelection) |
-| G | Properties | Properties for logarithmic drawing that start with `_RadialGlobal_` |
+| Map | Vertex mapping | Inserts the logarithmic mapping into the calls of the functions that produce the vertex position (`TransformObjectToHClip`, `GetVertexPositionInputs`). The functions that return the normal and the view direction are also replaced with logarithmic ones |
+| Depth | Per-pixel depth | Writes the depth after the mapping for each pixel (`SV_Depth`). It goes into the color, DepthOnly and DepthNormals Passes |
+| Light | Physical lighting | Calculates lighting at the true position, not after the mapping. It goes into the Passes of Lit, SimpleLit, BakedLit, Particles Lit and SimpleLit, SpeedTree 7 and 8, and TerrainLit |
+| Select | Pass for Scene selection | Passes for selecting by clicking in the Scene View (Picking and SceneSelection) |
+| Props | Properties | Properties for logarithmic drawing that start with `_RadialGlobal_` |
 
 Other handling:
 

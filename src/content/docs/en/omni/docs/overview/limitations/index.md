@@ -32,7 +32,7 @@ For the list of supported environments, see [Requirements](/en/omni/docs/overvie
 | Spheres the size of Jupiter or Saturn | When you get close, they look angular. No workaround has been established |
 | Light Probes and baking | In a Scene where the display Root has been moved, Light Probe lighting differs from standard. Bake near the origin |
 | Materials that cannot be converted | Shaders that cannot be converted are shown with yellow and black stripes and a red X. Omni does not guess and replace them with a similar Shader |
-| Lit paths that cannot receive lighting | No plausible image is output, and nothing is drawn ([Technical reference: Fail Closed](/en/omni/docs/technical/fail-closed/)) |
+| Lit paths that cannot receive lighting | No plausible image is output, and nothing is drawn ([Technical reference: Stop instead of guessing](/en/omni/docs/technical/fail-closed/)) |
 
 ## When you start using it
 

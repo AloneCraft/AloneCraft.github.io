@@ -15,7 +15,7 @@ The mapping itself is defined in [The radial logarithmic mapping](/en/omni/docs/
 - $M = n_c / N$. $n_c$ is the Near in the Camera Inspector (render space), and $N$ is `RadialCamera.nearClip` (logical space, in m). Omni does not rewrite $n_c$.
 - When you add a `RadialCamera`, its logical near starts at the Camera's Near. Re-enabling the same component keeps any later edits. Reopening the scene also keeps values saved in the scene.
 - The mapping also compresses the very near range, so the logical near plane cannot be represented by a single hardware near plane. Omni places the hardware near at a position $n_{hw}$ that does not over-clip the corners of the screen. As a result, at the center of the screen things remain slightly in front of the logical near (the center under-clip).
-- The logical far $L$ takes effect in two ways: a per-object test (a sphere in logical space) and the hardware far (chosen from the mapped distance $F(L)$). With the face-plane method, and on cameras with H2 enabled, pixels are also clipped at the logical far plane.
+- The logical far $L$ takes effect in two ways: a per-object test (a sphere in logical space) and the hardware far (chosen from the mapped distance $F(L)$). With the face-plane method, and on cameras with log-uniform depth enabled, pixels are also clipped at the logical far plane.
 
 ## Symbols
 
@@ -108,9 +108,9 @@ Since $N\,M = n_c$, $F(N/\cos\theta_c) = \log_2(1 + n_c/\cos\theta_c)$. Therefor
 The converted URP shaders (Lit, Simple Lit, Baked Lit, Unlit and their depth and normals passes) do not rely on the hardware near. They clip at the logical near plane in the pixel shader.
 
 - The vertex shader sets the clip-space $z$ to $w/2$ so that the hardware does not clip at near and far (`OmniRadialLogicalNearRasterClip`, and `OmniFacePlaneRasterClip` in the face-plane method).
-- The pixel shader obtains the logical-space depth $(\mathbf{P}-\mathbf{E})\cdot\hat{\mathbf{f}}$ of the point on the pixel's surface and discards the pixel if it is in front of $N$. On the far side, with the face-plane method and on cameras with H2 enabled, it discards pixels beyond the logical far plane. Otherwise it discards pixels whose mapped depth exceeds the hardware far (the fourth argument `true` of `OmniRadialResolveFragmentDepth`, and `OmniFacePlaneDepth`).
+- The pixel shader obtains the logical-space depth $(\mathbf{P}-\mathbf{E})\cdot\hat{\mathbf{f}}$ of the point on the pixel's surface and discards the pixel if it is in front of $N$. On the far side, with the face-plane method and on cameras with log-uniform depth enabled, it discards pixels beyond the logical far plane. Otherwise it discards pixels whose mapped depth exceeds the hardware far (the fourth argument `true` of `OmniRadialResolveFragmentDepth`, and `OmniFacePlaneDepth`).
 
-This processing works on a perspective Camera whose eye is at the center of the mapping (the observer camera, orthographic projection and rigid-anchored objects are excluded). A shader without this processing, and a Shader Graph when H2 is disabled, is clipped at the hardware near $n_{hw}$, so things remain in front by the amount of the center under-clip.
+This processing works on a perspective Camera whose eye is at the center of the mapping (the observer camera, orthographic projection and rigid-anchored objects are excluded). A shader without this processing, and a Shader Graph when log-uniform depth is disabled, is clipped at the hardware near $n_{hw}$, so things remain in front by the amount of the center under-clip.
 
 ### Logical far
 

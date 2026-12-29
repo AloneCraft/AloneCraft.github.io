@@ -63,7 +63,7 @@ TextMesh Pro 3D text can be drawn in logarithmic rendering without the Graphs ab
 - **For Decal, make Active Targets a single Universal.** This is so that conversion does not stop.
 - **Take the view direction with the View Direction node.** Object, View or World are all fine, and conversion replaces it with the logical view direction. The logical view direction is also connected to Fresnel Effect, Reflection Probe and Sample Reflected Cubemap whose view-direction input is not connected. In Fullscreen and Decal Graphs there is neither replacement nor warning.
 - **Compute vertex deformation in Object space.** A round trip that goes out to World and back to Object passes through Unity's float matrices, and precision breaks at huge coordinates.
-- **Read depth with the Scene Depth node.** With H2 active, Omni supplies a perspective depth copy for screen effects. Select **Eye** in the converted Graph to compare physical depths in metres.
+- **Read depth with the Scene Depth node.** With log-uniform depth active, Omni supplies a perspective depth copy for screen effects. Select **Eye** in the converted Graph to compare physical depths in metres.
 - **Write heavy processing in the HLSL of a Custom Function node (Type = File).** Name the function `FunctionName_float` and set the Graph precision to Single. Pass position, view direction, normal, depth and time as arguments from the input nodes.
 - **Make global values such as time into Graph properties.** Set the Scope of that property to Global.
 
@@ -141,7 +141,7 @@ The way to avoid this is to make the shell of the effect a size that does not ov
 - For pixels that are not hit, use alpha 0 and a "far" depth. With the depth comparison (Less Equal), it does not overwrite what was already drawn.
 - "Far" is a large value such as 1e30 for Eye Depth, 1 for Linear01 Depth, and the far value (`UNITY_RAW_FAR_CLIP_VALUE`) for Raw Depth. Do not use an Eye Depth equal to the Camera's far.
 - If you read the depth of the floor inside ray tracing, enable the Camera's depth texture.
-- With Depth Write enabled, Omni writes the depth supplied by the Graph using the scene’s encoding. If H2 is active, Omni encodes physical eye depth with H2. See [Depth Fade](/en/omni/docs/user-guide/depth-fade/) for reading distance with Scene Depth.
+- With Depth Write enabled, Omni writes the depth supplied by the Graph using the scene’s encoding. If log-uniform depth is active, Omni encodes physical eye depth with log-uniform depth. See [Depth Fade](/en/omni/docs/user-guide/depth-fade/) for reading distance with Scene Depth.
 
 </details>
 

@@ -56,7 +56,7 @@ Omni は、URP のシェーダーを**利用者のプロジェクトの中で**�
 | 5 生成物 | `Assets/Radial` の下へ書く。GUID は元の Asset の GUID から計算する(下の「生成物と GUID」) | — |
 | 6 照合 | 元と出力の指紋、約束の版を保証表の行と比べて判定を付ける | — |
 
-変換不能の Material は、似たシェーダーへ推測で置き換えません。黄色と黒の斜線に赤い × の**診断表示**にして、どの Material がなぜ変換できないかを Omni Manager に出します([Fail Closed の方針](/ja/omni/docs/technical/fail-closed/))。
+変換不能の Material は、似たシェーダーへ推測で置き換えません。黄色と黒の斜線に赤い × の**診断表示**にして、どの Material がなぜ変換できないかを Omni Manager に出します([描かずに止める方針](/ja/omni/docs/technical/fail-closed/))。
 
 ### 変換の対象
 
@@ -213,4 +213,4 @@ Shading Rate サンプルの草は、バッファから組み立てたワール�
 - [Omni Manager のシェーダー タブ](/ja/omni/docs/user-guide/omni-manager-shaders/): 判定と警告の見方
 - [シェーダーの注入(開発者ガイド)](/ja/omni/docs/developer/shader-injection/): 注入の入口
 - [include ファイル](/ja/omni/docs/api/hlsl/includes/): 公開の include
-- [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 変換不能のときの止まり方
+- [描かずに止める方針](/ja/omni/docs/technical/fail-closed/): 変換不能のときの止まり方

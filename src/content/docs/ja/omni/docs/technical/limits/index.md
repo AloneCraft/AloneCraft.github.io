@@ -6,7 +6,7 @@ description: Omni が扱える値の範囲(Logical の固定小数点、GPU の 
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
 
-このページは、Omni が扱える値の範囲と、崩れ始める条件を、実装の定数と確かめた観測を根拠に一覧にします。止まる条件は [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/) にあります。このページの多くは、止まらずに見た目が崩れる限界です。
+このページは、Omni が扱える値の範囲と、崩れ始める条件を、実装の定数と確かめた観測を根拠に一覧にします。止まる条件は [描かずに止める方針](/ja/omni/docs/technical/fail-closed/) にあります。このページの多くは、止まらずに見た目が崩れる限界です。
 
 ## 要点
 
@@ -167,4 +167,4 @@ Near と Far に同じ係数を掛けても比は変わらないので、比を�
 - [論理数値の表現と精度](/ja/omni/docs/technical/logical-numbers/): 固定小数点の範囲と分解能
 - [頂点変換と大きな三角形](/ja/omni/docs/technical/vertex-transform/): 交点方式・奥行き対数補間・近傍切り出し
 - [View Scale と Near・Far](/ja/omni/docs/technical/view-scale-and-clipping/): Near と Far の決め方
-- [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/): 止まる条件
+- [描かずに止める方針](/ja/omni/docs/technical/fail-closed/): 止まる条件

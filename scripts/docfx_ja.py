@@ -2,6 +2,7 @@
 
 対象は DocFX の定型の形だけ。説明文、型名、メンバー名は変えない。
 """
+import json
 import re
 
 # 見出しと定義の名前。
@@ -68,6 +69,16 @@ MESSAGES = {
     "downloadPdf": "PDF をダウンロード",
 }
 
+# 一番上の目次(toc.json)の名前。ページの上の道順は、画面側がここから作る。
+NAVIGATION = {
+    "Home": "ホーム",
+    "Guides": "ガイド",
+    "Architecture": "設計",
+    "Performance & Tuning": "性能",
+    "Vision": "今後の方針",
+    "API Reference": "API リファレンス",
+}
+
 ATTRIBUTES = {
     'title="View source"': 'title="ソースを見る"',
     'placeholder="Search"': 'placeholder="検索"',
@@ -99,6 +110,13 @@ def translate(html):
     return html
 
 
+def translate_navigation(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for item in data["items"]:
+        item["name"] = NAVIGATION.get(item["name"], item["name"])
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
 def localize(folder):
     """フォルダーの中の DocFX のページを書き換えて、件数を返す。"""
     count = 0
@@ -110,4 +128,5 @@ def localize(folder):
         count += 1
     if not count:
         raise ValueError(f"日本語にする DocFX のページがありません: {folder}")
+    translate_navigation(folder / "toc.json")
     return count

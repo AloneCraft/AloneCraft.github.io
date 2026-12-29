@@ -65,7 +65,7 @@ This example applies an effect only within eight metres at the centre pixel. Mov
 
 ## Scene Depth
 
-With H2 active, the depth attachment holds H2-encoded logical eye depth for depth testing. In a converted Graph, Scene Depth recovers physical depth from the perspective sampling copy. Select **Eye** to compare depths in metres. **Raw** uses the Graph’s own depth parameters, so do not apply H2 decoding again.
+With log-uniform depth active, the depth attachment holds log-uniform depth-encoded logical eye depth for depth testing. In a converted Graph, Scene Depth recovers physical depth from the perspective sampling copy. Select **Eye** to compare depths in metres. **Raw** uses the Graph’s own depth parameters, so do not apply log-uniform depth decoding again.
 
 - In Fullscreen, it works even without a Scene Depth node.
 - In Lit / Unlit, it works only when the Graph requires the depth texture (when there is Scene Depth, Scene Depth Difference, or a Sub Graph that uses depth).
@@ -90,7 +90,7 @@ Use Custom Function (Type = File) for heavy processing. The entry points are in 
 | `RadialPreserveEmission` | The logical view vector and the original Emission | Passes Emission through as it is. Saves the logical view vector to the fragment | The converter (Lit with Emission) |
 | `RadialPreserveDecalAlpha` | The original Alpha | Passes it through as it is. Enables the Projector's depth reconstruction | The converter (Decal) |
 | `RadialPreserveFullscreenColor` | The original color | Passes it through as it is. Enables the replacement of Scene Depth with physical depth | The converter (Fullscreen) |
-| `RadialFullscreenDepth` | The screen position, the physical depth, and Mode (0 = Eye, 1 = Linear01, 2 = Raw) | Value for the active depth encoding. With H2 enabled, Omni encodes physical eye depth using H2 | The converter (Fullscreen with Depth Write enabled) |
+| `RadialFullscreenDepth` | The screen position, the physical depth, and Mode (0 = Eye, 1 = Linear01, 2 = Raw) | Value for the active depth encoding. With log-uniform depth enabled, Omni encodes physical eye depth using log-uniform depth | The converter (Fullscreen with Depth Write enabled) |
 
 **The converter adds these to the copy of the Graph automatically. You do not need to place them yourself.** The functions that pass values through as they are exist so that the Graph keeps this include, and so that the replacements inside the include (the vertex hooks and the depth reconstruction) take effect. The list is in [Custom Function (API reference)](/en/omni/docs/api/shadergraph/custom-functions/).
 

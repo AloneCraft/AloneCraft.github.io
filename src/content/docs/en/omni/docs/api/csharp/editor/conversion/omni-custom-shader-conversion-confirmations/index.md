@@ -55,7 +55,7 @@ The place where confirming or approving creates a table when none exists: `Asset
 public const int CurrentJudgeSchema = 1
 ```
 
-The version of the machine-check specification. Raise it when the rules (J1 to J6, G1 to G5) change so that past passes can no longer be trusted. An entry with a different recorded version gets the state `Changed`, and you must confirm again.
+The version of the machine-check specification. Raise it when the rules (six stages for Shaders and five for Shader Graphs) change so that past passes can no longer be trusted. An entry with a different recorded version gets the state `Changed`, and you must confirm again.
 
 ### KindShaderLab
 

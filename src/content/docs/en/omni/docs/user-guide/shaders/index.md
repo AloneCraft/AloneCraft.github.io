@@ -153,7 +153,7 @@ The guarantee display is attached only to the standard URP Shaders, the Graphs b
 | Deferred-only Shaders, HDRP, and Built-in Render Pipeline Shaders | Not targets (the only exception is some of Unity's built-in Particle Materials; see [Migrate an existing project](/en/omni/docs/advanced/migrate-existing-project/)) |
 | Built-in-style Shaders that are CGPROGRAM only | Conversion is refused. Move them to Shader Graph, or register a substitute Shader |
 
-Omni also converts Fullscreen Shader Graphs that use depth to calculate distance, such as fog. With H2 active, Scene Depth reads the perspective copy for screen effects and recovers physical eye depth. Skipping conversion can make distant fog look too thin.
+Omni also converts Fullscreen Shader Graphs that use depth to calculate distance, such as fog. With log-uniform depth active, Scene Depth reads the perspective copy for screen effects and recovers physical eye depth. Skipping conversion can make distant fog look too thin.
 
 ## What happens when you change a setting
 

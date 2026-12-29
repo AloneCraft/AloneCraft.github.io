@@ -70,17 +70,17 @@ description: シェーダーの変換が利用者の目線で何をするか。�
 
 ### 変換が足す物
 
-![変換の前と後。左は元の Shader で、3 つの Pass(P1、P2、P3)がある。右は生成した写しで、W、D、L が各 Pass へ、S と G が追加される。](/omni/docs/shared/Diagrams/shader-conversion-before-after.svg)
+![変換の前と後。左は元の Shader で、3 つの Pass(Pass 1〜3)がある。右は生成した写しで、写像、深度、照明が各 Pass へ、選択用の Pass と設定が追加される。](/omni/docs/shared/Diagrams/shader-conversion-before-after.svg)
 
-図の P3 は、何も足されない Pass の例です(ShadowCaster など)。図の記号は、次のとおりです。足される物は、Shader の形と、変換が実際に注入できたかで変わります。
+図の Pass 3 は、何も足されない Pass の例です(ShadowCaster など)。図で足される物は、次のとおりです。足される物は、Shader の形と、変換が実際に注入できたかで変わります。
 
-| 記号 | 足される物 | 内容 |
+| 図の表示 | 足される物 | 内容 |
 | --- | --- | --- |
-| W | 頂点の写像 | 頂点の位置を作る関数(`TransformObjectToHClip`、`GetVertexPositionInputs`)の呼び出しに、対数の写像を差し込む。法線と視線を返す関数も、対数用の関数へ置き換わる |
-| D | 画素ごとの深度 | 写像した後の深度を、画素ごとに書く(`SV_Depth`)。色、DepthOnly、DepthNormals の Pass に入る |
-| L | 物理の照明 | 照明を、写像した後ではなく、本当の位置で計算する。Lit、SimpleLit、BakedLit、Particles の Lit と SimpleLit、SpeedTree 7 と 8、TerrainLit の Pass に入る |
-| S | Scene の選択用の Pass | Scene View で、クリックで選ぶための Pass(Picking と SceneSelection) |
-| G | プロパティ | `_RadialGlobal_` で始まる、対数の描画用のプロパティ |
+| 写像 | 頂点の写像 | 頂点の位置を作る関数(`TransformObjectToHClip`、`GetVertexPositionInputs`)の呼び出しに、対数の写像を差し込む。法線と視線を返す関数も、対数用の関数へ置き換わる |
+| 深度 | 画素ごとの深度 | 写像した後の深度を、画素ごとに書く(`SV_Depth`)。色、DepthOnly、DepthNormals の Pass に入る |
+| 照明 | 物理の照明 | 照明を、写像した後ではなく、本当の位置で計算する。Lit、SimpleLit、BakedLit、Particles の Lit と SimpleLit、SpeedTree 7 と 8、TerrainLit の Pass に入る |
+| 選択用 | Scene の選択用の Pass | Scene View で、クリックで選ぶための Pass(Picking と SceneSelection) |
+| 設定 | プロパティ | `_RadialGlobal_` で始まる、対数の描画用のプロパティ |
 
 そのほかの扱いです。
 

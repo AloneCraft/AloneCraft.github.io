@@ -35,7 +35,7 @@
 const K = OmniFigure, { t, make, icon, key, FORMATS } = K, $ = (id) => document.getElementById(id);
 document.querySelector('main').prepend(K.header(['描く順だけで色が変わる場所(従来の方式)', 'Where draw order alone changes the color (legacy depth)'],
 	['ほぼ重なる赤と青の板を、同じカメラから撮りました。描く順を入れ替えて色が変わる画素は、深度で前後を決められていません。\nH2 を入れる前の方式です。従来の Omni は、変わる画素が少ない組(D24 は直線、D32 は透視)を使っていました。\n撮影: Unity 6000.6.8f1、URP 17.6.0、Direct3D 12、逆 Z、保存した Near 0.1、診断用 Far 101、640 × 360 の一部を拡大。',
-	 'Two nearly overlapping plates captured from one camera. Where swapping the draw order changes the color, depth did not settle which surface is in front.\nThis is the method used before H2. Legacy Omni used the pair with fewer changed pixels (linear for D24, perspective for D32).\nCaptured with Unity 6000.6.8f1, URP 17.6.0, Direct3D 12, reversed Z, saved Near 0.1 and diagnostic Far 101. Enlarged crop of 640 × 360.']));
+	 'Two nearly overlapping plates captured from one camera. Where swapping the draw order changes the color, depth did not settle which surface is in front.\nThis is the method used before log-uniform depth. Legacy Omni used the pair with fewer changed pixels (linear for D24, perspective for D32).\nCaptured with Unity 6000.6.8f1, URP 17.6.0, Direct3D 12, reversed Z, saved Near 0.1 and diagnostic Far 101. Enlarged crop of 640 × 360.']));
 
 const KINDS = { linear: ['直線', 'Linear'], perspective: ['透視', 'Persp.'] };
 const most = Math.max(...Object.values(observations).map((o) => o.count));

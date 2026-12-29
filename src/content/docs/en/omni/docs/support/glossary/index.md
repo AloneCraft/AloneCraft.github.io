@@ -19,7 +19,6 @@ Terms that appear in the editor UI are written exactly as the UI shows them.
 | <a id="center-under-clip"></a>**Center Under-clip** | 中心の under-clip | How far the clip position at the screen center moves in front of the logical near. It arises because the hardware near plane is placed on the safe side so that the corners are not over-clipped. |
 | <a id="conversion-guarantee"></a>**conversion guarantee** | 変換の保証 | The level showing how far Omni has verified the logarithmic conversion and rendering of each shader (guaranteed, validated only, unconvertible). The records are in the guarantee table. |
 | <a id="diagnostic-display"></a>**diagnostic display** | 診断表示 | The yellow-and-black stripes with a red X drawn for materials that cannot be converted. It shows where such materials are used. |
-| <a id="fail-closed"></a>**fail closed** | Fail Closed | The policy of stopping, rather than producing a plausible-looking image, on any path that cannot be confirmed to render correctly. |
 | <a id="guaranteed"></a>**guaranteed** | 保証済み | One of the conversion guarantee levels. The guarantee table has a record of rendering verified with these exact inputs. |
 | <a id="logarithmic-rendering"></a>**Logarithmic Rendering** | 対数レンダリング | One of the rendering modes chosen in the Omni Manager. Materials are switched to the logarithmic shader variants and drawn with the Radial mapping. |
 | <a id="logical-coordinates"></a>**Logical coordinates** | Logical 座標 | The high-precision coordinates Omni keeps as the source of truth for position, rotation and scale. Positions are 192-bit fixed-point numbers (Q95.96). |
@@ -35,6 +34,7 @@ Terms that appear in the editor UI are written exactly as the UI shows them.
 | <a id="mapped-space"></a>**render space (mapped)** | 描画空間(写像後) | The space after the mapping is applied. The GPU rasterizes in this space; distant things are compressed. Units are Unity distance units. |
 | <a id="scene-brg"></a>**Scene BRG** | Scene BRG | Omni's path that draws the renderers of a scene in batches through Unity's BatchRendererGroup. |
 | <a id="standard-rendering"></a>**Standard Rendering** | 標準レンダリング | One of the rendering modes chosen in the Omni Manager. Materials keep the standard Unity (URP) shaders. |
+| <a id="fail-closed"></a>**stop instead of guessing** | 描かずに止める方針 | The policy of stopping, rather than producing a plausible-looking image, on any path that cannot be confirmed to render correctly. |
 | <a id="unconvertible"></a>**unconvertible** | 変換不能 | One of the conversion guarantee levels. No logarithmic variant can be generated; the material is drawn with the diagnostic display. |
 | <a id="validated-only"></a>**validated only** | 検査のみ合格 | One of the conversion guarantee levels. Conversion and checks passed, but there is no record of rendering verified with these inputs. Rendering is available. |
 | <a id="view-scale"></a>**View Scale (M)** | View Scale (M) | The factor applied to a distance before the mapping. M = the Camera's near ÷ the logical near. The curve starts to bend at a logical distance of about 1/M. |

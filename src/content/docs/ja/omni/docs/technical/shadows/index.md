@@ -75,7 +75,7 @@ Omni は、Feature が持つシェーダーの参照を、生成した Radial �
 
 絶対のワールド座標を途中で作りません。小さな写像後の距離を大きな絶対の位置へ足してから引くと、失われた仮数の桁を逆写像が増幅するためです。対数描画を使わない Camera では、URP の元の計算をそのまま使います。
 
-- 差し替えていない有効な Screen Space Shadows の Feature がある場合、`RadialCamera` を含む Player のビルドを止めます(Fail Closed)。
+- 差し替えていない有効な Screen Space Shadows の Feature がある場合、`RadialCamera` を含む Player のビルドを止めます。
 - URP 側の形(置き換えの目印、Feature の型と項目)が想定と違う場合は、何も書かずに止めます。ほかの所有者のシェーダーは上書きしません。
 
 ### 影の Culling
@@ -155,7 +155,7 @@ Virtual Shadow Maps は、開発の Editor の検証の Scene とデモで確か
 | 物理の位置 | `Assets/Omni/Core/Runtime/Sharders/RadialInject.hlsl` | `OmniRadialShadowPhysicalPosition`、`OmniRadialObjectToLogicalCameraRelative` |
 | Screen Space Shadows の位置の戻し方 | `Assets/Omni/Core/Runtime/Sharders/RadialScreenSpaceShadows.hlsl` | `OmniRadialScreenShadowsWorldPosition`、`OmniRadialScreenShadowsReconstructWorldPosition` |
 | Shader Graph の ShadowCaster | `Assets/Omni/Core/Runtime/Sharders/RadialWarpNode.hlsl` | `OmniRadialShadowVertexPositionInputs` |
-| 影の Culling、Screen Space Shadows の Fail Closed | `DevelopmentDocs/OmniUniversalInvariants.md` | 「座標と有限値への変換」「描画と照明」 |
+| 影の Culling、Screen Space Shadows の停止の条件 | `DevelopmentDocs/OmniUniversalInvariants.md` | 「座標と有限値への変換」「描画と照明」 |
 | Culling の境界に物理の範囲を含める | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `ResolveIncludeUnwarpedCullingVolume`、`EncapsulateShadowedAdditionalLights` |
 | Virtual Shadow Maps の設定と範囲 | `Assets/Omni/Core/Runtime/Render/VirtualShadows/OmniVirtualShadowsFeature.cs`、`OmniVirtualShadowClipmap.cs`、`OmniVirtualShadowsSceneSwitch.cs` | `Settings`、`OmniVirtualShadowSettings.Default`、`m_EnabledByDefault`、`TrySplitLattice` |
 | Virtual Shadow Maps の設計と状態 | `DevelopmentDocs/Plans/0.1.0/VirtualShadowMaps.md` | 「座標」「組み込みの状態」「分かっている異常・まだ確かめていないこと」 |

@@ -133,5 +133,5 @@ Because the display and the selection use the same formulas, an object that is v
 
 - [Working in the Scene View](/en/omni/docs/user-guide/scene-view/): the list of operations (User Guide)
 - [Depth buffer and depth precision](/en/omni/docs/technical/depth/): the depth shared by selection and display
-- [The fail-closed policy](/en/omni/docs/technical/fail-closed/): the idea of not counting an unverifiable result as success
+- [The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/): the idea of not counting an unverifiable result as success
 - [Technical differences from standard Unity rendering](/en/omni/docs/technical/differences-from-urp/): differences from standard picking

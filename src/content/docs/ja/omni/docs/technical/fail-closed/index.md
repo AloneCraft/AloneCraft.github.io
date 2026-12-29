@@ -1,12 +1,12 @@
 ---
-title: Fail Closed の方針
+title: 描かずに止める方針
 editUrl: false
 description: 正しく描けると確かめられない経路では、もっともらしい絵を出さずに止まる Omni の方針と、止まる条件の一覧(Player Build、対数への切替、描画、Picking)。
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/technical/">技術仕様</a></nav>
 
-Omni は、**正しく描けると確かめられない経路では、もっともらしい絵を出さずに止まります**。これを Fail Closed と呼びます。止まるときは理由を出し、元の状態を残します。このページは、止まる条件を段階ごとに一覧にします。
+Omni は、**正しく描けると確かめられない経路では、もっともらしい絵を出さずに止まります**。これを「描かずに止める方針」と呼びます。止まるときは理由を出し、元の状態を残します。このページは、止まる条件を段階ごとに一覧にします。
 
 ## 選択を変えてよいのはいつか
 
@@ -30,7 +30,7 @@ Omni は、**正しく描けると確かめられない経路では、もっと�
 
 | 用語 | 意味 |
 | --- | --- |
-| Fail Closed | 確かめられないときに、止める・描かない・成功にしない側へ倒すこと |
+| 描かずに止める | 確かめられないときに、止める・描かない・成功にしない側へ倒すこと |
 | Fail Open | 確かめられないときに、すべて通す側へ倒すこと。Omni では描く量を減らす処理(カリング)と、ハードウェアの Near だけで使う |
 | 対数を使うビルド | Omni Manager が対数を記録しているビルド、または、ビルドする Scene のどれかが、有効な RadialCamera、RadialCameraToggle、RadialCamera を含む Prefab などの参照、`Assets/Radial` の生成物の参照を持つビルド |
 
@@ -141,7 +141,7 @@ Scene View の Picking は、結果を `Hit`、`Miss`、`Unavailable` の 3 つ�
 ## 限界
 
 - 対応の対象外の Windows の Direct3D 11 と、対応を確かめていない環境(macOS の Metal、Linux の Vulkan など)では、ビルドは止めません。描画が正しいことは確かめていません([対応環境](/ja/omni/docs/overview/requirements/))。
-- Fail Closed は、確かめられる条件だけを止めます。検査をすべて通っても、すべての Scene で見た目が正しいことの証明にはなりません。
+- この方針は、確かめられる条件だけを止めます。検査をすべて通っても、すべての Scene で見た目が正しいことの証明にはなりません。
 - 止まった理由は、ビルドのエラー、Console、Omni Manager の上部に出ます。Scene View で選べない理由は、今は画面に出ません。
 
 ## 根拠にしたソース

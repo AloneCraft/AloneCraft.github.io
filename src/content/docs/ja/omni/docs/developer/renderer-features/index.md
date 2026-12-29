@@ -18,7 +18,7 @@ description: 独自の Renderer Feature や全画面の Pass が Scene の深度
 
 ## 要点
 
-- Radial のカメラでは、深度バッファに **写像後(描画空間)の深度**が入っています。論理空間(写像前)の物理の深度ではありません。例外は、H2 が有効なカメラの `activeDepthTexture` です。ここには、論理空間の奥行きを H2 で符号化した値が入っています([深度](/ja/omni/docs/technical/depth/))。
+- Radial のカメラでは、深度バッファに **写像後(描画空間)の深度**が入っています。論理空間(写像前)の物理の深度ではありません。例外は、等比深度が有効なカメラの `activeDepthTexture` です。ここには、論理空間の奥行きを等比深度で符号化した値が入っています([深度](/ja/omni/docs/technical/depth/))。
 - 標準の書き方(`SampleSceneDepth` → `LinearEyeDepth`)で得た距離は、写像後の距離です。物理の距離と比べたり、物理の位置として使ったりすると、結果がずれます。
 - 物理の位置が要るときは、深度から**写像後の位置**を復元し、カメラごとの値を使って、**物理の位置へ戻します**。
 - Shader Graph の Fullscreen は、この戻しを変換器が自動で入れます([Shader Graph と連携する](/ja/omni/docs/developer/shader-graph/))。手書きの全画面シェーダーと C# の Renderer Feature では、利用者が行います。

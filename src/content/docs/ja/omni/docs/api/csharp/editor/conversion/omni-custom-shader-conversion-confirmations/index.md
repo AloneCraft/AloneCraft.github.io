@@ -55,7 +55,7 @@ public const string DefaultAssetPath = "Assets/Settings/Omni/OmniCustomShaderCon
 public const int CurrentJudgeSchema = 1
 ```
 
-機械判定の仕様の版です。判定の規則(J1〜J6、G1〜G5)を変えて、過去の合格を信用できなくなったときに上げます。記録の版と違う項目は、状態が `Changed` になり、確かめ直しが要ります。
+機械判定の仕様の版です。判定の規則(Shader の 6 段と、Shader Graph の 5 段)を変えて、過去の合格を信用できなくなったときに上げます。記録の版と違う項目は、状態が `Changed` になり、確かめ直しが要ります。
 
 ### KindShaderLab
 

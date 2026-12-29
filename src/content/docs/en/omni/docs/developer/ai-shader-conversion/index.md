@@ -156,7 +156,7 @@ The detailed checklist is in "When you receive the AI's output" in `Documentatio
 | The "AI Conversion" area | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniAiConversionPanel.cs` | `DrawRequestButtons`, `DrawPaste`, `DrawConfirmAndRestore`, `DescribeRestoreChange`, `RequestDisabledReason` |
 | Recording requests and backups | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniAiConversionStore.cs` | `RelativeBaseDirectory`, `request.json`, `judge.json`, `result.json` |
 | Watching for saves | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniAiConversionWatcher.cs` | `QuietSeconds`, `PollIntervalSeconds` |
-| Machine judgement | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniCustomShaderJudge.cs`, `OmniSilentWarpScanner.cs` | Judgement stages (J1 to J6, G1 to G5), `IsUserOwnedCustom` |
+| Machine judgement | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniCustomShaderJudge.cs`, `OmniSilentWarpScanner.cs` | Judgement stages (six stages for Shaders and five for Shader Graphs), `IsUserOwnedCustom` |
 | Prompt | `Assets/Omni/Core/Documentation/CustomShaderAiPrompt.md` | Categories A to H, rules 1 to 14 |
 | Rules and the checking procedure | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | "When you receive the AI's output" |
 | Wording on screen | `Assets/Omni/Core/Localization~/ja.po` | "AI Conversion", "Restore from Backup", and so on |

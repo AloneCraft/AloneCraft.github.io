@@ -75,7 +75,7 @@ Omni replaces the shader reference held by the Feature with a generated Radial-a
 
 Absolute world coordinates are never built along the way. This is because adding a small mapped distance to a large absolute position and then subtracting would make the inverse mapping amplify the lost mantissa digits. For a Camera that does not use logarithmic rendering, URP's original computation is used as it is.
 
-- If there is an enabled Screen Space Shadows Feature that has not been replaced, the Player build is stopped if it contains a `RadialCamera` (Fail Closed).
+- If there is an enabled Screen Space Shadows Feature that has not been replaced, the Player build is stopped if it contains a `RadialCamera`.
 - If URP's form (the marker of the replacement, the type and fields of the Feature) differs from what is expected, it stops without writing anything. It does not overwrite shaders owned by something else.
 
 ### Shadow culling
@@ -155,7 +155,7 @@ Virtual Shadow Maps has been checked, at the development stage, in the developme
 | Physical position | `Assets/Omni/Core/Runtime/Sharders/RadialInject.hlsl` | `OmniRadialShadowPhysicalPosition`, `OmniRadialObjectToLogicalCameraRelative` |
 | How Screen Space Shadows recovers the position | `Assets/Omni/Core/Runtime/Sharders/RadialScreenSpaceShadows.hlsl` | `OmniRadialScreenShadowsWorldPosition`, `OmniRadialScreenShadowsReconstructWorldPosition` |
 | The ShadowCaster of Shader Graph | `Assets/Omni/Core/Runtime/Sharders/RadialWarpNode.hlsl` | `OmniRadialShadowVertexPositionInputs` |
-| Shadow culling, Fail Closed for Screen Space Shadows | `DevelopmentDocs/OmniUniversalInvariants.md` | "Coordinates and conversion to finite values", "Rendering and lighting" |
+| Shadow culling, stop conditions for Screen Space Shadows | `DevelopmentDocs/OmniUniversalInvariants.md` | "Coordinates and conversion to finite values", "Rendering and lighting" |
 | Including the physical range in the culling bounds | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `ResolveIncludeUnwarpedCullingVolume`, `EncapsulateShadowedAdditionalLights` |
 | Settings and scope of Virtual Shadow Maps | `Assets/Omni/Core/Runtime/Render/VirtualShadows/OmniVirtualShadowsFeature.cs`, `OmniVirtualShadowClipmap.cs`, `OmniVirtualShadowsSceneSwitch.cs` | `Settings`, `OmniVirtualShadowSettings.Default`, `m_EnabledByDefault`, `TrySplitLattice` |
 | Design and status of Virtual Shadow Maps | `DevelopmentDocs/Plans/0.1.0/VirtualShadowMaps.md` | "Coordinates", "Built-in status", "Known anomalies and what has not been checked yet" |

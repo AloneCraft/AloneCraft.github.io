@@ -12,7 +12,7 @@ In Omni's logarithmic rendering, where a pixel is drawn (rasterization) and how 
 
 - Rasterization uses the mapped position $\mathbf{p}'$, and lighting uses the unmapped physical position $\mathbf{p}_{\text{phys}}$. Normals and view directions also use unmapped values. A normal transformed by the mapping's Jacobian is not used for lighting.
 - For an egocentric Camera the mapping preserves the direction of the line of sight, so the lighting result is the same as in standard rendering. Inside the safe zone, position, occlusion, lighting, shadows and Lightmaps are guaranteed to produce the same image as standard rendering.
-- A Lit path that cannot be given physical lighting data correctly stops without producing plausible-looking lighting (Fail Closed).
+- A Lit path that cannot be given physical lighting data correctly stops without producing plausible-looking lighting.
 
 ## Symbols
 
@@ -99,7 +99,7 @@ The Legacy path (rendering that does not use Scene BRG) keeps Unity's standard L
 
 Lightmap UVs keep perspective interpolation based on the unmapped clip $w$, not the mapped clip $w$. Changing View Scale does not make the texture on the same surface slide.
 
-## Fail Closed
+## Stopping instead of guessing
 
 On paths that cannot be given physical lighting data correctly, rendering stops without producing a lighting result.
 
@@ -162,7 +162,7 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 | Space of APV | `Assets/Omni/Core/Runtime/Lighting/OmniAdaptiveProbeVolumeSpace.cs`, `OmniAdaptiveProbeVolumeSpaceContract.cs` | `TryEvaluate`, `TryRefreshNow`, `DedicatedVolumePriority`, `BasisTolerance` |
 | Correspondence between the baked space and Logical | `Assets/Omni/Core/Runtime/Lighting/OmniLightingSpace.cs` | `TryToLightingPosition`, `TryToLogicalPosition` |
 | Re-placing lights, extending the far | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `ResolveProjectionFarRequirement`, `TryGetPositionalLightFarRequirement`, `ResolveIncludeUnwarpedCullingVolume` |
-| The lighting guarantees, Fail Closed, handling of Forward | `DevelopmentDocs/OmniUniversalInvariants.md` | "Rendering and lighting" |
+| The lighting guarantees, stop conditions, handling of Forward | `DevelopmentDocs/OmniUniversalInvariants.md` | "Rendering and lighting" |
 | Distance attenuation of point lights (URP) | URP's `ShaderLibrary/RealtimeLights.hlsl` | `DistanceAttenuation` |
 
 </details>
@@ -174,4 +174,4 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 - [Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/): how to choose a Renderer
 - [How shadows are handled](/en/omni/docs/technical/shadows/): the space of shadows
 - [Coordinate spaces](/en/omni/docs/technical/coordinate-spaces/): how the physical position is built
-- [The fail-closed policy](/en/omni/docs/technical/fail-closed/): the list of conditions that stop rendering
+- [The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/): the list of conditions that stop rendering

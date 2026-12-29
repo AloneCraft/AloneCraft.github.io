@@ -55,8 +55,8 @@ const state = { d: 50000, g: 0.05, n: 0.1, f: SCALAR_MAX };
 
 // ---- 先頭の 3 枚の札 ----
 document.querySelector('main').prepend(K.header(['2 枚の面は見分けられるか', 'Can depth tell two surfaces apart?'],
-	['H2 の理論値です。すき間が 1 刻みより広ければ、2 枚はいつも別の番号になります。狭いと、位置によって同じ番号になり、後から描いた面が見えます。\n誤表示率は、位置を均等にずらし、描く順を入れ替えた 2 回を平均した値です。座標や交点の計算の誤差は含みません。',
-	 'Theoretical H2 values. When the gap is wider than one step, the two surfaces always get different depth codes. When it is narrower, they share a code at some positions, and the surface drawn last shows.\nThe error rate averages evenly shifted positions and both draw orders. It excludes coordinate and intersection errors.']));
+	['等比深度の理論値です。すき間が 1 刻みより広ければ、2 枚はいつも別の番号になります。狭いと、位置によって同じ番号になり、後から描いた面が見えます。\n誤表示率は、位置を均等にずらし、描く順を入れ替えた 2 回を平均した値です。座標や交点の計算の誤差は含みません。',
+	 'Theoretical log-uniform depth values. When the gap is wider than one step, the two surfaces always get different depth codes. When it is narrower, they share a code at some positions, and the surface drawn last shows.\nThe error rate averages evenly shifted positions and both draw orders. It excludes coordinate and intersection errors.']));
 const cards = FORMATS.map((format) => {
 	const verdict = make('div', 'verdict'), lane = node('svg', { class: 'lane', role: 'img' });
 	const size = make('dd', 'k-num'), rate = make('dd', 'k-num');
@@ -322,7 +322,7 @@ const reachRuns = [
 
 const NEAR = Math.fround(0.1); // 測定に使った論理 Near(単精度)。
 const view = { tab: 'gap', at: 0, sampling: 'phase', study: 0 };
-const CONDITION = ['LargeWorld · Unity 6000.6.12f1 · Direct3D 12 · GeForce RTX 4060 Ti · Lit。論理 Near 約 0.1 m、Far は H2 が 2⁹⁵ m、標準が 100 km。', 'LargeWorld · Unity 6000.6.12f1 · Direct3D 12 · GeForce RTX 4060 Ti · Lit. Logical Near ≈ 0.1 m. Far: 2⁹⁵ m for H2, 100 km for Standard.'];
+const CONDITION = ['LargeWorld · Unity 6000.6.12f1 · Direct3D 12 · GeForce RTX 4060 Ti · Lit。論理 Near 約 0.1 m、Far は等比深度が 2⁹⁵ m、標準が 100 km。', 'LargeWorld · Unity 6000.6.12f1 · Direct3D 12 · GeForce RTX 4060 Ti · Lit. Logical Near ≈ 0.1 m. Far: 2⁹⁵ m for log-uniform depth, 100 km for Standard.'];
 $('measured').firstElementChild.append(icon('chart'), t(['実測と比べる', 'Compare with measurements']));
 const body = $('records'), tools = Object.assign(make('div', 'k-row'), { id: 'tools' }), points = node('svg', { tabindex: 0, role: 'img' }), shapes = make('div', 'k-row k-muted'), result = make('div'), runs = make('p', 'k-muted');
 const tabs = K.seg(['見る内容', 'View'], [{ value: 'gap', label: ['すき間と誤表示率', 'Gap and error'] }, { value: 'limit', label: ['基準ごとのすき間', 'Gap per criterion'] }, { value: 'reach', label: ['見分けられる距離', 'Reach'] }], view.tab, (v) => { view.tab = v; showMeasured(); });
@@ -331,7 +331,7 @@ const samplings = K.seg(['カメラの位置', 'Camera positions'], [{ value: 'p
 const studies = K.seg(['測定', 'Study'], [{ value: 0, label: ['1 天文単位・BRG・128 か所', '1 au · BRG · 128 positions'] }, { value: 1, label: ['50 km・Renderer・1 か所', '50 km · Renderer · 1 position'] }, { value: 2, label: ['50 km・BRG・1 か所', '50 km · BRG · 1 position'] }], view.study, (v) => { view.study = v; showMeasured(); });
 const symbol = (brg) => { const e = node('svg', { class: 'k-icon', viewBox: '0 0 18 18' }); e.append(brg ? node('path', { d: 'M9 3l6 6-6 6-6-6z', stroke: 'currentColor' }) : node('circle', { cx: 9, cy: 9, r: 4.5, fill: 'currentColor', stroke: 'none' })); return e; };
 body.append(tabs, tools, shapes, points, result, runs);
-const names = FORMATS.map((f) => [key(f.color, f.dash), `H2 ${f.name}`]);
+const names = FORMATS.map((f) => [key(f.color, f.dash), `${t(['等比深度', 'Log-uniform'])} ${f.name}`]);
 const spot = (c, x, y, i, brg, color = FORMATS[i].color) => { if (brg) c.add('path', { d: `M${x} ${y - 5}l5 5-5 5-5-5z`, fill: 'var(--k-bg)', stroke: color, 'stroke-width': 1.8 }); else c.add('circle', { cx: x, cy: y, r: 4, fill: color }); };
 
 function showGap() {
@@ -344,7 +344,7 @@ function showGap() {
 			if (g / steps[i] > 1.5) continue;
 			const x = c.x(g / steps[i]), y = c.y(error);
 			spot(c, x, y, i, brg);
-			seen.push({ x, y, order: g / steps[i], text: `H2 ${format.name} · ${brg ? 'BRG' : 'Renderer'}\n${t(['すき間', 'Gap'])} ${len(g, 4)}\n${t(['誤表示率', 'Error'])} ${percent(error)}(${t(['手前が先', 'front first'])} ${percent(front)}、${t(['奥が先', 'back first'])} ${percent(back)})\n${t(['深度の比較', 'Depth'])}: ${t(['正しい', 'ordered'])} ${percent(ordered)}、${t(['同じ', 'tied'])} ${percent(tied)}、${t(['逆', 'reversed'])} ${percent(reversed)}` });
+			seen.push({ x, y, order: g / steps[i], text: `${t(['等比深度', 'Log-uniform'])} ${format.name} · ${brg ? 'BRG' : 'Renderer'}\n${t(['すき間', 'Gap'])} ${len(g, 4)}\n${t(['誤表示率', 'Error'])} ${percent(error)}(${t(['手前が先', 'front first'])} ${percent(front)}、${t(['奥が先', 'back first'])} ${percent(back)})\n${t(['深度の比較', 'Depth'])}: ${t(['正しい', 'ordered'])} ${percent(ordered)}、${t(['同じ', 'tied'])} ${percent(tied)}、${t(['逆', 'reversed'])} ${percent(reversed)}` });
 		}
 	}));
 	K.inspect(points, seen.sort((a, b) => a.order - b.order));
@@ -354,13 +354,13 @@ function showGap() {
 		const limits = { ClearCodeLimit: ['背景と同じ値', 'Clear code'], FloatInputLimit: ['入力の精度の限界', 'Float input limit'] };
 		standardAt50km[view.sampling === 'phase' ? 0 : 1].forEach((v, i) => rows.push([[key('var(--k-standard)', FORMATS[i].dash), `${t(['標準', 'Standard'])} ${FORMATS[i].name}`], '—', Array.isArray(v) ? range(...v) : t(limits[v]), '—']));
 	}
-	result.replaceChildren(K.table([['形式', 'Format'], ['理論 E25', 'Theoretical E25'], ['実測 Renderer', 'Measured Renderer'], ['実測 BRG', 'Measured BRG']].map(t), rows));
+	result.replaceChildren(K.table([['形式', 'Format'], ['理論の 25% すき間', 'Theoretical 25% error gap'], ['実測 Renderer', 'Measured Renderer'], ['実測 BRG', 'Measured BRG']].map(t), rows));
 	return `Renderer ${r[0]} / BRG ${b[0]}`;
 }
 function showLimits() {
 	const study = thresholdStudies[view.study];
-	result.replaceChildren(K.table([t(['形式', 'Format']), 'E25', 'E05', 'E01'], FORMATS.map((_, i) => [names[i].map((n) => (n.cloneNode ? n.cloneNode(true) : n)), ...study.points[i].map(([lo, , hi]) => range(lo, hi))])));
-	return `E25 / E05 / E01: ${study.runs.join(' / ')}`;
+	result.replaceChildren(K.table([t(['形式', 'Format']), t(['25% のすき間', '25% error gap']), t(['5% のすき間', '5% error gap']), t(['1% のすき間', '1% error gap'])], FORMATS.map((_, i) => [names[i].map((n) => (n.cloneNode ? n.cloneNode(true) : n)), ...study.points[i].map(([lo, , hi]) => range(lo, hi))])));
+	return `${t(['誤表示 25%・5%・1% のすき間', 'Gaps at 25% / 5% / 1% error'])}: ${study.runs.join(' / ')}`;
 }
 function showReach() {
 	const c = K.chart(points, { height: 300, left: 84, x: { min: 1e-6, max: 100, log: true, ticks: [[1e-6, '1 µm'], [1e-3, '1 mm'], [1, '1 m'], [100, '100 m']], label: ['すき間', 'Gap'] }, y: { min: 0.1, max: 1e13, log: true, ticks: [[1, '1 m'], [1e3, '1 km'], [1e6, '1,000 km'], [1e9, t(['100 万 km', '10⁶ km'])], [AU, t(['1 天文単位', '1 au'])]], label: ['見分けられる距離', 'Reach'] } });
@@ -372,14 +372,14 @@ function showReach() {
 		const standard = j >= 6, i = standard ? j - 6 : j >> 1, brg = !standard && j % 2 === 1;
 		const x = c.x(row[0]), y = c.y(item[0]);
 		spot(c, x, y, i, brg, standard ? 'var(--k-standard)' : FORMATS[i].color);
-		seen.push({ x, y, text: `${standard ? t(['標準', 'Standard']) : 'H2'} ${FORMATS[i].name} · ${brg ? 'BRG' : 'Renderer'}\n${t(['すき間', 'Gap'])} ${len(row[0])}\n${t(['距離', 'Reach'])} ${item.length === 1 ? `${len(item[0], 4)}${t(['(Far まで)', ' (Far limit)'])}` : `${range(item[0], item[1])}\n${t([`この先で再び基準内になった地点 ${item[2]}`, `Later passing samples: ${item[2]}`])}`}` });
+		seen.push({ x, y, text: `${standard ? t(['標準', 'Standard']) : t(['等比深度', 'Log-uniform'])} ${FORMATS[i].name} · ${brg ? 'BRG' : 'Renderer'}\n${t(['すき間', 'Gap'])} ${len(row[0])}\n${t(['距離', 'Reach'])} ${item.length === 1 ? `${len(item[0], 4)}${t(['(Far まで)', ' (Far limit)'])}` : `${range(item[0], item[1])}\n${t([`この先で再び基準内になった地点 ${item[2]}`, `Later passing samples: ${item[2]}`])}`}` });
 	});
 	K.inspect(points, seen);
 	result.replaceChildren();
 	return `Renderer ${reachIds[0]} / BRG ${reachIds[1]}`;
 }
 const NOTES = {
-	gap: ['丸と菱形が実測、破線が理論です。E25 は、誤表示率が 25% になるすき間です。左の値は 25% より多く乱れ、右の値は 25% 以下でした。\n1 か所だけの測定は、たまたまその位置が番号の境目に近いかどうかで変わります。', 'Circles and diamonds are measurements. The dashed line is the theory. E25 is the gap at which the error rate reaches 25%. The left value exceeded 25% and the right value did not.\nA single position depends on how close it is to a boundary between codes.'],
+	gap: ['丸と菱形が実測、破線が理論です。誤表示 25% のすき間は、誤表示率が 25% になるすき間です。左の値は 25% より多く乱れ、右の値は 25% 以下でした。\n1 か所だけの測定は、たまたまその位置が番号の境目に近いかどうかで変わります。', 'Circles and diamonds are measurements. The dashed line is the theory. 25% error gap is the gap at which the error rate reaches 25%. The left value exceeded 25% and the right value did not.\nA single position depends on how close it is to a boundary between codes.'],
 	limit: ['誤表示率を 25%・5%・1% 以下にできたすき間です。左の値では基準を超え、右の値では基準以下でした。別々に探した測定なので、区間が重なることがあります。', 'Gaps that brought the error rate to 25%, 5% and 1%. The left value exceeded the criterion and the right value met it. The searches were independent, so intervals can overlap.'],
 	reach: ['すき間を決めて距離を延ばし、誤表示率が最初に 25% を超えた所です。線は理論値、橙は標準の深度です。\n1 か所での測定なので、線の上下にばらつきます。基準内の地点がなかったすき間は、点を出していません。', 'The first distance at which the error rate exceeded 25% for a fixed gap. Lines are theory and orange marks standard depth.\nEach point uses one position, so results scatter around the lines. Gaps with no passing sample have no point.'],
 };

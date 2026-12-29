@@ -28,7 +28,7 @@ Leave the gap at 0.30 m and pull the camera back. With the fixture’s 0.50 m fa
 
 Standard Soft Particles divide the **difference** between the depth of the surface behind and the depth of the particle itself by the "fade distance (in metres)" to decide how visible the particle is (clamped to 0 to 1; 0 is invisible and 1 is fully visible).
 
-With H2 active, Omni encodes physical eye depth for the depth test. On supported sampling paths, Omni converts that value to mapped perspective depth for screen effects. Soft Particles use this sampling copy to calculate the physical depth difference.
+With log-uniform depth active, Omni encodes physical eye depth for the depth test. On supported sampling paths, Omni converts that value to mapped perspective depth for screen effects. Soft Particles use this sampling copy to calculate the physical depth difference.
 
 1. Find the mapped distances along the pixel’s ray to the surface behind the particle and to the particle itself.
 2. Invert the mapping for both distances and project their difference onto the camera’s forward axis.

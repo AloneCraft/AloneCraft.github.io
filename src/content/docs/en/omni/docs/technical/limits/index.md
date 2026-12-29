@@ -6,7 +6,7 @@ description: The ranges of values Omni can handle (Logical fixed point, GPU floa
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
 
-This page lists the ranges of values Omni can handle and the conditions where things start to break down, based on implementation constants and observations that were checked. The conditions that stop are in [The fail-closed policy](/en/omni/docs/technical/fail-closed/). Most of this page covers limits where the picture breaks down without stopping.
+This page lists the ranges of values Omni can handle and the conditions where things start to break down, based on implementation constants and observations that were checked. The conditions that stop are in [The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/). Most of this page covers limits where the picture breaks down without stopping.
 
 ## Key points
 
@@ -167,4 +167,4 @@ Multiplying the near and the far by the same factor does not change the ratio, s
 - [Logical numbers and precision](/en/omni/docs/technical/logical-numbers/): the range and resolution of fixed point
 - [Vertex transform and large triangles](/en/omni/docs/technical/vertex-transform/): face-plane method, logarithmic depth interpolation, near-patch extraction
 - [View Scale, near and far](/en/omni/docs/technical/view-scale-and-clipping/): how the near and far are decided
-- [The fail-closed policy](/en/omni/docs/technical/fail-closed/): the stopping conditions
+- [The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/): the stopping conditions

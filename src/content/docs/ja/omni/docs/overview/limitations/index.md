@@ -32,7 +32,7 @@ Omni 0.1 には、できないこと、気をつけることがあります。�
 | 木星や土星ほどの巨大な球 | 近づくと、角ばって見えます。回避策は確立していません |
 | Light Probe とベイク | 表示用の Root を移した Scene では、Light Probe の照明が標準と違います。ベイクは、原点の近くで行います |
 | 変換できない Material | 変換できない Shader は、黄色と黒の斜線に赤い X で表示されます。Omni は、推測で似た Shader に替えません |
-| 照明を渡せない Lit の経路 | もっともらしい絵を出さず、描画しません([技術仕様: Fail Closed](/ja/omni/docs/technical/fail-closed/)) |
+| 照明を渡せない Lit の経路 | もっともらしい絵を出さず、描画しません([技術仕様: 描かずに止める方針](/ja/omni/docs/technical/fail-closed/)) |
 
 ## 使い始めるとき
 

@@ -56,7 +56,7 @@ Select **Use the captured point-light layout** to restore the sphere, eye and la
 | 5 Output | Writes under `Assets/Radial`. GUIDs are computed from the GUID of the original Asset (see "Generated files and GUIDs" below) | — |
 | 6 Match | Compares the source and output fingerprints and the contract version with a row of the guarantee table and assigns a verdict | — |
 
-A Material that is unconvertible is not replaced by a similar shader by guesswork. It is shown as a **diagnostic display** of yellow-and-black stripes with a red ×, and Omni Manager shows which Material cannot be converted and why ([The fail-closed policy](/en/omni/docs/technical/fail-closed/)).
+A Material that is unconvertible is not replaced by a similar shader by guesswork. It is shown as a **diagnostic display** of yellow-and-black stripes with a red ×, and Omni Manager shows which Material cannot be converted and why ([The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/)).
 
 ### What is converted
 
@@ -213,4 +213,4 @@ Other shaders that use the same buffer name do not automatically receive this co
 - [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/): how to read verdicts and warnings in Omni Manager
 - [Using the shader conversion and injection system](/en/omni/docs/developer/shader-injection/): the entry point for injection (Developer Guide)
 - [Include files](/en/omni/docs/api/hlsl/includes/): the public includes
-- [The fail-closed policy](/en/omni/docs/technical/fail-closed/): how things stop when unconvertible
+- [The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/): how things stop when unconvertible

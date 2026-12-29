@@ -71,7 +71,7 @@ URP の Forward(Forward+ ではない)の Renderer で描く Camera がある間
 | 理由 | 失敗の理由 |
 | 影響するRenderer(N 件) | その Material を使っている Renderer。「ロード済みSceneにこのMaterialを使うRendererはありません。」と出ることもあります |
 
-準備が成功するまで、Scene BRG は、Renderer の引き継ぎと更新を行いません(Fail Closed)。これは、Material の切り替えの成否とは別の結果です。
+準備が成功するまで、Scene BRG は、Renderer の引き継ぎと更新を行いません。これは、Material の切り替えの成否とは別の結果です。
 
 ## 設定項目
 

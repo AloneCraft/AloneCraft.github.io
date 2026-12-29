@@ -71,7 +71,7 @@ When a failure happens, the following appears.
 | Reason | The reason for the failure |
 | Affected Renderers (N) | The Renderers that use that Material. "No renderer in the loaded Scenes uses this material." may also appear |
 
-Until the setup succeeds, Scene BRG does not take over or update Renderers (Fail Closed). This is a separate result from whether the Material switch succeeded.
+Until the setup succeeds, Scene BRG does not take over or update Renderers. This is a separate result from whether the Material switch succeeded.
 
 ## Settings
 

@@ -6,7 +6,7 @@ description: 対数レンダリングでの照明の考え方。光・影・反�
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
 
-対数レンダリングでは、画面に描く位置と、光を計算する位置が違います。Omni は、この 2 つを混ぜません。光・影・反射は**写像前の物理の位置**(論理空間)で計算し、正しく照らせない描き方では**絵を出さずに止めます**(Fail Closed)。
+対数レンダリングでは、画面に描く位置と、光を計算する位置が違います。Omni は、この 2 つを混ぜません。光・影・反射は**写像前の物理の位置**(論理空間)で計算し、正しく照らせない描き方では**絵を出さずに止めます**。
 
 ## カメラだけを動かして光の減衰を確かめる
 
@@ -90,7 +90,7 @@ Omni は、Forward のカメラがあるあいだ、一括描画を止めて通�
 
 </details>
 
-## 照明を正しく出せないとき(Fail Closed)
+## 照明を正しく出せないとき
 
 | 場面 | Omni がすること |
 | --- | --- |
@@ -108,7 +108,7 @@ Omni は、Forward のカメラがあるあいだ、一括描画を止めて通�
 
 - 照明の空間をそろえる部品は [Light Probe・APV・Lightmap](/ja/omni/docs/user-guide/light-probes/) にあります。`OmniLightingSpace` は、いまは検証用の Scene と開発用のコードだけが使っています。製品の描画は読みません。
 - 影は [シャドウ](/ja/omni/docs/user-guide/shadows/)、霧は [Fog](/ja/omni/docs/user-guide/fog/) です。
-- 技術的な背景は[ライティングを評価する空間](/ja/omni/docs/technical/lighting-space/)と[Fail Closed の方針](/ja/omni/docs/technical/fail-closed/)にあります。
+- 技術的な背景は[ライティングを評価する空間](/ja/omni/docs/technical/lighting-space/)と[描かずに止める方針](/ja/omni/docs/technical/fail-closed/)にあります。
 
 </details>
 

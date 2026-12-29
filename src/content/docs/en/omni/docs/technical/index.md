@@ -54,7 +54,7 @@ Performance and precision figures are either measured or computed from a formula
 | [How shadows are handled](/en/omni/docs/technical/shadows/) | The spaces of shadow casters and receivers |
 | [Shader analysis, conversion and injection](/en/omni/docs/technical/shader-conversion/) | The conversion flow and its guarantees |
 | [Picking and selection](/en/omni/docs/technical/picking/) | How click selection works |
-| [The fail-closed policy](/en/omni/docs/technical/fail-closed/) | The conditions under which Omni stops |
+| [The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/) | The conditions under which Omni stops |
 | [Numerical and geometric limits](/en/omni/docs/technical/limits/) | Supported ranges and limits |
 | [Performance characteristics and benchmarks](/en/omni/docs/technical/performance/) | Added work and measured values |
 | [Technical differences from standard Unity rendering](/en/omni/docs/technical/differences-from-urp/) | The list of differences from the standard |

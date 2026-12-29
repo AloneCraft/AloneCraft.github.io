@@ -67,7 +67,7 @@ Keep camera and object close to one another far from the origin. Compare roundin
 | Shaders | The original URP shaders | Radial versions of the standard URP shaders are bundled; versions of your own shaders are generated in the user's environment (both are placed in `Assets/Radial`). A Material that cannot be converted gets the diagnostic display | [Shader analysis, conversion and injection](/en/omni/docs/technical/shader-conversion/) |
 | Rendering Path | Forward, Forward+, Deferred, Deferred+ | Forward and Forward+ only. Scene BRG is not used while a Forward camera exists | [Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/) |
 | 2D (Sprites and the like) | As usual | Not mapped. 2D under a Logical Transform is not drawn by a mapping camera | [Limitations](/en/omni/docs/user-guide/limitations/) |
-| DOTS / Entities Graphics | As usual | Out of scope in 0.1. When detected, the switch and the build stop | [The fail-closed policy](/en/omni/docs/technical/fail-closed/) |
+| DOTS / Entities Graphics | As usual | Out of scope in 0.1. When detected, the switch and the build stop | [The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/) |
 | Supported environments | Environments where URP runs | Shader Model 4.5 or higher. Mobile, WebGL 2, OpenGL ES 3.0 and macOS OpenGL stop a build that uses logarithmic | [Requirements](/en/omni/docs/overview/requirements/) |
 
 ### What stays the same
@@ -116,5 +116,5 @@ Not applicable. The formulas are on the pages for each row.
 
 - [How Omni differs from standard Unity rendering](/en/omni/docs/overview/standard-vs-omni/): an explanation without formulas (product introduction)
 - [How to read the technical reference](/en/omni/docs/technical/): the conventions for symbols
-- [The fail-closed policy](/en/omni/docs/technical/fail-closed/): the list of stopping conditions
+- [The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/): the list of stopping conditions
 - [Numerical and geometric limits](/en/omni/docs/technical/limits/): the conditions where things start to break down

@@ -54,7 +54,7 @@ description: 技術仕様の章の約束ごと(記号、式の種類の区別、
 | [シャドウの処理](/ja/omni/docs/technical/shadows/) | 影を落とす側と受ける側の空間 |
 | [シェーダーの解析・変換・注入](/ja/omni/docs/technical/shader-conversion/) | 変換の流れと保証 |
 | [Picking と選択](/ja/omni/docs/technical/picking/) | クリックで選ぶ仕組み |
-| [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/) | 止まる条件の一覧 |
+| [描かずに止める方針](/ja/omni/docs/technical/fail-closed/) | 止まる条件の一覧 |
 | [数値と幾何の限界](/ja/omni/docs/technical/limits/) | 扱える範囲と限界 |
 | [性能の特性とベンチマーク](/ja/omni/docs/technical/performance/) | 増える処理と実測値 |
 | [Unity 標準の描画との技術的な違い](/ja/omni/docs/technical/differences-from-urp/) | 標準との違いの一覧 |

@@ -35,7 +35,7 @@ Unity の BatchRendererGroup は、たくさんの物体を 1 つの GPU のバ�
 
 Scene BRG のカメラ相対描画では、CPU が Logical の 192 bit の位置どうしを引き、差を求めてから仮数と指数に分けて GPU に渡します。面との交点を求めるために、物体から見たカメラの位置も上位と下位に分けて渡します。カメラから家までの距離そのものを 1 光年に伸ばすと、相対位置も大きくなり、同じ細かさは保てません。
 
-図の下の「原点からの距離」で、「1 光年」の印を選びます。「先に丸めてから引く」の絵では、家が 1 点につぶれて、点線だけが残ります。「先に引いてから丸める(Omni)」の絵では、家の形が保たれます。絵を左右になぞると、カメラが動きます。点線が本当の形、実線が描かれる形で、「頂点のずれ(最大)」は頂点の位置の誤差です。重なった面のどちらが手前に見えるかは、[二枚板の誤表示率と E25](/omni/docs/shared/Interactive/largeworld-plate-gap/index.html) で別に確かめられます。
+図の下の「原点からの距離」で、「1 光年」の印を選びます。「先に丸めてから引く」の絵では、家が 1 点につぶれて、点線だけが残ります。「先に引いてから丸める(Omni)」の絵では、家の形が保たれます。絵を左右になぞると、カメラが動きます。点線が本当の形、実線が描かれる形で、「頂点のずれ(最大)」は頂点の位置の誤差です。重なった面のどちらが手前に見えるかは、[二枚板の誤表示率と 25% のすき間](/omni/docs/shared/Interactive/largeworld-plate-gap/index.html) で別に確かめられます。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/camera-relative/index.html" title="カメラの近くの物を、原点から遠い場所で描く" loading="lazy" height="760"></iframe>
 
@@ -68,7 +68,7 @@ Play 中と Player では、この複製をさらにメモリの中で複製し�
 
 一括描画で表せない Renderer(外の MaterialPropertyBlock を持つ物、SpeedTree など)は、その Renderer だけを通常の描画へ残します。Scene 全体の一括描画は止めません。Play 中と Player では、BRG 用の Material が無い Material(`Renderer.material` が作る複製など)を使う Renderer も同じです。
 
-一方で、Editor で BRG 用の Material の準備そのものが失敗したときは、成功するまで一括描画へ引き継ぎません(Fail Closed)。もっともらしいが正しくない絵を出さないためです。
+一方で、Editor で BRG 用の Material の準備そのものが失敗したときは、成功するまで一括描画へ引き継ぎません。もっともらしいが正しくない絵を出さないためです。
 
 ## 有効か無効かの見分け方
 
@@ -158,7 +158,7 @@ Omni Manager の上部の「Scene BRG」の行と、「一括描画(BRG)」タ�
 | 不要(Legacy backend) | 描画に BRG 用の Material を使わない |
 | 未確認 | この Editor の起動の間に、まだ確かめていない |
 
-準備が失敗している間は、成功するまで、Scene BRG は Renderer の引き継ぎと更新を行いません(Fail Closed)。
+準備が失敗している間は、成功するまで、Scene BRG は Renderer の引き継ぎと更新を行いません。
 
 「準備完了」は、BRG 用の Material が揃ったことを示します。GPU がすべての描画を受け入れたことまでは示しません。Unity が「not SRP Batcher compatible」などの理由で描画を拒んだときは、Console にエラーが出ます。
 

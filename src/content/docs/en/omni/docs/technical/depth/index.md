@@ -1,14 +1,14 @@
 ---
 title: Depth buffer and depth precision
 editUrl: false
-description: One step of the depth buffer and the distance at which two surfaces can be told apart. Compare standard Unity with H2 D16, D24 and D32, check when H2 applies, and learn how passes write and recover the same depth.
+description: One step of the depth buffer and the distance at which two surfaces can be told apart. Compare standard Unity with log-uniform depth D16, D24 and D32, check when log-uniform depth applies, and learn how passes write and recover the same depth.
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
 
 For each pixel, the depth buffer stores a code that tells which surface is in front. Two surfaces closer together than one step of that code cannot be ordered.
 
-On eligible Direct3D 12 cameras, Omni uses an encoding called **H2**. It divides the range from logical Near to logical Far by equal ratios, so depth is equally fine relative to distance, near or far.
+On eligible Direct3D 12 cameras, Omni uses an encoding called **log-uniform depth**. It divides the range from logical Near to logical Far by equal ratios, so depth is equally fine relative to distance, near or far.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/largeworld-plate-gap/index.html" title="Can depth tell two surfaces apart?" loading="lazy" height="860"></iframe>
 
@@ -22,15 +22,15 @@ On eligible Direct3D 12 cameras, Omni uses an encoding called **H2**. It divides
 
 ## How it differs from standard Unity
 
-A lower line means finer separation. Standard projection gets coarser with distance and draws nothing beyond Far. The H2 lines stay flat.
+A lower line means finer separation. Standard projection gets coarser with distance and draws nothing beyond Far. The log-uniform depth lines stay flat.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/depth-precision/index.html" title="How fine depth is at each distance" loading="lazy" height="780"></iframe>
 
 [Open the figure on its own](/omni/docs/shared/Interactive/depth-precision/index.html)
 
-## When H2 applies
+## When log-uniform depth applies
 
-A camera uses H2 when it meets all of the following. Any other camera falls back to the legacy method.
+A camera uses log-uniform depth when it meets all of the following. Any other camera falls back to the legacy method.
 
 | Item | Condition |
 | --- | --- |
@@ -49,7 +49,7 @@ The Renderer's Depth Attachment Format also limits the Depth Texture Format used
 | D24 | D24, D32 float |
 | D32 float | D32 float |
 
-Omni resolves Default to the actual format before checking. Unity may substitute another format on some devices, so check the format in use. Stencil does not affect the H2 step.
+Omni resolves Default to the actual format before checking. Unity may substitute another format on some devices, so check the format in use. Stencil does not affect the log-uniform depth step.
 
 ### Stacked cameras
 
@@ -57,7 +57,7 @@ In a Camera Stack, the Clear Depth setting of the Overlay camera decides the met
 
 | Clear Depth | Method |
 | --- | --- |
-| Enabled | The camera ignores the depth of earlier cameras, so it uses H2 when the other conditions are met |
+| Enabled | The camera ignores the depth of earlier cameras, so it uses log-uniform depth when the other conditions are met |
 | Disabled | This camera and every camera drawn before it use the legacy method |
 
 Cameras that share depth use the same rendering Far, the farthest value any of them needs. Each camera still clips at its own logical Far. Disabled Overlay cameras are ignored.
@@ -79,7 +79,7 @@ These work only in the Editor and Development Builds.
 | Argument | Effect |
 | --- | --- |
 | `-omniLegacyDepth` | Uses the legacy method for comparison |
-| `-omniH2Experimental` | Tries H2 on Vulkan, WebGPU and Metal after checking reversed Z, an 8 KiB constant buffer and render formats. Activation and behavior are not guaranteed |
+| `-omniH2Experimental` | Tries log-uniform depth on Vulkan, WebGPU and Metal after checking reversed Z, an 8 KiB constant buffer and render formats. Activation and behavior are not guaranteed |
 
 The number of bits that the WebGPU D24 equivalent uses internally depends on the implementation.
 
@@ -91,17 +91,17 @@ When two surfaces share a code, the one drawn last shows. The boundaries between
 - For closely spaced surfaces, check that the nearer one stays visible in both draw orders, including at screen edges and while the camera moves.
 - Coordinate calculations can also lose the depth difference before it is stored. Suspect this when surfaces flicker even though the gap is wider than one step.
 
-### Error rate and E25
+### Error rate and 25% error gap
 
 Let $s$ be one step and $g$ the gap. With evenly distributed positions, the two surfaces share a code with probability $\max(0,1-g/s)$. Only one of the two draw orders then shows the rear surface, so the **error rate** is half of that.
 
-**E25** is the gap at which the error rate is 25%. In theory it is half a step. These values are for a logical Near of 0.1 m, a Far of $2^{95}$ m and a distance of 50 km.
+The **25% error gap** is the gap at which the error rate is 25%. In theory it is half a step. These values are for a logical Near of 0.1 m, a Far of $2^{95}$ m and a distance of 50 km.
 
-| Format | Theoretical step | Theoretical E25 | Measured E25 (Renderer) | Measured E25 (BRG) |
+| Format | Theoretical step | Theoretical 25% error gap | Measured 25% error gap (Renderer) | Measured 25% error gap (BRG) |
 | --- | ---: | ---: | ---: | ---: |
-| H2 D16 | 52.02 m | 26.01 m | 25.81–25.86 m | 25.81–25.86 m |
-| H2 D24 | 20.31 cm | 10.16 cm | 10.08–10.10 cm | 10.23–10.27 cm |
-| H2 D32 | 3.224 mm | 1.612 mm | 1.606–1.612 mm | 1.599–1.603 mm |
+| Log-uniform depth D16 | 52.02 m | 26.01 m | 25.81–25.86 m | 25.81–25.86 m |
+| Log-uniform depth D24 | 20.31 cm | 10.16 cm | 10.08–10.10 cm | 10.23–10.27 cm |
+| Log-uniform depth D32 | 3.224 mm | 1.612 mm | 1.606–1.612 mm | 1.599–1.603 mm |
 
 Measurements average 128 positions and both draw orders. The left value exceeded 25% and the right value did not. A single position gives a different result, depending on how close it is to a boundary between codes. In one D16 example the threshold was about 7.33–7.35 m.
 
@@ -109,7 +109,7 @@ Other distances and the test conditions are under “Compare with measurements�
 
 ### Sky and background
 
-With a skybox and H2 D32, Omni draws the sky before opaque objects, so that the projected depth of the sky does not hide objects in front. If a custom Renderer Feature draws the sky, check its draw order and depth encoding.
+With a skybox and log-uniform depth D32, Omni draws the sky before opaque objects, so that the projected depth of the sky does not hide objects in front. If a custom Renderer Feature draws the sky, check its draw order and depth encoding.
 
 ## Symbols
 
@@ -132,7 +132,7 @@ With a skybox and H2 D32, Omni draws the sky before opaque objects, so that the 
 
 ### The depth that is written
 
-For logical Near $N$, Far $L$ and depth $d$, H2 computes $i=\mathrm{round}(K\ln(d/N)/\ln(L/N))$. D16 uses $K=65534$ and stores $65535-i$. D24 uses $K=16777214$ and stores the integer $16777215-i$. D32 uses $K=1056964608$ and stores the bit pattern `asfloat(0x3f800000u - i)`. Zero marks the background. The gap between consecutive decoded values is $d((L/N)^{1/K}-1)$.
+For logical Near $N$, Far $L$ and depth $d$, log-uniform depth computes $i=\mathrm{round}(K\ln(d/N)/\ln(L/N))$. D16 uses $K=65534$ and stores $65535-i$. D24 uses $K=16777214$ and stores the integer $16777215-i$. D32 uses $K=1056964608$ and stores the bit pattern `asfloat(0x3f800000u - i)`. Zero marks the background. The gap between consecutive decoded values is $d((L/N)^{1/K}-1)$.
 
 The following formulas describe the previous encodings.
 
@@ -187,20 +187,20 @@ The rule for the transform that writes depth is applied to a set of passes. It i
 
 ### Points and lines that do not write depth
 
-Even with `ZWrite Off`, depth-tested points and lines need the same depth encoding as the target. Comparing projected depth directly with H2 can make an orbit behind a planet appear in front of it. When H2 is active, the SolarSystem demo encodes logical eye depth per pixel for minor-body points and orbit lines and supplies it through `SV_Depth`. The depth buffer stays unchanged.
+Even with `ZWrite Off`, depth-tested points and lines need the same depth encoding as the target. Comparing projected depth directly with log-uniform depth can make an orbit behind a planet appear in front of it. When log-uniform depth is active, the SolarSystem demo encodes logical eye depth per pixel for minor-body points and orbit lines and supplies it through `SV_Depth`. The depth buffer stays unchanged.
 
 ### Code that reads depth
 
-For H2 and linear depth, Omni keeps the attachment for depth tests and supplies a perspective-encoded sampling texture to standard URP effects. Avoid passing raw H2 values directly to `LinearEyeDepth`.
+For log-uniform depth and linear depth, Omni keeps the attachment for depth tests and supplies a perspective-encoded sampling texture to standard URP effects. Avoid passing raw log-uniform depth values directly to `LinearEyeDepth`.
 
-When a custom Render Graph pass reads `activeDepthTexture` directly, use point sampling and reconstruct the value with `OmniRadialResolveMappedViewFromAttachment`. Test for an exact zero to identify the H2 background. Very small positive D32 values can still represent geometry. Skip attachment decoding for copies already converted to perspective depth.
+When a custom Render Graph pass reads `activeDepthTexture` directly, use point sampling and reconstruct the value with `OmniRadialResolveMappedViewFromAttachment`. Test for an exact zero to identify the log-uniform depth background. Very small positive D32 values can still represent geometry. Skip attachment decoding for copies already converted to perspective depth.
 
 | Reader | How it converts back |
 | --- | --- |
 | Decal Projector | Recovers the mapped relative position using only the inverse projection and the Camera rotation, turns it into a logical-space difference (mantissa and exponent) with the inverse mapping, and then converts it back to a world position |
 | Screen Space Shadows | Replaced with a generated Radial-aware shader that converts back in the same way as above ([How shadows are handled](/en/omni/docs/technical/shadows/)) |
 | Scene Depth in Fullscreen Graph | Recover physical depth from the perspective sampling copy. Pass the converted `SampleSceneDepth` value to `LinearEyeDepth` with `_ZBufferParams` based on logical Near and Far to get eye depth in metres |
-| Depth Write in Fullscreen Graph | Recover physical eye depth from Eye, Linear01 or Raw and write it using the scene’s encoding. With H2 active, `OmniH2EncodeEye` encodes this depth |
+| Depth Write in Fullscreen Graph | Recover physical eye depth from Eye, Linear01 or Raw and write it using the scene’s encoding. With log-uniform depth active, `OmniH2EncodeEye` encodes this depth |
 
 The physical `_ZBufferParams` used by Fullscreen Graph has the same form as in URP ($r = L/N$).
 

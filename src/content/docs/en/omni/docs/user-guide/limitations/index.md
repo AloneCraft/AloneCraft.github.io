@@ -31,7 +31,7 @@ To know in advance what cannot be done and what to be careful about.
 | Deferred and Deferred+ are not supported | Using them stops a Player build | [Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/), [Build](/en/omni/docs/user-guide/build/) |
 | When you move the display Root, the Light Probe lighting differs from standard | Attach the dedicated components and draw with Scene BRG | [Light Probes, APV and Lightmaps](/en/omni/docs/user-guide/light-probes/) |
 | Lightmaps, Light Probes and Reflection Probes are baked near the origin | If baked at a far place, light and shadows shift | [Lighting](/en/omni/docs/user-guide/lighting/), [Light Probes, APV and Lightmaps](/en/omni/docs/user-guide/light-probes/) |
-| A way of drawing that cannot be given physical lighting stops without showing lighting | It does not show a plausible-looking image (Fail Closed) | [Lighting](/en/omni/docs/user-guide/lighting/) |
+| A way of drawing that cannot be given physical lighting stops without showing lighting | It does not show a plausible-looking image | [Lighting](/en/omni/docs/user-guide/lighting/) |
 | A very large single surface covers nearby objects | Build it divided into small pieces | [Numerical and geometric limits](/en/omni/docs/technical/limits/), [Rendering and lighting symptoms](/en/omni/docs/support/troubleshooting/rendering-and-lighting/) |
 | A very long Mesh, or one shifted far away, breaks | There are upper limits on the length and on the vertex shift | [Numerical and geometric limits](/en/omni/docs/technical/limits/) |
 | A huge sphere of Jupiter or Saturn class looks angular | There is no established workaround | [Numerical and geometric limits](/en/omni/docs/technical/limits/) |

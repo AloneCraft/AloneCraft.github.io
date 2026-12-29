@@ -156,7 +156,7 @@ AI の返事には、規則ごとの結果(PASS、FAIL、UNKNOWN、N/A)が付き
 | 「AI 変換依頼」の欄 | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniAiConversionPanel.cs` | `DrawRequestButtons`、`DrawPaste`、`DrawConfirmAndRestore`、`DescribeRestoreChange`、`RequestDisabledReason` |
 | 依頼の記録と退避 | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniAiConversionStore.cs` | `RelativeBaseDirectory`、`request.json`、`judge.json`、`result.json` |
 | 保存を見張る | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniAiConversionWatcher.cs` | `QuietSeconds`、`PollIntervalSeconds` |
-| 機械判定 | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniCustomShaderJudge.cs`、`OmniSilentWarpScanner.cs` | 判定の段(J1〜J6、G1〜G5)、`IsUserOwnedCustom` |
+| 機械判定 | `Assets/Omni/Core/Editor/Manager/AiConversion/OmniCustomShaderJudge.cs`、`OmniSilentWarpScanner.cs` | 判定の段(Shader の 6 段と、Shader Graph の 5 段)、`IsUserOwnedCustom` |
 | プロンプト | `Assets/Omni/Core/Documentation/CustomShaderAiPrompt.md` | 振り分け A〜H、規則 1〜14 |
 | 規則と確認の手順 | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | 「AIの出力を受け取ったとき」 |
 | 画面の表記 | `Assets/Omni/Core/Localization~/ja.po` | 「AI 変換依頼」「退避から戻す」など |

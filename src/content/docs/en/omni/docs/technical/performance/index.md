@@ -174,7 +174,6 @@ Omni's development plans the following measurements. When results are available,
 | The processing where markers are placed | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `PrepareCamera`, `OnBeginCameraRenderingCore` |
 | Candidates for cost (`SV_Depth`, per-pixel recomputation), why Radial is not a keyword, how the number of shaders grows | `DevelopmentDocs/ShaderVariantPolicy.md` | "Radial drawing", "Structure of the increase", "Measurement plan" |
 | The relation between quality settings and variants | Same file | "Division among quality, capability and content" |
-| Measured overdraw and the method | `DevelopmentDocs/VerificationArtifacts/LargeWorld/H2RemainingResults.md` | "GPU 時間の測り方の誤りと、測り直し" |
 | Not using past performance values as pass thresholds, and how to keep records | `DevelopmentDocs/Verification.md` | "Principles of evidence", "Run records" |
 | Scene BRG is not used with a Forward camera | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | Item 1 |
 

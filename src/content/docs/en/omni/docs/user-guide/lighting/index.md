@@ -6,7 +6,7 @@ description: "How lighting works in Logarithmic Rendering: light, shadows and re
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
 
-In Logarithmic Rendering, the position drawn on the screen and the position where light is calculated are different. Omni does not mix the two. Light, shadows and reflections are calculated at the **physical position before the mapping** (logical space), and for drawing paths that cannot light correctly, **it stops without producing a picture** (Fail Closed).
+In Logarithmic Rendering, the position drawn on the screen and the position where light is calculated are different. Omni does not mix the two. Light, shadows and reflections are calculated at the **physical position before the mapping** (logical space), and for drawing paths that cannot light correctly, **it stops without producing a picture**.
 
 ## Move only the camera to check light attenuation
 
@@ -90,7 +90,7 @@ There are no settings only for lighting on the Logarithmic Rendering side. The r
 
 </details>
 
-## When lighting cannot be produced correctly (Fail Closed)
+## When lighting cannot be produced correctly
 
 | Situation | What Omni does |
 | --- | --- |
@@ -108,7 +108,7 @@ If a plausible picture appears, nobody notices the mistake. A clear stop lets yo
 
 - The component that aligns the lighting space is in [Light Probes, APV and lightmaps](/en/omni/docs/user-guide/light-probes/). `OmniLightingSpace` is currently used only by verification Scenes and development code. Product rendering does not read it.
 - Shadows are in [Shadows](/en/omni/docs/user-guide/shadows/), and fog is in [Fog](/en/omni/docs/user-guide/fog/).
-- The technical background is in [The space lighting is evaluated in](/en/omni/docs/technical/lighting-space/) and [The fail-closed policy](/en/omni/docs/technical/fail-closed/).
+- The technical background is in [The space lighting is evaluated in](/en/omni/docs/technical/lighting-space/) and [The stop-instead-of-guessing policy](/en/omni/docs/technical/fail-closed/).
 
 </details>
 

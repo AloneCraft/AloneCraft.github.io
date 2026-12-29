@@ -161,7 +161,6 @@ Omni の開発では、次の測定を予定しています。結果が出たら
 | 目印を置いている処理 | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `PrepareCamera`、`OnBeginCameraRenderingCore` |
 | 費用の候補(`SV_Depth`、画素ごとの再計算)、Radial を keyword にしない理由、シェーダーの本数の増え方 | `DevelopmentDocs/ShaderVariantPolicy.md` | 「Radial の描画」「増え方の構造」「計測計画」 |
 | 品質の設定と variant の関係 | 同上 | 「品質・能力・内容の分担」 |
-| 重ね描きの実測値と測り方 | `DevelopmentDocs/VerificationArtifacts/LargeWorld/H2RemainingResults.md` | 「GPU 時間の測り方の誤りと、測り直し」 |
 | 過去の性能値を合格の閾値にしないこと、記録の残し方 | `DevelopmentDocs/Verification.md` | 「証拠の原則」「実行記録」 |
 | Forward のカメラでは Scene BRG を使わないこと | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | 項目 1 |
 

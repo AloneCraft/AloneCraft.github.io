@@ -58,7 +58,7 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 
 		<h3>{T('自分のパソコンで試す', 'Try it on your computer')}</h3>
 		<ol class="steps">
-			<li>{T('Unity 6000.6 で、URP のプロジェクトを開きます。URP は、Unity に付いている描画の仕組みです。', "Open a URP project in Unity 6000.6. URP is one of Unity's built-in rendering systems.")}</li>
+			<li>{T('Unity 6000.6 で、URP のプロジェクトを開きます。公開中の v0.1.0 は 6000.6 向けです。URP は、Unity に付いている描画の仕組みです。', "Open a URP project in Unity 6000.6, which the published v0.1.0 targets. URP is one of Unity's built-in rendering systems.")}</li>
 			<li><a href="https://github.com/AloneCraft/Omni/releases/latest">{T('公開ページ', 'Get the package')}</a>{T('から Omni の .tgz を取り込み、Package Manager の「Add package from tarball」で選びます。', ' (.tgz) from the release page and choose it with “Add package from tarball” in the Package Manager.')}</li>
 			<li>{T('見本の Quick Start を取り込み、「対数レンダリングへ切り替える」を押します。', 'Import the Quick Start sample and switch to logarithmic rendering.')}</li>
 		</ol>
@@ -149,7 +149,7 @@ const T = (japanese: string, english: string) => (ja ? japanese : english);
 
 		<h3>{T('使う前に知っておくこと', 'Know before you use it')}</h3>
 		<div class="limits">
-			<details><summary>{T('Unity の版', 'Unity version')}</summary><p>{T('Unity 6000.6 と URP 17.6 が対象です。新しい版では、材質の変換が止まることがあります。Unity 6000.7 と URP 17.7 は検証中です。', 'Omni targets Unity 6000.6 with URP 17.6. Shader conversion may stop on newer versions. Unity 6000.7 with URP 17.7 is being tested.')}</p></details>
+			<details><summary>{T('Unity の版', 'Unity version')}</summary><p>{T('今の開発版は Unity 6000.7.1f1 と URP 17.7 が対象で、6.6 以前は未対応です。公開中の v0.1.0 は Unity 6000.6 と URP 17.6 向けです。対象より新しい版では、材質の変換が止まることがあります。', 'The current development version targets Unity 6000.7.1f1 with URP 17.7; 6.6 and earlier are not supported. The published v0.1.0 targets Unity 6000.6 with URP 17.6. Shader conversion may stop on versions newer than the target.')}</p></details>
 			<details><summary>{T('とても大きな面、とても長い物', 'Very large surfaces and very long objects')}</summary><p>{T('大きな 1 枚の面は、近くの物を覆ってしまうことがあります。細かく分けて作ってください。長さが 10²⁴ m を超える柱などは、形が崩れます。', 'One huge surface can cover nearby objects, so split it into smaller pieces. Objects longer than about 10²⁴ m lose their shape.')}</p></details>
 			<details><summary>{T('2D と DOTS', '2D and DOTS')}</summary><p>{T('Sprite などの 2D は、対数の描き方になりません。DOTS（Entities Graphics）の対数描画は、0.1 では未対応です。', 'Sprites and other 2D graphics are not drawn logarithmically. Logarithmic rendering with DOTS (Entities Graphics) is not supported in 0.1.')}</p></details>
 			<details><summary>{T('描画の重さ', 'Rendering cost')}</summary><p>{T('ふつうの描き方と比べた実測値を、まだ公開していません。自分の作品で切り替えて測ってください。', 'We have not published measurements against standard rendering. Please switch modes in your own project and measure.')} <a href={`${docs}technical/performance/`}>{T('測り方', 'How to measure')}</a></p></details>

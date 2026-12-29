@@ -18,7 +18,7 @@ The two discs have different camera distances, so their apparent sizes alone do 
 
 ![The two spheres in the verification capture](/omni/docs/shared/Images/nanometres-metres.webp)
 
-The values on this page are taken from Omni's verification Scenes `Scale_NanometresAndMetres` and `Scale_MillimetresAndMetres` (under `Assets/Omni/Core/Verification/Examples` in the development project). These Scenes are for verification, to compare standard rendering and logarithmic rendering side by side.
+The values on this page are taken from Omni's verification Scenes `Scale_NanometresAndMetres` and `Scale_MillimetresAndMetres` (under `Assets/Developer/Verification/Core/Examples` in the development project). These Scenes are for verification, to compare standard rendering and logarithmic rendering side by side.
 
 ## Prerequisites
 
@@ -84,7 +84,7 @@ To try a more familiar pair of sizes (about 1 mm and 1 m), use the values of the
 An object at distance $d$ (logical, m) is drawn at the render-space distance $F(d) = \log_2(1 + d\,M)$ ([Definition of the mapping](/en/omni/docs/technical/radial-mapping/)). With $M = 3 \times 10^8$, the centers of the two spheres map to the following.
 
 | Object | Logical distance $d$ | $d\,M$ | Render distance $F(d)$ |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | Tiny | about 5.2×10⁻⁸ m | about 15.5 | about 4.0 |
 | Big | about 3.45 m | about 1.03×10⁹ | about 29.9 |
 
@@ -100,7 +100,7 @@ If M stays small, the bend distance $1/M$ becomes larger than the distance to Ti
 
 - To make giant and tiny objects coexist, have the Logical Transform hold position and scale in Logical coordinates. Values put into the Unity Transform are floats, so a size of 30 nm cannot be represented.
 - An object made a child of a standard Transform does not have the precision described here. For how to build the hierarchy, see [Build a large world](/en/omni/docs/advanced/large-world/).
-- Making the logical near small changes the draw range of nearby objects. Objects closer than the logical near may remain, near the center of the screen, in front of the near plane (the center under-clip). Details are in [View Scale, near and far](/en/omni/docs/technical/view-scale-and-clipping/).
+- Making the logical near small changes the draw range of nearby objects. Objects closer than the logical near may remain, near the center of the screen, in front of the near plane (the center under-clip). Converted URP Lit and similar shaders clip at the logical near per pixel, so nothing remains with them. Details are in [View Scale, near and far](/en/omni/docs/technical/view-scale-and-clipping/).
 - Support for lighting such as shadows, reflections and Light Probes differs by Scene. See [Lighting](/en/omni/docs/user-guide/lighting/).
 - The values are examples taken from the verification Scene. Measured performance and rendering quality figures are not listed.
 

@@ -14,20 +14,22 @@ Select the affected material first. A diagnostic state leads to conversion detai
 
 ![Find the material of an invisible object](/omni/docs/shared/Images/materials-tab.png)
 
+This image shows an earlier version. The number and layout of the columns differ in the current version.
+
 ## I opened the demo, but nothing appears
 
 - **Symptom**: When you open the demo Scene, nothing appears in the Game View or during Play.
 - **Cause**: The demo is distributed in the standard rendering state. The Scene is saved with RadialCamera still enabled. While the Material is still standard, objects under a Logical Transform are not displayed in the Radial view. Objects with unsupported Materials are hidden for safety.
 - **How to check**: When you open the Scene, a guide appears in the Scene View.
-- **Fix**: Open the Omni Manager from the Omni Overlay in the Scene View. Press "Switch to Logarithmic Rendering", then press "Apply Logarithmic Rendering" in the confirmation window. The Materials switch to logarithmic versions. To go back, use "Restore Standard Rendering" in the same way.
+- **Fix**: Open the Omni Manager from the Omni Overlay in the Scene View. In "Switch to", choose "Logarithmic Rendering" and press "Apply". Then press "Apply Logarithmic Rendering" in the confirmation window. The Materials switch to logarithmic versions. To go back, choose "Standard Rendering" in "Switch to" in the same way.
 - **In standard Unity**: This is specific to Omni and does not occur in standard Unity.
 
 ## Materials that cannot be converted show yellow-and-black stripes with a red X
 
 - **Symptom**: The Manager shows "Conversion error: diagnostic display is active", and some Materials are drawn as yellow-and-black stripes with a red X. They are not magenta.
-- **Cause**: A Shader that is not in the conversion compatibility table is not replaced with a guessed similar Shader, so that a wrong look is not shown. TextMesh Pro Shaders (such as TMP_SDF) and fixed-function Shaders that build colors with `SetTexture` and similar calls cannot be converted.
+- **Cause**: A Shader that is not in the conversion compatibility table is not replaced with a guessed similar Shader, so that a wrong look is not shown. Special TextMesh Pro Shaders (such as Overlay and Bitmap) and fixed-function Shaders that build colors with `SetTexture` and similar calls cannot be converted.
 - **How to check**: The Manager shows which Material cannot be converted and why. The Material concerned has been replaced with a dedicated diagnostic Material. It is not restored automatically.
-- **Fix**: You can go back with "Standard Rendering". To fix it, see [Shader conversion](/en/omni/docs/user-guide/shader-conversion/) and [Custom shader support](/en/omni/docs/developer/custom-shaders/). For TextMesh Pro, use the Shader Graph for TMP_SDF-URP Lit or Unlit, or register a replacement Shader.
+- **Fix**: You can go back with "Standard Rendering". To fix it, see [Shader conversion](/en/omni/docs/user-guide/shader-conversion/) and [Custom shader support](/en/omni/docs/developer/custom-shaders/). Default TextMesh Pro 3D text switches automatically. For special TextMesh Pro Shaders, use the Shader Graph for TMP_SDF-URP Lit or Unlit, or register a replacement Shader.
 - **In standard Unity**: Magenta is the display Unity uses when it cannot find a Shader, and it is a different thing. The stripes are Omni's diagnostic display.
 
 ## SpeedTree does not join batch rendering (Scene BRG)
@@ -40,10 +42,10 @@ Select the affected material first. A diagnostic state leads to conversion detai
 
 ## I changed the Material, but the look does not change
 
-- **Symptom**: You change the values of a Material, but the screen does not change. Replacing `sharedMaterial` from a script is not reflected.
-- **Cause**: Scene BRG creates a copy of each original Material (a BRG Material) and draws with the copy. Changes that are not saved do not reach the copy. It also does not detect when a script replaces the Material of a Renderer.
-- **How to check**: If you only rewrite the properties of a Material, the change is reflected. Separate whether the cause is an unsaved change or a replaced Renderer.
-- **Fix**: In the "Batched rendering (BRG)" tab of the Omni Manager, press "Check open Scenes and rebuild batched-rendering Materials when needed". When you replace the Material from a script, call `RadialSceneBatchRendererService.RequestRebuild()`.
+- **Symptom**: You change the values of a Material in Edit Mode, but the screen does not change.
+- **Cause**: Scene BRG creates a copy of each original Material (a BRG Material) and draws with the copy. Changes that are not saved do not reach the copy.
+- **How to check**: During Play and in a Player, changed Material values and replaced Materials are applied automatically. If the look changes when you start Play, this is the cause.
+- **Fix**: In the "Batched rendering (BRG)" tab of the Omni Manager, press "Check open Scenes and rebuild batched-rendering Materials when needed".
 - **In standard Unity**: Standard Renderers do not have this problem. It is a behavior specific to Omni, caused by the Scene BRG mechanism.
 
 ## Related

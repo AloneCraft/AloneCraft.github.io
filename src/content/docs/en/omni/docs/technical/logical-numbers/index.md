@@ -16,6 +16,10 @@ Omni's Logical coordinates are held as fixed-point numbers, not floating-point n
 
 ## Symbols
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Symbol | Meaning |
 | --- | --- |
 | $x$ | The value of a `Scalar` (m) |
@@ -23,6 +27,8 @@ Omni's Logical coordinates are held as fixed-point numbers, not floating-point n
 | $q$ | The value of a `RotationScalar` |
 | $Q$ | The raw integer of a `RotationScalar` (128 bit) |
 | $\operatorname{rne}(\cdot)$ | Rounding to nearest even (exactly halfway goes to the even side) |
+
+</details>
 
 ## Definition
 
@@ -37,7 +43,7 @@ $$
 $$
 
 | Item | Value | Public constant |
-| --- | --- | --- |
+| --- | ---: | --- |
 | Total number of bits | 192 (64 bit × 3) | `Precision.TotalBits`, `Precision.LimbCount` |
 | Number of fractional bits | 96 | `Precision.FractionalBits`, `Scalar.FractionalBits` |
 | Number of integer bits (excluding the sign) | 95 | `Precision.IntegerBits` |
@@ -95,7 +101,7 @@ $$
 Values computed with the formulas above.
 
 | Distance from the origin | Landmark | float32 | float64 | Scalar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | ---: | --- |
 | 1 m | | $1.19\times10^{-7}$ m | $2.22\times10^{-16}$ m | $1.26\times10^{-29}$ m |
 | $10^{4}$ m | The standard safe zone | $9.77\times10^{-4}$ m | $1.82\times10^{-12}$ m | Same |
 | $6.371\times10^{6}$ m | Radius of the Earth | 0.5 m | $9.31\times10^{-10}$ m | Same |
@@ -131,6 +137,10 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | The fixed form and constants | `Assets/Omni/Core/Runtime/Logical/Precision.cs` | `TotalBits` (192), `FractionalBits` (96), `IntegerBits` (95), `RotationFractionalBits` (126), `LimbCount` (3), `WideBits` (384), `CurrentResolution` |
@@ -138,6 +148,8 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 | Definition and precision of the rotation value | `Assets/Omni/Core/Runtime/Logical/RotationScalar.cs` | The type's comments |
 | The form of saved values, the policy for checks | `DevelopmentDocs/OmniUniversalInvariants.md` | "Coordinates and conversion to finite values" |
 | Remaining work for the move to 192 bit (speed measurements) | `DevelopmentDocs/Plans/0.1.0/Logical192.md` | "Remaining steps" |
+
+</details>
 
 ## Related
 

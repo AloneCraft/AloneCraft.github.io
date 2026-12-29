@@ -39,6 +39,12 @@ toggle.RadialEnabledChanged += enabled => Debug.Log($"Radial: {enabled}");
 toggle.SetRadialEnabled(false); // switch to standard rendering
 ```
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=radial-camera-toggle" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=radial-camera-toggle)
+
 ## Inspector fields
 
 - **Target** (`m_Target`, `RadialCamera`)  

@@ -16,6 +16,10 @@ Omni keeps positions in high-precision logical space, takes the difference from 
 
 ## Symbols
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Symbol | Meaning | Space | Form |
 | --- | --- | --- | --- |
 | $\mathbf{P}$ | Position of a point of an object | Absolute coordinates in logical space (unmapped) | `Scalar` × 3 (Q95.96) |
@@ -28,6 +32,8 @@ Omni keeps positions in high-precision logical space, takes the difference from 
 | $P_{\text{proj}}$ | The Camera's projection matrix ($n_{hw}$, $f_{hw}$) | | `float` 4×4 |
 
 For an ordinary Camera, $\mathbf{C} = \mathbf{E}$ (egocentric). With the observer camera ([RadialObserverRig](/en/omni/docs/api/csharp/runtime/observer/radial-observer-rig/)) or in comparison displays, the center and the eye are different. Below, unless stated otherwise, $\mathbf{C} = \mathbf{E}$.
+
+</details>
 
 ## Definition
 
@@ -62,7 +68,7 @@ For an egocentric Camera, $\mathbf{e}' = \mathbf{0}$. The view matrix is rotatio
 | What it represents | The true positions and sizes of objects | The positions the GPU uses for rasterization |
 | Unit | m | Unity distance units |
 | Form of the source of truth | `Scalar` (Q95.96), `Position3`, `Quaternion` | `float` |
-| Where it is used | Physics, lighting, shadows, probes, culling tests, Inspector values | Clip coordinates of vertices, depth, positions on the screen |
+| Where it is used | Lighting, shadows, probes, culling tests, Inspector values | Clip coordinates of vertices, depth, positions on the screen |
 | Origin | The world origin (Logical coordinates) | The center of the mapping |
 
 The mapping preserves the direction from the center, so for an egocentric Camera the same point lands on the same pixel of the screen in both spaces. Only the depth differs ([The radial logarithmic mapping](/en/omni/docs/technical/radial-mapping/)).
@@ -100,7 +106,7 @@ The range in which a Unity `Transform` can represent a logical value correctly a
 
 ## When the camera moves
 
-![Left: logical space seen from above. The object P does not move, and when the camera moves from C to C′, the difference Δ = P − C becomes Δ′ = P − C′. Upper right: the mapped positions F(Δ) and F(Δ′). Lower right: for each value, whether it stays the same (=) or changes (≠): P =, C ≠, P − C ≠, m and e ≠, M =, F =, R =.](/omni/docs/shared/Diagrams/camera-move-transform.svg)
+![Left: logical space seen from above. The object P does not move, and when the camera moves from C to C′, the difference Δ = P − C becomes Δ′ = P − C′. Upper right: the mapped positions F(Δ) and F(Δ′). Lower right: for each value, whether it stays the same (=) or changes (≠): P =, C ≠, P − C ≠, m and e ≠, F =, R =.](/omni/docs/shared/Diagrams/camera-move-transform.svg)
 
 | Value | When the camera translates | When the camera rotates |
 | --- | --- | --- |
@@ -115,6 +121,10 @@ The range in which a Unity `Transform` can represent a logical value correctly a
 The difference and the mantissa and exponent are rebuilt by the CPU for each Camera and each frame, and written to the per-object `MaterialPropertyBlock`, to shared per-Camera values, and to the per-Camera instance data of Scene BRG. If a value is the same as before, the write is skipped.
 
 ## The forms the implementation evaluates
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 ### Per-object values (the path that guarantees precision)
 
@@ -140,6 +150,8 @@ Only objects for which `float` world coordinates are precise enough take this pa
 
 The Decal Projector and Screen Space Shadows reconstruct a logical-space position from the mapped position in the depth buffer. The result of the inverse mapping stays as $\log_2 d$ and is returned as a mantissa and an exponent (`RadialUnmapRelativeExponent`). It is turned into absolute world coordinates only at the very end, when the exponents are aligned and "center − world origin" is added. This is because adding a small mapped distance to a large absolute coordinate and then subtracting it would make the inverse mapping amplify the lost mantissa digits.
 
+</details>
+
 ## Limits
 
 - The range of logical space is $\pm 2^{95}$ m (about $\pm 3.96\times10^{28}$ m), with a step of $2^{-96}$ m ([Logical numbers and precision](/en/omni/docs/technical/logical-numbers/)).
@@ -152,13 +164,17 @@ The Decal Projector and Screen Space Shadows reconstruct a logical-space positio
 An object 1 astronomical unit ($1.496\times10^{11}$ m) from the origin, seen from a Camera 10 m away. The `float` step was computed as $2^{\lfloor\log_2 x\rfloor - 23}$.
 
 | Representation | Magnitude of the value | Step |
-| --- | --- | --- |
+| --- | ---: | --- |
 | Absolute coordinates held as `float` | $1.496\times10^{11}$ m | 16 384 m |
 | Absolute coordinates held as `double` | $1.496\times10^{11}$ m | $3.05\times10^{-5}$ m |
 | `Scalar` in logical space | $1.496\times10^{11}$ m | $1.26\times10^{-29}$ m |
 | The difference passed to the GPU (mantissa and exponent) | 10 m | $9.54\times10^{-7}$ m |
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -168,6 +184,8 @@ An object 1 astronomical unit ($1.496\times10^{11}$ m) from the origin, seen fro
 | Safe zone | `Assets/Omni/Core/Runtime/Render/Logical/PhysicalSafety.cs` | `DefaultLimit` (10 000 m) |
 | Camera position outside the safe zone | `Assets/Omni/Core/Runtime/Render/RadialCameraPhysicalOrigin.cs` | `OriginGridSize` ($2^{16}$ m), `TryResolveOrigin` |
 | Data flow and responsibilities | `DevelopmentDocs/Architecture.md` | "Data flow" |
+
+</details>
 
 ## Related
 

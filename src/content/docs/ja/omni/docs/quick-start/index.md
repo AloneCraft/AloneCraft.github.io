@@ -23,7 +23,7 @@ description: Omni を入れてから、標準の描画と対数レンダリン�
 | 9 | [物体を置く](/ja/omni/docs/quick-start/place-objects/) | 球に Logical Transform を付け、1 光年先へ置く |
 | 10 | [結果を確かめる](/ja/omni/docs/quick-start/check-result/) | Play して、近くと遠くが同時に見えることを確かめる |
 
-所要時間は、機種と、変換が必要な Shader の数で変わります。最初の切り替えでは、Omni がプロジェクトの URP の Shader から対数版を作るので、2 回目以降より長くかかります。このページでは、時間の数字は約束しません。
+所要時間は、機種と、変換が必要な Shader の数で変わります。最初の切り替えでは、同梱の対数版の取り込みと、足りない Shader の変換があるので、2 回目以降より長くかかります。このページでは、時間の数字は約束しません。
 
 ## 最後に得られる画面
 
@@ -33,7 +33,7 @@ description: Omni を入れてから、標準の描画と対数レンダリン�
 
 ## 始める前に
 
-- Unity `6000.6.0f1` 以上で、URP(Universal Render Pipeline)のプロジェクトを用意します。
+- Unity 6.7(`6000.7.1f1` 以上)で、URP(Universal Render Pipeline)のプロジェクトを用意します。
 - 配布物は GitHub Releases にあります。本体の `Omni-<version>.tgz` に Quick Start が入っています。
 
 EarthToMoon、SolarSystem、CosmicScale は、追加の Samples の `.unitypackage` に収録しています。必要な連携と導入順は[大型デモ](/ja/omni/docs/quick-start/install/#大型デモ)を参照してください。

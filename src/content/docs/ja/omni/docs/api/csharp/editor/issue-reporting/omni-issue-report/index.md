@@ -37,6 +37,12 @@ string dependencies = report.GetAffectedRenderers(renderers); // 匿名の構造
 string exported = report.ExportDiagnosticPackage();         // ローカルの提出フォルダー
 ```
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=editor&amp;type=omni-issue-report" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=editor&type=omni-issue-report)
+
 ## プロパティ
 
 ### DirectoryPath

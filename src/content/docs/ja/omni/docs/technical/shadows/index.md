@@ -24,12 +24,18 @@ Omni の対数描画では、影は写像前の物理の位置で作り、物理
 
 ## 記号
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 記号 | 意味 | 空間 |
 | --- | --- | --- |
 | $\mathbf{p}_{\text{phys}}$ | $(\mathbf{P} - \mathbf{E}) + \mathbf{c}_{\text{unity}}$。影の計算に使う位置 | 物理の位置 |
 | $\mathbf{c}_{\text{unity}}$ | Unity の Camera の位置(`_WorldSpaceCameraPos`) | Unity のワールド座標 |
 | $S$ | URP の影の行列(ワールド座標から影の座標へ) | |
 | $\mathbf{p}'$ | 写像後の位置(ラスタの位置) | 描画空間 |
+
+</details>
 
 ## 定義
 
@@ -120,8 +126,14 @@ Virtual Shadow Maps は、開発の Editor の検証の Scene とデモで確か
 
 ## 実装の式
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - 物理の位置: 論理空間の差の仮数に $2^{\operatorname{clamp}(e, -80, 80)}$ を掛けて `float` に戻し、`_WorldSpaceCameraPos` を足します。影の錐台の外の遠い物で、無限大を ShadowCaster へ渡さないための制限です。
 - 受ける側の影の座標は、画素で戻した物理の位置から `TransformWorldToShadowCoord` で作ります(`OmniGetFragmentShadowCoordTrue`)。頂点で作る場合は、頂点シェーダーが保存した物理の位置を使います(`OmniGetShadowCoordTrue`)。
+
+</details>
 
 ## 限界
 
@@ -130,6 +142,10 @@ Virtual Shadow Maps は、開発の Editor の検証の Scene とデモで確か
 - Virtual Shadow Maps の範囲と状態は、上の「状態」のとおりです。
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -143,6 +159,8 @@ Virtual Shadow Maps は、開発の Editor の検証の Scene とデモで確か
 | Culling の境界に物理の範囲を含める | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `ResolveIncludeUnwarpedCullingVolume`、`EncapsulateShadowedAdditionalLights` |
 | Virtual Shadow Maps の設定と範囲 | `Assets/Omni/Core/Runtime/Render/VirtualShadows/OmniVirtualShadowsFeature.cs`、`OmniVirtualShadowClipmap.cs`、`OmniVirtualShadowsSceneSwitch.cs` | `Settings`、`OmniVirtualShadowSettings.Default`、`m_EnabledByDefault`、`TrySplitLattice` |
 | Virtual Shadow Maps の設計と状態 | `DevelopmentDocs/Plans/0.1.0/VirtualShadowMaps.md` | 「座標」「組み込みの状態」「分かっている異常・まだ確かめていないこと」 |
+
+</details>
 
 ## 関連
 

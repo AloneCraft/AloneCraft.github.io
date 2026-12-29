@@ -33,7 +33,7 @@ To draw a Terrain with a Logarithmic Rendering camera while keeping the same loo
 
 The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
 
-As verification Scenes, there are `Assets/Omni/Core/Verification/Examples/Terrain_Vegetation.unity` and a Scene for each Terrain shader (`Shader_13_TerrainLit`, `Shader_14_TerrainLitAdd`, `Shader_15_TerrainLitBase`, `Shader_16_TerrainLitBasemapGen`). The numbers of the results seen in these Scenes are not given on this page.
+As verification Scenes, there are `Assets/Developer/Verification/Core/Examples/Terrain_Vegetation.unity` and a Scene for each Terrain shader (`Shader_13_TerrainLit`, `Shader_14_TerrainLitAdd`, `Shader_15_TerrainLitBase`, `Shader_16_TerrainLitBasemapGen`). The numbers of the results seen in these Scenes are not given on this page.
 
 ## The ground surface (patches)
 
@@ -42,6 +42,7 @@ As verification Scenes, there are `Assets/Omni/Core/Verification/Examples/Terrai
 - The ground surface of the standard Terrain is hidden only after all the patches have been made. If a patch could not be made, the display of the standard Terrain remains.
 - When you change the height (Heightmap) or the holes (Holes), only the patches that overlap the changed area are rebuilt at the next draw. A hole is expressed by not emitting the triangles of that quad.
 - A patch is drawn outside the Terrain, so Omni copies from the Terrain Data the control texture and the layer values that the ground shader reads (`_Control`, `_Splat0` to `_Splat3`, tiling and so on).
+- For a Shader Graph terrain (Terrain Lit), the Base Map Distance of the Terrain is not used while a logarithmic camera draws, and distant areas are drawn with the same Graph. This is because the URP shader for areas beyond the Base Map Distance does not apply the mapping. The value in the Terrain settings does not change.
 - While a camera that does not apply the mapping (a camera without `RadialCamera`, an orthographic projection and so on) is drawing, the patches are hidden only for that camera, and the standard Terrain is drawn.
 
 ## The limit of 4 layers
@@ -57,10 +58,13 @@ Trees and grass (detail) are drawn by a path separate from the ground surface. D
 | Target | Handling |
 | --- | --- |
 | Trees (Tree) | The Mesh of the Prefab and the Billboard LOD are made into drawable objects. The display distance follows the Tree Distance of the Terrain |
-| Mesh grass (detail) | The detail Mesh is drawn grouped by patch. It follows Detail Distance and Density |
-| Texture grass and Billboard grass | Drawn with Omni's grass shader (`Omni/RadialTerrainGrass`). It supports wind, waving, Billboard expansion, Alpha Clip and double-sided. It only receives shadows and does not cast them |
+| Mesh grass (detail) with "Use GPU Instancing" on | Drawn with the logarithmic version of the Prefab's Material, using the position, rotation and scale of each plant. Shaders that use the object position (grass that shrinks with distance, wind and so on) behave as in standard URP. It follows Detail Distance and Density. When the Terrain is so far from the origin that Unity coordinates cannot draw it correctly, the plants are drawn grouped by patch, and shaders that use the object position look different |
+| Mesh grass (detail) with the Grass render mode | Drawn with the logarithmic version of the Prefab's Material, grouped by patch. It follows Detail Distance and Density |
+| Mesh grass (detail) with "Use GPU Instancing" off and the Vertex Lit render mode | Drawn with the logarithmic version of the detail shader that standard URP uses (`TerrainDetailLit`). As in standard URP, it uses only the main texture of the Material, casts no shadows, and ignores smoothness, normal maps, alpha clipping and the Material color. Turn on "Use GPU Instancing" if you need them |
+| Texture grass and Billboard grass | Drawn with Omni's grass shader (`Omni/RadialTerrainGrass`). It supports wind, waving, Billboard expansion, Alpha Clip and double-sided. URP Fog also applies. It only receives shadows and does not cast them. Texture grass draws each plant with two crossed quads, so it looks denser than standard URP, which uses one |
 
 - Trees and grass for which a logarithmic Material cannot be made are left out, **only that kind (prototype)**. The other vegetation is drawn, and the reason for leaving it out is shown in the Console as `[Omni] Terrain vegetation was partially prepared:`.
+- A Scene that was already switched to Logarithmic Rendering keeps drawing these details with the previous Material until you switch it again in Omni Manager.
 - When there is no vegetation mapping table, or the Terrain Data has changed and it is out of date, the standard trees and grass (`drawTreesAndFoliage`) are hidden only while that camera draws, and a warning is shown in the Console. If you do the switch again in the Omni Manager, the mapping table is attached again.
 - Confirmation by real rendering is set up to be done in `Terrain_Vegetation`. That the Materials could be converted does not mean that real rendering or the Player has been accepted.
 
@@ -77,16 +81,28 @@ There are no Terrain-specific Omni settings in the Inspector. The fields you use
 
 ## Result of changing the settings
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - With 5 or more layers, no patches are made and the standard Terrain is displayed. When you reduce them to 4 or fewer, it is drawn with patches.
 - Changing Detail Distance or Tree Distance changes the distance at which the vegetation is visible.
 - When you attach `RadialIdentityWarp` to a Terrain, even a camera that applies the mapping draws that Terrain with the logarithmic shader and the mapping set to the identity. It is a marker for comparing standard URP, the logarithmic identity and logarithmic side by side with the same camera in the same frame. An identity Terrain does not make patches and is drawn with its actual Transform.
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - The Materials of a Terrain are switched to the logarithmic variants by the switch to logarithmic rendering, like other Materials ([Materials in the Omni Manager](/en/omni/docs/user-guide/omni-manager-materials/)).
 - If you assign a Terrain shader (Terrain Lit and so on) to a Mesh Renderer, it is drawn by batched rendering (Scene BRG) with a Material whose inputs have been converted ([Scene BRG](/en/omni/docs/user-guide/scene-brg/)).
 - SpeedTree trees do not go into Scene BRG and are drawn by normal rendering ([Scene BRG](/en/omni/docs/user-guide/scene-brg/)).
 - For shadows, see [Shadows](/en/omni/docs/user-guide/shadows/).
+
+</details>
 
 ## Notes
 

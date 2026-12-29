@@ -22,7 +22,7 @@ A standard Shader draws by placing vertices at their standard positions. To draw
 
 Normally you do nothing. When you switch to Logarithmic Rendering in the Omni Manager, only the Shaders that are needed are created automatically. No manual advance generation is needed.
 
-1. In the Omni Manager, press "Switch to Logarithmic Rendering".
+1. In "Switch to" of the Omni Manager, choose "Logarithmic Rendering" and press "Apply".
 2. Read the contents in the confirmation window and press "Apply Logarithmic Rendering".
 3. Check the state of the created Shaders in the [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/).
 
@@ -31,7 +31,7 @@ Normally you do nothing. When you switch to Logarithmic Rendering in the Omni Ma
 | Situation | Conversion |
 | --- | --- |
 | Switching from Standard to Logarithmic | Runs. Only the Shaders that are needed |
-| Before a Player build that uses logarithmic rendering | Runs. The logarithmic versions are recreated with the current converter |
+| Before a Player build that uses logarithmic rendering | Runs. Missing logarithmic versions are created. Bundled versions are used as they are. If you changed your own Shader, update it first with "Update logarithmic Shader" |
 | Asset import, Editor startup, Play, builds that do not use logarithmic rendering | Does not run |
 
 A build that uses logarithmic rendering is one where any of the following holds: the Omni Manager has Logarithmic recorded, any of the Scenes being built has an enabled RadialCamera or RadialCameraToggle, or it references an Asset that Omni created in `Assets/Radial`.
@@ -48,9 +48,10 @@ When you call `BuildPipeline.BuildPlayer` from your own script, call `Omni.Edito
 
 - The original Shader and HLSL files are not rewritten. Package includes that you have not changed are not duplicated; they reference the original `Packages/...`.
 - When you go back to Standard, it returns to the original Shader.
-- The GUIDs of generated assets are kept by `ProjectSettings/Omni/Generated.manifest.json`. Even when you regenerate, they are overwritten with the same GUID, so references do not break.
+- The GUIDs of generated Shaders and HLSL are computed from the GUID of the original Asset. They stay the same even if you delete `Assets/Radial` and regenerate, or move the original file, so references do not break. The same applies to the copies of Materials that Omni creates. However, if you edited a copy of a built-in Material or a Package Material yourself, those edits are lost when you delete `Assets/Radial` ([Managing materials](/en/omni/docs/user-guide/materials/)).
+- If a Shader used by a Material that was saved in the logarithmic state is missing from `Assets/Radial`, Omni creates it again when you switch to logarithmic and before a build.
 - The generated text does not contain dates or absolute paths of the machine it was developed on.
-- If you edit a generated asset by hand, it stops overwriting it, because the output hash does not match.
+- Do not edit generated assets by hand. Edits to the logarithmic version of your own Shader are overwritten at the next update. If you edit a bundled version, it no longer matches, and Omni stops before switching or building.
 
 ## Settings
 
@@ -62,6 +63,10 @@ Conversion itself has no settings. The settings that change what is converted ar
 | "Mark as Handled" for Shader Graph | Stops the view-direction warning by your declaration | None | [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/) |
 
 ## What happens when you change a setting
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 ### What conversion adds
 
@@ -117,16 +122,24 @@ Even when conversion succeeds, the mapping may not enter some Passes. In cases l
 
 A Shader into which the mapping could not be injected in any Pass (for example, a water Shader that reads the scene depth) gets the diagnostic display.
 
+</details>
+
 ## Relationship to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - How Materials are swapped is in [Managing materials](/en/omni/docs/user-guide/materials/).
 - Which Shaders are supported is in [Managing shaders](/en/omni/docs/user-guide/shaders/).
 - The rules for making your own Shaders support logarithmic rendering are in the Developer Guide: [Make your own shaders work](/en/omni/docs/developer/custom-shaders/). How to have an AI rewrite them is in [Ask an AI to convert a shader](/en/omni/docs/developer/ai-shader-conversion/).
 - How conversion works is in the Technical Reference, [Shader analysis, conversion and injection](/en/omni/docs/technical/shader-conversion/).
 
+</details>
+
 ## Notes
 
-- The targets are Forward and Forward+ in Unity 6000.6 and URP 17.6. Deferred, 2D, Built-in and HDRP Shaders are not targets. Converted Passes need Shader Model 4.5.
+- The targets are Forward and Forward+ in Unity 6.7 (6000.7) and URP 17.7. Deferred, 2D, Built-in and HDRP Shaders are not targets. Converted Passes need Shader Model 4.5.
 - "The conversion passed" and "it renders correctly in logarithmic" are separate things. Check rendering on the actual screen at far distances.
 - The conversion of hand-written Shaders works by inserting the mapping into the calls of the functions with which URP produces the vertex position. A Shader that builds vertices without going through those functions gets no mapping.
 - If Unity or URP is newer than the range Omni verified, the rewrite positions may not match and conversion may stop ([Managing shaders](/en/omni/docs/user-guide/shaders/)).

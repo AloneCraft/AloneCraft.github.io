@@ -40,6 +40,12 @@ public sealed class OrbitRadius : MonoBehaviour
 
 The Inspector field shows every decimal digit. Besides numbers, it accepts expressions (`+`, `*`, `pi`, `sqrt` and so on). Only the evaluated value is saved. Expressions work only in the Editor's Inspector; `FromString` and `Scalar.TryParse` in scripts accept numbers only. For the available expressions, see [Logical coordinates and proxies](/en/omni/docs/user-guide/logical-transform/).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=logical&amp;type=scalar-field" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=logical&type=scalar-field)
+
 ## Inspector fields
 
 - **Limbs** (`m_Limbs`, `ulong[]`)  

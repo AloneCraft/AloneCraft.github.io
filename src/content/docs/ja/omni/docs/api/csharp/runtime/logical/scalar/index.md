@@ -55,6 +55,12 @@ public static class ScalarExample
 
 3 成分のベクトルは [Vector3](/ja/omni/docs/api/csharp/runtime/logical/vector3/)、位置は [Position3](/ja/omni/docs/api/csharp/runtime/logical/position3/)、Unity の Inspector で保存するには [ScalarField](/ja/omni/docs/api/csharp/runtime/logical/scalar-field/) を使います。絶対値や整数への丸めなどは [Math](/ja/omni/docs/api/csharp/runtime/logical/math/) にあります。仕組みは [Logical 座標と Proxy](/ja/omni/docs/user-guide/logical-transform/) を見てください。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=logical&amp;type=scalar" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=logical&type=scalar)
+
 ## 定数
 
 ### FractionalBits

@@ -15,7 +15,7 @@ Unity Editor の中だけで使える公開の型です。ビルドスクリプ�
 
 | 型 | 種類 | 説明 |
 | --- | --- | --- |
-| [OmniRadialBuildPreparation](/ja/omni/docs/api/csharp/editor/build/omni-radial-build-preparation/) | クラス | 対数が要る Player ビルドの前に、対数版の標準 URP Shader を作り直して揃える Editor 用の入口です。 |
+| [OmniRadialBuildPreparation](/ja/omni/docs/api/csharp/editor/build/omni-radial-build-preparation/) | クラス | 対数が要る Player ビルドの前に、対数版の Shader が揃っているかを確かめ、足りない物を用意する Editor 用の入口です。 |
 
 ### 設定
 

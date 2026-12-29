@@ -10,18 +10,18 @@ Use [Quick Start](/en/omni/docs/quick-start/sample-scene/) to verify rendering i
 
 ## Purpose
 
-It checks, with real images and numbers, whether Omni renders correctly in your environment (Unity, URP, Graphics API). The results are saved as images and JSON, so they also serve as evidence when you report a problem.
+It checks, with real images and numbers, whether Omni renders correctly in the environment where the Omni development project is open (Unity, URP, Graphics API). The results are saved as images and JSON, so they also serve as evidence when you report a problem.
 
 ## When to use it
 
-- After installing Omni, when you want to check that distant objects are drawn correctly.
+- In the development project, when you want to check that distant objects are drawn correctly.
 - After changing the Unity or URP version, when you want to check that rendering has not changed.
 - When the display is not what you expected and you want to narrow down the cause.
 
 ## Steps
 
 1. Set the project's Render Pipeline Asset to URP.
-2. Open `Assets/Omni/Core/Verification/Hub.unity`.
+2. Open `Assets/Developer/Verification/Core/Hub.unity`.
 3. Enter Play Mode.
 4. In the panel at the top left of the screen, choose the Case, the Preset, the Execution Path and the Renderer.
 5. With A and B, compare at the same time the picture with all the needed features enabled and the picture with only the chosen diagnostic feature disabled.
@@ -38,7 +38,7 @@ Do not judge from the image alone. Also check the result's `status` and `reason`
 
 ## Settings
 
-The words on the screen appear in Japanese or English to match the Editor language. The panel title is "Omni Rendering Regression" (in Japanese, "Omni 描画回帰テスト").
+The words on the screen appear in Japanese or English to match [the display language of Omni](/en/omni/docs/api/configuration/editor-menus-and-shortcuts/#omni-overlay). The panel title is "Omni Rendering Regression" (in Japanese, "Omni 描画回帰テスト").
 
 | Setting | Meaning | Default | Range |
 | --- | --- | --- | --- |
@@ -57,11 +57,21 @@ The status display on the screen shows the Renderer you requested and the Render
 
 ## What happens when you change a setting
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - Smoke, Regression, Stress and Performance are not copies of the Scene. They are combinations of Case, Preset, Renderer, Execution Path and instance count. They use the same Scene and the same pass criteria.
 - There are three verdicts. `Passed` means the measurements defined for that Case are within tolerance. `Unsupported` means the Renderer or Execution Path you chose cannot be checked in the current environment. `Failed` means that one of the Scene, the drawn objects, the Renderer selection or the measured values does not meet the conditions.
 - An image where only the background matches is not evidence of a pass. First check `renderedSampleCount` and that the target objects are actually drawn.
 
+</details>
+
 ## Relationship to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - The Hub uses its own URP Asset (`Settings/OmniVerification_URP.asset`). Only during Play, it switches the active URP Asset to this one, and when Play ends it switches back. It does not rewrite the project's Quality and Graphics settings.
 - The ECS paths (the `ECS` series, ECS/Omni BRG, ECS/VFX hybrid) need `com.unity.entities`. The VFX paths need `com.unity.visualeffectgraph`. In an environment without them, these paths become `Unsupported`, with a reason.
@@ -72,17 +82,19 @@ The status display on the screen shows the Renderer you requested and the Render
 Before building, do the following.
 
 1. Switch to Logarithmic Rendering in the Omni Manager.
-2. Check in the "Camera MotionVectors / SSAO" section of the Shaders tab that the Camera MotionVectors and SSAO Shaders are connected to the Omni versions. The switch in step 1 connects them automatically. If someone else has set a value other than the URP default, it is not overwritten. Check the warning at the top of the Omni Manager and press "Install Omni Shader" in that section. If they are not connected, a build of a Scene that contains RadialCamera stops with a reason.
+2. Step 1 automatically prepares the shared Shaders for camera motion vectors and SSAO. If a setting needs attention, follow the notice at the top of Omni Manager. A build containing RadialCamera also validates the required connections.
 3. In Project Settings, add one quality level in Quality, and set `Settings/OmniVerification_URP.asset` as its Render Pipeline Asset. URP looks only at the URP Asset of the quality levels included in the build when it strips Shader variants. Without this, the variants for the features of the dedicated Asset that the Hub switches to during play (such as Decal) are stripped, and in the Player the Decal shows as a magenta error.
 4. Add `Hub.unity` to Build Settings and build.
 
 In a Player, you operate from the panel at the top left of the screen.
 
+</details>
+
 ## Per-feature Scenes (Examples)
 
 The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
 
-Scenes for narrowing a Hub result down to a small setup are in `Assets/Omni/Core/Verification/Examples`. Each Scene can be opened on its own and checked in both the Scene View and Play. Start the overall check from the Hub, and use these when you narrow down the cause.
+Scenes for narrowing a Hub result down to a small setup are in `Assets/Developer/Verification/Core/Examples`. Each Scene can be opened on its own and checked in both the Scene View and Play. Start the overall check from the Hub, and use these when you narrow down the cause.
 
 The first part of the name is what it checks.
 
@@ -113,8 +125,8 @@ The result of the three-column capture is recorded in `image-comparison.txt`. Fo
 
 - The Hub is a tool for judging whether rendering passes or fails. Settings that adjust the appearance are made in the Omni Manager and in each Component.
 - In the comparison Scene, the logarithmic column swaps the saved Materials to the logarithmic version only while the Scene is open. It is not a change to the Scene. While a comparison Scene is open, switching "Open Scenes" to Logarithmic in the Omni Manager stops with a reason. Close the comparison Scene before you switch.
-- Environments other than Windows and Direct3D 12 have not been checked. For the range that has been checked, see [Platform compatibility](/en/omni/docs/user-guide/platforms/).
-- When you report a rendering problem, you can submit it together with the captured images from "Report Issue" in the Omni Manager.
+- This Hub has not been used to check environments other than Windows and Direct3D 12. For the range that has been checked, see [Platform compatibility](/en/omni/docs/user-guide/platforms/).
+- To report a rendering problem, open **Report Issue** in the Omni Manager and select the captured images you want to attach.
 
 ## Related
 

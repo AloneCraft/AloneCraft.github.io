@@ -30,13 +30,27 @@ An effect driven by distance needs physical depth at the sampled pixel. Compare 
 
 | Effect | How it is handled with logarithmic rendering | State |
 | --- | --- | --- |
-| Motion Vectors (objects) | The MotionVectors Pass of a converted shader builds them from the mapped positions in the current and previous frames. When there is no history of the previous frame, it does not make a false velocity | Confirmed in the implementation. For the combination with Scene BRG objects, read the notes below |
+| Motion Vectors (objects) | The MotionVectors Pass of a converted shader (handwritten, or a Lit or Unlit Shader Graph) builds them from the mapped positions in the current and previous frames. When there is no history of the previous frame, it does not make a false velocity | Confirmed in the implementation. For the combination with Scene BRG objects, read the notes below |
 | Motion Vectors (camera) | Replaces URP's camera Motion Vectors shader with the Omni version. It converts the depth back to a physical relative position with the inverse mapping and then reprojects it to the previous frame. On the first frame or when there is no history, it sets the velocity to 0 and stops (Fail Closed) | Installed automatically by the switch to logarithmic rendering. Confirmed in the implementation |
 | OmniMotionBlur (Motion Blur that looks at depth) | A Renderer Feature reads the Volume settings and draws a Fullscreen Shader Graph in one full-screen pass | Confirmed in the implementation. Read the section below |
 | SSAO (ambient occlusion) | Omni replaces URP's SSAO shader with a version it generated for logarithmic rendering | Installed automatically by the switch to logarithmic rendering. Confirmed in the implementation |
 | Screen Space Shadows (Renderer Feature) | Likewise replaced with the logarithmic version | Installed automatically by the switch |
 | Effects that read only color (Bloom, Tonemapping, Color Adjustments and so on) | They do not read depth, so they are built not to be affected by the mapping | No individual on-screen check was done (unverified) |
-| Other standard effects that read depth (depth of field, screen-space Decals and so on) | No dedicated Omni support can be confirmed | Unverified |
+| URP Motion Blur | Omni converts the depth that the effect reads back to standard depth before passing it on | Confirmed in a Unity 6000.7.1f1 Player: the image is almost the same as the standard result |
+| Depth of Field (Gaussian and Bokeh) | Likewise given standard depth | Confirmed in the same Player |
+| Lens Flare (SRP) occlusion | Likewise given standard depth | Confirmed in the same Player |
+| Screen Space Reflection (Renderer Feature), with Mode in the Volume set to Opaques Only | Likewise given standard depth. After Opaque on the Renderer Feature can be on or off | Confirmed in the same Player |
+| Screen Space Reflection, with Mode in the Volume set to also reflect transparent objects | Reads the mapped depth as if it were standard depth. **Reflections are far from the standard result** | Mismatch confirmed in the same Player. Use Opaques Only with logarithmic rendering |
+| Other standard effects that read depth | No dedicated Omni support can be confirmed | Unverified |
+
+### Where the standard effects are not supported
+
+URP Motion Blur, Depth of Field, Lens Flare and Screen Space Reflection are not supported in the cases below. There they read the mapped depth as it is, so the image is wrong.
+
+- Drawing in the Scene View.
+- Stacked cameras that share depth, that is, an Overlay camera that does not clear depth. Overlay cameras that clear depth are supported.
+
+In your own unconverted shaders that run after post-processing, `_CameraDepthTexture` holds the mapped depth. Do not use it with the formulas for standard depth.
 
 ## Steps
 
@@ -44,7 +58,7 @@ An effect driven by distance needs physical depth at the sampled pixel. Compare 
 
 1. Open the Omni Manager, choose "Logarithmic Rendering" and apply it ([Switching to logarithmic rendering](/en/omni/docs/quick-start/switch-to-radial/)).
 2. Switching to Logarithmic Rendering connects the Omni shaders for camera Motion Vectors and SSAO automatically. Restoring Standard Rendering puts SSAO back to the URP default where Omni connected it and keeps the current camera Motion Vectors connection.
-3. To check or change the connections manually, open **Shaders**, then **Rendering effects** → **Change manually** in Omni Manager. Once the project no longer uses logarithmic rendering in any scene, use **Restore URP Shader** on the **Camera motion vectors** row to restore the shared reference. You can install or restore the camera Motion Vectors and SSAO shaders separately here.
+3. If a connection requires attention, check the notifications at the top of Omni Manager. A custom Shader notice can open its settings. If Omni fails to prepare or connect its Shader, use **Report Issue** in the notice to review the diagnostics.
 4. If the Omni version of SSAO is not connected in a Renderer that uses SSAO, the Player Build stops. Install it following the guidance in the Console.
 
 ### Use OmniMotionBlur (Motion Blur that looks at depth)
@@ -69,15 +83,27 @@ These are the Volume settings of OmniMotionBlur. The meanings are the same as UR
 
 ## Result of changing the settings
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - **Raising Intensity**: the blur gets longer. At 0, nothing is drawn.
 - **Lowering Clamp**: even with fast motion, the blur length is capped at a ratio of the screen.
 - **Raising Quality**: the number of samples increases and the result gets smoother, but the load increases (the numbers have not been measured).
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - **Depth Fade**: the way a full-screen Graph reads Scene Depth is the same ([Depth Fade](/en/omni/docs/user-guide/depth-fade/)).
 - **Scene BRG**: for the Motion Vectors of objects in batched rendering, read the notes below ([Scene BRG](/en/omni/docs/user-guide/scene-brg/)).
 - **Fog**: full-screen fog converts Scene Depth back to a physical distance before reading it ([Fog](/en/omni/docs/user-guide/fog/)).
+
+</details>
 
 ## Notes
 

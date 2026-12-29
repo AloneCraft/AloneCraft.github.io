@@ -95,6 +95,10 @@ However, use them only after you understand the following points.
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | The tab interface | `Assets/Omni/Core/Editor/Manager/OmniManagerTab.cs` | `IOmniManagerTab` |
@@ -103,6 +107,8 @@ However, use them only after you understand the following points.
 | The state of the Scene View display | `Assets/Omni/Core/Editor/State/OmniViewState.cs`, `OmniViewStateRegistry.cs` | `OmniViewStateRegistry.GetOrCreate`, `OmniViewState` |
 | Internal settings | `Assets/Omni/Core/Editor/State/OmniEditorSettings.cs` | `internal sealed class OmniEditorSettings` |
 | The scope of the official public API | `Documentation/Tools/ApiGenerator/public-api.yaml` | The `Editor` section of `csharp` |
+
+</details>
 
 ## Related
 

@@ -20,7 +20,13 @@ Unity の標準の Transform は、位置を float で持つので、原点か�
 
 [図を別のタブで開く](/omni/docs/shared/Interactive/far-small-object/index.html)
 
-この例は、Omni の検証用の Scene `Precision_FarFromOrigin`(開発プロジェクトの `Assets/Omni/Core/Verification/Examples`)と同じ構成です。標準の Unity では、原点から 1,000 万 m の位置は、float の刻みが約 1 m なので、机・コップ・本の頂点が 1 m 刻みに丸まります。Omni は、同じ部屋を、Logical の位置で描きます。
+この例は、Omni の検証用の Scene `Precision_FarFromOrigin`(開発プロジェクトの `Assets/Developer/Verification/Core/Examples`)と同じ構成です。標準の Unity では、原点から 1,000 万 m の位置は、float の刻みが約 1 m なので、机・コップ・本の頂点が 1 m 刻みに丸まります。Omni は、同じ部屋を、Logical の位置で描きます。
+
+### 原点からの距離とカメラからの距離
+
+原点から 1 万 km 離れた部屋でも、机を 1 m 先から見ると、机までの奥行きは約 1 m です。原点からの距離は Unity の座標をどれだけ細かく表せるかに影響します。カメラからの奥行きは、深度バッファで重なった面を見分けられるかに影響します。
+
+輪郭は保たれているのに重なる面がちらつくときは、[2 枚の面は見分けられるか](/omni/docs/shared/Interactive/largeworld-plate-gap/index.html)の図で、手前の面までの距離とすき間を合わせます。丸が線より上にある形式なら、2 枚をいつも見分けられます。実際のシーンでも、カメラを動かし、描く順を入れ替えて確かめてください。仕組みは[深度バッファと深度の精度](/ja/omni/docs/technical/depth/)にあります。
 
 ## 前提
 
@@ -75,7 +81,7 @@ public static class HierarchyCheck
 {
     public static void Run()
     {
-        foreach (var logical in Object.FindObjectsByType<Omni.Logical.Transform>(FindObjectsSortMode.None))
+        foreach (var logical in Object.FindObjectsByType<Omni.Logical.Transform>(FindObjectsInactive.Exclude))
         {
             if (!TransformHierarchy.IsValid(logical, out Omni.Logical.Transform offending))
             {
@@ -100,7 +106,7 @@ Unity のベイクは、Unity の Transform(float)の位置で計算するので
 | 位置の正本 | Logical 座標(Q95.96) | float は、原点から 1,000 万 m で約 1 m の刻み(1 万 m で約 1 mm)。Logical 座標は、約 1.26×10⁻²⁹ m の分解能で、±3.96×10²⁸ m まで持てる |
 | 遠い位置を、枠 1 か所に書く | `Room Frame` | 中の物の位置が、小さい値で済む |
 | 親子を Logical Transform どうしで直接つなぐ | 間に普通の Transform を挟まない | 論理の合成から位置が抜け落ちるのを防ぐため |
-| Unity の Transform を直接書かない | Logical Transform が唯一の書き手 | Unity の Transform の値は表示用の写しで、安全域(既定 1 万 m)を超えると、精度を落とした値や、中立の値になる。Omni は、他の書き手を検出して警告する |
+| 実行中の物体を動かす | Logical Transform に書く | Unity の Transform は表示用の写し。安全域の外でも float で表せる値は精度を落として保持する。Play Mode での直接編集は論理座標へ自動で取り込まれない |
 | 値をコードから書く | `LocalPosition` を書き、`SyncUnityTransform` を呼ぶ | Logical の値を書き換え、Proxy を更新する。`Scalar` のまま計算する |
 
 ## 結果
@@ -117,7 +123,7 @@ Unity のベイクは、Unity の Transform(float)の位置で計算するので
 - **とても長い物にも限界があります。** 小さな Mesh を、Logical の倍率で伸ばした柱は、長さ 10²¹ m まで正しく描けます。長さ 10²⁴ m 以上の柱は崩れます。
 - **遠い位置を Mesh の頂点へ焼き込みません。** 頂点を Mesh の原点から 10⁸ m 以上ずらした Mesh は、float の刻みで太さが潰れます。遠い位置は、Logical の位置で置きます。
 - 長さ 10⁹ m 以上の柱を傾けたものは、近づくと被覆が壊れます。長く傾いた物は、分割します。
-- Logical Transform は、Unity の Transform の唯一の書き手です。他のスクリプトが同じ Transform を書くと、Omni が検出し、`HasDetectedConflictingWriter` が true になります。
+- Editor または `UNITY_ENABLE_CHECKS` が有効な環境では、同期時の検査で前回書き込んだローカル姿勢との不一致を検出すると、`HasDetectedConflictingWriter` が true になります。書き換えた後に元の値へ戻した場合など、検査時に差がない変更は分かりません。
 - DOTS / Entities Graphics の物体は、Omni 0.1 の対数レンダリングの対象外です。
 
 ## 関連

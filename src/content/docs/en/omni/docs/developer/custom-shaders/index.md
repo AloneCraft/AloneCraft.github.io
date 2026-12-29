@@ -24,17 +24,17 @@ This is a guide to drawing your own shaders correctly with logarithmic rendering
 
 | Kind of shader you wrote | Method to choose | Reason and notes |
 | --- | --- | --- |
-| URP HLSL (Unlit, effects) that builds vertices with `TransformObjectToHClip` or `GetVertexPositionInputs` | Leave it to automatic conversion, and only check | The vertex mapping and the Pass for Scene View selection are added. Per-pixel depth is not added |
+| URP HLSL (Unlit, effects) that builds vertices with `TransformObjectToHClip` or `GetVertexPositionInputs` | Leave it to automatic conversion, and only check | The vertex mapping and the Pass for Scene View selection are added. Per-pixel depth is also added to Passes written in the usual form (not to Passes that move vertices, use a geometry shader, or write `SV_Depth` themselves) |
 | URP HLSL that builds vertices with its own matrix (such as `mul(UNITY_MATRIX_VP, …)`) | Fix how it is written | Clip coordinates built with your own matrix are not mapped. Often no warning appears |
-| A custom Lit that computes lighting itself in the body of the `.shader` | Change it to include URP's Pass files, move it to Shader Graph's Lit, or write it as Unlit | Calling `UniversalFragmentPBR` and similar directly in the body of the `.shader` is rejected. Hand-written lighting is not detected, and the lighting contract is not guaranteed |
+| A custom Lit that computes lighting itself (in the `.shader` or in your own `.hlsl`) | Change it to include URP's Pass files, move it to Shader Graph's Lit, or write it as Unlit | Calling lighting that uses a position, such as `UniversalFragmentPBR`, point lights or shadows, is rejected. A Pass that uses only `GetMainLight()` without shadows can be converted |
 | Built-in style with only CGPROGRAM, Surface Shader, or `UnityCG.cginc` | Move to Shader Graph. If that is too heavy, write a URP HLSL shader under another name and register it as a substitute shader | Rejected. The original shader does not change |
 | Fixed-function that writes color (`SetTexture`, `Lighting`, `Fog`, `GrabPass`) | Create a separate URP HLSL shader with the same Properties and register it as a substitute shader | Rejected |
 | Fixed-function that does not write color (Stencil only, and so on) | Leave it to automatic conversion, and only check | The converter adds a vertex program and a depth program. The conditions are in a later section |
 | Per-pixel depth is needed (ray marching, volumes) | Consider Shader Graph's Fullscreen (Depth Write) | Hand-written conversion does not add the depth that your Pass computes |
-| A hand-written shader that reads the scene depth buffer (`SampleSceneDepth`) | Build it with Shader Graph's Scene Depth node | A hand-written depth read is not corrected. The depth buffer holds mapped depth |
+| Calling `SampleSceneDepth` in a hand-written shader | For physical eye depth, use Scene Depth (Eye) in a converted Shader Graph | With H2 active, the standard sampling copy contains mapped perspective depth. A hand-written read omits the Graph’s conversion to physical depth |
 | Hand-written full-screen (post-processing, Blit) | Move the kind that uses URP's post-processing header to Shader Graph's Fullscreen | A Pass that reaches the post-processing header is not converted and passes through |
 | 2D, Deferred-only, HDRP-only | Cannot be supported | Out of scope |
-| TextMesh Pro ShaderLab (`TextMeshPro/…`) | Use the Lit / Unlit Shader Graph of TMP_SDF-URP, or register a substitute shader | Rejected with guidance |
+| TextMesh Pro ShaderLab (`TextMeshPro/…`; default 3D text [switches automatically](/en/omni/docs/user-guide/shader-graph/#textmesh-pro-text)) | Use the Lit / Unlit Shader Graph of TMP_SDF-URP, or register a substitute shader | Rejected with guidance |
 
 ## How to write a hand-written shader
 
@@ -42,7 +42,7 @@ Omni's conversion inserts the logarithmic mapping into the calls to the function
 
 ## Can you spot a missed vertex hook?
 
-Move the Unlit vertex beyond the far plane and toggle Standard and Omni. Try naive mapping to see the vertex that missed the hook. Once you see why a nearby object can hide the mistake, inspect the pass list and compare its calls and includes with your own pass. Select Lit to find out why lighting needs a different position.
+Move the Unlit vertex beyond the far plane and toggle Standard and Omni. Try Plain mapping to see the vertex that missed the hook. Once you see why a nearby object can hide the mistake, inspect the pass list and compare its calls and includes with your own pass. Select Lit to find out why lighting needs a different position.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Unlit" title="Can you spot a missed vertex hook?" loading="lazy" height="830"></iframe>
 
@@ -70,7 +70,7 @@ Move the Unlit vertex beyond the far plane and toggle Standard and Omni. Try nai
 - Have a person check calculations that depend on `positionWS` (noise, distance, fog, shadows, random numbers). The `positionWS` in Radial is a mapped value.
 - Do not borrow another shader with `UsePass` or `Dependency`. A borrowed Pass can be drawn without being mapped. Copy the Pass you borrow into your own shader.
 - Do not mix Passes that have a program with fixed-function Passes that have none in the same shader. The fixed-function side is not mapped, with no warning.
-- Do not add too many `#pragma multi_compile` / `shader_feature` sets (a Player Build stops at 8,192 variants per Pass and stage, and 100,000 in total).
+- Do not add too many `#pragma multi_compile` / `shader_feature` sets (a Player Build stops at 65,536 variants per Pass and stage, and 500,000 in total).
 - If one large surface is distorted greatly, coverage and depth can break. Build it with the surface split up.
 
 ### Conditions under which fixed-function that does not write color is converted automatically
@@ -111,7 +111,7 @@ A conversion-guarantee verdict is not given to your own shaders, so you confirm 
 
 ### Static checks
 
-1. **Look at the Console.** Right after generation, there must be 0 Warnings / Errors for your shader in the `[OmniShaderGen]` and `[RadialConverter]` lines. To redo generation, delete the matching file under `Assets/Radial/User/`, and then switch to logarithmic rendering again at the top of the Omni Manager (editing the shader alone does not regenerate it).
+1. **Look at the Console.** Right after generation, there must be 0 Warnings / Errors for your shader in the `[OmniShaderGen]` and `[RadialConverter]` lines. After you change a `.shader`, press "Update logarithmic Shader" in the Shaders tab or switch again. After you change a `.shadergraph`, delete the matching file under `Assets/Radial/User/` and then switch again (in both cases, editing alone does not regenerate it).
 2. **Open the generated file.** Open the `.shader` under `Assets/Radial/User/` at the path relative to the original Assets, and check the following.
    - Each Pass that calls the vertex function (except `ShadowCaster` and `Meta`) has one `#define OMNI_RADIAL_EXPECT_ACTIVE 1` and one include of `RadialVertexInject.hlsl`.
    - Properties has `_RadialGlobal_UseRadialTransform` (if it is missing, no Pass at all was injected).
@@ -132,10 +132,14 @@ A conversion-guarantee verdict is not given to your own shaders, so you confirm 
 ## What the product does not judge
 
 - Your own shaders get no "guaranteed" or "validated only" verdict.
-- For hand-written lighting, only direct calls such as `UniversalFragmentPBR(` in the body of the `.shader` are detected. Calls inside your own `.hlsl`, and low-level calls such as `GetMainLight`, are not detected.
+- Hand-written lighting that does not use URP functions is not detected, such as lighting computed from a light position in your own Property. For URP lighting functions, Omni also checks the included files.
 - There is no entry point that scores the images of your own shaders automatically. It is manual work comparing by eye, and numerical tolerances are not defined either.
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -146,6 +150,8 @@ A conversion-guarantee verdict is not given to your own shaders, so you confirm 
 
 The rules in this page are written from a reading of the old document and the converter's code. Each one has not been run again in Unity to confirm it.
 
+</details>
+
 ## Related
 
 - [Working with Shader Graph](/en/omni/docs/developer/shader-graph/)
@@ -154,4 +160,4 @@ The rules in this page are written from a reading of the old document and the co
 - [Ask an AI to convert a shader](/en/omni/docs/developer/ai-shader-conversion/)
 - [Shader Injection API](/en/omni/docs/api/shaderinjection/)
 - [Shader conversion (user guide)](/en/omni/docs/user-guide/shader-conversion/)
-- [Depth after mapping](/en/omni/docs/technical/depth/)
+- [Depth storage and the sampling copy](/en/omni/docs/technical/depth/)

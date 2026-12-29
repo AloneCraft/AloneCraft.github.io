@@ -38,6 +38,12 @@ string text = System.IO.File.ReadAllText(path);
 OmniRadialGraphWarningAcknowledgements.Acknowledge(graph, text);
 ```
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=editor&amp;type=omni-radial-graph-warning-acknowledgements" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=editor&type=omni-radial-graph-warning-acknowledgements)
+
 ## Inspector の項目
 
 - **Entries** (`entries`、`List<Entry>`、既定値 `new List<Entry>()`)  

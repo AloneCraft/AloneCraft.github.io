@@ -186,13 +186,25 @@ The following values are reasons you use by setting them in `ExternalOverride`.
 
 ## Result of changing the settings
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - If you edit the Scene or the Timeline and the content hash changes, it becomes `ContentHashMismatch`, and the baked data is not used. Bake again.
 - If the Channel Target Path is not in the `PoseBake`, it becomes `ChannelUnavailable`.
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - The target to move is `Omni.Logical.Transform` ([Logical Transform](/en/omni/docs/user-guide/logical-transform/)).
 - For the relation to the observer camera, see [Observer camera](/en/omni/docs/user-guide/observer-camera/).
+
+</details>
 
 ## Notes
 

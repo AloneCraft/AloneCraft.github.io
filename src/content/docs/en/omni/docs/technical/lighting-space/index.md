@@ -16,6 +16,10 @@ In Omni's logarithmic rendering, where a pixel is drawn (rasterization) and how 
 
 ## Symbols
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Symbol | Meaning | Space |
 | --- | --- | --- |
 | $\mathbf{p}$ | Difference from the eye to the point on the pixel's surface | Logical space (unmapped) |
@@ -25,6 +29,8 @@ In Omni's logarithmic rendering, where a pixel is drawn (rasterization) and how 
 | $\mathbf{n}$ | Unmapped normal | Logical space |
 | $\mathbf{v}$ | Direction from the surface to the eye, $-\mathbf{p}/\lVert\mathbf{p}\rVert$ | Logical space |
 | $\mathbf{L}$ | Position of a light | Physical position |
+
+</details>
 
 ## Definition
 
@@ -104,9 +110,15 @@ On paths that cannot be given physical lighting data correctly, rendering stops 
 
 ## The forms the implementation evaluates
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - View direction: $\mathbf{P} - \mathbf{E}$ is built as a mantissa and an exponent, the mantissa is normalized, and the sign is inverted (`OmniRadialObjectToLogicalViewDirection`). If the length is 0, the direction opposite to the Camera's forward direction is used.
 - Physical position: the mantissa is multiplied by $2^{\operatorname{clamp}(e, -80, 80)}$ to convert it back to `float`, and `_WorldSpaceCameraPos` is added (`OmniRadialShadowPhysicalPosition`).
 - Normal: `TransformObjectToWorldNormal`, `TransformObjectToWorldDir` and `GetWorldSpaceNormalizeViewDir` are replaced with macros that return the unmapped basis and view direction.
+
+</details>
 
 ## Limits
 
@@ -120,7 +132,7 @@ On paths that cannot be given physical lighting data correctly, rendering stops 
 The distance to a light when a point light is directly above a point on the floor at height $h_L$. The correct computation measures from $\mathbf{p}_{\text{phys}}$, and the wrong one measures from the mapped position $\mathbf{p}'$. Eye height 1.6 m, $M = 1$. Computed with the mapping formula in double precision.
 
 | Horizontal distance to the point on the floor | $h_L$ | Correct distance | Distance measured from the mapped position |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | 10 m | 2 m | 2 m | 6.64 m |
 | 100 m | 5 m | 5 m | 93.41 m |
 | 1000 m | 20 m | 20 m | 990.2 m |
@@ -129,13 +141,17 @@ If the range the light reaches is $3h_L$, the distance measured from the mapped 
 
 ## Try it
 
-Move the position of the light and the View Scale to compare a picture lit at the unmapped position with a wrong picture lit with mapped values. The silhouettes in the two pictures are the same; only the brightness differs.
+Move the light and change its direction to compare a picture lit at the unmapped position with a wrong picture lit with mapped values. The silhouettes in the two pictures are the same; only the brightness differs.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/lighting-space/index.html" title="Lighting is computed at the unmapped position" loading="lazy" height="980"></iframe>
 
 If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/lighting-space/index.html).
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -148,6 +164,8 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 | Re-placing lights, extending the far | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `ResolveProjectionFarRequirement`, `TryGetPositionalLightFarRequirement`, `ResolveIncludeUnwarpedCullingVolume` |
 | The lighting guarantees, Fail Closed, handling of Forward | `DevelopmentDocs/OmniUniversalInvariants.md` | "Rendering and lighting" |
 | Distance attenuation of point lights (URP) | URP's `ShaderLibrary/RealtimeLights.hlsl` | `DistanceAttenuation` |
+
+</details>
 
 ## Related
 

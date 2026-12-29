@@ -62,7 +62,7 @@ For details, see [Light Probes](/en/omni/docs/user-guide/light-probes/).
 
 ### Limit for very long objects
 
-In Scene BRG on DX12, depth is built from the intersection of the surface and the line of sight (the face-plane method), and the distance to the surface is measured in Mesh coordinates. A column made by stretching a small Mesh with a Logical scale is drawn correctly up to 10²¹ m long. The following cases break (verification Scene `Fixtures/Depth/D06_FacePlanePrecisionLimit`, checked in Edit Mode on 2026-11-13).
+In Scene BRG on DX12, depth is built from the intersection of the surface and the line of sight (the face-plane method), and the distance to the surface is measured in Mesh coordinates. (Normal rendering with the converted URP Lit and similar shaders uses the same method. The values below were measured with Scene BRG.) A column made by stretching a small Mesh with a Logical scale is drawn correctly up to 10²¹ m long. The following cases break (verification Scene `Fixtures/Depth/D06_FacePlanePrecisionLimit`, checked in Edit Mode on 2026-11-13).
 
 - A column 10²⁴ m or longer. It becomes a thin line or is not drawn at all.
 - A Mesh whose vertices are offset 10⁸ m or more from the Mesh origin. Its thickness is crushed by the float steps. Do not bake positions far from the origin into the Mesh. Place them at Logical positions instead.

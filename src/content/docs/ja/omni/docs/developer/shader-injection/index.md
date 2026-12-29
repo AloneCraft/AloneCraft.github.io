@@ -30,21 +30,22 @@ Omni は、対数描画へ切り替えるときに、シェーダーと Shader G
 - 元のシェーダー、Shader Graph、Material、Scene の参照が、**正本**です。
 - 生成されたシェーダー、複製した Pass ファイル、生成 Material は**派生物**です。派生物だけを直接直さず、元を直して再生成します。
 - 写しは元を書き換えません。標準レンダリングへ戻すと、元のシェーダーへ戻ります。
-- 生成物を手で編集すると、出力の指紋が合わなくなり、Omni は上書きを止めます。
+- 生成物は手で編集しません。自作のシェーダーの写しへの編集は、次の更新で上書きされます。同梱の対数版を編集すると、中身が合わないとして使えなくなります。
 - 再生成のあとも、GUID、Scene と Prefab の参照、Material の RenderQueue、Keywords、Pass、Properties は保たれます。保てない変換は成功として扱われません。
 
 ### 生成物の置き場
 
 | 内容 | 場所 |
 | --- | --- |
-| 自作のシェーダー・Shader Graph の写し | `Assets/Radial/User/`(元の `Assets/` か `Packages/` を外した相対パス) |
-| Packages 由来の Shader Graph の写し | `Assets/Radial/Packages/<パッケージ名>/` |
+| 自作のシェーダー・Shader Graph の写し | `Assets/Radial/User/`(元の `Assets/` を外した相対パス) |
+| Packages 由来のシェーダー・Shader Graph の写し | `Assets/Radial/Packages/<パッケージ名>/` |
 | 複製した URP の Pass ファイル | `Assets/Radial/Hlsl/`(元の論理パスを保つ) |
-| GUID の台帳 | `ProjectSettings/Omni/Generated.manifest.json` |
 
-台帳は、生成物のパスごとに GUID を記録します。再生成の前に、台帳の GUID で `.meta` を書いて GUID を固定するので、対数の状態で保存した Material や Scene をコミットしても、別のクローンで参照が切れません。**生成物を参照する Scene があるときは、`Generated.manifest.json` をバージョン管理へ含めてください。**
+変換した Shader と、`Assets/Radial/Hlsl` の写しの GUID は、元の Asset の GUID と、写しの種類だけから計算します。書き出す前に、その GUID で `.meta` を書くので、対数の状態で保存した Material をコミットしても、別のクローンで参照が切れません。足りない Shader は、対数へ切り替えるときと、ビルドの前に、作り直します。
 
-`Assets/Radial/` の中身そのものは、再生成できるので、バージョン管理に含めないのが標準です。
+生成物の GUID は、すべて計算で決まります。どの生成物にどの GUID を付けたかを書いた記録は、ありません。
+
+`Assets/Radial/` は、`.meta` を含めて丸ごとバージョン管理に含めてください。中身は作り直せますが、含めておくと、別の PC でもすぐに同じ見た目になります。
 
 ## 代わりのシェーダーを登録する(`OmniRadialShaderSubstitutes`)
 
@@ -89,7 +90,7 @@ Omni Manager の Shaders タブで、機械判定に合格した自作シェー�
 | `Built-in Render Pipeline Shader cannot be converted by Omni` | CGPROGRAM や Surface Shader など Built-in 形式。Shader Graph か代わりのシェーダーへ |
 | `non-URP render pipeline Shader cannot be converted by Omni` | `RenderPipeline` タグが URP 以外。URP のシェーダーへ |
 | `Fixed-function Shader cannot be converted by Omni` | 固定機能の条件を満たさない。理由が続く |
-| `Custom inline URP Lit Shader cannot prove Omni physical lighting and depth contracts` | 自作のインライン Lit。URP の Pass ファイルを include する形か、Shader Graph の Lit へ |
+| `Custom inline URP Lit Shader cannot prove Omni physical lighting and depth contracts` | 照明を自分で計算する Pass がある。Pass、関数、ファイルの名前が続く。URP の Pass ファイルを `.shader` で直接 include する形か、Shader Graph の Lit へ |
 | `URP Forward pass cannot be converted because its Radial sidecar is unsupported` | URP の Pass ファイルの形が想定と違う。URP の版を確認する |
 | `TextMesh Pro ShaderLab shaders … cannot be converted` | TMP_SDF-URP の Lit / Unlit の Graph を使うか、代わりのシェーダーを登録する |
 | `Omni does not convert Hidden/ Shaders` | 名前を `Hidden/` 以外へ |
@@ -110,14 +111,20 @@ Omni の公開の識別子は、次の形に統一されています。自作の
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | 変換の経路、生成物の管理、代わりのシェーダー | `DevelopmentDocs/RadialGenerator.md` | 「生成物の管理」「変換経路」 |
 | 代わりのシェーダーの登録 | `Assets/Omni/Core/Converter/OmniRadialShaderSubstitutes.cs` | `TryGetSubstitute`、`Select`、`TryMatchProperties` |
 | 確認済みの記録 | `Assets/Omni/Core/Converter/OmniCustomShaderConversionConfirmations.cs` | `Confirm`、`Evaluate`、`ApproveSilentHit`、`DefaultAssetPath` |
 | 視線の警告の記録 | `Assets/Omni/Core/Converter/OmniRadialGraphWarningAcknowledgements.cs` | `DefaultAssetPath` |
-| GUID の台帳 | `Assets/Omni/Core/Converter/OmniGuidManifest.cs` | `ProjectSettings/Omni/Generated.manifest.json` |
+| 生成物の GUID の計算 | `Assets/Omni/Core/Converter/OmniGeneratedShaderGuid.cs` | `Compute` |
 | 拒否文と診断 | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | 「変換を拒否する文」「Pass単位の診断」 |
+
+</details>
 
 ## 関連
 

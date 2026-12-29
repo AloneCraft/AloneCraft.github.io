@@ -14,25 +14,27 @@ Material を一つ選び、元の Shader 名と現在の状態を読みます。
 
 ![Material ごとに変換結果を確かめる場所](/omni/docs/shared/Images/materials-tab.png)
 
+この画像は、以前の版の画面です。今の版では、列の数と配置が違います。
+
 ## 手順
 
 1. Omni Manager の `マテリアル` タブを開きます。
-2. 上部の `表示:` を `すべて` にします。`準備が必要` か `問題あり` にすると、注意が要る行だけに絞れます。
+2. 一覧の `問題` の見出しを押して並べ替えると、注意が要る行がまとまります。右上の検索欄で絞り込めます。
 3. 一覧の `現在のShader状態` の列を見ます。
-4. 行を選ぶと、下の `詳細` に、`アセットパス`、`元シェーダー`、`対数Shader`、`対数版の準備状態` が出ます。
+4. `使用中のShader`、`対数版の準備状態`、`問題` の欄にマウスを合わせると、詳しい内容と理由が出ます。
 
-`マテリアル一覧` の列は、`Material`、`使用中のShader`、`現在のShader状態`、`使用数` です。
+`マテリアル一覧` の列は、`Material`、`使用中のShader`、`現在のShader状態`、`対数版の準備状態`、`使用数`、`問題` です。
 
 ## 状態の読み方
 
 | `現在のShader状態` | 意味 | することは |
 | --- | --- | --- |
-| 標準 | まだ標準の Shader | 切り替え後なら、`表示:` を `問題あり` にして理由を見る |
+| 標準 | まだ標準の Shader | 切り替え後なら、`問題` の欄で理由を見る |
 | 対数 | 対数版の Shader を使っている | なし |
 | 変換エラー・診断表示中 | 変換できず、診断用の Material に置き換わっている | 下の「診断表示になったとき」 |
 | 変換不要・対象外 | 変換が要らないと確かめられた(Fullscreen や Skybox など) | なし |
 
-- 変換できない Material が残っていても、切り替えは完了します。このとき上部の、対象の範囲の行は `対数(警告 N件)` になります。
+- 変換できない Material が残っていても、切り替えは完了します(変換できない Decal があるときだけは、何も変えずに止まります)。このとき上部の `切り替え先` の欄は `対数(警告 N件)` になります。
 - 警告の欄には、`変換エラー・診断表示中: 変換できない Material N 件(使っている Renderer のスロット M か所)` と出ます。この欄は、Omni Manager を開き直すと消えます。
 
 ## 診断表示になったとき
@@ -47,7 +49,7 @@ Material を一つ選び、元の Shader 名と現在の状態を読みます。
 | 原因の例 | 対処 |
 | --- | --- |
 | 自作の Shader | `シェーダー` タブで状態を確かめ、[独自のシェーダーを対応させる](/ja/omni/docs/developer/custom-shaders/)を読む |
-| TextMesh Pro の Shader(`TMP_SDF` など) | TMP の Shader Graph(`TMP_SDF-URP Lit`、`TMP_SDF-URP Unlit`)を使うか、代わりの Shader を登録する |
+| TextMesh Pro の特別な Shader(Overlay、Bitmap、Surface、Sprite) | TMP の Shader Graph(`TMP_SDF-URP Lit`、`TMP_SDF-URP Unlit`)を使うか、代わりの Shader を登録する |
 | 固定機能の Shader(`SetTexture` などで色を作る) | 同じ描画状態を持つ URP の Shader を作り、代わりとして登録する |
 | URP や Unity の版が、Omni の対応範囲より新しい | 版を、[動作環境を確かめる](/ja/omni/docs/quick-start/check-environment/)の範囲へそろえる |
 

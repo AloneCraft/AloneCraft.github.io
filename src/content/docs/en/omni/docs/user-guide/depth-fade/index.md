@@ -10,7 +10,7 @@ With the **Scene Depth** node of Shader Graph, you can read the distance to an o
 
 ## Inspect opacity at contact
 
-Move your surface and the background together. If opacity changes, check the units of both depths and of the fade width.
+Drag the floor left or right to change its gap from the particle. Change "Camera to particle" to move both away while keeping the gap. In the right picture the opacity changes too, because the depth difference and the fade width are in different units.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/rendering-examples/index.html?case=fade" title="Inspect opacity at contact" loading="lazy" height="585"></iframe>
 
@@ -79,19 +79,31 @@ Depth Fade has no Omni settings. The following are standard URP settings.
 | --- | --- | --- | --- |
 | Sampling Mode of the Scene Depth node | Eye (forward depth in metres), Linear01 (0 to 1), Raw (encoded with the Graph’s depth parameters) | As set in Shader Graph | Eye, Linear01, Raw |
 | Depth Texture of the Camera | Needed to read Scene Depth | As set in the Camera | On or off |
-| Logical Far Clip of RadialCamera (`farClip`) | In a full-screen Graph, decides the basis of Linear01 and the distance of pixels where nothing is drawn | About 3.96×10²⁸ m (practically unlimited) | A value larger than the logical Near Clip |
+| Logical Far Clip of RadialCamera (`farClip`) | In a full-screen Graph, decides the basis of Linear01 and the distance of pixels where nothing is drawn | About 3.96×10²⁸ m (practically unlimited). When Omni Manager adds the component automatically, it is the Far of the original Camera | A value larger than the logical Near Clip |
 
 ## Result of changing the settings
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - **Raw mode** returns the converted Scene Depth value for the Graph. Do not apply H2 decoding a second time. Use Eye for a fade width in metres.
 - **Using Linear01 (full-screen Graph)**: if you leave the logical Far Clip at its default, the value is close to 0 at most pixels. To build an effect decided by distance, set the logical Far Clip or use Eye.
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - **Soft particles**: the same idea (converting depth back to a physical distance) is also used for Soft Particles in VFX Graph ([Soft particles](/en/omni/docs/user-guide/soft-particles/)).
 - **Decals**: the Decal Projector is outside this replacement and restores the position of the receiving surface by another method ([Decals](/en/omni/docs/user-guide/decals/)).
 - **Shader Graph conversion**: for the range of Graph conversion and how to read the warnings, read [Shader Graph](/en/omni/docs/user-guide/shader-graph/).
 - **Post-processing**: for the standard effects that read depth (SSAO and so on), read [Post-processing and Motion Vectors](/en/omni/docs/user-guide/post-processing/).
+
+</details>
 
 ## Notes
 

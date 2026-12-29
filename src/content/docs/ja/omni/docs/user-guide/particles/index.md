@@ -10,7 +10,7 @@ Unity の Particle System(`ParticleSystem`)を、対数レンダリングで描�
 
 ## Particle System の Pass を開く
 
-Particles/Unlit を選んだ例です。頂点を Far 面の奥へ移し、次に「この項目の入力と生成結果」で粒子用の include を確認します。
+Particles/Unlit を選んだ例です。頂点を Far 面の奥へ移し、次に「入力と生成結果」で粒子用の include を確認します。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=ParticlesUnlit" title="Particle System の Pass を開く" loading="lazy" height="1100"></iframe>
 
@@ -28,7 +28,7 @@ URP の Particle 用シェーダーの Material を、対数レンダリング�
 ## 操作
 
 1. Particle System の Renderer に、URP の Particle 用の Material を割り当てます(Particles/Lit、Particles/Simple Lit、Particles/Unlit)。
-2. Omni Manager で「対数レンダリングへ切り替える」を押し、確認の画面から適用します。Material が対数版のシェーダーに切り替わります([Omni Manager の Material](/ja/omni/docs/user-guide/omni-manager-materials/))。
+2. Omni Manager の「切り替え先」で「対数レンダリング」を選んで「適用」を押し、確認の画面から適用します。Material が対数版のシェーダーに切り替わります([Omni Manager の Material](/ja/omni/docs/user-guide/omni-manager-materials/))。
 3. `RadialCamera` のあるカメラで Play して確かめます。
 
 ## 対応の状況
@@ -37,7 +37,7 @@ URP の Particle 用シェーダーの Material を、対数レンダリング�
 
 ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
 
-| シェーダー | 検証用 Scene(`Assets/Omni/Core/Verification/Examples/`) | 状態 |
+| シェーダー | 検証用 Scene(`Assets/Developer/Verification/Core/Examples/`) | 状態 |
 | --- | --- | --- |
 | Particles Lit | `Shader_07_ParticlesLit` | 変換の対象。検証 Scene あり。結果の数値は未記載 |
 | Particles Simple Lit | `Shader_08_ParticlesSimpleLit` | 変換の対象。検証 Scene あり。結果の数値は未記載 |
@@ -68,14 +68,26 @@ Omni 専用の設定項目は、Particle System にはありません。関係�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Material を対数版へ切り替えると、粒子は対数の写像で描かれます。標準へ戻すと、元のシェーダーへ戻ります。
-- 変換できない Particle 用のシェーダー(自作など)は、黄色と黒の斜線(診断表示)で描かれます。対応のさせ方は[自作シェーダーを対数に対応させる](/ja/omni/docs/user-guide/shader-conversion/)を見てください。
+- 変換できない Particle 用のシェーダー(自作など)は、黄色と黒の斜線(診断表示)で描かれます。対応のさせ方は[自作シェーダーを対数に対応させる](/ja/omni/docs/developer/custom-shaders/)を見てください。
+
+</details>
 
 ## ほかの機能との関係
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Particle System は Mesh Renderer ではないので、一括描画(Scene BRG)には載りません。通常の描画で描かれます([Scene BRG](/ja/omni/docs/user-guide/scene-brg/))。
 - 地面などとの交差を柔らかくする Soft Particle は、[Soft Particle](/ja/omni/docs/user-guide/soft-particles/) を見てください。
-- Motion Vectors: URP 17.5 の標準の Particle シェーダーには MotionVectors の Pass が無いため、変換器もその Pass を足しません。
+- Motion Vectors: URP 17.7 の標準の Particle シェーダーには MotionVectors の Pass が無いため、変換器もその Pass を足しません。
+
+</details>
 
 ## 注意
 

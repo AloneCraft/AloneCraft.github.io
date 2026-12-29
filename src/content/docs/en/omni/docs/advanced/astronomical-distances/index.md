@@ -41,7 +41,7 @@ Rotation uses a different format (128 bits).
 The only unit of length in Omni is the meter. You cannot write units such as light years or astronomical units in a field. Convert the following values to meters and enter them.
 
 | Unit | Value in meters |
-| --- | --- |
+| --- | ---: |
 | 1 astronomical unit (au) | 149,597,870,700 |
 | 1 light year (ly) | 9,460,730,472,580,800 |
 | 1 parsec (pc) | about 3.0857×10¹⁶ |

@@ -38,9 +38,15 @@ radial.SetViewScale(1e8f); // Camera の Near の面が、論理で Near ÷ 10�
 float log2M = radial.EffectiveLog2ViewScale; // 約 26.58
 ```
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=radial-camera" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=radial-camera)
+
 ## Inspector の項目
 
-- **Near Clip** (`nearClip`、`Omni.Logical.ScalarField`、既定値 `DefaultNearClip`)  
+- **Near Clip** (`nearClip`、`Omni.Logical.ScalarField`)  
   論理 Near（m）です。Camera の Near の面が、論理空間で何 m を表すかを決めます。値を小さくするほど *M* が大きくなり、近くを大きく描きます。判定はカメラの前方に垂直な平面で行います。Inspector では Clipping Planes の Near です。
 - **Far Clip** (`farClip`、`Omni.Logical.ScalarField`、既定値 `DefaultFarClip`)  
   論理 Far（m）です。ここより遠い対象は描きません。CPU の判定と、描画の間だけ設定するハードウェアの Far の両方に使います。Inspector では Clipping Planes の Far です。
@@ -71,7 +77,7 @@ public static readonly Omni.Logical.Scalar DefaultFarClip = (Omni.Logical.Scalar
 public Omni.Logical.Scalar EffectiveNearClip { get; }
 ```
 
-描画に使う論理 Near です。`nearClip` が 0 以下のときは `DefaultNearClip` を返します。
+描画に使う論理 Near です。`nearClip` が 0 のときは、同じ GameObject の Camera に設定した Near を返します。`nearClip` が負のときと、Camera の Near を使えないときは、`DefaultNearClip` を返します。
 
 ### EffectiveFarClip
 

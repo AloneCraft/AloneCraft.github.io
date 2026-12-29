@@ -31,6 +31,12 @@ Every frame it validates the [PoseBake](/en/omni/docs/api/csharp/runtime/sequenc
 
 See [Sequencer and Pose Bake](/en/omni/docs/user-guide/sequencer/) for the playback rules.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&amp;type=pose-bake-track" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&type=pose-bake-track)
+
 ## Inspector fields
 
 - **Channel Target Path** (`m_ChannelTargetPath`, `string`, default `""`)  

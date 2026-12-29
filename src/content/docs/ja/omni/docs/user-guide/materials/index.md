@@ -1,22 +1,69 @@
 ---
 title: マテリアルの管理
 editUrl: false
-description: 標準と対数を切り替えたとき、Material に何が起きるか。元へ戻すための記録(Assets/Radial/Mappings)、生成物の置き場、バージョン管理に入れるファイル。
+description: 標準と対数を切り替えたとき、Material の参照がどう替わるか。元との対応の決まり方、フォルダーの構成、管理すること。
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/user-guide/">ユーザーガイド</a></nav>
 
-対数レンダリングへ切り替えると、Omni は、Material の Shader を、対数版へ入れ替えます。このページは、そのとき Material に何が起き、どうすれば元へ戻せるかを説明します。
+Omni は、元の Shader をコピーして対数版を作り、Material がその対数版を使うように参照を替えます。元の Shader のファイルは変えません。
+
+## しくみ
+
+Material の替え方は 2 つです。書き換えられる Material は、Shader の欄だけを替えます。書き換えられない Material は、複製を作り、Scene や Prefab の参照を複製へ替えます。
+
+図の「標準」と「対数」、Material の種類を切り替えて、太い矢印(今の参照)の行き先を見てください。
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/asset-mapping/index.html" title="Material と Shader の参照の切り替わり" loading="lazy" height="760"></iframe>
+
+図が表示されない場合は、[操作できる図を単独で開きます](/omni/docs/shared/Interactive/asset-mapping/index.html)。
+
+| Material の種類 | 替え方 | 変わるファイル |
+| --- | --- | --- |
+| `Assets/` の普通の Material | 同じ `.mat` のまま、Shader の欄だけを替える | その `.mat` |
+| Unity 組み込みと Package の Material、モデル(FBX など)や Shader Graph の中の Material、3D の文字(TextMesh Pro)の Material、Material Variant、代わりの Shader を[登録](/ja/omni/docs/user-guide/shader-conversion/#設定項目)した Material | `ManagedBuiltInMaterials` に複製を作り、参照を替える | Material を使う Scene や Prefab |
+| 対数版を作れない Material | `DiagnosticMaterials` に診断表示(黄色と黒の斜線に赤い X)の複製を作り、参照を替える(Decal は例外で、変換できない物があると切り替え自体が止まる) | Material を使う Scene や Prefab |
+| 変換が要らない Material(物の位置に関わらない全画面の Shader、Skybox、URP 標準の 2D の Shader) | 何もしない | なし |
+| Scene に埋め込まれた Material(「(Instance)」) | 切り替えが止まる。元の Asset が無いため。Renderer に、`Assets/` の下の Material を割り当てる | なし |
+
+「プロジェクト全体」の範囲で複製を作るのは、`Assets/` の中の Material Variant、3D の文字の Material、Shader Graph の中の Material だけです。モデル、Package、組み込みの Material は、使っている Scene を開き、「開いているシーン」の範囲で切り替えます。
+
+### 元との対応の決まり方
+
+どれをどれに替えたかの一覧は、どこにも保存しません。対応は、元の Asset の GUID から毎回計算します。
+
+| Omni が作る物 | 名前と置き場 | GUID | 元の見つけ方 |
+| --- | --- | --- | --- |
+| 対数版の Shader | 元と同じ相対パス([シェーダーの管理](/ja/omni/docs/user-guide/shaders/#元の-shader-と対数版の対応)) | 元の Shader の GUID から計算 | GUID を照合する |
+| Material の複製 | `<元の GUID>_<元のファイルの中の番号>.mat` | 元の Material の GUID と番号から計算 | ファイル名を読む |
+
+このため、次のことが成り立ちます。
+
+- 元のファイルを移動しても、名前を変えても、対応は切れません。`.meta` も一緒に動かしてください。
+- `Assets/Radial` を消しても、次の切り替えで同じ GUID の物ができ、参照が戻ります。
+- 元の `.meta` を消して GUID が変わると、別の Asset として扱われ、対応が切れます。
+
+## 管理すること
+
+| 場面 | すること | しないこと |
+| --- | --- | --- |
+| 色やテクスチャを変える | 元の Material を編集する。`Assets/` の普通の Material は、対数のままでも編集できる | `Assets/` に元がある複製を編集する(次の切り替えで元の値に戻る) |
+| Shader を直す | 元の Shader を編集し、[Shaders タブ](/ja/omni/docs/user-guide/omni-manager-shaders/)の「対数版を更新」を押すか、切り替え直す。Shader Graph は、対数版のファイルを消してから切り替え直す | `Assets/Radial` の Shader を編集する(次の更新で上書きされる) |
+| ファイルを移動する、名前を変える | 元のファイルを、Unity の Project ウィンドウで動かす | `Assets/Radial` の中を並べ替える |
+| チームで共有する | `Assets/Radial` を `.meta` ごと、`ProjectSettings/Omni/RenderingMode.json` と一緒にバージョン管理へ入れる | 元の `.meta` を入れ忘れる |
+| `Assets/Radial` を入れずに受け取った | Omni Manager で一度切り替える。対数版と複製が作り直される | 切れた参照を手で付け直す |
 
 ## 元の材質と現在の Shader の対応
 
-一覧から一つの Material を選び、その行の状態と詳細の元シェーダーを対応させます。標準に戻ったか調べるときも同じ行を見ます。
+一覧から一つの Material を選び、その行の状態と、使用中の Shader を見比べます。標準に戻ったか調べるときも同じ行を見ます。
 
 ![元の材質と現在の Shader の対応](/omni/docs/shared/Images/materials-tab.png)
 
+この画像は、以前の版の画面です。今の版では、列の数と配置が違います。
+
 ## 目的
 
-自分の Material を壊さずに、標準と対数を行き来できるようにします。何が保たれ、何が変わり、どこに記録が残るかを、先に知っておくための説明です。
+自分の Material を壊さずに、標準と対数を行き来できるようにします。何が保たれ、何が変わり、どこに何ができるかを、先に知っておくための説明です。
 
 ## 使う場面
 
@@ -29,85 +76,87 @@ description: 標準と対数を切り替えたとき、Material に何が起き�
 
 操作は、Omni Manager の上部の切り替えだけです([Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/))。
 
-1. 「対象」を選び、「対数レンダリングへ切り替える」(戻すときは「標準レンダリングへ戻す」)を押します。
+1. 「対象」を選びます。「切り替え先」で「対数レンダリング」(戻すときは「標準レンダリング」)を選び、「適用」を押します。
 2. 確認の画面で、対象の Material の数と、共有の Material への影響を確かめます。
 3. 「対数レンダリングを適用」か「標準レンダリングを適用」を押します。
 
 状態の確認は、[Materials タブ](/ja/omni/docs/user-guide/omni-manager-materials/)で行います。
 
-## 設定項目
+## フォルダーの構成
 
-Material には、切り替えのための設定の項目はありません。保存される記録と、置き場は次のとおりです。
+Material には、切り替えのための設定の項目はありません。Omni が作る物は、`Assets/Radial` にまとまります。Shader と Material に関わる所は次のとおりです。
 
-| もの | 場所 | 中身 | バージョン管理 |
-| --- | --- | --- | --- |
-| 復元の記録(台帳) | `Assets/Radial/Mappings/MaterialShaderMappings.asset` | どの Material を、どの Shader から、どの対数 Shader へ替えたか | 標準へ戻すために要ります。`Assets/Radial` ごと、バージョン管理かバックアップへ入れます |
-| 生成物の GUID の記録 | `ProjectSettings/Omni/Generated.manifest.json` | 生成した Shader と HLSL の GUID と、元の Asset の対応 | Scene が生成した Material などを参照しているプロジェクトでは、必ず入れます |
-| 描画方式の記録 | `ProjectSettings/Omni/RenderingMode.json` | 選んだ描画方式(`Logarithmic` か `Standard`) | 記録のみ |
-| 自作 Shader の対数版 | `Assets/Radial/User` | 自作の Shader と Shader Graph の対数版 | 切り替えで再生成できます。`Assets/Radial` ごと入れておくと安全です |
-| 変換した独自の HLSL | `Assets/Radial/Hlsl` | 元の論理パスを保った HLSL の写し | 同上 |
-| BRG 用の Material | `Assets/Radial/BRG` | Scene BRG が使う Material | 同上 |
-| ベイクの結果 | `Assets/Radial/Bake` | [事前計算(ベイク)のタブ](/ja/omni/docs/user-guide/omni-manager-bake/)の結果 | 同上 |
+```text
+Assets/Radial/
+├─ User/                     自作の Shader の対数版(元が Assets/ の物)
+├─ Packages/                 URP など Package の Shader の対数版
+├─ Hlsl/                     書き換えた HLSL
+├─ ManagedBuiltInMaterials/  書き換えられない Material の複製
+├─ DiagnosticMaterials/      変換できない Material の診断表示
+├─ VfxGraphs/                VFX の写しが使う Shader Graph
+└─ BRG/                      Scene BRG 用の Material と Shader
+```
 
-標準の URP の Shader の対数版は、Omni は同梱しません。切り替えのときと、対数を使うビルドの前に、お使いのプロジェクトの URP の Shader から、`Assets/Radial` へ作ります。
+- ほかのフォルダーと、バージョン管理の詳しい理由は、[プロジェクトに作られるファイル](/ja/omni/docs/api/configuration/project-files/)にあります。
+- 標準の URP の Shader の対数版は、確かめた Unity と URP の組の分を、Omni が同梱しています。切り替えのときに、`Assets/Radial` へ入れます。同梱に無い Shader は、お使いのプロジェクトの Shader から変換します。
+- 選んだ描画方式(`Logarithmic` か `Standard`)だけは、`ProjectSettings/Omni/RenderingMode.json` に記録します。
 
 ## 設定を変えたときの結果
 
-### 切り替えで Material に起きること
+<details class="omni-fold">
+<summary>開いて読む</summary>
 
-書き換えられる普通の Material は、複製しません。同じ `.mat` ファイルと、Renderer のスロットの参照を保ったまま、Shader だけを切り替えます。
 
-保たれるもの: Shader、テクスチャと Scale・Offset、色、数値、Surface、Alpha Clip、Blend、Cull、ZWrite、Local Keyword、Pass、Instancing、GI、既定または明示した Render Queue。
+### 切り替えで保たれる値
 
-| Material の種類 | 切り替えのときの扱い |
-| --- | --- |
-| 書き換えられる Material(`Assets/`) | 同じ Material のまま、Shader だけ替える |
-| 読み取り専用の Material、Package や組み込みの Material | 「開いているシーン」の範囲では、`Assets/Radial/ManagedBuiltInMaterials` の管理用の Material へ、参照を差し替える。対数版が無ければ、診断表示にする。「プロジェクト全体」の範囲では、対象外 |
-| 変換できない Material | 診断表示(黄色と黒の斜線に赤い X)に替える。元の Material は保たれる |
-| 変換が要らない Material | そのまま(物の位置に関わらない全画面の Shader、Skybox、URP 標準の 2D の Shader) |
-| Scene に埋め込まれた Material(「(Instance)」) | 切り替えは止まる。元の Asset が無いため。Renderer に、`Assets/` の下の Material を割り当てる |
+Shader の欄のほかには触りません。保たれるもの: テクスチャと Scale・Offset、色、数値、Surface、Alpha Clip、Blend、Cull、ZWrite、Local Keyword、Pass、Instancing、GI、既定または明示した Render Queue。
 
 ### 標準へ戻すとき
 
-- Omni が変えた値は、今の値が、適用した直後と同じ場合だけ、元へ戻します。
-- 適用の後に、あなたが変えた共通のプロパティと、元の Shader でも意味が保てる Keyword、Pass、Queue の設定は、残ります。
-- Unity が、標準へ戻すときの保存で、`.mat` に Property を既定値で書き足したり、Shader が宣言しない Keyword を外したりすることがあります。見た目は変わりません。Omni は、適用の間に編集していない Material は、適用前の保存内容へ書き戻して、`.mat` を元のとおりにします。適用の間に編集した Material は、編集を残します。このため、古い URP で保存した Material では、Unity が補った既定値の Property が残ることがあります。
-- 元の Shader が消えているときと、意味を保てない状態のときは、変更の前に止まります。
-- 対数に対応していても、標準の Shader への対応を確定できない自作の Shader は、詳細に「標準へ復元不可」と理由が出ます。
+- Omni は、Material の Shader の欄だけを、元の Shader へ戻します。対数の間にあなたが変えた値は、そのまま残ります。
+- 対数の間に編集していない Material は、`.mat` の中身が、切り替える前とまったく同じになります。ただし、前の版の Omni が Material に残した対数用の値は、切り替えのときに消します。
+- 対数の間に保存した Material には、対数用の値が残ることがあります。標準へ戻すときに Omni が消し、元の Shader の規則で Pass と Keyword を決め直します。
+- 対数の Material は、描画するだけで Unity が「変更あり」にすることがあります。値を編集していなければ、Omni はその Material の保存を止め、`.mat` を書き換えません。
+- 対数の Shader が消えていても、戻せます。`Assets/Radial` を消した後や、別の PC で開いたときも同じです。Omni の複製に置き換えた Material も、複製を同じ GUID で作り直してから戻します。
+- 切り替えが途中で止まったときは、もう一度押します。残りの Material から続きます。
+- 元の Shader がプロジェクトから消えているときは、Material の名前を示して、変更の前に止まります。その Material に Shader を割り当ててから、もう一度切り替えます。
+- 対数に対応していても、標準の Shader への対応を確定できない自作の Shader は、「対数版の準備状態」の欄にマウスを合わせると、理由が出ます。
 
-### 台帳の自動の整理
+### Omni の複製の作り直しと片づけ
 
-台帳は、Unity の外での変更(フォルダの上書き、git checkout、`Assets/Radial` の削除)を知りません。切り替えの前に、Omni は、台帳と今の Material を突き合わせて、整理します。
+`Assets/Radial` を消した後や、`Assets/Radial` を入れずに別の PC で開いたときは、複製が無いので、Scene や Prefab の Material の欄が切れて見えます。次に切り替えるとき(標準へ戻すときも同じ)と、対数を使うビルドの前に、Omni が同じ GUID で作り直し、参照が戻ります。その後で標準へ戻せます。
 
-| 状況 | 整理 |
-| --- | --- |
-| Material が、元の Shader に戻っている | 記録を消して、通常どおり変換し直す |
-| 対数 Shader が消えた | 元の Shader と状態へ戻し、記録を消して、切り替えで作り直す |
-| 別の対数 Shader に替わっている | 元の情報を残して、記録の対数 Shader を付け替える |
-| それ以外の Shader に替わっている | あなたの Shader は変えずに記録を消し、今の Shader を新しい元として変換し直す |
-| Material が消えている | 記録を消す |
-| 管理用の Material が欠けている、食い違う | 参照を元の Material へ戻し、管理用の Material と記録を消す(次の適用で作り直す) |
-
-整理した件数は、Omni Manager の上部に出ます。内容は Console に出ます。
+- 元が `Assets/` の中にある Material の複製は、対数へ切り替えるたびに、元から作り直します。値を変えるときは、元の Material を編集します。
+- 組み込みの Material や Package の Material の複製は、元を編集できないので、複製への編集を残します。`Assets/Radial` を消すと、この編集は失われます。
+- 変換できるようになった Material の診断表示や、使えなくなった複製は、切り替えの前に片づけます。参照は元の Material へ戻します。件数は Omni Manager の上部に、内容は Console に出ます。
+- 元の Material がプロジェクトから消えているときは、複製の名前を示して、変更の前に止まります。その複製を使っている物に、別の Material を割り当ててから、もう一度切り替えます。
 
 ### 生成物の更新と削除
 
-元の Shader や Material を、削除・移動したとき、Editor が何もしていない間に、`Assets/Radial` の関連する生成物を調べます。元が消え、参照もないと確かめた生成物は、OS のごみ箱へ移し、記録を整理します。元の有無を確かめられない物と、参照が残る物は、残します。件数と理由が、Console と Omni Manager の上部に出ます。
+元の Shader や Material を、削除・移動したとき、Editor が何もしていない間に、`Assets/Radial` の関連する生成物を調べます。元が消え、参照もないと確かめた生成物は、OS のごみ箱へ移します。元の有無を確かめられない物と、参照が残る物は、残します。件数と理由が、Console と Omni Manager の上部に出ます。
+
+</details>
 
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - Shader を作る処理は、[シェーダーの変換](/ja/omni/docs/user-guide/shader-conversion/)です。
 - どの Shader に対数版があるかは、[シェーダーの管理](/ja/omni/docs/user-guide/shaders/)にあります。
 - Scene BRG は、Material ごとに、BRG 用の Material を作ります([一括描画のタブ](/ja/omni/docs/user-guide/omni-manager-scene-brg/))。
 
+</details>
+
 ## 注意
 
-- Omni を更新する前に、`Assets/Radial` と `ProjectSettings/Omni/Generated.manifest.json` を、バージョン管理かバックアップへ入れてください。Scene が生成した Material などを参照しているプロジェクトでは、`Generated.manifest.json` を、必ず入れてください。生成フォルダを消しても、マニフェストが残っていれば、再生成のときに同じ GUID を復元できます。
+- Omni を更新する前に、`Assets/Radial` を、バージョン管理かバックアップへ入れてください。
 - `Assets/Radial` を削除する前は、Omni Manager で標準レンダリングへ戻し、対象の Material が標準の Shader へ戻ったことを確かめます。
-- 古い `Assets/Radial/Generated.manifest.json` は、移行の確認が済むまで、読み取り専用の互換データとして残してください。Omni は、これを書き換えたり、自動で消したりしません。
 - `Assets/Radial` は、購入したパッケージ本体とは別の場所です。パッケージを更新しても、あなたの生成物は上書きされません。
-- Play 中の切り替えと、生成物の手編集が元で食い違った Material は、自動の切り替えの範囲外です。手編集した生成物は、出力のハッシュが合わないとして、上書きを止めます。
+- Play 中の切り替えが元で食い違った Material は、自動の切り替えの範囲外です。`Assets/Radial` の Shader への手編集は残りません。自作の Shader の対数版は、次の更新で上書きされます。
 - 切り替えの失敗と、診断表示になった Material は、元の Material の参照が残るので、「標準レンダリング」で戻せます。
+- URP Water System 3.0.0 の水面は、実行時に Material を作ります。水面を含むシーンを開いて対数へ切り替えると、Omni は水面用 Shader を生成し、Play と Player でその Shader を使います。標準に戻すと、水面は元の Shader で描かれます。
 - ビルドする Scene に、診断表示の Material が残っていると、対数のビルドは止まります。
 
 ## 関連

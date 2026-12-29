@@ -23,6 +23,12 @@ public enum DetachStatus
 
 失敗の値のとき、`TryDetach` は Scene を元のままにします。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=detach-status" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=detach-status)
+
 ## 値
 
 | 名前 | 値 | 説明 |

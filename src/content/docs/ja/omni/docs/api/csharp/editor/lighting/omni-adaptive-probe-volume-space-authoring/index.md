@@ -26,6 +26,12 @@ public static class OmniAdaptiveProbeVolumeSpaceAuthoring
 - Scene の保存は行いません。Editor のメインスレッドで呼びます。
 - Light Probe の設定は [OmniLightProbeSpaceAuthoring](/ja/omni/docs/api/csharp/editor/lighting/omni-light-probe-space-authoring/) に任せます。使い方は [Light Probe](/ja/omni/docs/user-guide/light-probes/) を見てください。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=editor&amp;type=omni-adaptive-probe-volume-space-authoring" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=editor&type=omni-adaptive-probe-volume-space-authoring)
+
 ## 静的メソッド
 
 ### TryEnsureContract

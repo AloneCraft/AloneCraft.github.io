@@ -24,17 +24,17 @@ description: 自分で書いたシェーダー(手書きの ShaderLab / HLSL)を
 
 | 自作シェーダーの種類 | 選ぶ方法 | 理由・注意 |
 | --- | --- | --- |
-| URP の HLSL(Unlit、エフェクト系)で、頂点を `TransformObjectToHClip` か `GetVertexPositionInputs` で作る | 自動変換に任せ、確認だけ行う | 頂点の写像と Scene View の選択用 Pass が付く。画素ごとの深度は付かない |
+| URP の HLSL(Unlit、エフェクト系)で、頂点を `TransformObjectToHClip` か `GetVertexPositionInputs` で作る | 自動変換に任せ、確認だけ行う | 頂点の写像と Scene View の選択用 Pass が付く。普通の書き方の Pass には、画素ごとの深度も付く(頂点を動かす、ジオメトリシェーダーを使う、自分で `SV_Depth` を書く、などの Pass には付かない) |
 | URP の HLSL で、頂点を自前の行列(`mul(UNITY_MATRIX_VP, …)` など)で作る | 書き方を直す | 自前の行列で作ったクリップ座標は写像されない。警告が出ないことも多い |
-| 照明を `.shader` の本文で自分で計算する自作 Lit | URP の Pass ファイルを include する形へ直す、Shader Graph の Lit へ移す、または Unlit で書く | `UniversalFragmentPBR` などを `.shader` の本文で直接呼ぶと拒否される。手計算の照明は検出されず、照明の契約が保証されない |
+| 照明を自分で計算する自作 Lit(`.shader` の本文でも、自作 `.hlsl` でも) | URP の Pass ファイルを include する形へ直す、Shader Graph の Lit へ移す、または Unlit で書く | `UniversalFragmentPBR`、点光源、影など、位置を使う照明を自分で呼ぶと拒否される。影なしの `GetMainLight()` だけなら変換できる |
 | CGPROGRAM、Surface Shader、`UnityCG.cginc` だけの Built-in 形式 | Shader Graph へ移す。重ければ別名の URP HLSL を書き、代わりのシェーダーとして登録する | 拒否される。元のシェーダーは変わらない |
 | 色を書く固定機能(`SetTexture`、`Lighting`、`Fog`、`GrabPass`) | 同じ Properties の URP HLSL を別に作り、代わりのシェーダーとして登録する | 拒否される |
 | 色を書かない固定機能(Stencil 専用など) | 自動変換に任せ、確認だけ行う | 変換器が頂点と深度のプログラムを足す。条件は後の節 |
 | 画素ごとの深度が要る(レイマーチ、体積) | Shader Graph の Fullscreen(Depth Write)を検討する | 手書きの変換は、利用者の Pass が計算する深度を足さない |
-| 手書きのシェーダーで Scene の深度バッファ(`SampleSceneDepth`)を読む | Shader Graph の Scene Depth ノードで作る | 手書きの深度の読み取りは補正されない。深度バッファには写像後の深度が入っている |
+| 手書きのシェーダーで `SampleSceneDepth` を使う | 物理距離が必要なら変換済み Shader Graph の Scene Depth（Eye）を使う | H2 有効時、標準の読み取り用コピーは写像後の透視深度。手書きの読み取りには Graph の物理距離への変換が入らない |
 | 手書きの全画面(ポスト、Blit) | URP のポスト用ヘッダを使う形は Shader Graph の Fullscreen へ移す | ポスト用ヘッダに届く Pass は変換されず、素通りする |
 | 2D、Deferred 専用、HDRP 専用 | 対応できない | 対象外 |
-| TextMesh Pro の ShaderLab(`TextMeshPro/…`) | TMP_SDF-URP の Lit / Unlit の Shader Graph を使うか、代わりのシェーダーを登録する | 案内つきで拒否される |
+| TextMesh Pro の ShaderLab(`TextMeshPro/…`。既定の 3D の文字は[自動で替わる](/ja/omni/docs/user-guide/shader-graph/#textmesh-pro-の文字)) | TMP_SDF-URP の Lit / Unlit の Shader Graph を使うか、代わりのシェーダーを登録する | 案内つきで拒否される |
 
 ## 手書きシェーダーの書き方
 
@@ -42,7 +42,7 @@ Omni の変換は、URP が頂点位置を作る関数の呼び出しに、対�
 
 ## 頂点が見えるのに、変換漏れに気づけるか
 
-Unlit の頂点を Far 面の奥まで動かし、標準と Omni を切り替えてください。次に「単純な対数化」で写像の入口を逃した頂点を見ます。近くでは区別しにくかった理由が分かったら、下の Pass 一覧で、自分の Pass が呼ぶ関数と include を照合します。Lit を選ぶと、同じ位置でも照明には別の値を渡す理由を試せます。
+Unlit の頂点を Far 面の奥まで動かし、標準と Omni を切り替えてください。次に「ただ縮めた場合」で写像の入口を逃した頂点を見ます。近くでは区別しにくかった理由が分かったら、下の Pass 一覧で、自分の Pass が呼ぶ関数と include を照合します。Lit を選ぶと、同じ位置でも照明には別の値を渡す理由を試せます。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Unlit" title="頂点が見えるのに、変換漏れに気づけるか" loading="lazy" height="830"></iframe>
 
@@ -70,7 +70,7 @@ Unlit の頂点を Far 面の奥まで動かし、標準と Omni を切り替え
 - `positionWS` に依存する計算(ノイズ、距離、フォグ、影、乱数)は、人が確認する。Radial の `positionWS` は写像後の値です。
 - `UsePass` と `Dependency` で別のシェーダーを借りない。借りた Pass は写像されずに描かれることがあります。借りる Pass は、自分のシェーダーへ複写します。
 - プログラムを持つ Pass と、持たない固定機能の Pass を、同じシェーダーに混ぜない。固定機能側は警告なしで写像されません。
-- `#pragma multi_compile` / `shader_feature` の組を増やしすぎない(Player Build は、1 つの Pass・stage あたり 8,192、累計 100,000 の variant で止まります)。
+- `#pragma multi_compile` / `shader_feature` の組を増やしすぎない(Player Build は、1 つの Pass・stage あたり 65,536、累計 500,000 の variant で止まります)。
 - 1 枚の大きな面が大きく歪むと、被覆と深度が崩れることがあります。面を分割して作ります。
 
 ### 色を書かない固定機能が自動で変換される条件
@@ -111,7 +111,7 @@ Unlit の頂点を Far 面の奥まで動かし、標準と Omni を切り替え
 
 ### 静的な確認
 
-1. **Console を見る。** 生成の直後に、`[OmniShaderGen]` と `[RadialConverter]` の行に、自分のシェーダーの Warning / Error が 0 件であること。生成をやり直すには、`Assets/Radial/User/` の下の該当ファイルを消してから、Omni Manager 上部で対数レンダリングへの切替をやり直します(シェーダーを編集しただけでは再生成されません)。
+1. **Console を見る。** 生成の直後に、`[OmniShaderGen]` と `[RadialConverter]` の行に、自分のシェーダーの Warning / Error が 0 件であること。`.shader` を直したときは、Shaders タブの「対数版を更新」を押すか、切替をやり直します。`.shadergraph` を直したときは、`Assets/Radial/User/` の下の該当ファイルを消してから、切替をやり直します(どちらも、編集しただけでは作り直されません)。
 2. **生成物を開く。** `Assets/Radial/User/` の下の、元の Assets からの相対パスの `.shader` を開き、次を見ます。
    - 頂点関数を呼ぶ各 Pass(`ShadowCaster` と `Meta` を除く)に、`#define OMNI_RADIAL_EXPECT_ACTIVE 1` と `RadialVertexInject.hlsl` の include が 1 つずつあること。
    - Properties に `_RadialGlobal_UseRadialTransform` があること(無ければ、注入された Pass が 1 つも無いことを示します)。
@@ -132,10 +132,14 @@ Unlit の頂点を Far 面の奥まで動かし、標準と Omni を切り替え
 ## 製品が判定しないこと
 
 - 自作シェーダーに「保証済み」「検査のみ合格」の判定は出ません。
-- 手書きの自前の照明は、`.shader` 本文での `UniversalFragmentPBR(` などの直接呼び出しだけが検出されます。自作 `.hlsl` の中の呼び出しや、`GetMainLight` などの低水準の呼び出しは検出されません。
+- 手書きの照明のうち、URP の関数を使わない物は検出できません。自分の Property に入れた光源の位置から計算する照明などです。URP の照明の関数は、include の先まで調べます。
 - 自作シェーダーの画像を自動で採点する入口はありません。目で比べる手作業で、数値の許容値も定めていません。
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -146,6 +150,8 @@ Unlit の頂点を Far 面の奥まで動かし、標準と Omni を切り替え
 
 この文書の規則は、旧文書と変換器のコードの読み取りから書いています。一つ一つを Unity で動かして確かめ直してはいません。
 
+</details>
+
 ## 関連
 
 - [Shader Graph と連携する](/ja/omni/docs/developer/shader-graph/)
@@ -154,4 +160,4 @@ Unlit の頂点を Far 面の奥まで動かし、標準と Omni を切り替え
 - [AI にシェーダーの変換を依頼する](/ja/omni/docs/developer/ai-shader-conversion/)
 - [Shader Injection API](/ja/omni/docs/api/shaderinjection/)
 - [シェーダーの変換(ユーザーガイド)](/ja/omni/docs/user-guide/shader-conversion/)
-- [写像後の深度](/ja/omni/docs/technical/depth/)
+- [深度の保存形式と読み取り用コピー](/ja/omni/docs/technical/depth/)

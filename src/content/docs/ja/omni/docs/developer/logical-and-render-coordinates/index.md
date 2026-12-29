@@ -20,7 +20,7 @@ Omni には、2 つの座標があります。**論理座標**(写像前)は、L
 
 ![論理空間の正方格子、頂点ごとの写像、原点だけを写像して形を保つ方式の比較](/omni/docs/shared/Diagrams/rigid-anchor-grid.svg)
 
-3枚とも、図の左側にあるRadial Cameraの視点から格子へ向かう方向を、横から見た模式図です。下の矢印は左がカメラに近く、右が遠いことを示します。オレンジ色のひし形は**格子を置いた物体のローカル原点**です。写像後の2枚は、この原点を揃え、同じ倍率で拡大して見比べています。
+3枚とも、図の左側にあるRadial Cameraの視点から格子へ向かう方向を、横から見た模式図です。下の矢印は左がカメラに近く、右が遠いことを示します。ひし形は**格子を置いた物体のローカル原点**です。写像後の2枚は、この原点を揃え、同じ倍率で拡大して見比べています。
 
 | 図中のラベル | 何が見えているか |
 | --- | --- |
@@ -252,6 +252,10 @@ Unity の `Transform` が `float` で持つ値は、Logical Transform から作�
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | 写す・戻す | `Assets/Omni/Core/Runtime/RadialSettings.cs` | `TryMap`、`TryUnmap`、`TryMapDistance`、`TryUnmapDistance`、`TryProject`、`TryGetLog2Scale`、`FromDriver` |
@@ -259,6 +263,8 @@ Unity の `Transform` が `float` で持つ値は、Logical Transform から作�
 | 情報の中身 | `Assets/Omni/Core/Runtime/Rendering/Radial/ViewSnapshot.cs` | `WarpCenter`、`Settings`、`IsRadialActive`、`IsEyeAtWarpCenter` |
 | 描画側へ渡す値 | `Assets/Omni/Core/Documentation/ShaderApi.md` | 「外部描画経路」 |
 | 安全域(Proxy が要る範囲) | `Assets/Omni/Core/Runtime/Render/Logical/PhysicalSafety.cs` | `DefaultLimit` |
+
+</details>
 
 ## 関連
 

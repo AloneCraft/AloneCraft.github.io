@@ -24,6 +24,12 @@ A position in Logical coordinates. It wraps a [Vector3](/en/omni/docs/api/csharp
 
 `SetWorld` and `TryGetWorld` of [Logical Transform](/en/omni/docs/api/csharp/runtime/components/logical-transform/) exchange world positions as this type.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=logical&amp;type=position3" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=logical&type=position3)
+
 ## Static fields
 
 ### Zero

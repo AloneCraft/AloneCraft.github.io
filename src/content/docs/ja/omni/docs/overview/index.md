@@ -37,7 +37,7 @@ Omni は、この 2 つの困りごとを別々の方法で解きます。
 
 向いているのは、宇宙や惑星、大きさの違いそのものを見せる作品です。モバイルや 2D、Deferred の Renderer は使えません。そのほか、購入の前に知っておいてほしい制限は [できないこと](/ja/omni/docs/overview/limitations/) にまとめています。
 
-Omni 0.1 の対応環境は、Unity 6000.6 と URP 17.6 です。描画先は、Windows(Direct3D 12)と Web(WebGPU)で確かめています。詳しくは [対応環境](/ja/omni/docs/overview/requirements/) を見てください。
+Omni 0.1 の対応環境は、Unity 6.7(6000.7)と URP 17.7 です。描画先は、Windows(Direct3D 12)と Web(WebGPU)で確かめています。詳しくは [対応環境](/ja/omni/docs/overview/requirements/) を見てください。
 
 ## 読む順序
 

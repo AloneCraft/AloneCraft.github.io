@@ -46,6 +46,8 @@ F moves to the object Unity currently has selected in any of the standard displa
 - **When nothing is selected.** Flight is at the same speed as standard Unity (the Speed of the Scene View's Camera settings; change it with right button + wheel). The wheel approaches by a fixed proportion of the distance to the surface under the cursor. When there is nothing under the cursor, it uses the point of interest as the basis.
 - **When something is selected.** The flight speed matches the distance to the surface of the selected object. It is slower the nearer you are and faster the farther you are. With right button + wheel you can double or halve it one step at a time. You do not pass through the mesh faces of the selected object. You stop in front of the face, and the rest slides along the face. The reason for stopping appears in the speed gauge.
 - **A Scene as large as space.** If you fly with nothing selected, you may not move enough for the coordinates to visibly change. When it takes an hour or more to reach a nearby object, the Overlay shows a hint that selecting an object makes the speed match the distance.
+- **Key bindings.** The flight keys follow the `3D Viewport/Fly Mode …` bindings in Unity's Shortcuts. When you hold two opposite keys, you move toward the key pressed last. If you bind `Scene View/FPS Look` to something other than the right button, Unity's standard flight is used.
+- **Stop midway.** While flying or looking around, pressing Esc or moving the focus to another window stops you on the spot. Press the right button again to continue.
 
 ### Select
 
@@ -97,18 +99,18 @@ The following items appear only while a RadialCamera is chosen.
 
 ### The coordinate fields
 
-The coordinate fields of the Overlay show the Logical position and angles, which are the source of truth. They do not show the values of the Unity Transform (the finite copy). When you enter a value and press Enter, the Camera moves to that position. Enter the position as a finite decimal number or in scientific notation.
+The coordinate fields of the Overlay show the Logical position and angles, which are the source of truth. They do not show the values of the Unity Transform (the finite copy). When you enter a value and press Enter, the Camera moves to that position. Enter the position as a finite decimal number or in scientific notation. You can also add a unit (`km`, `au`, `ly` and so on). Note that `1 m` (with a space) is 1 metre and `1m` (without a space) is 1 millimetre ([Place objects](/en/omni/docs/quick-start/place-objects/)).
 
-### The Omni Settings Overlay
+### "Controls and Display" in the Omni Overlay
 
-In the "Omni Settings" Overlay, you change the detailed settings of the viewpoint operations.
+Open "Controls and Display" in the Omni Overlay to change the detailed settings of the viewpoint operations.
 
 | Setting | Meaning | Default |
 | --- | --- | --- |
-| Show Safety Boundary Faces | Shows the finite safety boundary of the Scene View as semi-transparent faces in X, Y and Z. For normal editing, leave it off | Check on the screen |
-| Grid Base (10^n m) | The base size (lower limit) of one grid cell. It thins out in powers of 10 to match the apparent spacing on the screen | Check on the screen |
-| Flight speed | When nothing is selected, the standard Unity Speed. When something is selected, the speed step (one step is double. Here from -10 to +10) | Check on the screen |
-| Flight Time to Target (s) | When something is selected, makes the speed such that the distance to the surface is covered in about this many seconds | Check on the screen |
+| Show Safety Boundary Faces | Shows the finite safety boundary of the Scene View as semi-transparent faces in X, Y and Z. For normal editing, leave it off | Off |
+| Grid Base (10^n m) | The base size (lower limit) of one grid cell. It thins out in powers of 10 to match the apparent spacing on the screen | 0 (1 m) |
+| Flight speed | When nothing is selected, the standard Unity Speed. When something is selected, the speed step (one step is double. Here from -10 to +10) | With nothing selected, Unity's setting. Check the speed step for a selection on the screen |
+| Flight Time to Target (s) | When something is selected, makes the speed such that the distance to the surface is covered in about this many seconds | 2.5 seconds |
 | Wheel Approach per Notch | When something is selected, the proportion by which one notch shortens the remaining distance to the surface | Shorten by 5% (leave 95%) |
 | Invert Look X, Invert Look Y | Inverts the direction of looking around with the right button | Off |
 | Reset Grid to Defaults | Returns the display and color of the plane to the defaults | None |
@@ -125,24 +127,37 @@ The basis of rotation when you look around with the right button.
 | View Lock | Always uses the camera's up direction at the moment you pressed the right button for horizontal rotation |
 | Roll Lock | Keeps the tilt at the moment you pressed the right button and changes only the pitch and yaw. The pitch stops at ±89.9° |
 
-Check the default value on the screen.
+The default is World Lock.
 
 ## What happens when you change a setting
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - If you set the RadialCamera choice to "Standard Camera", that Scene View gets the normal display. It does not affect other Scene Views.
 - When you hide the Overlay, the viewpoint position, direction and zoom are kept, and only the screen tilt (roll) is adjusted to the standard Unity up direction.
 - When you turn on "Position Sync", the viewpoint position follows the source Camera.
 
+</details>
+
 ## Relationship to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - The source RadialCamera is explained in [Managing cameras](/en/omni/docs/user-guide/camera/).
 - If Standard Materials remain, the Overlay shows a warning, a "Switch Project to Logarithmic Rendering (Omni Manager)" button, and a "Select Object" button. The former opens the Omni Manager and marks "Project-wide" and "Logarithmic Rendering" with a frame. The switch is not executed until you choose it in the Omni Manager.
 - When there is no RadialCamera at all in the loaded Scenes, that Scene is shown with standard drawing.
 - The contract of Picking, Hit, Miss and Unavailable is in [Picking and selection](/en/omni/docs/technical/picking/).
 
+</details>
+
 ## Notes
 
 - Several Scene Views do not share the selection state.
+- An object selected in the Scene View is shown in the Hierarchy window you used last. Even a locked Hierarchy window moves its display if it is the one used last.
 - Right after you switch Scenes, only when none of the new Scene's objects is on screen and they are far away, it frames once automatically. It does not move automatically in the middle of an input operation.
 - In the comparison display, the objects that can be shown at the same time with Standard shading (Shading) are up to 256, nearest first. This is because showing thousands at once stops the GPU. For what was cut off, the Overlay shows "N items are not rendered due to the load limit".
 - The lines connecting corresponding points are limited to a number that can be read. At most 12 per object (96 while selected), and up to 1,500 per frame.

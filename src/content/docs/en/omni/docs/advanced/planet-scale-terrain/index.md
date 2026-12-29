@@ -20,8 +20,9 @@ The Moon demo shows a distant horizon and local relief at different levels of de
 
 ## Prerequisites
 
-- The Omni core and the experimental features package `com.omni.rendering.experimental` (display name Omni Experimental) are installed. For how to install it, see [Experimental features](/en/omni/docs/user-guide/experimental-features/). The VG parts are compiled as soon as you install it.
+- The Omni core and the experimental features package `com.alonecraft.omni.experimental` (display name Omni Experimental) are installed. For how to install it, see [Experimental features](/en/omni/docs/user-guide/experimental-features/). The VG parts are compiled as soon as you install it.
 - Rendering is Direct3D 12 on Windows or WebGPU on the web. URP is Forward or Forward+. MSAA, XR, cameras other than the Base of a Camera Stack, and cameras other than the Game View and Scene View are not supported.
+- To check how the terrain looks in an automated test, omit `-nographics` when launching Unity. On Windows, specify `-force-d3d12` and check the startup log to see which device rendered the scene.
 - Burst, Collections and VFX Graph, which VG uses, are installed.
 - In the asmdef of the script that uses it, add the experimental features assembly to `Assembly Definition References`. The experimental features assembly is not referenced automatically (`autoReferenced: false`).
 - You can switch to Logarithmic Rendering ([Switch to logarithmic rendering](/en/omni/docs/quick-start/switch-to-radial/)).
@@ -144,7 +145,7 @@ A wide flat floor can be made with `PlanarTerrainSource` (a plane). A plane has 
 - The reason nothing is drawn does not appear in the Console. For terrain, read `UnsupportedReason(camera)` and `OmniPlanetPlacement.LastFailure`.
 - On WebGPU, cells and the draw frame must fit in 128 MiB (about 900 cells). In an environment where the GPU resource limits are not enough, nothing is drawn and the reason is recorded.
 - When you use measured elevation, there is a Streaming component that fetches only the heights you need. It is an experimental feature, and its usage is in the Streaming section of [Experimental features](/en/omni/docs/user-guide/experimental-features/).
-- The compute shaders and HLSL includes are hard-coded to the location `Assets/Omni/Experimental/Core/VirtualGeometry/`. Do not move the folder.
+- The compute shaders and HLSL includes are hard-coded to the location `Packages/com.alonecraft.omni.experimental/VirtualGeometry/` inside the package. Do not move the package contents to `Assets` or elsewhere.
 - The components that layer celestial body heights (local overrides, detail amplification and so on) are in `Runtime/World` of the VG assembly set.
 
 ## Related

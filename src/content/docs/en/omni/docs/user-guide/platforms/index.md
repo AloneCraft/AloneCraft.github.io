@@ -57,7 +57,7 @@ The Graphics API uses Metal. If you include OpenGL for macOS, the build stops. M
 
 ### Build for Windows
 
-Direct3D 12 is the accepted path. Direct3D 11 is unverified (the build is not stopped).
+Direct3D 12 is the accepted path. Direct3D 11 is not supported (the build is not stopped).
 
 ## Settings
 
@@ -68,19 +68,31 @@ Direct3D 12 is the accepted path. Direct3D 11 is unverified (the build is not st
 
 ## Result of changing the settings
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - On Web, clearing Auto Graphics API and leaving only WebGPU passes the build check.
 - Adding OpenGL ES 3.0, or OpenGL for macOS, to the Graphics APIs stops the build.
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - For the build procedure and the conditions under which it stops, see [Build](/en/omni/docs/user-guide/build/).
 - For the Rendering Path, see [Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/); for URP settings, [Render pipeline settings](/en/omni/docs/user-guide/rendering-pipeline/).
 - The correspondence of Unity and URP versions is in the [compatibility table](/en/omni/docs/support/compatibility/).
 
+</details>
+
 ## Notes
 
 - The main verification environment is the Windows Editor and Player.
-- Web acceptance was done with the demo. Acceptance of the product's integrated rendering regression on WebGPU has not been done since the move to Unity 6.6 (a development record).
+- Web acceptance was done with the demo. Acceptance of the product's integrated rendering regression on WebGPU has not been done with Unity 6.7 (a development record).
 - Even if a build passes on an unverified target, operation is not guaranteed.
 - This page does not promise plans to widen the supported environments.
 

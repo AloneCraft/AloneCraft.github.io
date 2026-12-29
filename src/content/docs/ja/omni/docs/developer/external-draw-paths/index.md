@@ -15,6 +15,10 @@ Omni は、Scene の Renderer、Terrain、BRG(Batch Renderer Group)を集めて�
 - 外部の経路は、比較表示の変形前、Wireframe、対応点の線、Picking、Omni が管理する影を**持ちません**(現時点)。
 - Scene View の比較表示が実物を隠しているときは、描いてはいけません。Omni は外部の経路の描画を止められないので、`ExternalDrawPaths.SuppressesComparisonTargets` を読んで、自分で従います。
 
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;mode=1" title="独自の描画をカメラの描画へつなぐ" loading="lazy" height="360"></iframe>
+
+図が表示されない場合は、[操作できる図を単独で開きます](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&mode=1)。
+
 ## 前提
 
 - 描画は、URP の Forward または Forward+ です。
@@ -239,6 +243,10 @@ public sealed class MyManagedDraw : MonoBehaviour
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | 条件の登録と解除、比較表示の抑止 | `Assets/Omni/Core/Runtime/Render/ExternalDrawPaths.cs` | `Register`、`ExternalDrawRequirements`、`SuppressesComparisonTargets`、`DrawsStandardComparison`、`RegisterComparisonPoints` |
@@ -246,6 +254,8 @@ public sealed class MyManagedDraw : MonoBehaviour
 | 公開の入口と、持たないもの | `Assets/Omni/Core/Documentation/ShaderApi.md` | 「外部描画経路」 |
 | 物体ごとの値 | `Assets/Omni/Core/Runtime/Rendering/Radial/DrawTransform.cs`、`Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `DrawTransform.TryCreate`、`WriteRadialTransformParameters`、`WriteGpuFrameParameters` |
 | 追加された時期 | `CHANGELOG.md` | `ExternalDrawPaths.Register` の項目 |
+
+</details>
 
 ## 関連
 

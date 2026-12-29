@@ -17,7 +17,7 @@ description: Shader Graph を Omni の対数描画へ変換するときの規則
 | URP Lit、URP Unlit | できる | 頂点の位置を写像へ渡すノードが入る |
 | URP Fullscreen | できる(専用の経路) | 頂点は変換しない。Scene Depth を物理の深度へ戻す |
 | URP Decal | できる(専用の経路) | Projector の Pass は頂点を写像しない |
-| 旧形式(Master Node)の Graph | できる | 今の形式へ上げてから変換する。上げられないと止まる |
+| 旧形式(Master Node)の Graph | できない | 理由と直し方を出して止まる。Shader Graph の画面で開いて保存し直してから変換する |
 | Six-Way、Terrain Lit | できる | |
 | Canvas・UI、2D の Sprite | できない | 理由つきで止まる |
 | URP の SubTarget が無い Graph(HDRP、Built-in、VFX だけ) | できない | 理由つきで止まる |
@@ -57,7 +57,7 @@ URP が Graph へ渡す視線は、Radial では論理視線になりません(�
 
 ## ノードが受け取る距離を試す
 
-中央の画素で、8 m 以内だけ効果を出す設定です。面を境界より奥へ動かし、「単純な対数化」と「Omni の変換」を切り替えます。距離の単位を取り違えると効果が残る理由を確認してください。Fullscreen を選ぶと画面を覆う頂点と深度を読む処理の違いを、Decal を選ぶと Projector の箱の内外判定を試せます。
+中央の画素で、8 m 以内だけ効果を出す設定です。面を境界より奥へ動かし、「ただ縮めた場合」と「Omni」を切り替えます。距離の単位を取り違えると効果が残る理由を確認してください。Fullscreen を選ぶと画面を覆う頂点と深度を読む処理の違いを、Decal を選ぶと Projector の箱の内外判定を試せます。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=SceneDepth" title="ノードが受け取る距離を試す" loading="lazy" height="830"></iframe>
 
@@ -65,17 +65,17 @@ URP が Graph へ渡す視線は、Radial では論理視線になりません(�
 
 ## Scene Depth
 
-深度バッファには**写像後**の深度が入っています。Graph が Scene Depth を読むと、物理の位置の深度と比べられないので、変換器は、Scene Depth を**物理の深度へ戻す**置き換えを入れます。
+H2 が有効なとき、深度テスト用のアタッチメントは論理奥行きを H2 で符号化して保持します。変換済みの Graph で Scene Depth を使うと、Omni が読み取り用の透視深度から物理的な奥行きを復元します。メートル単位の比較には **Eye** を選びます。**Raw** も Graph 用に符号化した値なので、H2 の復号を重ねないでください。
 
 - Fullscreen では、Scene Depth ノードが無くても働きます。
 - Lit / Unlit では、Graph が深度テクスチャを要求するとき(Scene Depth、Scene Depth Difference、深度を使う Sub Graph があるとき)だけ働きます。
 - Custom Function の中の `SampleSceneDepth` は、Scene Depth 系のノードが無い Lit / Unlit では置き換えられません。Scene Depth ノードの出力を引数として Custom Function へ渡すのが確実です。
 - 深度を、自分でコピーした Texture から読むと、物理の深度へ戻せず、標準と一致しません。
-- 何も描かれていない画素の深度は、RadialCamera の論理の Far Clip になります。霧のように距離で決まる効果を標準のカメラの far に合わせたいときは、RadialCamera の Far Clip を設定します。
+- 透視投影では、何も描かれていない画素や、深度テクスチャが供給されず遠端の代替値が返る場合の Scene Depth は、RadialCamera の論理の Far Clip として扱います。Eye は物理距離、Linear01 は論理の Far Clip を基準とする割合です。霧などの遠端を標準のカメラに合わせるには、RadialCamera の Far Clip を設定します。地形との交差部分で水面をフェードさせるような効果には、URP の深度テクスチャを有効にしてください。
 
 ### 画素ごとの深度(SV_Depth)
 
-URP の Lit / Unlit の Graph には、画素ごとの深度を出すブロックがありません。変換器は、深度を書く Pass(色、DepthOnly、DepthNormals、Scene の選択・Picking)に、写像後の画素ごとの深度を足します。Graph のノードで深度を指定することはできません。深度は、描いたメッシュの面から決まります。
+URP の Lit / Unlit の Graph には、画素ごとの深度を出すブロックがありません。変換器が深度を書く Pass（色、DepthOnly、DepthNormals、Scene の選択・Picking）に画素ごとの深度出力を追加します。値はメッシュの面と、その Pass で使う深度の符号化方式から決まります。
 
 光線追跡で中身を描く効果(ブラックホール、体積の星雲)は、外側の殻のメッシュに描くので、殻の中の物体との前後が合わないことがあります。殻を、ほかの物体と重ならない大きさにするか、Fullscreen の Depth Write を使います。
 
@@ -86,11 +86,11 @@ Custom Function(Type = File)は、重い処理に使います。入口は `Asset
 | 関数 | 入力(空間) | 出力(空間) | 誰が置くか |
 | --- | --- | --- | --- |
 | `RadialKeepObjectPosition` | `PositionOS`: Object 空間(写像前)。ほか 10 個は宣言を維持するための引数 | Object 空間の位置をそのまま通す。実際の写像は頂点フックが行う | 変換器(Lit / Unlit) |
-| `RadialGetLogicalViewDirection` | `PositionOS`: Object 空間(写像前) | 正規化前の論理視線(論理空間) | 変換器(Emission を持つ Lit) |
+| `RadialGetLogicalViewDirection` | `PositionOS`: Object 空間(写像前) | 正規化した論理視線(表面からカメラへ向く) | 変換器(Emission を持つ Lit) |
 | `RadialPreserveEmission` | 論理視線と元の Emission | Emission をそのまま通す。論理視線を fragment へ保存する | 変換器(Emission を持つ Lit) |
 | `RadialPreserveDecalAlpha` | 元の Alpha | そのまま通す。Projector の深度の復元を有効にする | 変換器(Decal) |
 | `RadialPreserveFullscreenColor` | 元の色 | そのまま通す。Scene Depth の物理への置き換えを有効にする | 変換器(Fullscreen) |
-| `RadialFullscreenDepth` | 画面位置、物理の深度、Mode(0 = Eye、1 = Linear01、2 = Raw) | 写像後の深度 | 変換器(Depth Write を有効にした Fullscreen) |
+| `RadialFullscreenDepth` | 画面位置、物理の深度、Mode(0 = Eye、1 = Linear01、2 = Raw) | 使用中の深度形式で書き込むための値（H2 有効時は物理的な奥行きを H2 で符号化） | 変換器(Depth Write を有効にした Fullscreen) |
 
 これらは、**変換器が写しの Graph へ自動で足します。自分で置く必要はありません。** 値をそのまま通す関数があるのは、Graph にこの include を保たせ、include の中の置き換え(頂点フック、深度の復元)を有効にするためです。一覧は [Custom Function(API リファレンス)](/ja/omni/docs/api/shadergraph/custom-functions/)にあります。
 
@@ -100,7 +100,7 @@ Custom Function(Type = File)は、重い処理に使います。入口は `Asset
 - 関数名は `関数名_float` にする。
 - 時間などをグローバルで渡すときは、Graph のプロパティとして宣言し、Scope を Global にする。
 - HLSL の中で `GetWorldSpaceViewDir` などを直接読まない。include が置き換えるかどうかは、include の順に依存し、置き換え後の値も論理視線とは限りません。
-- Fullscreen では、変換器が Custom Function(File)の HLSL を置き換えの後で読み込ませるので、HLSL の中の `SampleSceneDepth` と `LinearEyeDepth(raw, _ZBufferParams)` も、物理の距離を返します。
+- Fullscreen では、変換器が Custom Function（File）の HLSL を置き換えの後で読み込みます。`SampleSceneDepth` で得た値を `LinearEyeDepth(raw, _ZBufferParams)` に渡すと、カメラ前方の物理的な奥行きを得られます。
 
 ## 検査も警告もないノード
 
@@ -108,7 +108,7 @@ Custom Function(Type = File)は、重い処理に使います。入口は `Asset
 
 ## 見本
 
-`Assets/Omni/Core/Verification/Fixtures/Shaders/GraphSamples/` に、5 つの見本の Scene があります。
+`Assets/Developer/Verification/Core/Fixtures/Shaders/GraphSamples/` に、5 つの見本の Scene があります。
 
 | Scene | 内容 |
 | --- | --- |
@@ -122,6 +122,10 @@ Custom Function(Type = File)は、重い処理に使います。入口は `Asset
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | Custom Function の入口、深度、視線 | `Assets/Omni/Core/Runtime/Sharders/RadialWarpNode.hlsl` | `RadialKeepObjectPosition_float`、`RadialFullscreenDepth_float`、`OmniRadialGraphPhysicalSceneDepth` |
@@ -129,6 +133,8 @@ Custom Function(Type = File)は、重い処理に使います。入口は `Asset
 | 契約の一覧 | `Assets/Omni/Core/Documentation/ShaderApi.md` | 「実在includeと入口」 |
 | 見本と深度の制限 | `Assets/Omni/Core/Documentation/ShaderGraphSamples.md` | 「深度の制限」 |
 | Graph の書き方 | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | 「Shader Graphの書き方」 |
+
+</details>
 
 ## 関連
 

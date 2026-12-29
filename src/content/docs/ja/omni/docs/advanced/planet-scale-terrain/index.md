@@ -20,8 +20,9 @@ Moon デモの地面の実例です。遠くの地平線と足元の凹凸は同
 
 ## 前提
 
-- Omni 本体と、実験的機能のパッケージ `com.omni.rendering.experimental`(表示名 Omni Experimental)が入っています。入れ方は[実験的機能](/ja/omni/docs/user-guide/experimental-features/)を見ます。VG の部品は、入れた時点でコンパイルされます。
+- Omni 本体と、実験的機能のパッケージ `com.alonecraft.omni.experimental`(表示名 Omni Experimental)が入っています。入れ方は[実験的機能](/ja/omni/docs/user-guide/experimental-features/)を見ます。VG の部品は、入れた時点でコンパイルされます。
 - 描画は Windows の Direct3D 12、または Web の WebGPU です。URP は Forward か Forward+ で、MSAA、XR、Camera Stack の Base 以外のカメラ、Game View と Scene View 以外のカメラは対象外です。
+- 自動試験で地形の見え方を確かめるときは、Unity の起動引数から `-nographics` を外します。Windows では `-force-d3d12` を指定し、起動ログで描画に使ったデバイスを確認してください。
 - VG が使う Burst、Collections、VFX Graph が入っています。
 - 使う側のスクリプトの asmdef には、実験的機能のアセンブリを `Assembly Definition References` へ足します。実験的機能のアセンブリは、自動では参照されません(`autoReferenced: false`)。
 - 対数レンダリングへ切り替えられます([対数レンダリングへ切り替える](/ja/omni/docs/quick-start/switch-to-radial/))。
@@ -144,7 +145,7 @@ public sealed class PlanetBuilder : MonoBehaviour
 - 描けない理由は、Console には出ません。地形は `UnsupportedReason(camera)` と `OmniPlanetPlacement.LastFailure` を読みます。
 - WebGPU では、区画と描画の枠を 128 MiB に収める必要があります(区画はおよそ 900 まで)。GPU の資源の上限が足りない環境では、描かずに理由を残します。
 - 実測の標高を使うときは、高さを必要な分だけ取り寄せる Streaming の部品があります。実験的機能で、使い方は[実験的機能](/ja/omni/docs/user-guide/experimental-features/)の Streaming の節にあります。
-- compute shader と HLSL の include は、`Assets/Omni/Experimental/Core/VirtualGeometry/` の場所に決め打ちです。フォルダを動かしません。
+- compute shader と HLSL の include は、パッケージの中の場所(`Packages/com.alonecraft.omni.experimental/VirtualGeometry/`)に決め打ちです。パッケージの中身を `Assets` などへ移しません。
 - 天体の高さを重ねる部品(局所の上書き、細部の増幅など)は、VG の組の `Runtime/World` にあります。
 
 ## 関連

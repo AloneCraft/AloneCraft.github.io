@@ -18,7 +18,7 @@ Imagine two terrain cells meeting at the lunar horizon. A query at their common 
 
 ## Prerequisites
 
-- Experimental features are distributed as a separate package from Omni itself, `com.omni.rendering.experimental`. Install Omni itself first, and then install `Omni.Experimental-<version>.tgz` of the same version from Package Manager with "Add package from tarball".
+- Experimental features are distributed as a separate package from Omni itself, `com.alonecraft.omni.experimental`. Install Omni itself first, and then install `Omni.Experimental-<version>.tgz` of the same version from Package Manager with "Add package from tarball".
 - The experimental assemblies are **not referenced automatically** (`autoReferenced: false`). To use them from your own scripts, add the following assembly to `Assembly Definition References` of the asmdef on the using side.
 
   ```text
@@ -27,6 +27,7 @@ Imagine two terrain cells meeting at the lunar horizon. A query at their common 
 - Add the Renderer Feature `Virtual Geometry` to the URP Renderer, and put `Hidden/Universal Render Pipeline/CopyDepth` in the Depth Copy shader.
 - Make the terrain Material from a `.vgshader` (a shader made by adding a VG Pass to the original shader). You can create it with the menu `Assets/Virtual Geometry Shaderを作成`.
 - The targets for drawing are Windows (Direct3D 12) and Web (WebGPU), with URP Forward and Forward+. MSAA, XR, and Deferred are out of scope.
+- When you launch Unity with `-batchmode -nographics` and the log shows `Renderer: Null Device`, VG skips creating its GPU render passes. You can still test the height function on the CPU. Omit `-nographics` to check terrain rendering or depth.
 
 ## The contract for returning heights
 
@@ -124,6 +125,10 @@ The reasons do not appear in the Console. You read them yourself.
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | The contract for heights | `Assets/Omni/Experimental/Core/VirtualGeometry/Runtime/World/PlanetHeightProvider.cs` | `IPlanetHeightProvider`, `IThreadSafePlanetHeightProvider`, `IPlanetShadingHeightProvider`, `PlanetAmplifiedHeightProvider` |
@@ -131,6 +136,8 @@ The reasons do not appear in the Console. You read them yourself.
 | Placement | `Assets/Omni/Experimental/Core/VirtualGeometry/Runtime/Omni/OmniPlanetPlacement.cs` | `OmniPlanetPlacement` |
 | Usage and limits | `DevelopmentDocs/VirtualGeometryUsage.md` | "Terrain created at run time" |
 | How experimental features are positioned | `Assets/Omni/Core/Documentation/ExperimentalFeatures.md` | "VirtualGeometry" |
+
+</details>
 
 ## Related
 

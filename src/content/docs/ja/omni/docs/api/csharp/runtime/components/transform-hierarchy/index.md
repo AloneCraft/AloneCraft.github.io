@@ -31,6 +31,12 @@ public static class TransformHierarchy
 
 禁止の配置では、間の通常の Transform のローカルの変換が Logical の合成から抜けます。一方、Unity の階層はそれを適用するので、Logical の値と描画の位置がずれます。禁止の配置にある Logical Transform は、親との合成をやめ、自分の値だけで位置を決めます。詳しくは [Logical 座標と Proxy](/ja/omni/docs/user-guide/logical-transform/) の「階層の規則」を見てください。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=transform-hierarchy" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=transform-hierarchy)
+
 ## 静的メソッド
 
 ### IsValid

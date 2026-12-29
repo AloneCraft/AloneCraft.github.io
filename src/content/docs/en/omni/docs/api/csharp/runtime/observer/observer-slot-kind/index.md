@@ -21,6 +21,12 @@ public enum ObserverSlotKind
 
 Whether an observer slot ([RadialObserverSlot](/en/omni/docs/api/csharp/runtime/observer/radial-observer-slot/)) orbits or keeps a fixed angle.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=observer&amp;type=observer-slot-kind" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=observer&type=observer-slot-kind)
+
 ## Values
 
 | Name | Value | Description |

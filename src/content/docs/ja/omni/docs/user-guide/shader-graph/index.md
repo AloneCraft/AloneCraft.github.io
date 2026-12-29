@@ -30,7 +30,7 @@ Shader Graph で作った Material を、対数レンダリングで、遠い距
 
 1. **Graph を作る。** Target を `Universal` にして、Lit か Unlit で作ります。画面全体の効果は Fullscreen、投影は Decal です。
 2. **Material を作る。** その Graph を使う Material を作り、物へ割り当てます。
-3. **対数へ切り替える。** Omni Manager で、対数レンダリングへ切り替えます。変換が自動で走り、`Assets/Radial/User` に、写しが作られます。元の Graph は変わりません。
+3. **対数へ切り替える。** Omni Manager で、対数レンダリングへ切り替えます。変換が自動で走り、`Assets/Radial/User` に、写しが作られます。元の Graph は変わりません。後で元の Graph を直したときは、`Assets/Radial/User` の写しを消してから、切り替え直します(編集しただけでは作り直されません)。
 4. **確かめる。** 遠い距離の実際の画面で、見た目を確かめます。Omni Manager の「シェーダー」のタブで、視線の警告などを確かめます([Shaders タブ](/ja/omni/docs/user-guide/omni-manager-shaders/))。
 
 ### 変換できる Graph
@@ -41,9 +41,20 @@ Shader Graph で作った Material を、対数レンダリングで、遠い距
 | Fullscreen | できる |
 | Decal | できる |
 | TextMesh Pro の Graph(TMP_SDF-URP の Lit、Unlit) | できる |
-| Shader Graph 10 より前の形式(Master Node) | 今の形式へ上げてから変換する。上げられないと止まる |
+| Shader Graph 10 より前の形式(Master Node) | できない。Shader Graph の画面で開いて保存し直すと、変換できる。パッケージの中の Graph は、`Assets` へ複製してから保存し直す。Omni が一式を同梱する版の Unity では、URP 付属の `AutodeskInteractive` の 3 つは変換ずみの物を使える |
 | Six-Way、Terrain Lit | できる |
 | Canvas、UI、2D の Sprite、URP 以外だけの Graph | できない。理由つきで、診断表示になる |
+
+### TextMesh Pro の文字
+
+TextMesh Pro の 3D の文字は、上の Graph を使わなくても、対数で描けます。既定の文字の Shader(`Distance Field`、`Mobile/Distance Field` と、それぞれの SSD 版)は、対数へ切り替えるときに、Omni の対数用の文字の Shader へ自動で替わります。
+
+- 太字、色、縁取り、影、光彩、立体の設定は、そのまま引き継ぎます。
+- Omni が材質の写しを `Assets/Radial` に作り、3D の文字だけを写しへ替えます。元の材質、フォント、画面の文字(UI)は変えません。
+- 文字の見た目を変えるときは、標準へ戻してから元の材質を直します。次に切り替えると、写しにも入ります。
+- 標準の文字と同じく、霧はかかりません。影も落としません。
+- 切り替えた後にスクリプトで作った文字は、フォントの元の材質を使います。対数で描くには、写しの材質を `fontSharedMaterial` へ割り当てます。
+- Overlay、Bitmap、Surface、Sprite などの特別な Shader は替わりません。TMP_SDF-URP の Lit か Unlit の Graph を使います。
 
 ### 作るときの約束
 
@@ -52,7 +63,7 @@ Shader Graph で作った Material を、対数レンダリングで、遠い距
 - **Decal は、Active Targets を Universal の 1 つにする。** 変換が止まらないためです。
 - **視線は View Direction ノードで取る。** Object、View、World のどれでもよく、変換が、論理の視線へ差し替えます。視線の入力がつながっていない Fresnel Effect、Reflection Probe、Sample Reflected Cubemap にも、論理の視線がつながります。Fullscreen と Decal の Graph では、差し替えも警告もありません。
 - **頂点の変形は Object 空間のまま計算する。** World へ出して Object へ戻す往復は、Unity の float の行列を通り、巨大な座標で精度が壊れます。
-- **奥行きは Scene Depth ノードで読む。** 対数では、深度バッファに写像した後の深度が入っています。変換が、Scene Depth ノードが読む値を、物理の深度へ戻します。
+- **奥行きは Scene Depth ノードで読む。** H2 を使うカメラでは、Omni が画面効果用に透視深度へ換算したコピーを用意します。変換済みの Graph で **Eye** を選ぶと、物理的な奥行きをメートル単位で比較できます。
 - **重い処理は、Custom Function ノード(Type = File)の HLSL に書く。** 関数名は `関数名_float` にし、Graph の精度を Single にします。位置、視線、法線、深度、時間は、入力のノードから、引数で渡します。
 - **時間などのグローバルな値は、Graph のプロパティにする。** そのプロパティの Scope を Global にします。
 
@@ -70,7 +81,7 @@ Shader Graph で作った Material を、対数レンダリングで、遠い距
 
 ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
 
-これらは、`Assets/Omni/Core/Verification/Fixtures/Shaders/GraphSamples` にあります。`Assets/Omni/Core/Verification/Examples` の `GraphEffect_BlackHole`、`GraphEffect_Nebula`、`GraphEffect_Star`、`GraphEffect_Planet`、`GraphEffect_FullscreenDepth` は、同じ種類の効果を、標準と対数で並べて比べる Scene です(中身は上の見本とは別です)。物体の見本は、3 列(左から、変換前の Shader Graph、Radial の恒等、Radial の対数)に並びます。
+これらは、`Assets/Developer/Verification/Core/Fixtures/Shaders/GraphSamples` にあります。`Assets/Developer/Verification/Core/Examples` の `GraphEffect_BlackHole`、`GraphEffect_Nebula`、`GraphEffect_Star`、`GraphEffect_Planet`、`GraphEffect_FullscreenDepth` は、同じ種類の効果を、標準と対数で並べて比べる Scene です(中身は上の見本とは別です)。物体の見本は、3 列(左から、変換前の Shader Graph、Radial の恒等、Radial の対数)に並びます。
 
 - Shader Graph と Radial の恒等が同じに見えれば、変換は、見た目を変えていません。
 - Radial の恒等と Radial の対数の違いは、対数の写像だけの影響です。写像は、カメラから見た向きを変えずに、距離だけを縮めます。
@@ -89,6 +100,10 @@ Shader Graph には、Omni 専用の設定の項目はありません。Shaders 
 | 確認済み | 視線の警告を、今の Graph の内容について止める。記録は、プロジェクトの Asset に保存され、バージョン管理で共有できる | 未確認 | 確認済み、未確認 |
 
 ## 設定を変えたときの結果
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 ### 視線の警告
 
@@ -109,7 +124,7 @@ Shader Graph には、Omni 専用の設定の項目はありません。Shaders 
 
 ### 深度の制限
 
-**Lit と Unlit の Graph。** URP の Lit と Unlit の Shader Graph には、画素ごとの深度(`SV_Depth`)を出すブロックがありません。Omni の変換は、写像した後の深度を、深度を書く Pass(色、DepthOnly、DepthNormals、Scene の選択)に、描いたメッシュの面から足します。ノードで深度を指定することはできません。
+**Lit と Unlit の Graph。** URP の Lit と Unlit には、画素ごとの深度（`SV_Depth`）を出すブロックがありません。Omni がメッシュの面から深度を求め、その Pass の形式で書き込みます。ノードで深度を指定することはできません。
 
 光線追跡で中身を描く効果(ブラックホール、体積の星雲)は、外側の殻のメッシュに描くので、次の違いが出ます。
 
@@ -126,14 +141,22 @@ Shader Graph には、Omni 専用の設定の項目はありません。Shaders 
 - 当たらない画素は、アルファ 0 と「遠方」の深度にします。深度の比較(Less Equal)で、すでに描かれた物を上書きしません。
 - 「遠方」は、Eye Depth なら 1e30 のような大きな値、Linear01 Depth なら 1、Raw Depth なら far の値(`UNITY_RAW_FAR_CLIP_VALUE`)にします。Camera の far と同じ Eye Depth は、使いません。
 - 光線追跡の中で、床の深度を読むなら、Camera の深度テクスチャを有効にします。
-- 対数では、変換が、Graph が書く物理の深度を、写像した後の深度へ直し、Scene Depth ノードが読む深度を、物理の深度へ戻します。
+- Depth Write が有効なとき、Omni は Graph が指定する奥行きをシーンの深度形式に合わせて書き込みます。H2 が有効なら物理的な奥行きを H2 で符号化します。Scene Depth で距離を読み戻すには [Depth Fade](/ja/omni/docs/user-guide/depth-fade/) を参照してください。
+
+</details>
 
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - 変換の仕組みは、[シェーダーの変換](/ja/omni/docs/user-guide/shader-conversion/)にあります。
 - 視線の警告と「確認済み」は、[Shaders タブ](/ja/omni/docs/user-guide/omni-manager-shaders/)で扱います。
 - Shader Graph を書くときの、規則の細部は、開発者ガイドにあります: [Shader Graph(開発者ガイド)](/ja/omni/docs/developer/shader-graph/)。
 - VFX Graph は、[VFX Graph](/ja/omni/docs/user-guide/vfx-graph/)にあります。
+
+</details>
 
 ## 注意
 

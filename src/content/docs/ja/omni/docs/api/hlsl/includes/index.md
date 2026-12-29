@@ -1,14 +1,14 @@
 ---
 title: include ファイル
 editUrl: false
-description: Packages/com.omni.rendering/Runtime/Sharders の公開の include ファイルと、どれをどこで使うかです。
+description: Packages/com.alonecraft.omni/Runtime/Sharders の公開の include ファイルと、どれをどこで使うかです。
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/ja/omni/docs/">ホーム</a> › <a href="/ja/omni/docs/api/">API リファレンス</a> › <a href="/ja/omni/docs/api/hlsl/">HLSL API</a></nav>
 
 <!-- 自動生成(Documentation/Tools/ApiGenerator)。手で直さない。説明は _notes/page.HLSL.includes.md に書く。 -->
 
-`Packages/com.omni.rendering/Runtime/Sharders` の公開の include ファイルです。通常の URP の Shader と Shader Graph は、対数描画への切替が変換するので、自分で include する必要はありません（[Shader Graph と独自の Shader](/ja/omni/docs/user-guide/shader-graph/)）。Radial に直接対応する Shader を手で書くときだけ、次のように使い分けます。
+`Packages/com.alonecraft.omni/Runtime/Sharders` の公開の include ファイルです。通常の URP の Shader と Shader Graph は、対数描画への切替が変換するので、自分で include する必要はありません（[Shader Graph と独自の Shader](/ja/omni/docs/user-guide/shader-graph/)）。Radial に直接対応する Shader を手で書くときだけ、次のように使い分けます。
 
 | 用途 | include |
 | --- | --- |
@@ -19,11 +19,17 @@ description: Packages/com.omni.rendering/Runtime/Sharders の公開の include �
 ```hlsl
 #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
 #define OMNI_RADIAL_EXPECT_ACTIVE 1
-#include "Packages/com.omni.rendering/Runtime/Sharders/RadialVertexInject.hlsl"
+#include "Packages/com.alonecraft.omni/Runtime/Sharders/RadialVertexInject.hlsl"
 // この後に Pass の実装を include する
 ```
 
-Omni がその Shader を Radial に対応していると判定するには、Properties で `_RadialGlobal_UseRadialTransform` を宣言する必要があります（[グローバルのプロパティと define](/ja/omni/docs/api/shaderproperties/globals/)）。同梱の Radial 版の Shader（例: `Assets/Omni/Radial/Universal Render Pipeline/Shaders/Lit.shader`）が、Properties の宣言と include の順の実例です。
+Omni がその Shader を Radial に対応していると判定するには、Properties で `_RadialGlobal_UseRadialTransform` を宣言する必要があります（[グローバルのプロパティと define](/ja/omni/docs/api/shaderproperties/globals/)）。Radial 版の Shader（例: `Assets/Radial/Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader`。対数へ切り替えると入ります）が、Properties の宣言と include の順の実例です。
+
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=shader&amp;type=includes" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=shader&type=includes)
 
 ## RadialWarpNode.hlsl
 

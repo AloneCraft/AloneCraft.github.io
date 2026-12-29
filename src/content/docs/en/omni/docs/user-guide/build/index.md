@@ -20,9 +20,9 @@ To make sure the Player for Logarithmic Rendering is built with the correct loga
 
 ## Which builds are covered
 
-Only builds that use Logarithmic Rendering are covered. For example, when a Scene to be built has an enabled `RadialCamera`. A Scene that has only disabled `RadialCamera` (the state after returning to Standard Rendering) is treated as not using logarithmic rendering.
+Only builds that use Logarithmic Rendering are covered. For example, when a Scene to be built has an enabled `RadialCamera`, or when the Omni Manager has Logarithmic recorded. A Scene that has only disabled `RadialCamera` (the state after returning to Standard Rendering, with Standard recorded) is treated as not using logarithmic rendering.
 
-**Omni does not take part in builds that do not use logarithmic rendering.** It does no preparation and no checks. The Player of that build is drawn with Unity's Mesh Renderer.
+**Omni does not take part in builds that do not use logarithmic rendering.** It does no preparation and no checks. The Player of that build is drawn with Unity's Mesh Renderer. The exception is a build with **Include Scene BRG in standard Windows x64 Player builds** enabled. It draws with Scene BRG, and Omni checks its compatibility and shader variants ([Omni Manager Scene BRG](/en/omni/docs/user-guide/omni-manager-scene-brg/)).
 
 ## Steps
 
@@ -32,7 +32,7 @@ With "Build" and "Build And Run" in Build Settings, the preparation is done auto
 
 1. In Build Settings, select the Scenes to build and select the build target (platform).
 2. Press "Build" or "Build And Run".
-3. Before the build, the logarithmic variants of the standard URP shaders are rebuilt in `Assets/Radial` from the project's URP shaders. The conversion-assurance verdict appears in the build log, one line per family.
+3. Before the build, Omni checks that the logarithmic variants of the standard URP shaders are present in `Assets/Radial` and prepares any that are missing. Bundled variants are used as they are. The conversion-assurance verdict appears in the build log, one line per family.
 4. If the preparation cannot be done, the reason is shown in the Console as `[Omni][Build Preparation]`, and the build does not start.
 
 ### When you call `BuildPipeline.BuildPlayer` from a script
@@ -65,7 +65,7 @@ public static class MyBuild
 }
 ```
 
-If you start a build without calling the preparation, and the logarithmic shaders are not all in place, the build stops at its start. The message says "Call OmniRadialBuildPreparation.Prepare() before building, or build from Build Settings".
+If you start a build without calling the preparation, the build stops at its start in these cases: the logarithmic versions of the standard shaders are not all in place, or a Scene or other file in the build refers to a logarithmic shader or an Omni copy of a Material that no longer exists. The message says "Call OmniRadialBuildPreparation.Prepare() before building, or build from Build Settings".
 
 ## Conditions under which a build stops
 
@@ -79,12 +79,12 @@ If you start a build without calling the preparation, and the logarithmic shader
 | A pipeline other than URP | "Omni Radial requires Universal Render Pipeline for Player builds." | Use URP |
 | Strip Unused Variants is disabled | "Strip Unused Variants in URP Global Settings is disabled" (this message is shown in Japanese) | Enable it |
 | BatchRendererGroup Variants does not become Keep All | "BatchRendererGroup Variants is ... the BRG variants will be removed from the Player" (this message is shown in Japanese) | Set it to Keep All in Project Settings > Graphics |
-| Shader variants exceed the limit | "Shader variant limit exceeded" (this message is shown in Japanese; 8,192 per Pass and stage, 100,000 in total) | "Settings to keep the same across quality levels" in [Render pipeline settings](/en/omni/docs/user-guide/rendering-pipeline/) |
+| Shader variants exceed the limit | "Shader variant limit exceeded" (this message is shown in Japanese; 65,536 per Pass and stage, 500,000 in total) | "Settings to keep the same across quality levels" in [Render pipeline settings](/en/omni/docs/user-guide/rendering-pipeline/) |
 | The override Pass of Render Objects does not meet the Scene BRG contract | "Omni stopped the Player build: ... Render Objects" | Disable that feature, or set Layer Mask to Nothing |
-| BRG Materials are missing or outdated | "Open Omni Manager > Scene BRG, press "Generate Scene BRG sidecars" ..." | In the "Batched rendering (BRG)" tab of the Omni Manager, press "Generate Scene BRG sidecars", then build again |
+| BRG Materials are missing or outdated | "Open Omni Manager > Scene BRG, press "Generate Scene BRG sidecars" ..." | In the "Batched rendering (BRG)" tab of the Omni Manager, press "Generate for Build Settings Scenes…", then build again |
 | A logarithmic Scene and a DOTS SubScene are in the same build | "cannot build logarithmic rendering together with DOTS SubScenes" | Separate the Scenes, or treat it as out of scope ([Limitations](/en/omni/docs/user-guide/limitations/)) |
 
-Messages appear in the Editor's display language. The English clues above are the wording shown when the display language is English.
+Messages appear in [the display language of Omni](/en/omni/docs/api/configuration/editor-menus-and-shortcuts/#omni-overlay). The English clues above are the wording shown when the display language is English.
 
 ## Settings
 
@@ -96,14 +96,26 @@ There are no Omni-specific settings for builds in the Inspector. Use the followi
 
 ## Result of changing the settings
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - When you change the list of Scenes, the target of the preparation changes too. If you use only Scenes that do not use logarithmic rendering, no preparation is done.
 - A build after the switch back to Standard Rendering is treated as a build that does not use logarithmic rendering, as long as there is only disabled `RadialCamera`.
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - For target platforms, see [Platform compatibility](/en/omni/docs/user-guide/platforms/); for URP settings, [Render pipeline settings](/en/omni/docs/user-guide/rendering-pipeline/).
 - How the logarithmic shaders are made is in [Shader conversion](/en/omni/docs/user-guide/shader-conversion/).
-- Include the generated files (`Assets/Radial`) and the ledger of generated files (`ProjectSettings/Omni/Generated.manifest.json`) in version control and backups. In a project where Scenes reference generated Materials, if the ledger remains, the same GUIDs can be restored when regenerating.
+- Include the generated files (`Assets/Radial`) in version control and backups. If they are lost, they are created again, always with the same GUIDs: logarithmic Shaders and Omni copies of Materials when you switch to logarithmic rendering, and bake data when you bake again.
+
+</details>
 
 ## Notes
 

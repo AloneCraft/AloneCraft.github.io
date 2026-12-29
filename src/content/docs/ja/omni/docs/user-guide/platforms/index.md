@@ -57,7 +57,7 @@ Graphics API は Metal を使います。macOS の OpenGL を含めると、ビ�
 
 ### Windows 向けにビルドする
 
-Direct3D 12 が受入済みの経路です。Direct3D 11 は未検証です(ビルドは止まりません)。
+Direct3D 12 が受入済みの経路です。Direct3D 11 は対応の対象外です(ビルドは止まりません)。
 
 ## 設定項目
 
@@ -68,19 +68,31 @@ Direct3D 12 が受入済みの経路です。Direct3D 11 は未検証です(ビ�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Web で Auto Graphics API を外して WebGPU だけにすると、ビルドの検査を通ります。
 - Graphics API に OpenGL ES 3.0 や、macOS の OpenGL を足すと、ビルドが止まります。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - ビルドの手順と止まる条件は[ビルド](/ja/omni/docs/user-guide/build/)です。
 - Rendering Path は[Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)、URP の設定は[レンダリングパイプラインの設定](/ja/omni/docs/user-guide/rendering-pipeline/)です。
 - Unity と URP の版の対応は[対応表](/ja/omni/docs/support/compatibility/)にあります。
 
+</details>
+
 ## 注意
 
 - 主な検証環境は Windows の Editor と Player です。
-- Web の受入は、デモで行いました。製品の描画の統合回帰を WebGPU で行う受入は、Unity 6.6 へ移行した後は、まだ行っていません(開発の記録)。
+- Web の受入は、デモで行いました。製品の描画の統合回帰を WebGPU で行う受入は、Unity 6.7 では、まだ行っていません(開発の記録)。
 - 検証していない対象でビルドが通っても、動作は保証されません。
 - 対応環境を広げる予定を、このページでは約束しません。
 

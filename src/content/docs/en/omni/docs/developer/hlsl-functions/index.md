@@ -30,13 +30,14 @@ Open Raster position and Lighting position in turn and compare the excerpts. Use
 | `RadialVertexHooks.hlsl` | Connects URP's vertex entry points to the Radial projection | After `RadialInject.hlsl`. **Do not load it alone** |
 | `RadialVertexInject.hlsl` | The entry point that loads `RadialInject.hlsl` and `RadialVertexHooks.hlsl` in this order | After Core.hlsl (and `LitInput.hlsl`), before each Pass's implementation |
 | `RadialObjectMotionVectors.hlsl` | A dedicated entry point that makes Motion Vectors from the current and previous-frame positions | Only in the MotionVectors Pass. Do not reuse it in an ordinary Forward Pass |
+| `RadialMotionSpace.hlsl` | The Motion Vectors position calculation shared by the file above and Shader Graph | Do not include it directly |
 | `RadialWarpNode.hlsl` | The entry point for Shader Graph's Custom Function | The Graph loads it |
 
 Write the include paths using the package location.
 
 ```hlsl
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-#include "Packages/com.omni.rendering/Runtime/Sharders/RadialVertexInject.hlsl"
+#include "Packages/com.alonecraft.omni/Runtime/Sharders/RadialVertexInject.hlsl"
 ```
 
 The list of files is in [Include files](/en/omni/docs/api/hlsl/includes/).
@@ -64,14 +65,14 @@ Omni defines `OMNI_RADIAL_HOOKS_DISABLED` automatically in the `ShadowCaster` an
 
 ## Mapping functions (`RadialWarp.hlsl`)
 
-The arguments `S`, `mode`, and `reserved` are left in to keep the shape of the call. `S` and `reserved` are **not read**. `mode` only says whether to map (`OMNI_RADIAL_MODE_SMOOTHLOG` = 0.0) or not (`OMNI_RADIAL_MODE_IDENTITY` = -1.0). `log2ViewScale` is the $\log_2$ of View Scale $M$, and it multiplies the distance before mapping.
+`mode` selects Smooth Log (`OMNI_RADIAL_MODE_SMOOTHLOG`, 0) or identity mapping (`OMNI_RADIAL_MODE_IDENTITY`, −1). `log2ViewScale` is the base-2 logarithm of the View Scale applied before mapping.
 
 | Function | Input (space) | Output (space) |
 | --- | --- | --- |
-| `RadialMapLog2ScaledDistance(log2ScaledDistance, S, mode, reserved)` | $\log_2(d\,M)$. $d$ is the logical distance (unmapped) | The mapped distance $F$ |
-| `RadialUnmapLog2Distance(mappedDistance, S, mode, reserved, log2ViewScale)` | The mapped distance $F$ | The $\log_2$ of the logical distance $d$ (unmapped). -126 if $F \le 0$ |
+| `RadialMapLog2ScaledDistance(log2ScaledDistance)` | $\log_2(d\,M)$. $d$ is the logical distance (unmapped) | The mapped distance $F$ |
+| `RadialUnmapLog2Distance(mappedDistance, mode, log2ViewScale)` | The mapped distance $F$ | The $\log_2$ of the logical distance $d$ (unmapped). -126 if $F \le 0$ |
 | `RadialUnmapDistance(…)` | Same as above | The logical distance $d$ (m, unmapped). The exponent is limited to ±126 |
-| `RadialMapRelativeExponent(mantissa, exponent, S, mode, reserved, log2ViewScale)` | A vector relative to the center of the mapping (unmapped), in the form `mantissa × 2^exponent` | The mapped relative vector (float3) |
+| `RadialMapRelativeExponent(mantissa, exponent, mode, log2ViewScale)` | A vector relative to the center of the mapping (unmapped), in the form `mantissa × 2^exponent` | The mapped relative vector (float3) |
 | `RadialUnmapRelativeExponent(mappedRelative, …, out mantissa, out exponent)` | A mapped relative vector | Returns the logical relative vector (unmapped) as `mantissa × 2^exponent` |
 | `RadialUnmapRelative(mappedRelative, …)` | A mapped relative vector | Returns the logical relative vector (unmapped) as a float3. A huge value does not fit in a float |
 | `RadialSampleRelativeExponent(mantissa, exponent, …)` | A logical relative vector (unmapped) | `RadialMapSample`: `mappedRelative` (mapped), `direction` (direction, dimensionless), `log2Distance` (the $\log_2$ of the logical distance), `log2TangentialScale` and `log2RadialScale` (the $\log_2$ of the local scale factors) |
@@ -86,10 +87,10 @@ The arguments `S`, `mode`, and `reserved` are left in to keep the shape of the c
 // relativeMantissa × 2^relativeExponent is the position relative to the center of the mapping (m).
 float3 mapped = RadialMapRelativeExponent(
     relativeMantissa, relativeExponent,
-    1, OMNI_RADIAL_MODE_SMOOTHLOG, 10, log2ViewScale);
+    OMNI_RADIAL_MODE_SMOOTHLOG, log2ViewScale);
 
 // Go back from the mapped relative position to the logical distance (m, unmapped).
-float d = RadialUnmapDistance(length(mapped), 1, OMNI_RADIAL_MODE_SMOOTHLOG, 10, log2ViewScale);
+float d = RadialUnmapDistance(length(mapped), OMNI_RADIAL_MODE_SMOOTHLOG, log2ViewScale);
 ```
 
 ### Rules to follow
@@ -115,6 +116,10 @@ The depth buffer holds **mapped** depth. Full-screen processing such as URP's SS
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | Mapping, inverse mapping, local scale factors | `Assets/Omni/Core/Runtime/Sharders/RadialWarp.hlsl` | `RadialMapLog2ScaledDistance`, `RadialUnmapLog2Distance`, `RadialSampleRelativeExponent`, `OMNI_RADIAL_MODE_*` |
@@ -123,6 +128,8 @@ The depth buffer holds **mapped** depth. Full-screen processing such as URP's SS
 | The vertex entry point | `Assets/Omni/Core/Runtime/Sharders/RadialVertexInject.hlsl` | `OMNI_RADIAL_EXPECT_ACTIVE`, `OMNI_RADIAL_HOOKS_DISABLED` |
 | Screen space | `Assets/Omni/Core/Runtime/Sharders/RadialScreenSpace.hlsl` | `OmniRadialScreenToPhysicalCameraRelative` and others |
 | The list of contracts | `Assets/Omni/Core/Documentation/ShaderApi.md` | "Existing includes and entry points" |
+
+</details>
 
 ## Related
 

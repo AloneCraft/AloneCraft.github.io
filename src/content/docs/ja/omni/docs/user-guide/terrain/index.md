@@ -33,7 +33,7 @@ Terrain を、標準の URP と同じ見た目のまま、対数レンダリン�
 
 ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
 
-検証用の Scene として `Assets/Omni/Core/Verification/Examples/Terrain_Vegetation.unity` と、Terrain のシェーダーごとの Scene(`Shader_13_TerrainLit`、`Shader_14_TerrainLitAdd`、`Shader_15_TerrainLitBase`、`Shader_16_TerrainLitBasemapGen`)があります。この Scene で見た結果の数値は、このページには載せていません。
+検証用の Scene として `Assets/Developer/Verification/Core/Examples/Terrain_Vegetation.unity` と、Terrain のシェーダーごとの Scene(`Shader_13_TerrainLit`、`Shader_14_TerrainLitAdd`、`Shader_15_TerrainLitBase`、`Shader_16_TerrainLitBasemapGen`)があります。この Scene で見た結果の数値は、このページには載せていません。
 
 ## 地表(patch)
 
@@ -42,6 +42,7 @@ Terrain を、標準の URP と同じ見た目のまま、対数レンダリン�
 - 標準の Terrain の地表は、すべての patch を作り終えたあとだけ隠します。patch を作れなかったときは、標準の Terrain の表示が残ります。
 - 高さ(Heightmap)や穴(Holes)を変えると、変更範囲に重なる patch だけが、次の描画で作り直されます。穴は、その四角形の三角形を出さないことで表します。
 - patch は Terrain の外で描くので、地表のシェーダーが読む制御のテクスチャとレイヤーの値(`_Control`、`_Splat0` 〜 `_Splat3`、タイリングなど)を、Omni が Terrain Data から写します。
+- Shader Graph の地形(Terrain Lit)では、対数のカメラが描く間、Terrain の Base Map Distance を使わず、遠い所も同じ Graph で描きます。Base Map Distance より遠い所を描く URP のシェーダーは、写像をしないためです。Terrain の設定の値は変わりません。
 - 写像をしないカメラ(`RadialCamera` の無いカメラ、平行投影など)が描く間は、そのカメラの間だけ patch を隠して、標準の Terrain を描きます。
 
 ## 4 レイヤーまでの制限
@@ -57,10 +58,13 @@ patch は、地表の基本の Pass が 1 回で描く**4 レイヤーまで**�
 | 対象 | 扱い |
 | --- | --- |
 | 木(Tree) | Prefab の Mesh と Billboard の LOD を、描画物として作る。表示の距離は Terrain の Tree Distance に従う |
-| Mesh の草(detail) | detail の Mesh を、patch ごとにまとめて描く。Detail Distance と Density に従う |
-| テクスチャの草・Billboard の草 | Omni の草用のシェーダー(`Omni/RadialTerrainGrass`)で描く。風・波打ち・Billboard の展開・Alpha Clip・両面に対応する。影は受けるだけで、落とさない |
+| Mesh の草(detail)。「Use GPU Instancing」が入 | Prefab の Material の対数版で、1 株ずつの位置・向き・大きさを使って描く。物の位置を使うシェーダー(距離で縮む草、風など)も、標準の URP と同じように動く。Detail Distance と Density に従う。地形が原点から遠く、Unity の座標では正しく描けないときは、patch ごとにまとめて描く。このとき、物の位置を使うシェーダーの見た目は変わる |
+| Mesh の草(detail)。Render Mode が Grass | Prefab の Material の対数版で、patch ごとにまとめて描く。Detail Distance と Density に従う |
+| Mesh の草(detail)。「Use GPU Instancing」が切で、Render Mode が Vertex Lit | 標準の URP と同じ小物用のシェーダー(`TerrainDetailLit`)の対数版で描く。標準と同じく、Material の主テクスチャだけを使い、影を落とさず、つや・凹凸・切り抜き・Material の色は使わない。それらが要るときは、「Use GPU Instancing」を入れる |
+| テクスチャの草・Billboard の草 | Omni の草用のシェーダー(`Omni/RadialTerrainGrass`)で描く。風・波打ち・Billboard の展開・Alpha Clip・両面に対応する。URP の Fog も効く。影は受けるだけで、落とさない。テクスチャの草は 1 株を十字の板 2 枚で描くので、標準の URP(1 枚)より多く見える |
 
 - 対数版の Material を作れない木や草は、**その種類(prototype)だけ**を除いて描きます。ほかの植生は描かれ、除いた理由が Console に `[Omni] Terrain vegetation was partially prepared:` で出ます。
+- 対数レンダリングへ切り替えずみの Scene は、Omni Manager で切り替え直すまで、小物を前の Material で描きます。
 - 植生用の対応表が無い、または Terrain Data が変わって古いときは、そのカメラの描画の間だけ、標準の木と草(`drawTreesAndFoliage`)を隠し、Console に警告を出します。Omni Manager で切替をやり直すと、対応表が付き直されます。
 - 実描画での確認は、`Terrain_Vegetation` で行う作りです。Material の変換ができたことは、実描画や Player の受入済みを意味しません。
 
@@ -77,16 +81,28 @@ Terrain 専用の Omni の設定項目は、Inspector にはありません。�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - レイヤーを 5 枚以上にすると、patch が作られず、標準の Terrain の表示になります。4 枚以下へ減らすと、patch で描かれます。
 - Detail Distance や Tree Distance を変えると、植生が見える距離が変わります。
 - `RadialIdentityWarp` を Terrain に付けると、写像を行うカメラでも、その Terrain を対数版のシェーダーのまま、写像を恒等にして描きます。標準の URP・対数の恒等・対数を、同じカメラ・同じフレームで並べて比べるための印です。恒等の Terrain は patch を作らず、実際の Transform で描きます。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - Terrain の Material は、ほかの Material と同じく、対数への切替が対数版へ切り替えます([Omni Manager の Material](/ja/omni/docs/user-guide/omni-manager-materials/))。
 - Terrain のシェーダー(Terrain Lit など)を Mesh Renderer に割り当てた場合は、一括描画(Scene BRG)で、入力を変換した Material で描きます([Scene BRG](/ja/omni/docs/user-guide/scene-brg/))。
 - SpeedTree の木は Scene BRG に載らず、通常の描画で描きます([Scene BRG](/ja/omni/docs/user-guide/scene-brg/))。
 - 影は[シャドウ](/ja/omni/docs/user-guide/shadows/)を見てください。
+
+</details>
 
 ## 注意
 

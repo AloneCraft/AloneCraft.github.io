@@ -95,6 +95,10 @@ public sealed class MyOmniPanel : EditorWindow
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | タブのインターフェース | `Assets/Omni/Core/Editor/Manager/OmniManagerTab.cs` | `IOmniManagerTab` |
@@ -103,6 +107,8 @@ public sealed class MyOmniPanel : EditorWindow
 | Scene View の表示の状態 | `Assets/Omni/Core/Editor/State/OmniViewState.cs`、`OmniViewStateRegistry.cs` | `OmniViewStateRegistry.GetOrCreate`、`OmniViewState` |
 | 内部の設定 | `Assets/Omni/Core/Editor/State/OmniEditorSettings.cs` | `internal sealed class OmniEditorSettings` |
 | 正式な公開 API の範囲 | `Documentation/Tools/ApiGenerator/public-api.yaml` | `csharp` の `Editor` の区分 |
+
+</details>
 
 ## 関連
 

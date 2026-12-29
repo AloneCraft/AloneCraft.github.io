@@ -15,18 +15,23 @@ description: ビルドスクリプトから対数版を準備する、描画方�
 - 不具合報告の撮影は、`OmniIssueReport.CaptureComparison` で自動化できます。Editor のメインスレッドから呼びます。
 - これらは Editor 専用です。Player のコードからは呼べません。
 
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=editor" title="Editor で準備してビルドするまで" loading="lazy" height="360"></iframe>
+
+図が表示されない場合は、[操作できる図を単独で開きます](/omni/docs/shared/Interactive/api-map/index.html?area=editor)。
+
 ## 前提
 
 - 3 つとも、Editor のアセンブリにあります。`OmniRadialBuildPreparation` は Omni.Editor アセンブリ(名前空間は Omni.Editor.Build)、`OmniRenderingModeSettings` と `OmniIssueReport` は Omni.Manager アセンブリ(名前空間は Omni.Editor.Manager と Omni.Editor.Manager.Issues)にあります。独自の asmdef から呼ぶときは、その asmdef に参照を足してください。
-- 標準の URP Shader の対数版は、配布物に含めていません。対数への切り替えのときに、利用者の環境の `Assets/Radial` へ作ります。そのため、新しく取得したプロジェクトや CI の作業ツリーでは、ビルドの前に作る必要があります。
+- 標準の URP Shader の対数版は、版の組ごとに配布物へ同梱しています。使う時は、利用者の環境の `Assets/Radial` へ入れます。`Assets/Radial` はバージョン管理に入れてください([プロジェクトに作られるファイル](/ja/omni/docs/api/configuration/project-files/))。入れずに取得したプロジェクトや CI の作業ツリーでは、ビルドの前に用意する必要があります。
 
 ## ビルドスクリプトから対数版を準備する
 
 `OmniRadialBuildPreparation.Prepare(scenePaths)` は、対数描画が要るビルドの前に、次のことをします。
 
-1. 標準の URP Shader の対数版を、いまの変換器で作り直す。
-2. 変換保証の判定(保証済み、検査のみ合格、変換不能)を、ビルドのログに系統ごとに 1 行で出す。
-3. 作れない、または「変換不能」の判定があるときは、`BuildFailedException` を投げる。ビルドを始めてはいけない状態です。
+1. Material、Scene、Prefab が参照しているのに無くなった、対数版の Shader と、Omni が作る Material の複製を、同じ GUID で作り直す。
+2. 標準の URP Shader の対数版を確かめ、足りない物を用意する。同梱の対数版は、作り直さずに使う。
+3. 変換保証の判定(保証済み、検査のみ合格、変換不能)を、ビルドのログに系統ごとに 1 行で出す。
+4. 作れない、または「変換不能」の判定があるときは、`BuildFailedException` を投げる。ビルドを始めてはいけない状態です。
 
 対数が要るかどうかは、Omni が判定します。対数を使わないビルドでは、`Prepare` は何もしません。
 
@@ -144,7 +149,7 @@ public static class WithoutAutoApply
 
 ## 不具合報告の撮影を自動で行う
 
-`OmniIssueReport` は、Omni Manager の Report Issue と同じ報告を、コードから作ります。比較画像と環境情報を、プロジェクトの `Library/OmniIssueReports/<報告 ID>/` に保存します。ネットワークへは送信しません。報告の中身と読み方は、[不具合を報告する](/ja/omni/docs/support/troubleshooting/report-an-issue/) を見てください。
+`OmniIssueReport` は、Omni Manager の「不具合を報告する」と同じ報告を、コードから作ります。比較画像と環境情報を、プロジェクトの `Library/OmniIssueReports/<報告 ID>/` に保存します。サポートへ送る操作は報告ウィンドウにあります。報告の中身と読み方は、[不具合を報告する](/ja/omni/docs/support/troubleshooting/report-an-issue/) を見てください。
 
 | メンバー | 内容 |
 | --- | --- |
@@ -190,12 +195,18 @@ public static class IssueCaptureExample
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | ビルドの前の準備 | `Assets/Omni/Core/Editor/Build/OmniRadialBuildPreparation.cs` | `Prepare`、`RegisterBuildPlayerHandler` |
 | 描画方式の記録 | `Assets/Omni/Core/Editor/Manager/OmniRenderingModeSettings.cs` | `Mode`、`SetMode`、`Suspend`、`Resume` |
 | 不具合報告 | `Assets/Omni/Core/Editor/Manager/IssueReporting/OmniIssueReport.cs` | `CaptureComparison`、`Resume`、`ExportDiagnosticPackage` |
 | 不具合報告の手順 | `Assets/Omni/Core/Documentation/IssueReporting.md` | 「Editor API と AI」 |
+
+</details>
 
 ## 関連
 

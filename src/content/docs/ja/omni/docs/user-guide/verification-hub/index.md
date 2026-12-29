@@ -10,18 +10,18 @@ description: Verification Hub(Hub.unity)で、導入した環境の描画を確�
 
 ## 目的
 
-導入した環境(Unity、URP、Graphics API)で、Omni の描画が合っているかを、実際の画像と数値で確かめます。結果は画像と JSON で保存されるので、不具合を報告するときの証拠にもなります。
+Omni の開発プロジェクトを開いた環境(Unity、URP、Graphics API)で、Omni の描画が合っているかを、実際の画像と数値で確かめます。結果は画像と JSON で保存されるので、不具合を報告するときの証拠にもなります。
 
 ## 使う場面
 
-- Omni を入れた後で、遠くの物が正しく描かれるかを確かめたいとき。
+- 開発プロジェクトで、遠くの物が正しく描かれるかを確かめたいとき。
 - Unity や URP の版を変えた後で、描画が変わっていないかを確かめたいとき。
 - 期待した表示にならず、原因を絞りたいとき。
 
 ## 操作
 
 1. プロジェクトの Render Pipeline Asset を URP にします。
-2. `Assets/Omni/Core/Verification/Hub.unity` を開きます。
+2. `Assets/Developer/Verification/Core/Hub.unity` を開きます。
 3. Play Mode へ入ります。
 4. 画面左上のパネルで、ケース(Case)、プリセット(Preset)、実行経路(Execution Path)、レンダラー(Renderer)を選びます。
 5. A と B で、必要な機能をすべて有効にした絵と、選んだ診断の機能だけを無効にした絵を、同じ時刻で比べます。
@@ -38,7 +38,7 @@ description: Verification Hub(Hub.unity)で、導入した環境の描画を確�
 
 ## 設定項目
 
-画面の言葉は、Editor の言語に合わせて日本語か英語で出ます。パネルの題は「Omni 描画回帰テスト」(英語は Omni Rendering Regression)です。
+画面の言葉は、[Omni の表示言語](/ja/omni/docs/api/configuration/editor-menus-and-shortcuts/#omni-overlay)に合わせて、日本語か英語で出ます。パネルの題は「Omni 描画回帰テスト」(英語は Omni Rendering Regression)です。
 
 | 項目 | 意味 | 既定値 | 範囲 |
 | --- | --- | --- | --- |
@@ -57,11 +57,21 @@ description: Verification Hub(Hub.unity)で、導入した環境の描画を確�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Smoke、Regression、Stress、Performance は、Scene の複製ではなく、Case、Preset、Renderer、Execution Path、インスタンス数の組み合わせです。同じ Scene と同じ判定の基準を使います。
 - 判定は 3 つです。`Passed` は、その Case で決めた測定が許容の範囲に入っていることです。`Unsupported` は、選んだ Renderer や Execution Path を、今の環境で確かめられないことです。`Failed` は、Scene、描いた物、Renderer の選択、測定値のどれかが条件を満たさないことです。
 - 背景だけが一致した画像は、合格の根拠にしません。`renderedSampleCount` と、対象の物が実際に描かれていることを、先に確かめてください。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - Hub は専用の URP Asset(`Settings/OmniVerification_URP.asset`)を使います。Play の間だけ、有効な URP Asset をこれへ切り替え、Play が終わると元へ戻します。プロジェクトの Quality と Graphics の設定は書き換えません。
 - ECS の経路(`ECS` 系列、ECS/Omni BRG、ECS/VFX hybrid)には `com.unity.entities` が要ります。VFX の経路には `com.unity.visualeffectgraph` が要ります。無い環境では、これらの経路は理由つきの `Unsupported` になります。
@@ -72,17 +82,19 @@ description: Verification Hub(Hub.unity)で、導入した環境の描画を確�
 ビルドの前に、次を行います。
 
 1. Omni Manager で対数レンダリングへ切り替えます。
-2. Camera MotionVectors と SSAO の Shader が Omni 版へ接続されていることを、Shaders タブの「Camera MotionVectors / SSAO」の欄で確かめます。手順 1 の切り替えが、自動で接続します。他の人が URP 標準以外の値を設定していた場合は、上書きされません。Omni Manager 上部の警告を確かめ、欄の中の「Omni Shaderを導入」を押します。接続していないと、RadialCamera を含む Scene のビルドは、理由を示して止まります。
+2. 手順 1 でカメラのモーションベクトルと SSAO の共有シェーダーを自動で準備します。対応が必要な場合は、Omni Manager 上部の通知に沿って設定を確認します。RadialCamera を含む Scene のビルドでも必要な接続を確認します。
 3. Project Settings の Quality で品質レベルを 1 つ足し、Render Pipeline Asset に `Settings/OmniVerification_URP.asset` を設定します。URP は、ビルドの対象の品質レベルの URP Asset だけを見て、Shader の variant を間引きます。これが無いと、Hub が再生中に切り替える専用 Asset の機能(Decal など)の variant が間引かれ、Player で Decal がマゼンタのエラー表示になります。
 4. Build Settings に `Hub.unity` を入れてビルドします。
 
 Player では、画面左上のパネルから操作します。
 
+</details>
+
 ## 機能別 Scene(Examples)
 
 ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
 
-Hub の結果を小さい構成に切り分けるための Scene が `Assets/Omni/Core/Verification/Examples` にあります。各 Scene は、単独で開いて、Scene View と Play の両方で確かめられます。総合の確認は Hub から始め、原因を絞るときにこれを使います。
+Hub の結果を小さい構成に切り分けるための Scene が `Assets/Developer/Verification/Core/Examples` にあります。各 Scene は、単独で開いて、Scene View と Play の両方で確かめられます。総合の確認は Hub から始め、原因を絞るときにこれを使います。
 
 名前の前の部分が、確かめる内容です。
 
@@ -113,8 +125,8 @@ Hub の結果を小さい構成に切り分けるための Scene が `Assets/Omn
 
 - Hub は、描画の合否を判定する道具です。見た目を整える設定は、Omni Manager と各 Component で行います。
 - 比べる Scene の対数の列は、保存した Material を、Scene を開いている間だけ対数版へ差し替えます。Scene の変更にはなりません。比較の Scene を開いている間は、Omni Manager の「開いているシーン」の対数への切り替えは、理由を示して止まります。比較の Scene を閉じてから切り替えてください。
-- Windows と Direct3D 12 以外の環境は、確かめていません。確かめた範囲は [対応環境](/ja/omni/docs/user-guide/platforms/) を見てください。
-- 描画の不具合を報告するときは、Omni Manager の「Report Issue」から、撮影した画像と一緒に提出できます。
+- この Hub での確認は、Windows と Direct3D 12 以外では行っていません。確かめた範囲は [対応環境](/ja/omni/docs/user-guide/platforms/) を見てください。
+- 描画の不具合を報告するときは、Omni Manager の「不具合を報告する」から、撮影した画像を添付して送れます。
 
 ## 関連
 

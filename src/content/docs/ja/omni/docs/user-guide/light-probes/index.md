@@ -14,7 +14,7 @@ Light Probe と APV は、空間に置いた明るさのメモです。メモは
 
 ## 部屋を動かして光を読む
 
-図の上段は光を焼いたときの部屋、下段は画面に表示する部屋です。スライダーを動かすと、下の部屋と中の球が一緒に移動します。たとえば部屋を8 m移すと球は10 mに見えます。矢印の先にあるProbeは、焼いた部屋の2 m地点に留まります。「表示Rootだけ回転」を選ぶと、平行移動だけでは対応する位置に戻せないことも確かめられます。
+図の上段は光を焼いたときの部屋、下段は画面に表示する部屋です。下の部屋を左右に動かすと、部屋と中の球が一緒に移動します。たとえば部屋を8 m移すと球は10 mに見えます。点線の矢印が指すのは、焼いた部屋の 2 m 地点のままです。「表示だけ回す」を選ぶと、平行移動だけでは対応する位置に戻せないことも確かめられます。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/authoring-examples/index.html?case=probe" title="部屋を動かして光を読む" loading="lazy" height="570"></iframe>
 
@@ -115,16 +115,28 @@ Inspector には、項目 **Baked Space Root** と、見出し「Light Probe空�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Baked Space Root を変えると、表示の位置を引き直す空間が変わります。焼いた空間と違う Root を指すと、物が焼いたのと違う場所の明るさを読みます。
 - 表示の Root を平行移動すると、APV の World Offset が追従します。回転や拡大をすると、ずれを World Offset で表せず、部品は上書きを外します。
 - 部品を足して Validate の状態が「正常」になれば、Light Probe の補間は焼いた空間の位置で行われます(Scene BRG で描く Mesh Renderer)。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - Light Probe の補間を焼いた空間へ戻す処理は、Scene BRG で描く Mesh Renderer にだけ入っています。通常の描画(Legacy)は Unity 標準の補間のままです。Light Probe で照らす物がある Scene は、Scene BRG(Forward+)で描いてください([Scene BRG](/ja/omni/docs/user-guide/scene-brg/)、[Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/))。
 - Reflection Probe を焼くときも、Omni の Scene BRG で焼いてください。
 - Player のビルドの前に、約束(Requirement)のある Scene を点検します。部品が無い、または設定が約束と違うときは、ビルドが止まります([ビルド](/ja/omni/docs/user-guide/build/))。
 - 照明の全体は [ライティング](/ja/omni/docs/user-guide/lighting/) を見てください。
+
+</details>
 
 ## 注意
 

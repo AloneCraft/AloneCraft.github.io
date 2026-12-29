@@ -30,21 +30,22 @@ Trace a failed shader from input analysis through pass processing to generated-o
 - The references to the original shaders, Shader Graphs, Materials, and Scenes are the **source of truth**.
 - Generated shaders, duplicated Pass files, and generated Materials are **derived files**. Do not fix only the derived files directly. Fix the original and regenerate.
 - A copy does not rewrite the original. If you return to standard rendering, the original shader is used again.
-- If you edit a generated file by hand, the fingerprint of the output no longer matches, and Omni stops overwriting it.
+- Do not edit generated files by hand. Edits to copies of your own shaders are overwritten at the next update. If you edit a bundled version, it no longer matches and cannot be used.
 - After regeneration, GUIDs, Scene and Prefab references, and the Material's RenderQueue, Keywords, Passes, and Properties are kept. A conversion that cannot keep them is not treated as a success.
 
 ### Where generated files go
 
 | Content | Location |
 | --- | --- |
-| Copies of your own shaders and Shader Graphs | `Assets/Radial/User/` (the relative path with the original `Assets/` or `Packages/` removed) |
-| Copies of Shader Graphs from Packages | `Assets/Radial/Packages/<package name>/` |
+| Copies of your own shaders and Shader Graphs | `Assets/Radial/User/` (the relative path with the original `Assets/` removed) |
+| Copies of shaders and Shader Graphs from Packages | `Assets/Radial/Packages/<package name>/` |
 | Duplicated URP Pass files | `Assets/Radial/Hlsl/` (the original logical path is kept) |
-| The GUID ledger | `ProjectSettings/Omni/Generated.manifest.json` |
 
-The ledger records a GUID for each generated path. Before regeneration it writes the `.meta` files with the ledger's GUIDs to fix the GUIDs, so even if you commit Materials and Scenes saved in the logarithmic state, the references do not break in another clone. **If a Scene references generated files, include `Generated.manifest.json` in version control.**
+The GUIDs of converted Shaders, and of the copies under `Assets/Radial/Hlsl`, are computed only from the GUID of the original Asset and the kind of copy. Omni writes the `.meta` file with that GUID before it writes the file, so even if you commit Materials saved in the logarithmic state, the references do not break in another clone. Missing Shaders are created again when you switch to logarithmic and before a build.
 
-The contents of `Assets/Radial/` themselves can be regenerated, so by default they are not included in version control.
+All GUIDs of generated files are computed. Omni keeps no record of which GUID was given to which file.
+
+Put the whole `Assets/Radial/` folder, including the `.meta` files, under version control. Its contents can be created again, but with them the project looks the same right away on another PC.
 
 ## Register a substitute shader (`OmniRadialShaderSubstitutes`)
 
@@ -89,7 +90,7 @@ A shader that cannot be converted is not converted, and at switch time it become
 | `Built-in Render Pipeline Shader cannot be converted by Omni` | A Built-in style such as CGPROGRAM or Surface Shader. Use Shader Graph or a substitute shader |
 | `non-URP render pipeline Shader cannot be converted by Omni` | The `RenderPipeline` tag is something other than URP. Use a URP shader |
 | `Fixed-function Shader cannot be converted by Omni` | It does not meet the fixed-function conditions. A reason follows |
-| `Custom inline URP Lit Shader cannot prove Omni physical lighting and depth contracts` | A custom inline Lit. Use the form that includes URP's Pass files, or Shader Graph's Lit |
+| `Custom inline URP Lit Shader cannot prove Omni physical lighting and depth contracts` | A Pass computes lighting itself. The names of the Pass, function and file follow. Include URP's Pass file directly in the `.shader`, or use Shader Graph's Lit |
 | `URP Forward pass cannot be converted because its Radial sidecar is unsupported` | The shape of the URP Pass file is not what was expected. Check the URP version |
 | `TextMesh Pro ShaderLab shaders … cannot be converted` | Use the Lit / Unlit Graph of TMP_SDF-URP, or register a substitute shader |
 | `Omni does not convert Hidden/ Shaders` | Use a name that does not start with `Hidden/` |
@@ -110,14 +111,20 @@ Aliases for old names are not added.
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | The conversion path, managing generated files, substitute shaders | `DevelopmentDocs/RadialGenerator.md` | "Managing generated files", "Conversion path" |
 | Registering substitute shaders | `Assets/Omni/Core/Converter/OmniRadialShaderSubstitutes.cs` | `TryGetSubstitute`, `Select`, `TryMatchProperties` |
 | The confirmation record | `Assets/Omni/Core/Converter/OmniCustomShaderConversionConfirmations.cs` | `Confirm`, `Evaluate`, `ApproveSilentHit`, `DefaultAssetPath` |
 | The view-direction warning record | `Assets/Omni/Core/Converter/OmniRadialGraphWarningAcknowledgements.cs` | `DefaultAssetPath` |
-| The GUID ledger | `Assets/Omni/Core/Converter/OmniGuidManifest.cs` | `ProjectSettings/Omni/Generated.manifest.json` |
+| Computing the GUIDs of generated files | `Assets/Omni/Core/Converter/OmniGeneratedShaderGuid.cs` | `Compute` |
 | Rejection messages and diagnostics | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | "Messages that reject a conversion", "Per-Pass diagnostics" |
+
+</details>
 
 ## Related
 

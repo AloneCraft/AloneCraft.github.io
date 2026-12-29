@@ -20,9 +20,9 @@ description: 対数レンダリングを使う Player のビルドの前に自�
 
 ## どのビルドが対象か
 
-対数レンダリングを使うビルドだけが対象です。ビルドする Scene に、有効な `RadialCamera` がある場合などです。無効な `RadialCamera` だけを持つ Scene(標準レンダリングへ戻した状態)は、対数を使わないものとして扱います。
+対数レンダリングを使うビルドだけが対象です。ビルドする Scene に、有効な `RadialCamera` がある場合や、Omni Manager が対数を記録している場合などです。無効な `RadialCamera` だけを持つ Scene(標準レンダリングへ戻し、記録も標準の状態)は、対数を使わないものとして扱います。
 
-**対数を使わないビルドには、Omni は関与しません。** 準備も検査も行いません。そのビルドの Player は、Unity の Mesh Renderer で描きます。
+**対数を使わないビルドには、Omni は関与しません。** 準備も検査も行いません。そのビルドの Player は、Unity の Mesh Renderer で描きます。例外は、「標準描画の Windows x64 Player に Scene BRG を組み込む」をオンにしたビルドです。このときは Scene BRG で描き、その互換性と Shader variant を検査します([Omni Manager の Scene BRG](/ja/omni/docs/user-guide/omni-manager-scene-brg/))。
 
 ## 操作
 
@@ -32,7 +32,7 @@ Build Settings の「Build」「Build And Run」では、自動で準備され�
 
 1. Build Settings で、ビルドする Scene を選び、ビルド対象(プラットフォーム)を選びます。
 2. 「Build」または「Build And Run」を押します。
-3. ビルドの前に、標準の URP のシェーダーの対数版が、プロジェクトの URP のシェーダーから `Assets/Radial` へ作り直されます。変換の保証の判定が、ビルドログに系統ごとに 1 行で出ます。
+3. ビルドの前に、標準の URP のシェーダーの対数版が `Assets/Radial` に揃っているかを確かめ、足りない物を用意します。同梱の対数版は、作り直さずに使います。変換の保証の判定が、ビルドログに系統ごとに 1 行で出ます。
 4. 準備ができなければ、Console に `[Omni][Build Preparation]` で理由が出て、ビルドは始まりません。
 
 ### スクリプトから `BuildPipeline.BuildPlayer` を呼ぶとき
@@ -65,7 +65,7 @@ public static class MyBuild
 }
 ```
 
-準備を呼ばずにビルドを始めると、対数版のシェーダーが揃っていない場合は、ビルドの開始の時点で止まります。メッセージに「Call OmniRadialBuildPreparation.Prepare() before building, or build from Build Settings」と出ます。
+準備を呼ばずにビルドを始めると、次の場合は、ビルドの開始の時点で止まります。標準のシェーダーの対数版が揃っていない場合と、ビルドに入る Scene などが、無くなった対数版のシェーダーか、Omni が作る Material の複製を参照している場合です。メッセージに「Call OmniRadialBuildPreparation.Prepare() before building, or build from Build Settings」と出ます。
 
 ## ビルドが止まる条件
 
@@ -79,12 +79,12 @@ public static class MyBuild
 | URP 以外のパイプライン | 「Omni Radial requires Universal Render Pipeline for Player builds.」 | URP を使う |
 | Strip Unused Variants が無効 | 「URP Global Settings の Strip Unused Variants が無効です」 | 有効にする |
 | BatchRendererGroup Variants が Keep All にならない | 「BatchRendererGroup Variants が … BRG の variant が Player から除かれます」 | Project Settings > Graphics で Keep All にする |
-| Shader variant が上限を超える | 「Shader variant上限超過」(1 つの Pass・stage で 8,192、累計で 100,000) | [レンダリングパイプラインの設定](/ja/omni/docs/user-guide/rendering-pipeline/)の「品質レベルの間でそろえる設定」 |
+| Shader variant が上限を超える | 「Shader variant上限超過」(1 つの Pass・stage で 65,536、累計で 500,000) | [レンダリングパイプラインの設定](/ja/omni/docs/user-guide/rendering-pipeline/)の「品質レベルの間でそろえる設定」 |
 | Render Objects の上書き Pass が Scene BRG の契約を満たさない | 「Omni stopped the Player build: … Render Objects」 | その feature を無効にするか、Layer Mask を Nothing にする |
-| BRG 用の Material が足りない、または古い | 「Open Omni Manager > Scene BRG, press "Generate Scene BRG sidecars" …」(日本語表示では「Scene BRG用Materialの全体生成」を押す案内) | Omni Manager の「一括描画(BRG)」タブで「Scene BRG用Materialの全体生成」を押してから、もう一度ビルドする |
+| BRG 用の Material が足りない、または古い | 「Open Omni Manager > Scene BRG, press "Generate Scene BRG sidecars" …」(日本語表示では「Scene BRG用Materialの全体生成」を押す案内) | Omni Manager の「一括描画(BRG)」タブで「Build SettingsのSceneを含めて全体生成…」を押してから、もう一度ビルドする |
 | 対数の Scene と DOTS の SubScene が同じビルドにある | 「cannot build logarithmic rendering together with DOTS SubScenes」 | Scene を分けるか、対象外として扱う([制限事項](/ja/omni/docs/user-guide/limitations/)) |
 
-メッセージは Editor の表示言語で出ます。上の手がかりの英語は、英語表示のときの文面です。
+メッセージは [Omni の表示言語](/ja/omni/docs/api/configuration/editor-menus-and-shortcuts/#omni-overlay)で出ます。上の手がかりの英語は、英語表示のときの文面です。
 
 ## 設定項目
 
@@ -96,14 +96,26 @@ public static class MyBuild
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Scene の一覧を変えると、準備の対象も変わります。対数を使わない Scene だけにすると、準備は行われません。
 - 標準レンダリングへ戻す切替をしたあとのビルドは、無効な `RadialCamera` だけなら、対数を使わないビルドとして扱われます。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - 対象のプラットフォームは[プラットフォームの互換性](/ja/omni/docs/user-guide/platforms/)、URP の設定は[レンダリングパイプラインの設定](/ja/omni/docs/user-guide/rendering-pipeline/)です。
 - 対数版のシェーダーの作り方は[シェーダー変換](/ja/omni/docs/user-guide/shader-conversion/)にあります。
-- 生成物(`Assets/Radial`)と、生成物の台帳(`ProjectSettings/Omni/Generated.manifest.json`)は、バージョン管理とバックアップへ含めてください。Scene が生成 Material を参照しているプロジェクトでは、台帳が残っていれば、再生成のとき同じ GUID を復元できます。
+- 生成物(`Assets/Radial`)は、バージョン管理とバックアップへ含めてください。生成物が無くなっても、対数用の Shader と Omni の Material の複製は対数への切り替えで、ベイクのデータは新しくベイクしたときに、いつも同じ GUID で作られます。
+
+</details>
 
 ## 注意
 

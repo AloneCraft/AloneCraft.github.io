@@ -23,6 +23,12 @@ public readonly struct CelestialBodySnapshot
 
 幾何の量は [Scalar](/ja/omni/docs/api/csharp/runtime/logical/scalar/)、質量は [Mass](/ja/omni/docs/api/csharp/runtime/units/mass/) で持ちます。`float` や `double` にはしません（[Logical 座標](/ja/omni/docs/user-guide/logical-transform/)）。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=celestial&amp;type=celestial-body-snapshot" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=celestial&type=celestial-body-snapshot)
+
 ## フィールド
 
 ### Key

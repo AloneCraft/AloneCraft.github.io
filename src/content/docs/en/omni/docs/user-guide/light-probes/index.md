@@ -14,7 +14,7 @@ Light Probes and APV are notes of brightness placed in space. A note is looked u
 
 ## Move a room and look up its lighting
 
-The upper room shows where the light was baked. The lower room shows what gets displayed. Move the slider to shift the lower room and its sphere together. An 8 m shift puts the sphere at 10 m, and the arrow still points to the probe at 2 m in the baked room. Choose “Only the display root turns” to see why a translation alone can no longer align the sample positions.
+The upper room shows where the light was baked. The lower room shows what gets displayed. Drag the lower room left or right to shift it and its sphere together. An 8 m shift puts the sphere at 10 m, and the arrow still points to 2 m in the baked room. Choose “Turn the display” to see why a translation alone can no longer align the sample positions.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/authoring-examples/index.html?case=probe" title="Move a room and look up its lighting" loading="lazy" height="570"></iframe>
 
@@ -115,16 +115,28 @@ If these conditions are not met, the component removes the World Offset. It does
 
 ## Result of changing the settings
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - Changing Baked Space Root changes the space in which the display position is looked up again. If it points to a Root other than the baked space, objects read the brightness of a place other than the one that was baked.
 - When you translate the display Root, the APV World Offset follows. If you rotate or scale it, the shift cannot be expressed by the World Offset, and the component removes its override.
 - When you add the components and the Validate state becomes "Normal", Light Probe interpolation is done at the position in the baked space (for Mesh Renderers drawn with Scene BRG).
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - The processing that puts Light Probe interpolation back into the baked space is built in only for Mesh Renderers drawn with Scene BRG. Normal rendering (Legacy) keeps Unity's standard interpolation. Draw a Scene that has objects lit by Light Probes with Scene BRG (Forward+) ([Scene BRG](/en/omni/docs/user-guide/scene-brg/), [Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/)).
 - When you bake Reflection Probes, bake them with Omni's Scene BRG too.
 - Before a Player build, Scenes that have a promise (Requirement) are inspected. If a component is missing, or its settings differ from the promise, the build stops ([Build](/en/omni/docs/user-guide/build/)).
 - For lighting as a whole, see [Lighting](/en/omni/docs/user-guide/lighting/).
+
+</details>
 
 ## Notes
 

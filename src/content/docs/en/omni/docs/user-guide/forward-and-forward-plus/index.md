@@ -63,9 +63,15 @@ In normal rendering, the selection of reflections and Light Probes may differ fr
 
 ## Result of changing the settings
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - When you change from Forward to Forward+, point lights, spot lights and their shadows also hit the objects of batched rendering, and Scene BRG is used.
 - When you change from Forward+ to Forward, Scene BRG stops and normal rendering is used. Additional lights hit, but the selection of reflections and Light Probes may differ from standard.
 - If a Deferred Renderer exists, even if it is not in use, a Player build of a Scene that contains `RadialCamera` stops. The reason is that when even one Deferred Renderer exists, URP adds a GBuffer Pass to all shaders and multiplies the variants. Set the Renderers of the URP assets referenced by the quality levels in the build to Forward or Forward+.
+
+</details>
 
 ## Verification Scenes
 
@@ -78,8 +84,14 @@ The development scenes `Lighting_Forward` and `Lighting_ForwardPlus` compare the
 
 ## Relation to other features
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - For batched rendering, see [Scene BRG](/en/omni/docs/user-guide/scene-brg/); for the idea of lighting, [Lighting](/en/omni/docs/user-guide/lighting/).
 - Draw a Scene that has objects lit by Light Probes with Scene BRG (Forward+) ([Light Probes, APV and Lightmaps](/en/omni/docs/user-guide/light-probes/)).
+
+</details>
 
 ## Notes
 

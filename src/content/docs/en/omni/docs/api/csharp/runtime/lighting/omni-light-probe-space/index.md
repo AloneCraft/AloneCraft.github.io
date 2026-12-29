@@ -30,6 +30,12 @@ Add `OmniLightProbeSpace` to a root that you move for display after baking. Rend
 
 For setup steps, automatic diagnosis and build checks, see [Lighting spaces](/en/omni/docs/user-guide/light-probes/). To store in the scene that a mapping is required, also add [OmniLightProbeSpaceRequirement](/en/omni/docs/api/csharp/runtime/lighting/omni-light-probe-space-requirement/).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=lighting&amp;type=omni-light-probe-space" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=lighting&type=omni-light-probe-space)
+
 ## Inspector fields
 
 - **Baked Space Root** (`bakedSpaceRoot`, `Transform`)  

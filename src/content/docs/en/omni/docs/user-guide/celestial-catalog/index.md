@@ -107,14 +107,26 @@ Validation returns all the errors together. Each error has the body's number, it
 
 ## Result of changing the settings
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - An asset that does not pass validation is not used. The reason for the failure appears as an error on the side that loaded it.
 - If you change a Key, the bodies that use that body as their orbit center become `UnknownOrbitCenter`. Fix them together.
 - Even with the same contents, increasing Revision makes the run-time result be rebuilt.
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - The values are converted to Logical's `Scalar` and the mass type (they are of the same family of types as the Logical coordinates of [Logical Transform](/en/omni/docs/user-guide/logical-transform/)).
 - Searching for and moving to bodies is the Exploration of [Experimental features](/en/omni/docs/user-guide/experimental-features/).
+
+</details>
 
 ## Notes
 

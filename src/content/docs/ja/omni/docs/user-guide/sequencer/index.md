@@ -186,13 +186,25 @@ Track が自分で判定する理由です。
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Scene や Timeline を編集して内容のハッシュが変わると、`ContentHashMismatch` になり、焼いたデータは使われません。焼き直してください。
 - Channel Target Path が `PoseBake` に無いと、`ChannelUnavailable` になります。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - 動かす対象は `Omni.Logical.Transform` です([Logical Transform](/ja/omni/docs/user-guide/logical-transform/))。
 - 観察カメラとの関係は[観察カメラ](/ja/omni/docs/user-guide/observer-camera/)を見てください。
+
+</details>
 
 ## 注意
 

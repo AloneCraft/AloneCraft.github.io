@@ -44,7 +44,7 @@ Because the object is at the root, no confirmation dialog appears.
 Enter the following in the `Position` fields of `Logical Transform` in the Inspector. Confirm each field with Enter.
 
 | Field | Input |
-| --- | --- |
+| --- | ---: |
 | X | `0` |
 | Y | `0` |
 | Z | `9460730472580800` |

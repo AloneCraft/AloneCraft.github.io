@@ -35,6 +35,12 @@ if (RadialViewRegistry.TryGetCurrent(camera.GetEntityId(), out ViewSnapshot view
 }
 ```
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;type=view-snapshot" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&type=view-snapshot)
+
 ## Fields
 
 ### CameraInstanceId

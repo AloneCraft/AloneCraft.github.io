@@ -23,9 +23,9 @@ Omni を使う作業を、順番に迷わず進められるようにします。
 ## 操作
 
 1. **Scene を作る。** 通常の URP の Scene を作ります。物を置く親には、Logical Transform を付けます([Logical Transform](/ja/omni/docs/user-guide/logical-transform/))。カメラは通常の Unity の Camera のままです。
-2. **対数レンダリングへ切り替える。** Scene View の Omni Overlay から Omni Manager を開きます。「対象」を選び、「対数レンダリングへ切り替える」を押します。確認の画面で内容を見て、「対数レンダリングを適用」を押します([Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/))。
+2. **対数レンダリングへ切り替える。** Scene View の Omni Overlay から Omni Manager を開きます。「対象」を選び、「切り替え先」で「対数レンダリング」を選んで「適用」を押します。確認の画面で内容を見て、「対数レンダリングを適用」を押します([Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/))。
 3. **物を置く。** Logical Transform の「位置」へ、置きたい場所を入力します。遠い場所へ置くときも、Unity の Transform は Omni が合わせます。
-4. **確かめる。** Scene View では、Overlay で標準と対数の見え方を比べます([Scene View の操作](/ja/omni/docs/user-guide/scene-view/))。Play 中は `RadialCameraToggle` で、同じ視点のまま標準と対数を切り替えられます([カメラの管理](/ja/omni/docs/user-guide/camera/))。導入先の環境で描画が合っているかは、[Verification Hub](/ja/omni/docs/user-guide/verification-hub/) で確かめます。
+4. **確かめる。** Scene View では、Overlay で標準と対数の見え方を比べます([Scene View の操作](/ja/omni/docs/user-guide/scene-view/))。Play 中は `RadialCameraToggle` で、同じ視点のまま標準と対数を切り替えられます([カメラの管理](/ja/omni/docs/user-guide/camera/))。導入先の環境で描画が合っているかは、[Quick Start の Scene](/ja/omni/docs/quick-start/sample-scene/)で確かめます。
 5. **ビルドする。** Build Settings からビルドします。対数が要るビルドでは、Omni がビルドの前に対数版の Shader を作り直します。ビルドの対象は [対応環境](/ja/omni/docs/user-guide/platforms/) を見てください。
 
 標準レンダリングへ戻すときは、手順 2 で「標準レンダリング」を選び、「標準レンダリングを適用」を押します。
@@ -37,29 +37,43 @@ Omni を使う作業を、順番に迷わず進められるようにします。
 | 項目 | 意味 | 既定値 | 範囲 |
 | --- | --- | --- | --- |
 | 対象 | 切り替える範囲 | 開いているシーン | 開いているシーン、プロジェクト全体(書換可能な Assets) |
-| 対数レンダリングへ切り替える／標準レンダリングへ戻す | 切り替え先の描画方式。押すと確認の画面が開く | 今の状態と同じ方式のボタンは押せない。押せない理由は、ボタンの下の行に出る | — |
+| 切り替え先 | 描画方式を選び、「適用」で確認の画面を開く。適用できない理由は下の行に出る | 選択するまでは現在の状態を表示 | 標準レンダリング、対数レンダリング |
 | RadialCameraを自動で付ける(開いたScene・Play・Build) | 対数レンダリングの間、Camera へ RadialCamera を自動で付けるか | 切り替えが完了すると自動でオン | オン、オフ |
 
+途中まで切り替わっているときは「混在」と表示されます。標準へ戻す場合は「標準レンダリング」、対数への切り替えを続ける場合は「対数レンダリング」を選び、「適用」で変更内容を確認します。
+
 ## 設定を変えたときの結果
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 標準と対数を行き来するとき、Omni は次のとおりに扱います。
 
 | 対象 | 保たれるもの |
 | --- | --- |
-| Material のファイル | 複製しません。同じ `.mat` と、Renderer が持つ参照のまま、Shader だけを切り替えます |
+| Material のファイル | `Assets/` の普通の Material は複製しません。同じ `.mat` と、Renderer が持つ参照のまま、Shader だけを切り替えます。Package、組み込み、FBX の中などの Material は、複製を作って参照を替えます([マテリアルの管理](/ja/omni/docs/user-guide/materials/)) |
 | Material の値 | テクスチャと Scale・Offset、色、数値、Surface、Alpha Clip、Blend、Cull、ZWrite、Local Keyword、Pass、Instancing、GI、既定または明示した Render Queue |
-| 標準へ戻すとき | Omni が変えた値は、今の値が適用直後と同じ場合だけ元へ戻します。適用の後に自分で変えた値は残ります |
+| 標準へ戻すとき | Material の Shader の欄だけを、元の Shader へ戻します。対数の間に自分で変えた値は残ります |
 | Camera | 対数にすると RadialCamera を足して有効にします。標準へ戻すと無効にします。自分で付けた RadialCamera は、削除しません |
 
-切り替えの記録は、`Assets/Radial/Mappings` に保存されます。詳しくは [マテリアルの管理](/ja/omni/docs/user-guide/materials/) を見てください。
+詳しくは [マテリアルの管理](/ja/omni/docs/user-guide/materials/) を見てください。
 
 切り替えは、完了したと表示されるまでは成功と見なされません。処理の後で、Omni Manager が Camera と Material を調べ直し、「標準」「対数」「混在」のどれかを表示します。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - 切り替えで作る Shader は、[シェーダーの変換](/ja/omni/docs/user-guide/shader-conversion/) が作ります。
 - 切り替えた Material の状態は、[Materials タブ](/ja/omni/docs/user-guide/omni-manager-materials/) で見られます。
 - 対数レンダリングの中身は、[放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/) にあります。
+
+</details>
 
 ## 注意
 

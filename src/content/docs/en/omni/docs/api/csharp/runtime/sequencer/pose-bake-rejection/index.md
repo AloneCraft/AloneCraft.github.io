@@ -23,6 +23,12 @@ The reason baked samples were judged unusable. Returned by `PoseBake.TryValidate
 
 `TargetMoved`, `ObserverEyeRequired` and `UserCameraOverride` are never returned by Omni's tracks themselves. You set them on `BakePlaybackController.ExternalOverride` to stop applying baked poses. See [Sequencer and Pose Bake](/en/omni/docs/user-guide/sequencer/) for details.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&amp;type=pose-bake-rejection" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&type=pose-bake-rejection)
+
 ## Values
 
 | Name | Value | Description |

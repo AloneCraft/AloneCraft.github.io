@@ -37,7 +37,9 @@ After you close the guide box, you can still show `Omni` from the same `Overlays
 
 ## What you see when the window opens
 
-![Omni Manager with QuickStart loaded. The buttons to switch to logarithmic rendering and restore standard rendering are at the upper left. Notifications are at the upper right. The Materials tab lists four standard Materials.](/omni/docs/shared/Images/omni-manager-first-open.png)
+![Omni Manager with QuickStart loaded (screen of an earlier version). The rendering mode switch panel is at the upper left. Notifications are at the upper right. The Materials tab lists four standard Materials.](/omni/docs/shared/Images/omni-manager-first-open.png)
+
+This image shows an earlier version. The current version has a "Switch to" list and an "Apply" button in place of the two switch buttons.
 
 Captured in Unity 6000.6.8f1 with URP 17.6.0. The capture environment lacked a validation record, so the switch button is disabled in the image. Check Available now and Notifications for the status in your own project.
 
@@ -47,10 +49,10 @@ The rendering mode switch is at the top of the window.
 | --- | --- |
 | Rendering switch | The heading of the switch area |
 | Available now | Whether this project can switch to logarithmic rendering. `Check again` checks it again |
-| Open Scenes | The current state of the target scope. One of `Standard`, `Logarithmic`, `Logarithmic (warnings N)` or `Mixed rendering` (only some objects have been switched). The row name changes when the target is project-wide |
-| Assets changed by Omni | Assets that Omni changed when switching. How many remain in the whole project. This is not the number of Git changes. `Show list` opens the list |
+| Open Scene cameras | The current camera rendering mode and the number of standard and logarithmic cameras |
 | Target scope | The range to switch. Choose `Open Scenes` or `Project-wide (writable Assets)` |
-| Switch to Logarithmic Rendering / Restore Standard Rendering | Opens a window that shows the changes before you switch. When a button cannot be pressed, the reason appears in the row just below |
+| Target Materials | The number of standard and logarithmic Materials in the selected scope |
+| Switch to | Choose `Standard Rendering` or `Logarithmic Rendering` and press `Apply` to review the changes. If applying is unavailable, the reason appears below |
 
 - At the top right or at the bottom of the window, there is a `Notifications (N)` area. Warnings and the results of switching appear here. When you cannot switch to logarithmic rendering, the detailed reason also appears here.
 - The tabs at the bottom are `Materials`, `Shaders`, `Precompute (Bake)` and `Batched rendering (BRG)`.

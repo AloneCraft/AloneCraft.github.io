@@ -22,7 +22,7 @@ Void Megastructure の撮影です。遠方の薄い塊に近づくと、箱の�
 
 ## 前提
 
-- Omni 本体と、実験的機能のパッケージ `com.omni.rendering.experimental`(表示名 Omni Experimental)が入っています。入れ方は[実験的機能](/ja/omni/docs/user-guide/experimental-features/)を見ます。
+- Omni 本体と、実験的機能のパッケージ `com.alonecraft.omni.experimental`(表示名 Omni Experimental)が入っています。入れ方は[実験的機能](/ja/omni/docs/user-guide/experimental-features/)を見ます。
 - PcgWfc を使うには、Burst と Collections が要ります。
 - 使う側のスクリプトの asmdef には、実験的機能のアセンブリを `Assembly Definition References` へ足します。実験的機能のアセンブリは、自動では参照されません(`autoReferenced: false`)。
 - VoidMegastructure デモは、Package Manager で `Omni Experimental` を選び、`Samples` タブの `Void Megastructure and Debris` から取り込みます。取り込み先は `Assets/Samples/Omni Experimental/<版>/` です。
@@ -125,7 +125,7 @@ public sealed class PcgBudgeted : MonoBehaviour
 
 ### 4. 入れ子の巨大構造物を見る(VoidMegastructure デモ)
 
-1. 取り込んだデモの `VoidMegastructure.unity` を開きます(置き場所は `Assets/Omni/Experimental/Demos/VoidMegastructure/`)。
+1. 取り込んだデモの `VoidMegastructure.unity` を開きます(置き場所は `Assets/Samples/Omni Experimental/<版>/Void Megastructure and Debris/VoidMegastructure/`)。
 2. Play します。原点のまわりの区画のうち、箱がある所にだけ、構造物が作られます。
 3. 近づくと、近い所だけが細かくなり、次の層の小さな区画に分かれます。
 

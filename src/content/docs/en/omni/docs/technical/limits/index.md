@@ -14,7 +14,15 @@ This page lists the ranges of values Omni can handle and the conditions where th
 - The GPU computes in single-precision `float`, so powers-of-two exponents are clamped to the range $\pm 126$ to keep values finite. Huge absolute coordinates are never made `float`; only the difference from the camera is passed.
 - The main geometric limits are large triangles that span the range where the mapping bends strongly (beyond about $1/M$ in logical distance), and the shape of huge spheres at the scale of Jupiter and Saturn.
 
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=limits" title="Where the limits are" loading="lazy" height="360"></iframe>
+
+If the figure does not appear, [open the interactive figure on its own](/omni/docs/shared/Interactive/api-map/index.html?area=limits).
+
 ## Symbols
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
@@ -23,6 +31,8 @@ This page lists the ranges of values Omni can handle and the conditions where th
 | $F$ | Mapped distance (render space) | Unity distance units |
 | $n_{hw},\ f_{hw}$ | Hardware near and far while drawing (render space) | Unity distance units |
 | ulp | The smallest step a `float` of that size can represent | m |
+
+</details>
 
 ## Definition
 
@@ -95,9 +105,9 @@ When you approach a huge sphere at the scale of Jupiter or Saturn, the sphere lo
 ### Shader variants
 
 | Item | Limit | Where |
-| --- | --- | --- |
-| Variants per Pass and stage of one shader | 8,192 | `OmniShaderVariantBudget.PerStageLimit` |
-| Total variants of the whole build | 100,000 | `OmniShaderVariantBudget.TotalLimit` |
+| --- | ---: | --- |
+| Variants per Pass and stage of one shader | 65,536 | `OmniShaderVariantBudget.PerStageLimit` |
+| Total variants of the whole build | 500,000 | `OmniShaderVariantBudget.TotalLimit` |
 
 A Player Build that uses logarithmic stops if these are exceeded. URP keeps variants for the union of the URP assets of all quality levels of the build target.
 
@@ -110,6 +120,10 @@ A Player Build that uses logarithmic stops if these are exceeded. URP keeps vari
 
 ## Implementation formulas
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 The forms that keep numeric ranges (mantissa and exponent, computing in $\log_2$) are in "The forms the implementation evaluates" in [The radial logarithmic mapping](/en/omni/docs/technical/radial-mapping/). The limit on the projection ratio is the following formula.
 
 $$
@@ -118,12 +132,18 @@ $$
 
 Multiplying the near and the far by the same factor does not change the ratio, so the only way to reduce the ratio is to shorten the far. The near is not moved, in order to protect the logical near.
 
+</details>
+
 ## Limits
 
-- Many of the values above are observations in the environment that was checked (Windows, Direct3D 12, Unity 6000.6.8f1) or implementation constants. The values at which things start to break down with other Graphics APIs have not been checked.
+- Many of the values above are observations in the environment that was checked (Windows, Direct3D 12, Unity 6000.6.8f1) or implementation constants. That Unity version is earlier than the currently supported one (6000.7.1f1). The values at which things start to break down with other Graphics APIs have not been checked.
 - The observed values for large triangles are for a particular Scene and camera position. The limit changes with the distance from the camera and the shape of the triangle.
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -138,6 +158,8 @@ Multiplying the near and the far by the same factor does not change the ratio, s
 | Large faces, very long objects, huge spheres | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | Items 4 and 5 |
 | The observation that long segments break down under logarithmic depth interpolation, and the error for distant lights | `DevelopmentDocs/CurrentWork.md` | RADIAL-LONG-TRIANGLE-DEPTH-001, LIGHT-FAR-001 |
 | Variant limits | `Assets/Omni/Core/Editor/Build/OmniShaderBuildPolicy.cs` | `PerStageLimit`, `TotalLimit` |
+
+</details>
 
 ## Related
 

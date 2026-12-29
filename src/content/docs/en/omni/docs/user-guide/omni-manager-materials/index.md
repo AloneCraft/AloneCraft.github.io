@@ -1,7 +1,7 @@
 ---
 title: Materials tab
 editUrl: false
-description: "The Materials tab of the Omni Manager: how to read the list and state of Materials, how to filter the display, the Details section, and the fact that applying and restoring are gathered in the switch at the top."
+description: "The Omni Manager Materials tab: the shader in use, logarithmic version readiness, scene usage, and list filters."
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/user-guide/">User Guide</a></nav>
@@ -21,9 +21,8 @@ You check in a list which Materials are Standard, which are logarithmic, and whi
 ## Steps
 
 1. In the row of tabs of the Omni Manager, choose "Materials".
-2. With "Show" at the top, narrow down the list.
-3. Type in the search box at the top right to narrow down by Material name and so on.
-4. When you select a row in the list, the contents of that Material appear in "Details" below.
+2. Choose the scope under "Target" at the top, then use search to find Materials by name or Shader.
+3. Click the "Problem" heading to put affected rows first. Hover over a problem to read the reason.
 
 This tab has no buttons such as "Rescan", "Generate", "Validate", "Apply Radial" or "Revert". Generating, applying and restoring are gathered in the switch at the top of the Omni Manager ([Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)).
 
@@ -35,17 +34,14 @@ The list is updated automatically after you open or close a Scene, change the Hi
 
 | Setting | Meaning | Default | Range |
 | --- | --- | --- | --- |
-| Show | Filters the rows shown in the list | All | All, Needs preparation, Problems |
 | Search box | Filters by text | Empty | Any text |
 
-The filter and the search text are kept after a Scene switch. Only the selection of a row that is not in the list after the switch is cleared.
+The search text is kept after a Scene switch. If the selected row is missing from the updated list, its selection is cleared.
 
 ### Summary
 
 | Row | Meaning |
 | --- | --- |
-| Switch target | The contents of "Target" at the top. "Loaded Scenes: N (…)", or the number of targets and exclusions for the whole project |
-| Materials in the list N, Standard N, Radial N | The numbers in the list |
 | Renderers, Cameras, Radial Cameras | The number of target Renderers and Cameras, and the number of Cameras that have a RadialCamera |
 
 ### Columns of the list
@@ -54,21 +50,12 @@ The list has one row for each reference to a Material. Materials with the same n
 
 | Column | Meaning |
 | --- | --- |
-| Material | The name of the Material |
-| Shader in use | The current Shader |
-| Current Shader state | Standard, Radial, or Conversion error / Diagnostic display. Materials that need no conversion, and broken references, are also distinguished |
-| Usage | The number of Renderer slots that use it |
-
-### The Details section
-
-| Setting | Meaning |
-| --- | --- |
-| Asset path | The location of the Material file |
-| Source Shader | The Shader on the Standard side |
-| Logarithmic Shader | The corresponding Shader on the logarithmic side |
-| Logarithmic version status | Whether the logarithmic version can be used. See the table below |
-| Generation source | The original, when that Material is a generated asset |
-| Scene / Object / Slot | The places in loaded Scenes where it is used. When there are none, "No usage in loaded Scenes." |
+| Material | Click the name to select the asset in the Project window |
+| Shader in use | The current Shader name. Bundled and custom Shaders have different icons. Hover to read the full name and generation source |
+| Current Shader state | Standard, Logarithmic, or Conversion error / Diagnostic display. Materials that need no conversion, and broken references, are also distinguished |
+| Logarithmic version status | Whether the logarithmic version is ready to use. See the table below |
+| Usage | The number of Renderer slots that use it. Click the count to see the objects and slots in loaded Scenes |
+| Problem | A short reason when a row needs attention, such as a failed conversion, a missing reference, or an outdated logarithmic Shader in use |
 
 The value of "Logarithmic version status" is decided by the combination with the kind of Shader.
 
@@ -82,23 +69,35 @@ The value of "Logarithmic version status" is decided by the combination with the
 | Diagnostic / Logarithmic | Conversion error / Diagnostic display |
 | Conversion not required / Excluded | Full-screen Shaders that do not depend on the position of objects (Fullscreen, Blit) and Skybox |
 
-Other states you may see are: Needs update, In use / Needs update, Generating..., Generation failed, Conversion not supported, Broken reference, and Hand-edited / Needs confirmation. "In use" means that a logarithmic Shader is assigned to the Material.
+Other states you may see are: Update required, In use / Update required, Generating..., Generation failed, Conversion unsupported, and Missing reference. "In use" means that a logarithmic Shader is assigned to the Material.
 
-For a Material that uses your own Shader, an "Ask AI to Convert in Shaders Tab" button appears in the details. When you press it, you move to the row of that Shader in the [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/).
+Select a Material that uses your own Shader to see "Ask AI to Convert in Shaders Tab" in the list header. The button opens the corresponding row in the [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/).
 
 ## What happens when you change a setting
 
-- If you set "Show" to "Needs preparation", only the Materials that do not have a logarithmic version yet appear. If you set it to "Problems", only the ones that cannot be converted or have broken references appear.
+<details class="omni-fold">
+<summary>Show</summary>
+
+
+- Check the counts in the Shaders tab for items prepared automatically during the switch.
 - If you change "Target" to "Project-wide", all the writable `.mat` files under `Assets/` enter the list. The following are not put in the list, and are shown separately as a count with a reason.
   - `Assets/Radial` (Omni's generated assets: Materials for BRG, Materials for management, and generated Materials). This is because counting them would make "Project-wide" always show "Mixed".
   - Materials whose Shader itself implements logarithmic rendering and has no Standard version. There is nothing to return to Standard and nothing to switch to logarithmic, so they are "Conversion not required / Excluded".
   - Materials in `Packages/`, Materials inside models, and read-only Materials.
 
+</details>
+
 ## Relationship to other features
 
-- When all the "Current Shader state" values are in place, the row for the target scope at the top becomes "Standard" or "Logarithmic". If there is at least one Material with the diagnostic display, it is "Logarithmic (warnings N)".
+<details class="omni-fold">
+<summary>Show</summary>
+
+
+- When all the "Current Shader state" values are in place, the "Switch to" field at the top shows "Standard Rendering" or "Logarithmic Rendering". If there is at least one Material with the diagnostic display, it is "Logarithmic (warnings N)".
 - The preparation state of Cameras, VFX and Renderers appears in the confirmation and the warnings of a switch. What the display at the top of this tab shows is only the Shader state of the Materials in the range you chose.
 - How Materials are rewritten and restored is described in [Managing materials](/en/omni/docs/user-guide/materials/).
+
+</details>
 
 ## Notes
 
@@ -108,7 +107,9 @@ For a Material that uses your own Shader, an "Ask AI to Convert in Shaders Tab" 
 
 ## Related
 
-![The Materials tab. It shows the counts of switch targets, the material list (Material, shader in use, current shader state, use count), and the details area below.](/omni/docs/shared/Images/materials-tab.png)
+![The Materials tab shows each Material and its current Shader on a single row, with a Problem column on the right.](/omni/docs/shared/Images/materials-tab.png)
+
+This image shows an earlier version. The number and layout of the columns differ in the current version.
 
 - [Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)
 - [Managing materials](/en/omni/docs/user-guide/materials/)

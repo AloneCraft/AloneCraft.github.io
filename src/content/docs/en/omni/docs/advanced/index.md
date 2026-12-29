@@ -14,9 +14,9 @@ Every tutorial begins with "What is feasible". Before you read one, use the tabl
 
 | Category | Meaning |
 | --- | --- |
-| Core only | You can try the steps with only the features of the Omni core package (`com.omni.rendering`) |
+| Core only | You can try the steps with only the features of the Omni core package (`com.alonecraft.omni`) |
 | Demo as teaching material | The page explains how an Omni demo is built, then recreates the idea on a small scale with the core package only. Parts inside the demo are specific to the demo and are not public API |
-| Needs experimental features | Needs the experimental features package (`com.omni.rendering.experimental`). **Experimental features are not officially supported** |
+| Needs experimental features | Needs the experimental features package (`com.alonecraft.omni.experimental`). **Experimental features are not officially supported** |
 | Under verification | Describes only what was learned by reading the implementation. Anything not confirmed on a real device is marked "unverified" |
 
 Experimental features can change in API and behavior. Bug fixes and compatibility across versions are not promised. For how to install them, see [Experimental features](/en/omni/docs/user-guide/experimental-features/).

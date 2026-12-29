@@ -22,7 +22,7 @@ description: シェーダーの変換が利用者の目線で何をするか。�
 
 通常は、何もしません。Omni Manager で対数レンダリングへ切り替えると、必要な Shader だけが、自動で作られます。手動の事前の生成は要りません。
 
-1. Omni Manager で、「対数レンダリングへ切り替える」を押します。
+1. Omni Manager の「切り替え先」で「対数レンダリング」を選び、「適用」を押します。
 2. 確認の画面で内容を読み、「対数レンダリングを適用」を押します。
 3. 作られた Shader の状態は、[Shaders タブ](/ja/omni/docs/user-guide/omni-manager-shaders/)で確かめます。
 
@@ -31,7 +31,7 @@ description: シェーダーの変換が利用者の目線で何をするか。�
 | 場面 | 変換 |
 | --- | --- |
 | 標準から対数への切り替え | 走る。必要な Shader だけ |
-| 対数を使う Player のビルドの前 | 走る。対数版を、今の変換器で作り直す |
+| 対数を使う Player のビルドの前 | 走る。足りない対数版を作る。同梱の対数版は、作り直さずに使う。直した自作の Shader は、先に「対数版を更新」で更新する |
 | Asset の取り込み、Editor の起動、Play、対数を使わないビルド | 走らない |
 
 対数を使うビルドとは、Omni Manager が対数を記録している、ビルドする Scene のどれかが有効な RadialCamera か RadialCameraToggle を持つ、または、Omni が `Assets/Radial` に作った Asset を参照している、のどれかに当たるビルドです。
@@ -48,9 +48,10 @@ description: シェーダーの変換が利用者の目線で何をするか。�
 
 - 元の Shader と HLSL のファイルは、書き換えません。変更していない Package の include は、複製せず、元の `Packages/...` を参照します。
 - 標準へ戻すと、元の Shader へ戻ります。
-- 生成した物の GUID は、`ProjectSettings/Omni/Generated.manifest.json` が保ちます。再生成しても、同じ GUID で上書きするので、参照は切れません。
+- 生成した Shader と HLSL の GUID は、元の Asset の GUID から計算します。`Assets/Radial` を消して作り直しても、元のファイルを移動しても、同じ GUID になるので、参照は切れません。Omni が作る Material の複製も同じです。ただし、組み込みや Package の Material の複製に自分で加えた編集は、`Assets/Radial` を消すと失われます([マテリアルの管理](/ja/omni/docs/user-guide/materials/))。
+- 対数のまま保存した Material が使う Shader が `Assets/Radial` に無いときは、対数へ切り替えるときと、ビルドの前に、作り直します。
 - 生成した本文に、日時や、開発した機械の絶対のパスは入りません。
-- 生成した物を、手で編集すると、出力のハッシュが合わないとして、上書きを止めます。
+- 生成した物は、手で編集しません。自作の Shader の対数版への編集は、次の更新で上書きされます。同梱の対数版を編集すると、中身が合わないとして、切り替えやビルドの前に止まります。
 
 ## 設定項目
 
@@ -62,6 +63,10 @@ description: シェーダーの変換が利用者の目線で何をするか。�
 | Shader Graph の「確認済みにする」 | 視線の警告を、あなたの宣言で止める | なし | [Shaders タブ](/ja/omni/docs/user-guide/omni-manager-shaders/) |
 
 ## 設定を変えたときの結果
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 ### 変換が足す物
 
@@ -117,16 +122,24 @@ description: シェーダーの変換が利用者の目線で何をするか。�
 
 すべての Pass に、写像を注入できなかった Shader(例: Scene の深度を読む水の Shader)は、診断表示になります。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - Material がどう替わるかは、[マテリアルの管理](/ja/omni/docs/user-guide/materials/)にあります。
 - どの Shader に対応するかは、[シェーダーの管理](/ja/omni/docs/user-guide/shaders/)にあります。
 - 自作の Shader を対数に対応させる書き方の規則は、開発者ガイドにあります: [自作シェーダーを対数に対応させる](/ja/omni/docs/developer/custom-shaders/)。AI に書き換えさせる方法は、[AI でシェーダーを変換する](/ja/omni/docs/developer/ai-shader-conversion/)にあります。
 - 変換の仕組みは、技術仕様の[シェーダーの変換](/ja/omni/docs/technical/shader-conversion/)にあります。
 
+</details>
+
 ## 注意
 
-- 対象は、Unity 6000.6 と URP 17.6 の Forward と Forward+ です。Deferred、2D、Built-in、HDRP の Shader は、対象外です。変換した Pass は、Shader Model 4.5 を必要とします。
+- 対象は、Unity 6.7(6000.7)と URP 17.7 の Forward と Forward+ です。Deferred、2D、Built-in、HDRP の Shader は、対象外です。変換した Pass は、Shader Model 4.5 を必要とします。
 - 「変換が通ったこと」と「対数で正しく描けること」は、別です。描画は、遠い距離の実際の画面で、確かめてください。
 - 手書きの Shader の変換は、URP が頂点位置を作る関数の呼び出しへ、写像を差し込む方式です。その関数を通さずに頂点を作る Shader は、写像が入りません。
 - Unity や URP が、Omni の検証した範囲より新しいと、書き換えの位置が合わず、変換が止まることがあります([シェーダーの管理](/ja/omni/docs/user-guide/shaders/))。

@@ -38,6 +38,12 @@ public sealed class RadialObserverChannelGuard : MonoBehaviour
 
 Cinemachine と Input System が無い環境では、コンパイルの対象から外れます。詳しくは [Radial 観察カメラ](/ja/omni/docs/user-guide/observer-camera/) を見てください。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=observer&amp;type=radial-observer-channel-guard" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=observer&type=radial-observer-channel-guard)
+
 ## Inspector の項目
 
 - **Slot** (`m_Slot`、`RadialObserverSlot`)  

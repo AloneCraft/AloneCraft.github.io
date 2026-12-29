@@ -10,7 +10,7 @@ Shader Graph の **Scene Depth** ノードで、画面に描かれた物体ま�
 
 ## 接触部分の透明度を調べる
 
-自分の面と背後の面を同じ距離だけ動かします。透明度まで変わるなら、比較に使った二つの深度とフェード幅が同じ単位かを確認してください。
+床を左右に動かすと、粒子との間隔が変わります。「カメラから粒子まで」を変えると、間隔を保ったまま全体が遠ざかります。不透明度まで変わる右の絵は、比べた深度の差とフェード幅の単位がそろっていません。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/rendering-examples/index.html?case=fade" title="接触部分の透明度を調べる" loading="lazy" height="585"></iframe>
 
@@ -79,19 +79,31 @@ Depth Fade に、Omni の設定項目はありません。次の設定は、標�
 | --- | --- | --- | --- |
 | Scene Depth ノードの Sampling Mode | Eye（前方への奥行き、m）、Linear01（0～1）、Raw（Graph の深度パラメーターで符号化した値） | Shader Graph の設定のとおり | Eye、Linear01、Raw |
 | Camera の Depth Texture | Scene Depth を読むために要る | Camera の設定のとおり | オン・オフ |
-| RadialCamera の論理 Far Clip(`farClip`) | 全画面の Graph で、Linear01 の基準と、何も描かれていない画素の距離を決める | 約 3.96×10²⁸ m(実質的に無制限) | 論理 Near Clip より大きい値 |
+| RadialCamera の論理 Far Clip(`farClip`) | 全画面の Graph で、Linear01 の基準と、何も描かれていない画素の距離を決める | 約 3.96×10²⁸ m(実質的に無制限)。Omni Manager が自動で付けたときは、元の Camera の Far | 論理 Near Clip より大きい値 |
 
 ## 設定を変えたときの結果
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - **Sampling Mode を Raw にする**と、変換済みの Scene Depth が返す値は Graph 用の深度です。ここに H2 の復号を重ねないでください。メートルでフェード幅を指定するときは Eye を使います。
 - **Linear01 を使う(全画面の Graph)**: 論理 Far Clip を既定のままにすると、ほとんどの画素で 0 に近い値になります。距離で決まる効果を作るときは、論理 Far Clip を設定するか、Eye を使います。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - **Soft Particle**: 同じ考え方(深度を物理の距離へ戻す)を、VFX Graph の Soft Particle にも使っています([Soft Particle](/ja/omni/docs/user-guide/soft-particles/))。
 - **Decal**: Decal の Projector は、この置き換えの対象外で、別の方法で受け面の位置を復元します([Decal](/ja/omni/docs/user-guide/decals/))。
 - **Shader Graph の変換**: Graph の変換の範囲と、警告の読み方は、[Shader Graph](/ja/omni/docs/user-guide/shader-graph/) を読んでください。
 - **ポストプロセス**: 深度を読む標準の効果(SSAO など)は、[ポストプロセスと Motion Vectors](/ja/omni/docs/user-guide/post-processing/) を読んでください。
+
+</details>
 
 ## 注意
 

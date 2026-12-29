@@ -34,6 +34,12 @@ The values a channel holds depend on its kind ([PoseBakeChannelKind](/en/omni/do
 
 Create one with `CreateForBake` and write samples with the `Write*` methods. The `Write*` methods do not check the index; writing an out-of-range index, or a value the kind does not hold, throws an exception. To read, use the `TryRead*` methods or [PoseBakeSampler](/en/omni/docs/api/csharp/runtime/sequencer/pose-bake-sampler/). See [Sequencer and Pose Bake](/en/omni/docs/user-guide/sequencer/) for the steps.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&amp;type=pose-bake-channel" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&type=pose-bake-channel)
+
 ## Inspector fields
 
 - **Target Path** (`m_TargetPath`, `string`, default `""`)  

@@ -38,7 +38,7 @@ Streaming は VirtualGeometry の部品の一部として入ります。DOTS Rad
 
 ## 入れ方
 
-実験的機能は、Omni 本体(`com.omni.rendering`)とは別のパッケージ `com.omni.rendering.experimental`(表示名「Omni Experimental」)で配ります。本体と同じ版を使います。
+実験的機能は、Omni 本体(`com.alonecraft.omni`)とは別のパッケージ `com.alonecraft.omni.experimental`(表示名「Omni Experimental」)で配ります。本体と同じ版を使います。
 
 1. 先に Omni 本体を入れます。
 2. Package Manager の「Add package from tarball」で、`Omni.Experimental-<版>.tgz` を選びます。Omni 本体の版と同じものを選びます。
@@ -53,7 +53,7 @@ VoidDebris の数万個のブロックと、DOTS のデモには、Entities、Un
 - `com.unity.physics`(VoidDebris 用)
 - `com.unity.entities.graphics`(DOTS のデモ用)
 
-確かめた範囲は次のとおりです(Unity `6000.6.8f1`、空のプロジェクト、Editor のバッチ実行)。本体だけ、本体と Experimental、Samples を取り込んだ状態、Entities などを足した状態の、どの組み合わせでも、コンパイルのエラーと警告は出ませんでした。4 つのデモ Scene は、欠けたスクリプトなしで開きました。Play して描画することは、この確認では行っていません。
+確かめた範囲は次のとおりです(Unity `6000.6.8f1`、空のプロジェクト、Editor のバッチ実行)。本体だけ、本体と Experimental、Samples を取り込んだ状態、Entities などを足した状態の、どの組み合わせでも、コンパイルのエラーと警告は出ませんでした。4 つのデモ Scene は、欠けたスクリプトなしで開きました。Play して描画することは、この確認では行っていません。この確認は、今の対応版(`6000.7.1f1`)より前の版での記録です。
 
 実験的機能のアセンブリ(asmdef)は、自動では参照されません(`autoReferenced: false`)。自分のスクリプトから使うときは、使う側の asmdef の Assembly Definition References へ、明示的に足してください。
 
@@ -88,8 +88,8 @@ GameObject に `VirtualObjectBehaviour` を付け、Inspector で段の一覧を
 
 ### VoidMegastructure と VoidDebris(デモ)
 
-- `Assets/Omni/Experimental/Demos/VoidMegastructure/VoidMegastructure.unity` を開いて Play すると、原点のまわりに構造物が作られ、近づくと細かくなります。
-- `Assets/Omni/Experimental/Demos/VoidDebris/VoidDebris.unity` を開いて Play すると、ブロックの塊が作られます。Editor では自動では切り出しません。Player では 6 秒ごと、またはクリックで、前方を球で切り出して飛ばします。
+- `Assets/Samples/Omni Experimental/<版>/Void Megastructure and Debris/VoidMegastructure/VoidMegastructure.unity` を開いて Play すると、原点のまわりに構造物が作られ、近づくと細かくなります。
+- `Assets/Samples/Omni Experimental/<版>/Void Megastructure and Debris/VoidDebris/VoidDebris.unity` を開いて Play すると、ブロックの塊が作られます。Editor では自動では切り出しません。Player では 6 秒ごと、またはクリックで、前方を球で切り出して飛ばします。
 
 ### ProceduralTree
 
@@ -103,8 +103,8 @@ GameObject に `VirtualObjectBehaviour` を付け、Inspector で段の一覧を
 
 ### DOTS Radial(研究用のデモ)
 
-- `Assets/Omni/Experimental/Demos/Dots/DotsRadialResearchBase.unity` は、標準 URP の 3D シェーダー 17 種の対数版を、DOTS の描画データで並べます。
-- `Assets/Omni/Experimental/Demos/Dots/DotsRadialRouteComparison.unity` は、同じ物を GameObject で描いた場合と DOTS で描いた場合で比べます。
+- `Assets/Samples/Omni Experimental/<版>/DOTS Radial Research/Dots/DotsRadialResearchBase.unity` は、標準 URP の 3D シェーダー 17 種の対数版を、DOTS の描画データで並べます。
+- `Assets/Samples/Omni Experimental/<版>/DOTS Radial Research/Dots/DotsRadialRouteComparison.unity` は、同じ物を GameObject で描いた場合と DOTS で描いた場合で比べます。
 
 **Omni 0.1 は、DOTS と Entities Graphics で描く物体の対数レンダリングを止めます**(切替と Player のビルドの前に止まります)。このデモは、その先を探るためのものです。
 
@@ -114,12 +114,24 @@ GameObject に `VirtualObjectBehaviour` を付け、Inspector で段の一覧を
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 設定ごとの結果は、保証しません。
+
+</details>
 
 ## ほかの機能との関係
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - 本体の機能([Scene BRG](/ja/omni/docs/user-guide/scene-brg/)、[Terrain と草木](/ja/omni/docs/user-guide/terrain/)など)と混ぜずに、別の機能として扱ってください。
 - 対応表の「実験的」は、配るが正式にはサポートしない状態の呼び名です([対応表](/ja/omni/docs/support/compatibility/))。
+
+</details>
 
 ## 注意
 

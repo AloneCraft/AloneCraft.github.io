@@ -34,13 +34,13 @@ Inspect the pixels where the floor meets the wall. Locate the disagreement, then
 
 | Item | Impact | Status |
 | --- | --- | --- |
-| [Depth breaks for very long objects and very large surfaces](#depth-breaks-for-very-long-objects-and-very-large-surfaces) | Long objects and large surfaces are drawn in front of nearby objects. | Not fixed |
+| [Depth breaks for very long objects and very large surfaces](#depth-breaks-for-very-long-objects-and-very-large-surfaces) | Long objects and large surfaces are drawn in front of nearby objects. | Depends on the drawing path and environment |
 | [A huge sphere looks angular](#a-huge-sphere-looks-angular) | The shape of Jupiter-sized or Saturn-sized spheres. | Not fixed (known limit) |
 | [Distant-only lights do not light objects](#distant-only-lights-do-not-light-objects) | Distant point lights and spotlights, seen from a camera outside their range. | Not fixed (warning shown) |
 | [Shadows of SpeedTree and unconverted custom Shaders far from the origin](#shadows-of-speedtree-and-unconverted-custom-shaders-far-from-the-origin) | Shadows fall into a different space when outside the safety zone. | Not fixed |
 | [The VFX cube output cannot be confirmed in the verification Module Scene](#the-vfx-cube-output-cannot-be-confirmed-in-the-verification-module-scene) | VFXBasicCubeOutput | Under investigation |
 | [Batch rendering is rejected due to cbuffer layout in the non-DOTS Shader](#batch-rendering-is-rejected-due-to-cbuffer-layout-in-the-non-dots-shader) | After an Editor reload | Planned for 0.2.0 |
-| [Light Probe baked-space support](#light-probe-baked-space-support) | Scenes where the display Root has been moved | Planned for 0.2.0 |
+| [Light Probe baked-space support](#light-probe-baked-space-support) | Drawing other than Scene BRG, in Scenes where the display Root has been moved | Planned for 0.2.0 |
 | [The first switch to logarithmic rendering is slow](#the-first-switch-to-logarithmic-rendering-is-slow) | Large projects, where the first switch takes time | Under investigation |
 | [Fine differences in Terrain grass and trees](#fine-differences-in-terrain-grass-and-trees) | Origin of the wind motion, and differences in outlines | Under investigation |
 | [Areas not verified](#areas-not-verified) | See the table below. | Not verified / suspected (not reproduced) |
@@ -56,7 +56,7 @@ Inspect the pixels where the floor meets the wall. Locate the disagreement, then
 - **Workaround**: Build large surfaces by subdividing them finely. For example, splitting one Scene's floor into 200 by 200 gave the same image as standard. Split long objects into sections. Place objects far from the origin at Logical positions, not baked into the Mesh.
 - **Status**: Depends on the drawing path.
   - **Scene BRG (batch rendering) on DX12**: Depth is built per pixel from the intersection of the surface and the line of sight (the face-plane method). Long objects are drawn correctly up to the limits of the verification Scene above.
-  - **Normal rendering (generated Lit and other Shaders)**: Not fixed. In a prototype of the face-plane method, the 500 km span stayed correctly hidden, but it has not been adopted. Adopting it requires regenerating all generated assets, handling non-flat surfaces, checking the precision of the distance calculation, and measuring the load.
+  - **Normal rendering (generated Lit and other Shaders)**: The converted URP Lit, Simple Lit, Baked Lit and Unlit use the face-plane method on Direct3D 12 and Vulkan. The limits above were measured with Scene BRG, not with normal rendering. Shaders without the face-plane method, and environments such as WebGPU and Metal, are not fixed.
 
 ## A huge sphere looks angular
 
@@ -82,7 +82,7 @@ Inspect the pixels where the floor meets the wall. Locate the disagreement, then
 ## The VFX cube output cannot be confirmed in the verification Module Scene
 
 - **Symptom**: The VFX Graph `VFXBasicCubeOutput` (cube output) drew zero pixels in the verification Module Scene, at both near and far distances, during Play in Unity 6.6.
-- **Checked**: In another verification Scene with the same output (`Vfx_05_UnlitCube`), the cube is drawn in both Edit and Play, and its shape and color matched the CPU reference. It was also not drawn with the Omni patch removed, so the Omni patch was confirmed not to be the cause. The cause is thought to lie in Unity 6.6's VFX Graph (the experimental output) or in how the verification Scene is built, but this is not confirmed.
+- **Checked**: In another verification Scene with the same output (`Vfx_05_UnlitCube`), the cube is drawn in both Edit and Play, and its shape and color matched the CPU reference. It was also not drawn with the Omni patch removed, so the Omni patch was confirmed not to be the cause. The cause is thought to lie in Unity 6.6's VFX Graph (the experimental output) or in how the verification Scene is built, but this is not confirmed. In the guarantee-table scoring with Unity 6000.7.1f1 and URP 17.7.0 (2026-12-28), standard and logarithmic rendering also both drew zero pixels.
 - **Workaround**: For cube output, check standard and logarithmic drawing in the Scene you use.
 - **Status**: Under investigation.
 
@@ -95,7 +95,7 @@ Inspect the pixels where the floor meets the wall. Locate the disagreement, then
 
 ## Light Probe baked-space support
 
-- **Content**: In 0.1.0, the Light Probe reference position in normal rendering (Legacy) was fixed. Support for a baked space for logarithmic rendering, and integration into all drawing paths (Skinned Mesh, Light Probe Proxy Volume, the interpolation position in Scene BRG, and Scenes where the display Root has been moved away from the baked space), is planned for 0.2.0.
+- **Content**: In 0.1.0, the Light Probe reference position in normal rendering (Legacy) was fixed. For Mesh Renderers drawn with Scene BRG, the interpolation position is mapped back to the baked space ([Light Probes](/en/omni/docs/user-guide/light-probes/)). Integration into the remaining paths (normal rendering, Skinned Mesh and Light Probe Proxy Volume) is planned for 0.2.0.
 - **Current limit**: The center of the reference position for moving objects is not updated after it is applied.
 - **Workaround**: For Scenes with objects lit by Light Probes, draw them with Scene BRG (Forward+). Bake Lightmaps and Light Probes near the origin (inside the 10,000 m safety zone). See [Rendering and lighting symptoms](/en/omni/docs/support/troubleshooting/rendering-and-lighting/).
 - **Status**: Planned for 0.2.0.
@@ -103,8 +103,8 @@ Inspect the pixels where the floor meets the wall. Locate the disagreement, then
 ## The first switch to logarithmic rendering is slow
 
 - **Symptom**: The first time you switch a project to "Logarithmic Rendering", it may take a long time.
-- **Checked**: In the developers' measurement, a large sample project (Unity 6000.6.4f1) took 112 seconds to switch. Part of this time was spent reimporting VFX. A fix that limits the reimport to the VFX in use was added, but it has not been measured again yet. The main cause of the remaining time has not been decided.
-- **Workaround**: Assume that the first switch takes time, and do it at a break point in your work. In a project that uses VFX, you can check the number of "VFX without a patch" and the reimport operation in the Shader tab of the Omni Manager.
+- **Checked**: In the developers' measurement, a large sample project (Unity 6000.6.4f1) took 112 seconds to switch. Part of this time was spent reimporting VFX. This figure is from a version before logarithmic copies of VFX were used. The current version, which uses copies, has not been measured yet. It imports each VFX used in logarithmic rendering twice, once for the original and once for the copy. The main cause of the remaining time has not been decided.
+- **Workaround**: Assume that the first switch takes time, and do it at a break point in your work. In a project that uses VFX, you can check the number of VFX without a logarithmic copy in the Shaders tab of the Omni Manager.
 - **Status**: Under investigation.
 
 ## Fine differences in Terrain grass and trees

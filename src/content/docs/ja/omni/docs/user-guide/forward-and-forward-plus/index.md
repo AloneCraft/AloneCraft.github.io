@@ -63,9 +63,15 @@ Forward を使っているときは、デモの HUD と Omni Manager に、次�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Forward から Forward+ へ変えると、一括描画の物体にも点光源・スポットライトとその影が当たり、Scene BRG が使われます。
 - Forward+ から Forward へ変えると、Scene BRG が止まり、通常の描画になります。追加ライトは当たりますが、反射と Light Probe の選び方が標準とずれることがあります。
 - Deferred の Renderer があると、使っていなくても、`RadialCamera` を含む Scene の Player のビルドが止まります。理由は、URP が Deferred の Renderer が 1 つでもあると、全シェーダーに GBuffer の Pass を足して variant を増やすためです。ビルド対象の品質レベルが参照する URP 資産の Renderer を、Forward か Forward+ にしてください。
+
+</details>
 
 ## 検証用 Scene
 
@@ -78,8 +84,14 @@ Forward を使っているときは、デモの HUD と Omni Manager に、次�
 
 ## ほかの機能との関係
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - 一括描画は[Scene BRG](/ja/omni/docs/user-guide/scene-brg/)、照明の考え方は[ライティング](/ja/omni/docs/user-guide/lighting/)です。
 - Light Probe で照らす物がある Scene は、Scene BRG(Forward+)で描いてください([Light Probe・APV・Lightmap](/ja/omni/docs/user-guide/light-probes/))。
+
+</details>
 
 ## 注意
 

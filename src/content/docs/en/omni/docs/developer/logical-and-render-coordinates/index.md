@@ -20,7 +20,7 @@ Omni has two kinds of coordinates. **Logical coordinates** (unmapped) are positi
 
 ![A square grid in logical space, mapped per vertex, and mapped with one scale at its origin](/omni/docs/shared/Diagrams/rigid-anchor-grid.svg)
 
-All three panels show a schematic side view. The Radial Camera eye is to the left, and the bottom arrow runs from nearer to farther away. The orange diamond marks **the grid object's local origin**. The two mapped grids are aligned at that point and shown at the same magnification.
+All three panels show a schematic side view. The Radial Camera eye is to the left, and the bottom arrow runs from nearer to farther away. The diamond marks **the grid object's local origin**. The two mapped grids are aligned at that point and shown at the same magnification.
 
 | Diagram label | What the panel shows |
 | --- | --- |
@@ -252,6 +252,10 @@ The value that Unity's `Transform` holds as `float` is a proxy made from the Log
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | Mapping and unmapping | `Assets/Omni/Core/Runtime/RadialSettings.cs` | `TryMap`, `TryUnmap`, `TryMapDistance`, `TryUnmapDistance`, `TryProject`, `TryGetLog2Scale`, `FromDriver` |
@@ -259,6 +263,8 @@ The value that Unity's `Transform` holds as `float` is a proxy made from the Log
 | What the information contains | `Assets/Omni/Core/Runtime/Rendering/Radial/ViewSnapshot.cs` | `WarpCenter`, `Settings`, `IsRadialActive`, `IsEyeAtWarpCenter` |
 | Values passed to the drawing side | `Assets/Omni/Core/Documentation/ShaderApi.md` | "External draw paths" |
 | Safe range (the range that needs a proxy) | `Assets/Omni/Core/Runtime/Render/Logical/PhysicalSafety.cs` | `DefaultLimit` |
+
+</details>
 
 ## Related
 

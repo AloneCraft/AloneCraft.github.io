@@ -16,7 +16,7 @@ The conclusion first.
 | --- | --- |
 | LODGroup switching uses the unmapped distance (the logical distance) | **Reading the implementation suggests so. Unverified on a real device** |
 | A LODGroup at huge coordinates (outside the safe zone) is given the correct relative distance and size | The implementation exists and there is a unit test. The test was not run in writing this page |
-| LODGroup of objects drawn by Scene BRG | **Unverified** (no LOD-specific processing could be found in the Scene BRG implementation) |
+| LODGroup when Scene BRG is active | A Mesh Renderer listed in a `LODGroup` on the same GameObject or one of its ancestors is excluded from automatic Scene BRG registration. Unity's LOD selection and CrossFade work through the regular rendering path. |
 | A real-device measurement of the distance at which it switches | **Unverified** (not measured) |
 
 ## Distinguish two distances before measuring a transition
@@ -87,7 +87,7 @@ If you want to check in your own environment, use the following steps. The resul
 3. Place the first one near the origin (inside the safe zone) and the second 100,000 m or more from the origin (outside the safe zone).
 4. Switch to logarithmic rendering ([Switch to logarithmic rendering](/en/omni/docs/quick-start/switch-to-radial/)), move the camera closer, and record the distance at which the color changes.
 5. Compare with the distance computed with the formula above. If both places switch at the same distance, it agrees with the hypothesis.
-6. Also compare whether you get the same result in a Scene that uses Scene BRG (Forward+) and one that does not (Forward).
+6. Check that you get the same result in a Scene that uses Scene BRG (Forward+). Renderers in a `LODGroup` are excluded from Scene BRG, so normal rendering is used in both cases.
 
 ## Separately: the experimental VirtualObject
 
@@ -101,7 +101,7 @@ VirtualObject (VO) is an experimental feature that switches the way something is
 - The default for the level's anti-flicker margin (`hysteresis`) is 1.25.
 - The entry points of VirtualObject are `VirtualObjectBehaviour`, which builds the list of levels in the Inspector, and `VirtualObjectSelector`, used from code.
 
-How to install and use it is in the VirtualObject section of [Experimental features](/en/omni/docs/user-guide/experimental-features/). The VoidMegastructure demo (`Assets/Omni/Experimental/Demos/VoidMegastructure/VoidMegastructure.unity`) uses one VO per cell.
+How to install and use it is in the VirtualObject section of [Experimental features](/en/omni/docs/user-guide/experimental-features/). The VoidMegastructure demo (`Assets/Samples/Omni Experimental/<version>/Void Megastructure and Debris/VoidMegastructure/VoidMegastructure.unity`) uses one VO per cell.
 
 ## Why the settings are what they are
 
@@ -121,7 +121,7 @@ How to install and use it is in the VirtualObject section of [Experimental featu
 - If you do not put the LODGroup under a Logical Transform, Omni does not pass relative values even at huge coordinates. In a large world, put it under a Logical Transform ([Build a large world](/en/omni/docs/advanced/large-world/)).
 - 2D (Sprite and so on) is outside the scope of logarithmic rendering.
 - DOTS / Entities Graphics objects are outside the scope of Omni 0.1's logarithmic rendering.
-- The LOD of objects drawn by Scene BRG is unverified. When you use it, check in your own environment with the steps above.
+- When a Mesh Renderer appears in a `LODGroup` on the same GameObject or one of its ancestors, Scene BRG skips automatic registration. Unity's LOD selection and CrossFade work through the regular rendering path. [Scene BRG (batched drawing)](/en/omni/docs/user-guide/scene-brg/)
 
 ## Related
 

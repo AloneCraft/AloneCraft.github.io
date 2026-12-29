@@ -18,6 +18,10 @@ Omni は、**カメラ 1 台ごとに写像の値を CPU で 1 回準備し、�
 
 ## 記号
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 記号 | 意味 | 単位 |
 | --- | --- | --- |
 | $\mathbf{p}$ | 物体の点の位置(論理空間、写像前) | m |
@@ -27,6 +31,8 @@ Omni は、**カメラ 1 台ごとに写像の値を CPU で 1 回準備し、�
 | $M$ | View Scale。$M = n / n_L$($n$ は Camera の Near、$n_L$ は論理 Near) | Unity の距離の単位 ÷ m |
 | $n_{hw},\ f_{hw}$ | 描画の間だけ Camera に設定するハードウェアの Near と Far(描画空間) | Unity の距離の単位 |
 | $\mathbf{p}'$ | 写像後の相対位置(描画空間) | Unity の距離の単位 |
+
+</details>
 
 ## 定義
 
@@ -42,7 +48,7 @@ Omni は、**カメラ 1 台ごとに写像の値を CPU で 1 回準備し、�
 | 4 | Unity 標準のカリング。カメラごとに作った保守的な Bounds(写像後の位置を必ず含む箱)を使う | 描画空間 |
 | 5a〜5e | 描画経路ごとに、値を物体へ渡して描画命令を出す(下の表) | — |
 | 6 | 頂点の写像 $\mathbf{p}' = \hat{\mathbf{u}}\,F(d)$ | 描画空間 |
-| 7 | 画素ごとに写像した深度を `SV_Depth` へ書く([深度バッファと深度の精度](/ja/omni/docs/technical/depth/)) | 描画空間 |
+| 7 | 画素ごとに求めた深度を `SV_Depth` へ書く([深度バッファと深度の精度](/ja/omni/docs/technical/depth/)) | 描画空間 |
 | 8 | 照明は写像前の物理の位置で計算する([ライティングを評価する空間](/ja/omni/docs/technical/lighting-space/)) | 物理の位置 |
 | 9 | Game View、Scene View、Player、Scene View の Picking([Picking と選択](/ja/omni/docs/technical/picking/)) | — |
 
@@ -71,25 +77,28 @@ Omni は、**カメラ 1 台ごとに写像の値を CPU で 1 回準備し、�
 | 5a 通常の Renderer | Radial 対応の Material を持つ MeshRenderer など | 不透明の普通の MeshRenderer は、カメラで共有する値と Unity の物体の行列だけで描く(カメラごとに Renderer を走査しない)。Logical Transform の下の物と特殊な物は、Renderer ごとの MaterialPropertyBlock に仮数と指数を書く | Logical Transform の下で Material が Radial に対応しない物は、写像するカメラでは描かない([Fail Closed の方針](/ja/omni/docs/technical/fail-closed/)) |
 | 5b Scene BRG | Scene の Renderer を BatchRendererGroup でまとめて描く([Scene BRG](/ja/omni/docs/user-guide/scene-brg/)) | GPU のバッファに物体ごとの値を置き、カリングのときに ViewSnapshot を読む | URP Forward の Renderer で描くカメラがある間は使わず、5a で描く([Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)) |
 | 5c Terrain | Terrain の地表 | 保存しない区画(patch)を作って描く | 5 レイヤー以上の Terrain は区画を作らず、Unity の Terrain のまま描く。写像しないカメラの間は区画を隠す([Terrain](/ja/omni/docs/user-guide/terrain/)) |
-| 5d VFX Graph | Visual Effect の出力 | 取り込みのときに出力シェーダーへ注入した処理が、カメラで共有する値を読む。原点から遠い VFX は、カメラごとの表(最大 32 個)から値を読む | Renderer の MaterialPropertyBlock は VFX の出力に届かない([VFX Graph](/ja/omni/docs/user-guide/vfx-graph/)) |
+| 5d VFX Graph | Visual Effect の出力 | 対数用の写しに足した処理が、カメラで共有する値を読む。原点から遠い VFX は、カメラごとの表(最大 32 個)から値を読む | Renderer の MaterialPropertyBlock は VFX の出力に届かない([VFX Graph](/ja/omni/docs/user-guide/vfx-graph/)) |
 | 5e 外部描画経路 | Omni が集めない独自の描画 | `ExternalDrawPaths.Register` で要件を登録し、カメラごとの値を使う([外部描画経路](/ja/omni/docs/developer/external-draw-paths/)) | Picking、Omni が管理する影、比較表示の一部は、外部経路では使えない |
 
 ### CPU と GPU の分担
 
-![CPU の列に 1〜5、GPU の列に 6〜10 の式がある図。2・3・4 から GPU の列へ矢印があり、m, k、log₂M、n_hw, f_hw を渡す。](/omni/docs/shared/Diagrams/gpu-cpu-split.svg)
+![CPU の列に 1〜4、GPU の列に 5〜9 の式がある図。2 と 3 から GPU の列へ矢印があり、m, k と n_hw, f_hw を渡す。](/omni/docs/shared/Diagrams/gpu-cpu-split.svg)
 
 | 番号 | 側 | すること |
 | --- | --- | --- |
 | 1 | CPU | 物体と写像の中心の差 $\Delta\mathbf{p}$ を、192 bit の固定小数点(Q95.96)で求める([論理数値の表現と精度](/ja/omni/docs/technical/logical-numbers/)) |
 | 2 | CPU | $\Delta\mathbf{p}$ を仮数 $\mathbf{m}$ と指数 $k$ に分ける。巨大な絶対座標は `float` にしない |
-| 3 | CPU | $\log_2 M$ を求める。$M$ そのものは渡さない |
-| 4 | CPU | ハードウェアの Near と Far を決める。Far と Near の比は $2^{20}$ 以下に収める([数値と幾何の限界](/ja/omni/docs/technical/limits/)) |
-| 5 | CPU | Unity 標準のカリングへ渡す保守的な Bounds を作る |
-| 6〜8 | GPU | 頂点ごとに写像の量 $x$ と写像後の距離 $F$ を求め、クリップ空間へ投影する |
-| 9 | GPU | 画素ごとに写像をもう一度計算し、深度を書く |
-| 10 | GPU | 物理の位置で照明を計算する。法線はヤコビ行列 $J$ の逆転置で変換する |
+| 3 | CPU | ハードウェアの Near と Far を決める。Far と Near の比は $2^{20}$ 以下に収める([数値と幾何の限界](/ja/omni/docs/technical/limits/)) |
+| 4 | CPU | Unity 標準のカリングへ渡す保守的な Bounds を作る |
+| 5〜7 | GPU | 頂点ごとに写像の量 $x$ と写像後の距離 $F$ を求め、クリップ空間へ投影する |
+| 8 | GPU | 画素ごとに写像をもう一度計算し、深度を書く |
+| 9 | GPU | 物理の位置で照明を計算する。法線は、写像の前の、物体の回転と拡大縮小で変換する。写像のヤコビ行列 $J$ は使わない |
 
 ## 実装の式
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 ### カメラで共有する値
 
@@ -118,9 +127,13 @@ GPU が写像へ入れる量は $x = \log_2\lVert\mathbf{m}\rVert + k + \log_2 M
 
 ### Renderer の Bounds
 
-写像を使う間、`Renderer.bounds` は、描画するカメラごとに書き換わる保守的な Bounds です。物理の範囲ではありません。交差・包含・距離などの判定には、元の Mesh の Bounds を Transform で変換した値を使います。`Renderer.bounds` を使うと、直前に描いたカメラによって結果が変わります。
+写像を使う間、`Renderer.bounds` は描画するカメラによって変わります。交差・包含・距離の判定には、描画用の変更を受ける前の物理範囲を使います。
+
+URP Forward で、カメラ自身を写像の中心とする単眼の透視投影では、通常の描画距離でカリングできる Mesh に物理 Bounds を使います。通常の Unity の骨格を使い、全材質が不透明な `SkinnedMeshRenderer` も対象です。骨の動きに追従する現在の Bounds や外部で指定した Bounds を使うため、カリング用に広げた箱が離れた Reflection Probe と重なっても反射の選択に影響しません。透明な材質を含む骨格には、描画順を保つために写像後の中心を使います。
 
 通常の Renderer がカメラ別の Bounds を使い、Light Probes が `Blend Probes`、Anchor Override が未設定、静的 Lightmap が未割り当ての場合、Omni は切り替え前の Bounds の中心を保ちます。カリング用の箱をその中心から広げて、写像後の形状を含めます。Unity はこの中心で Light Probe を評価します。
+
+</details>
 
 ## 限界
 
@@ -131,6 +144,10 @@ GPU が写像へ入れる量は $x = \log_2\lVert\mathbf{m}\rVert + k + \log_2 M
 - 2D の Renderer(Sprite など)は写像しません。
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -147,6 +164,8 @@ GPU が写像へ入れる量は $x = \log_2\lVert\mathbf{m}\rVert + k + \log_2 M
 | 保守的な Bounds | `Assets/Omni/Core/Runtime/Render/RadialRendererBoundsRegistry.cs` | クラスの注記 |
 | 曲線の値の成分 | `DevelopmentDocs/Architecture.md` | 「描画経路」 |
 | モジュールの分担とデータの流れ | `DevelopmentDocs/Architecture.md` | 「データフロー」 |
+
+</details>
 
 ## 関連
 

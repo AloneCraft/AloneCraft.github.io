@@ -12,21 +12,21 @@ Before you install Omni, check the Unity, URP and Input System versions and the 
 
 | Item | Required version | Version used for development and testing |
 | --- | --- | --- |
-| Unity | `6000.6.0f1` or later | `6000.6.12f1` |
-| Universal Render Pipeline (URP) | `17.6.0` | `17.6.0` |
-| Input System | `1.20.1` or later | `1.20.1` |
+| Unity | `6000.7.1f1` or later in the 6000.7 series | `6000.7.1f1` |
+| Universal Render Pipeline (URP) | `17.7.0` | `17.7.0` |
+| Input System | `6.7.0` or later | `6.7.0` |
 | Main verification environment | Windows Editor and Windows Player | |
 
 - Core depends on Visual Effect Graph. Install Timeline or Cinemachine when using the corresponding integration.
 - Entities and Entities Graphics are optional. DOTS checks are enabled only when they are installed.
-- With a newer Unity or URP than the versions above, the place where Omni rewrites URP Shaders may not match, and conversion may stop. Unity 7.0 (URP `17.7.0`) is not supported.
+- With a newer Unity or URP than the versions above, the place where Omni rewrites URP Shaders may not match, and conversion may stop. To switch to logarithmic rendering, the versions must match a bundled converter. The only converter now is for `6000.7.1f1` with `17.7.0`. Unity 6.6 or earlier and Unity 7.0 are not supported.
 
 ## Steps
 
 ### 1. Check the Unity version
 
 1. Open `Help > About Unity` from the Unity Editor menu.
-2. Check that the version string is `6000.6.0f1` or later.
+2. Check that the version string is `6000.7.1f1` or later in the 6000.7 series.
 
 You can also check the Unity version of a project in the Installs list in Unity Hub.
 
@@ -34,7 +34,7 @@ You can also check the Unity version of a project in the Installs list in Unity 
 
 1. Open `Window > Package Manager`.
 2. Set the list in the upper left to `In Project`.
-3. Select `Universal RP` in the list, and check that the version on the right is `17.6.0`.
+3. Select `Universal RP` in the list, and check that the version on the right is `17.7.0`.
 
 If `Universal RP` is not in the list, the project does not use URP. Create a new project from the URP template, or install `Universal RP` in the Package Manager.
 
@@ -58,7 +58,7 @@ Android, iOS, WebGL 2 and OpenGL ES 3.0 do not support Omni's logarithmic render
 
 ## If something goes wrong
 
-- If you install Omni on a newer version than the verified versions, a warning that starts with `[Omni]` is printed once to the Console when the Editor starts. Warnings also keep appearing in the Omni Manager notifications. The warnings do not stop conversion. To check that rendering is correct, use the [Verification Hub](/en/omni/docs/user-guide/verification-hub/).
+- If you install Omni on a newer version than the verified versions, a warning that starts with `[Omni]` is printed once to the Console when the Editor starts. Warnings also keep appearing in the Omni Manager notifications. On a version with no matching converter, the switch to logarithmic rendering does not start. Use the verified versions of Unity and URP ([Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)).
 - For where to change the rendering settings, see [Initial setup](/en/omni/docs/quick-start/initial-setup/).
 
 ## Related

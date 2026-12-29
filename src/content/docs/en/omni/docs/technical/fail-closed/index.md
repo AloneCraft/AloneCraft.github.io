@@ -24,17 +24,23 @@ Start with an object selected. Compare confirmed background with insufficient pi
 
 ## Symbols
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Term | Meaning |
 | --- | --- |
 | Fail closed | When something cannot be confirmed, leaning toward stopping, not drawing, or not reporting success |
 | Fail open | When something cannot be confirmed, leaning toward letting everything through. In Omni it is used only for processing that reduces how much is drawn (culling) and for the hardware near |
-| A build that uses logarithmic | A build in which any Scene to be built has an enabled RadialCamera, a RadialCameraToggle, a reference such as a Prefab that contains a RadialCamera, or a reference to a generated file under `Assets/Radial` |
+| A build that uses logarithmic | A build for which the Omni Manager has Logarithmic recorded, or in which any Scene to be built has an enabled RadialCamera, a RadialCameraToggle, a reference such as a Prefab that contains a RadialCamera, or a reference to a generated file under `Assets/Radial` |
+
+</details>
 
 ## Definition
 
 ### What stops a Player Build
 
-The following checks are made **only for builds that use logarithmic**. For a build that does not use logarithmic, Omni is not involved. When it cannot be determined whether logarithmic is used (for example, Scenes are not saved as text), the build is treated as using logarithmic and checked.
+The following checks are made for logarithmic builds. Standard Windows x64 builds with Scene BRG enabled also check BRG compatibility and shader variants. When it cannot be determined whether logarithmic is used (for example, Scenes are not saved as text), the build is treated as using logarithmic and checked.
 
 #### Build target and Graphics API
 
@@ -55,15 +61,15 @@ The support status is in [Requirements](/en/omni/docs/overview/requirements/).
 | --- | --- |
 | The current Render Pipeline is not URP | Use a URP asset in the Graphics settings |
 | Any URP asset referenced by a quality level of the build target has a Deferred or Deferred+ Renderer (it stops even if unused) | Change that Renderer to Forward+ or Forward, or remove that quality level from the build target |
-| The Renderer list of a URP asset contains a Renderer from `Assets/Omni/Development` or `Assets/Omni/Experimental` | Remove it from the list |
+| The Renderer list of a URP asset contains a Renderer from `Assets/Developer` or `Assets/Omni/Experimental` | Remove it from the list |
 | The Renderer of a RadialCamera's camera cannot be resolved, is a 2D Renderer, or is not a Universal Renderer | Use a Forward or Forward+ Universal Renderer. Draw 2D with a separate camera that has no RadialCamera |
-| An SSAO is enabled and is not connected to Omni's SSAO | In the "Shaders" tab of Omni Manager, install Omni's SSAO |
+| SSAO is enabled and is disconnected from Omni's SSAO | Apply Logarithmic Rendering in Omni Manager. If a setting needs attention, follow the notice at the top |
 | The Screen Space Shadows Renderer Feature is enabled and is not connected to Omni's version | Connect it in the same way |
-| The shared Camera MotionVectors shader is not Omni's | In the Camera MotionVectors field of the same tab, install Omni's shader |
+| The shared Camera MotionVectors shader is not Omni's | Apply Logarithmic Rendering in Omni Manager. If a setting needs attention, follow the notice at the top |
 | A Render Objects override Material or shader is incompatible with Scene BRG | Fix the override according to the reason in the error |
 | Strip Unused Variants in URP Global Settings is disabled | Enable it |
-| BatchRendererGroup Variants cannot be set to Keep All (Omni sets it to Keep All only during a logarithmic build and restores it afterward) | Set BatchRendererGroup Variants in Project Settings > Graphics to Keep All |
-| The variants of one shader's Pass or stage exceed 8,192, or the total for the whole build exceeds 100,000 | Make the settings that affect variants the same across quality levels ([Performance characteristics and benchmarks](/en/omni/docs/technical/performance/)) |
+| BatchRendererGroup Variants cannot be set to Keep All (Omni sets it to Keep All during a build with Scene BRG and restores it afterward) | Set BatchRendererGroup Variants in Project Settings > Graphics to Keep All |
+| The variants of one shader's Pass or stage exceed 65,536, or the total for the whole build exceeds 500,000 | Make the settings that affect variants the same across quality levels ([Performance characteristics and benchmarks](/en/omni/docs/technical/performance/)) |
 
 Camera MotionVectors and SSAO are connected automatically by the switch to logarithmic. If a non-standard URP value was set, Omni does not overwrite it, so connect them by hand.
 
@@ -73,7 +79,8 @@ Camera MotionVectors and SSAO are connected automatically by the switch to logar
 | --- | --- |
 | The diagnostic display from a conversion error has not been undone | In Omni Manager, choose "Standard Rendering" to undo it |
 | In the preparation before the build, a family has the conversion guarantee verdict "unconvertible" | Look at the anchor that failed under `[OmniShaderGen]` in the Console, and set the package to a version within the rule set range ([Shader analysis, conversion and injection](/en/omni/docs/technical/shader-conversion/)) |
-| A VFX used by a Scene to be built has not been patched | In the "Shaders" tab of Omni Manager, re-import the unpatched VFX ([VFX Graph](/en/omni/docs/user-guide/vfx-graph/)) |
+| A Scene to be built, or an asset in Resources, refers to a logarithmic shader or an Omni copy of a Material that no longer exists | Build again from Build Settings. Omni recreates it with the same GUID. If you call `BuildPipeline.BuildPlayer` directly, call `OmniRadialBuildPreparation.Prepare()` before it. If the build still stops, the original Material no longer exists, so assign another Material |
+| The logarithmic copy of a VFX used by a Scene to be built, or in Resources, is missing, out of date, or failed the check | See the reason in the Console, fix the original VFX, and build again from Build Settings. If you call `BuildPipeline.BuildPlayer` directly, call `OmniRadialBuildPreparation.Prepare()` before it ([VFX Graph](/en/omni/docs/user-guide/vfx-graph/)) |
 | A Scene that contains an enabled RadialCamera and a Scene that contains a DOTS SubScene go into the same Player | Split them into separate Players. 0.1 does not apply logarithmic rendering to DOTS / Entities Graphics drawing |
 | At a Root that has `OmniLightProbeSpaceRequirement`, the Light Probe space contract is not met | Check the Omni Light Probe Space of the Root again ([Light Probes, APV and Lightmaps](/en/omni/docs/user-guide/light-probes/)) |
 | At a Root that has `OmniAdaptiveProbeVolumeSpaceRequirement`, the APV space contract is not met | Check the APV space components of the Root |
@@ -85,9 +92,9 @@ Camera MotionVectors and SSAO are connected automatically by the switch to logar
 | --- | --- | --- |
 | DOTS / Entities Graphics | A loaded Scene has a SubScene, or an Entities Graphics drawing Entity | Stops before touching any Scene, Material or Camera |
 | Comparison Scene | A comparison Scene is open | Stops before touching anything. Close it and then apply |
-| VFX preparation fails | The VFX patch cannot be prepared | Stops before changing the Scene |
+| VFX preparation fails | The logarithmic copy of a VFX cannot be prepared | Stops before changing the Scene |
 | Material preparation does not pass | Generation or compilation fails and the preparation plan cannot be made | Stops before changing Cameras and Materials |
-| A Decal Projector Material cannot be converted | A Decal before conversion shows a displaced picture under logarithmic depth | Stops before changing the Scene |
+| A Decal Projector Material cannot be converted | A Decal before conversion shows a displaced picture under Omni depth | Stops before changing the Scene |
 | Another Material cannot be converted | There is no logarithmic shader, or generation or compilation failed | Only that slot gets the diagnostic display, and the switch completes as "conversion errors, diagnostic display shown" |
 
 The diagnostic display is a pattern of yellow-and-black diagonal stripes with a red ×. The reference to the original Material stays, and you can restore it with "Standard Rendering". A Lit path that cannot receive physical lighting data is treated as a conversion failure.
@@ -119,34 +126,46 @@ Picking in the Scene View splits its result into `Hit`, `Miss` and `Unavailable`
 - For a mapping camera's drawing, shadows, picking and selection outline, Scene BRG does not remove objects with culling planes, because a mapped position cannot be tested with a plane. Only a camera that does not map removes with Unity's planes.
 - The hardware near leans toward the side that does not clip anything behind the logical near ([View Scale, near and far](/en/omni/docs/technical/view-scale-and-clipping/)).
 - When the comparison of two logical shells (distance ranges) is undecided because the computation failed, they are treated as visible.
-- The Renderer bounds handed to a mapping camera are a conservative box that always contains the mapped positions.
+- When culling with physical bounds could hide visible geometry, a mapping camera uses a conservative box that contains the mapped positions. See [Renderer bounds](/en/omni/docs/technical/rendering-pipeline/) for the conditions that allow physical bounds in Forward.
 
 ## Implementation formulas
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 Not applicable. This page is a policy and a list of conditions, and has no formulas.
+
+</details>
 
 ## Limits
 
-- On environments whose support has not been verified (Direct3D 11 on Windows, Metal on macOS, Vulkan on Linux and the like), the build is not stopped. It has not been verified that drawing is correct there ([Requirements](/en/omni/docs/overview/requirements/)).
+- On Direct3D 11 on Windows, which is not supported, and on environments whose support has not been verified (Metal on macOS, Vulkan on Linux and the like), the build is not stopped. It has not been verified that drawing is correct there ([Requirements](/en/omni/docs/overview/requirements/)).
 - Fail closed stops only on conditions that can be checked. Passing every check does not prove that the picture is correct in every Scene.
 - The reasons it stopped appear in the build error, the Console, and the top of Omni Manager. The reasons an object cannot be selected in the Scene View are currently not shown on screen.
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | Checks of build target and Graphics API | `Assets/Omni/Core/Editor/Build/OmniBuildTargetCapabilityValidator.cs` | `TryValidate` |
 | Checks for URP being required, Deferred, development Renderers, 2D Renderers, SSAO, Screen Space Shadows, Camera MotionVectors and Render Objects | `Assets/Omni/Core/Editor/Build/OmniForwardRenderingPathValidator.cs` | `OnProcessScene`, `TryValidateBuildTargetRenderers`, `DescribeDevelopmentRenderers`, `ValidateCamera` |
-| Strip Unused Variants, diagnostic display, BatchRendererGroup Variants, the variant limits | `Assets/Omni/Core/Editor/Build/OmniShaderBuildPolicy.cs` | `TryValidateStripSetting`, `TryValidateNoDiagnosticState`, `TryValidateBrgStrippingSetting`, `PerStageLimit` (8192), `TotalLimit` (100000) |
+| Strip Unused Variants, diagnostic display, BatchRendererGroup Variants, the variant limits | `Assets/Omni/Core/Editor/Build/OmniShaderBuildPolicy.cs` | `TryValidateStripSetting`, `TryValidateNoDiagnosticState`, `TryValidateBrgStrippingSetting`, `PerStageLimit` (65536), `TotalLimit` (500000) |
 | Judging a build that uses logarithmic | `Assets/Omni/Core/Converter/OmniBuildRadialScope.cs` | `IsStandardPlayerBuild` |
 | Preparation before the build and stopping on "unconvertible" | `Assets/Omni/Core/Editor/Build/OmniRadialBuildPreparation.cs` | `Prepare` |
 | DOTS check | `Assets/Omni/Core/Editor/Build/OmniDotsRadialGuard.cs` | `TryValidateLoadedScenesForRadial` |
-| VFX patch check | `Assets/Omni/Core/Converter/RadialVfxBuildValidator.cs` | — |
+| VFX copy check | `Assets/Omni/Core/Converter/RadialVfxBuildValidator.cs`, `OmniVfxCopyInspector.cs` | — |
 | Checks before the switch, completing with the diagnostic display | `Assets/Omni/Core/Editor/Manager/RadialRenderingSwitch.cs` | `TrySwitchToRadial`, `SwitchOutcome.CompletedWithConversionErrors`, `DescribeUnconvertibleDecalMaterials` |
 | Scene BRG culling and faults | `Assets/Omni/Core/Runtime/BatchRendering/RadialSceneBatchBackend.Culling.cs` | `ShouldFailOpenCullingView`, `EnterFatalFault` |
 | How logical shells are compared | `Assets/Omni/Core/Runtime/Render/RadialShellPolicy.cs` | `RadialShellRelation` |
 | Contracts for Light Probes and APV, Screen Space Shadows, Motion Vectors and distant lights | `DevelopmentDocs/OmniUniversalInvariants.md` | "Drawing and lighting", "BRG and cache" |
 | Symptoms users see and what to do | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | Items 1, 2, 6, 7 and 14 to 16 |
+
+</details>
 
 ## Related
 

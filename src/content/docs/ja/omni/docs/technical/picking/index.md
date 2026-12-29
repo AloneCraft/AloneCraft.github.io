@@ -26,6 +26,10 @@ A を選択済みとして、背景、ID を読めない場合、Overlay の上�
 
 ## 記号
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 記号 | 意味 |
 | --- | --- |
 | `Hit` | クリックした画素に、選べる物の ID があった |
@@ -33,6 +37,8 @@ A を選択済みとして、背景、ID を読めない場合、Overlay の上�
 | `Unavailable` | 確かめられなかった。描画の準備ができていない、描画に失敗した、候補の準備に失敗した、など |
 
 実装の中では、GPU の結果を `Hit`、`Miss`、`NotReady`、`RenderError` で持ちます。`NotReady` と `RenderError` が `Unavailable` に当たります。
+
+</details>
 
 ## 定義
 
@@ -80,6 +86,10 @@ A を選択済みとして、背景、ID を読めない場合、Overlay の上�
 
 ## 実装の式
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 選択用の Pass は、表示の Pass と同じ関数で位置と深度を作ります。
 
 | 量 | 表示の Pass | 選択用の Pass |
@@ -93,6 +103,8 @@ A を選択済みとして、背景、ID を読めない場合、Overlay の上�
 
 表示と選択が同じ式を使うので、写像後の画面で見えている物が、そのまま選ばれます。
 
+</details>
+
 ## 限界
 
 - LOD0 と LOD1 のように同じ位置で深度が同じ物が重なるとき、ホバーとクリックが同じ物を返すとは限りません。
@@ -102,6 +114,10 @@ A を選択済みとして、背景、ID を読めない場合、Overlay の上�
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | 選択用の Pass の位置・深度・色 | `Assets/Omni/Core/Runtime/Sharders/RadialPickingPass.hlsl` | `OmniPickingVert`、`OmniPickingPickFrag`、`OmniPickingSelectionFrag`、`OmniPickingFacePlaneDepth` |
@@ -110,6 +126,8 @@ A を選択済みとして、背景、ID を読めない場合、Overlay の上�
 | 輪郭の頂点の上限 | `Assets/Omni/Core/Editor/Viewport/OmniSelectionOutline.cs` | `HighDensityVertexLimit`(20000) |
 | ホバー、中ボタンのドラッグ、輪郭の条件 | `DevelopmentDocs/SceneViewNavigation.md` | 「Pickingと選択」「操作」 |
 | 選択の解除と UI の覆いの規則 | `DevelopmentDocs/OmniUniversalInvariants.md` | 「Picking と入力」 |
+
+</details>
 
 ## 関連
 

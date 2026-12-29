@@ -17,5 +17,4 @@ description: Omni が配るグローバルのプロパティと、Omni のシェ
 | ページ | 説明 |
 | --- | --- |
 | [グローバルのプロパティ](/ja/omni/docs/api/shaderproperties/globals/) | Radial の Shader が読むカメラの packet、Radial への対応を表すプロパティ、include の動きを変える define です。 |
-| [Omni/RadialGlobalLit のプロパティ](/ja/omni/docs/api/shaderproperties/radial-global-lit/) | URP の Lit と同じ意味のプロパティと、Omni が内部で設定する `_RadialGlobal_*` の一覧です。 |
 <!-- END GENERATED:api-index -->

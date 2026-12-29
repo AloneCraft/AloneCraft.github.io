@@ -93,18 +93,30 @@ Add Renderer Feature の一覧での表示名は、画面で確かめていま�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - **Texels Per Pixel を上げる**: 影の縁が細かくなります。必要なページ数は、おおよそ 2 乗で増えます。置き場(Physical Pages Per Axis)が足りなくなると、全体を最大 2 段粗くして収めます。それでも入らないときは、影が欠けることを Console に 1 回だけ警告します。
 - **Physical Pages Per Axis を上げる**: 置き場が増え、欠けにくくなります。メモリも増えます(64 で 256 MB)。
 - **Pages Per Frame を下げる**: 1 フレームの負荷が下がりますが、カメラが動いたときに、細かい影が出そろうまで遅れます。
 - **Refresh Pages Per Frame を 0 にする**: Dynamic Caster のない動く物の影は、古い位置のまま残ります。
 - **Light Change Degrees を大きくする**: 光がゆっくり動くとき、描き直しの頻度が下がります。そのかわり、動いた角度がこの値の範囲に収まる間は、影が古い向きのままです。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - **Scene BRG**: Scene BRG(一括描画)の物体が、Virtual Shadows のページへ欠けなく描かれるかは、細かくは確かめていません(未検証)。影は出ることを確かめています。
 - **Forward と Forward+**: 点光源とスポットライトの影の制限は、Forward で一括描画を使うときの制限です。主光源の Virtual Shadows とは別の話です。
 - **画面空間の影**: Virtual Shadows は、結果を URP の画面空間の影へ書きます。URP の Lit、Omni が生成した Shader、画面空間の影を受け取る Shader は、そのまま受け取れます。自分で書いた Shader は、画面空間の影を、ラスタの画素の位置で引く必要があります(物理の座標をカメラの行列で投影すると、写像後の画素とずれます)。
 - **Virtual Geometry(実験的機能)**: Virtual Shadows は、Virtual Geometry と一緒に使えると確かめた Renderer Feature の 1 つです。ただし、Virtual Geometry が描くメッシュの影がページに入るかは、確かめていません(未検証。[実験的機能](/ja/omni/docs/user-guide/experimental-features/))。
+
+</details>
 
 ## 注意
 

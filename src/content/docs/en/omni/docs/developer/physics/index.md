@@ -123,6 +123,10 @@ public static class LogicalProximity
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | The error for conflicting writers | `Assets/Omni/Core/Runtime/Logical/Transform.cs` | `WarnIfConflictingWriterPresent` |
@@ -130,6 +134,8 @@ public static class LogicalProximity
 | The safe range | `Assets/Omni/Core/Runtime/Render/Logical/PhysicalSafety.cs` | `DefaultLimit`, `Evaluate`, `PhysicalSafetyResult.IsSafe` |
 | Disabling Colliders | `Assets/Omni/Core/Runtime/Render/Logical/RenderProxyRegistry.cs` | `FindOwnedColliders`, `AcquireColliders`, `ReleaseColliders` |
 | That selection does not use Colliders | `DevelopmentDocs/OmniUniversalInvariants.md` | The item on Scene View hover and selection |
+
+</details>
 
 ## Related
 

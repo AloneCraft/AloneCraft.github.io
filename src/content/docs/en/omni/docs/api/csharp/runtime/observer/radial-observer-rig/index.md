@@ -33,6 +33,12 @@ For slot placement see [ObserverLayoutPreset](/en/omni/docs/api/csharp/runtime/o
 
 [Try the slot layout](/en/omni/docs/api/csharp/runtime/observer/observer-layout-preset/) to see how the orbit view and fixed views extend from the selected corner.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=observer&amp;type=radial-observer-rig" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=observer&type=radial-observer-rig)
+
 ## Inspector fields
 
 - **Source** (`m_Source`, `RadialCamera`)  

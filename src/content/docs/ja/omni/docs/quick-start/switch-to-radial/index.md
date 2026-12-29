@@ -22,12 +22,12 @@ Omni Manager で描画方式を選び、変更内容を確認して適用しま�
 
 ## 手順
 
-### 1. 切り替えのボタンを押す
+### 1. 切り替え先を選ぶ
 
-Omni Manager の上部の `今できること` に、このプロジェクトで対数レンダリングへ切り替えられるかが出ます。Omni の変換器を一つに決められないときは、`対数レンダリングへ切り替える` は押せず、原因が短く出ます。`理由と対処` を押すと、通知の欄で、なぜ切り替えられないかと、どうすればよいかを読めます。この状態でも、標準レンダリングでそのまま使えます。Omni は資産を書き換えません。
+Omni Manager の上部の `今できること` に、このプロジェクトで対数レンダリングへ切り替えられるかが出ます。Omni の変換器を一つに決められないときは、対数を選んだときの `適用` が無効になり、原因が下に出ます。`理由と対処` を押すと、通知の欄で詳細を確認できます。
 
 1. Omni Manager の `対象` を `開いているシーン` にします。
-2. `対数レンダリングへ切り替える` を押します。
+2. `切り替え先` で `対数レンダリング` を選び、`適用` を押します。
 
 ### 2. 変更内容を確認する
 
@@ -50,7 +50,7 @@ Omni Manager の上部の `今できること` に、このプロジェクトで
 
 1. 変更内容を確認して `対数レンダリングを適用` を押します。選んだ対象に変換が必要な Shader があり、この環境の変換器をまだ使える状態にしていない場合は、`変換器を適用して切り替え` が表示されます。
 2. 処理が終わるまで待ちます。処理の間、Omni Manager には `処理中…` と出ます。
-3. 完了すると、`開いているシーン` の行が `対数` になります。変換できない Material があるときは `対数(警告 N件)` になります。
+3. 完了すると、`切り替え先` の欄が `対数レンダリング` になります。変換できない Material があるときは `対数(警告 N件)` になります。
 
 Omni は Unity と、プロジェクトが実際に使う URP と関連パッケージを確認します。選んだ対象を同梱 Shader で切り替えられる場合、変換器を準備するための C# コンパイルはありません。変換器と Grass の両方を準備する場合は、Unity がまとめてコンパイルし、再読み込み後に自動で切り替えます。対象範囲、シーン、変換器が変わったときは、更新された内容を確認してください。
 
@@ -66,36 +66,34 @@ Omni は Unity と、プロジェクトが実際に使う URP と関連パッケ
 2. 環境に合う同梱 Shader を展開し、追加で変換が必要な Shader を生成する。
 3. Shader の読み込みと対数描画に必要な条件を確かめる。
 4. 準備がすべて整ってから、`RadialCamera` を追加して有効にし、Material に対数の Shader を適用する。
-5. Camera、Material、VFX、元に戻すための台帳を確かめ、完了の状態を更新する。
+5. Camera、Material、VFX を確かめ、完了の状態を更新する。
 
 | 場所 | 中身 |
 | --- | --- |
 | `Assets/Radial` | この環境用に展開または生成した対数 Shader と関連ファイル |
-| `Assets/Radial/Mappings` | Material の Shader を元に戻すための台帳 |
+| `Assets/Radial/ManagedBuiltInMaterials`、`Assets/Radial/DiagnosticMaterials` | 直接書き換えられない Material の代わりに参照させる、Omni の複製 |
 | `ProjectSettings/Omni/RenderingMode.json` | 選んだ描画方式(`Logarithmic` か `Standard`)の記録 |
-| `ProjectSettings/Omni/Generated.manifest.json` | 生成物の GUID と、元の Asset の対応 |
 
 - Omni は対応環境用の標準 URP の対数 Shader を同梱しています。独自 Shader など同梱品でカバーできないものは、プロジェクトの URP に合わせて変換します。
 - `Assets/Radial` の中は、購入したパッケージとは別の場所です。パッケージを更新しても、上書きされません。
-- Scene が生成した Material を参照するプロジェクトでは、`ProjectSettings/Omni/Generated.manifest.json` を、バージョン管理とバックアップに含めます。
 
 ## 標準へ戻す
 
-1. Omni Manager の `標準レンダリングへ戻す` を押します。
+1. Omni Manager の `切り替え先` で `標準レンダリング` を選び、`適用` を押します。
 2. 確認の画面で `標準レンダリングを適用` を押します。
 
 Material の元の Shader へ戻し、`RadialCamera` を無効にします。手で付けた `RadialCamera` は削除しません。
 
 ## 結果
 
-- `開いているシーン` の行が `対数` です。
+- `開いているシーンのカメラ` の行が `対数レンダリング` です。
 - Scene View と Game View に、近くの球と遠くの天体が映ります。
 
 見え方の確かめは、[結果を確かめる](/ja/omni/docs/quick-start/check-result/)で行います。変換できなかった Material がないかは、次の [対応シェーダーを確かめる](/ja/omni/docs/quick-start/supported-shaders/)で確かめます。
 
 ## うまくいかないとき
 
-- `RadialCamera` は Scene の変更です。保存しないで Scene を開き直すと、失われます。切り替えが完了すると、Omni は選んだ方式を記録し、Scene を開いたとき、Play を始めたとき、ビルドのときに `RadialCamera` を自動で付けます。自動で付けた分は、Scene を保存しても書き出されません。保存して残すときは、手で付けて保存します。詳しくは [Materials タブ](/ja/omni/docs/user-guide/omni-manager-materials/) を見ます。
+- `RadialCamera` は Scene の変更です。保存しないで Scene を開き直すと、失われます。切り替えが完了すると、Omni は選んだ方式を記録し、Scene を開いたとき、Play を始めたとき、ビルドのときに `RadialCamera` を自動で付けます。自動で付けた分は、Scene を保存しても書き出されません。保存して残すときは、手で付けて保存します。詳しくは [Omni Manager の全体](/ja/omni/docs/user-guide/omni-manager/) を見ます。
 - 切り替えが適用の前に止まったときは、Omni Manager の通知に理由が出ます。
 - 変換が終わらないとき、画面に何も映らないときは、[トラブルシューティング](/ja/omni/docs/support/troubleshooting/)を見ます。
 

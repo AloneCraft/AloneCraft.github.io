@@ -16,6 +16,10 @@ Omni の位置は、高精度の論理空間で持ち、カメラからの差を
 
 ## 記号
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 記号 | 意味 | 空間 | 形 |
 | --- | --- | --- | --- |
 | $\mathbf{P}$ | 物体の点の位置 | 論理空間(写像前)の絶対座標 | `Scalar` × 3(Q95.96) |
@@ -28,6 +32,8 @@ Omni の位置は、高精度の論理空間で持ち、カメラからの差を
 | $P_{\text{proj}}$ | Camera の投影行列($n_{hw}$, $f_{hw}$) | | `float` 4×4 |
 
 通常の Camera では $\mathbf{C} = \mathbf{E}$(自己中心)です。観察カメラ([RadialObserverRig](/ja/omni/docs/api/csharp/runtime/observer/radial-observer-rig/))や比較表示では、中心と目が別になります。以下、特に断らない限り $\mathbf{C} = \mathbf{E}$ とします。
+
+</details>
 
 ## 定義
 
@@ -62,7 +68,7 @@ $$
 | 何を表すか | 物体の本当の位置と大きさ | GPU がラスタライズに使う位置 |
 | 単位 | m | Unity の距離の単位 |
 | 正本の形 | `Scalar`(Q95.96)、`Position3`、`Quaternion` | `float` |
-| 使う所 | 物理、照明、影、Probe、カリングの判定、Inspector の値 | 頂点の clip 座標、深度、画面上の位置 |
+| 使う所 | 照明、影、Probe、カリングの判定、Inspector の値 | 頂点の clip 座標、深度、画面上の位置 |
 | 原点 | ワールドの原点(Logical の座標) | 写像の中心 |
 
 写像は中心からの向きを保つので、自己中心の Camera では、同じ点は両方の空間で画面の同じ画素に写ります。違うのは奥行きだけです([放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/))。
@@ -100,7 +106,7 @@ Unity の `Transform` が論理の値を `float` で正しく表せる範囲を�
 
 ## カメラが動いたとき
 
-![左は論理空間を上から見た図で、物体 P は動かず、カメラが C から C′ へ動くと、差 Δ = P − C が Δ′ = P − C′ に変わる。右上は写像後の位置 F(Δ) と F(Δ′)。右下は値ごとに、変わらない(=)か変わる(≠)か: P =、C ≠、P − C ≠、m と e ≠、M =、F =、R =。](/omni/docs/shared/Diagrams/camera-move-transform.svg)
+![左は論理空間を上から見た図で、物体 P は動かず、カメラが C から C′ へ動くと、差 Δ = P − C が Δ′ = P − C′ に変わる。右上は写像後の位置 F(Δ) と F(Δ′)。右下は値ごとに、変わらない(=)か変わる(≠)か: P =、C ≠、P − C ≠、m と e ≠、F =、R =。](/omni/docs/shared/Diagrams/camera-move-transform.svg)
 
 | 値 | カメラが平行に動いたとき | カメラが回ったとき |
 | --- | --- | --- |
@@ -115,6 +121,10 @@ Unity の `Transform` が論理の値を `float` で正しく表せる範囲を�
 差と仮数・指数は、Camera ごと・フレームごとに CPU が作り直し、物体ごとの `MaterialPropertyBlock`、Camera ごとの共有の値、Scene BRG の Camera ごとのインスタンスのデータへ書きます。値が前と同じなら書き込みを省きます。
 
 ## 実装の式
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 ### 物体ごとの値(精度を保証する経路)
 
@@ -140,6 +150,8 @@ $$
 
 Decal Projector と Screen Space Shadows は、深度バッファの写像後の位置から論理空間の位置を戻します。逆写像の結果は $\log_2 d$ のまま扱い、仮数と指数で返します(`RadialUnmapRelativeExponent`)。絶対のワールド座標へは、最後に指数をそろえて「中心 − ワールドの原点」を足すときだけ戻します。小さな写像後の距離を大きな絶対座標へ足してから引くと、失われた仮数の桁を逆写像が増幅するためです。
 
+</details>
+
 ## 限界
 
 - 論理空間の範囲は $\pm 2^{95}$ m(約 $\pm 3.96\times10^{28}$ m)、刻みは $2^{-96}$ m です([論理数値の表現と精度](/ja/omni/docs/technical/logical-numbers/))。
@@ -152,13 +164,17 @@ Decal Projector と Screen Space Shadows は、深度バッファの写像後の
 原点から 1 天文単位($1.496\times10^{11}$ m)離れた物を、10 m 離れた Camera で見る場合です。`float` の刻みは $2^{\lfloor\log_2 x\rfloor - 23}$ で計算しました。
 
 | 表し方 | 値の大きさ | 刻み |
-| --- | --- | --- |
+| --- | ---: | --- |
 | 絶対座標を `float` で持つ | $1.496\times10^{11}$ m | 16 384 m |
 | 絶対座標を `double` で持つ | $1.496\times10^{11}$ m | $3.05\times10^{-5}$ m |
 | 論理空間の `Scalar` | $1.496\times10^{11}$ m | $1.26\times10^{-29}$ m |
 | GPU へ渡す差(仮数と指数) | 10 m | $9.54\times10^{-7}$ m |
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -168,6 +184,8 @@ Decal Projector と Screen Space Shadows は、深度バッファの写像後の
 | 安全域 | `Assets/Omni/Core/Runtime/Render/Logical/PhysicalSafety.cs` | `DefaultLimit`(10 000 m) |
 | 安全域の外の Camera の位置 | `Assets/Omni/Core/Runtime/Render/RadialCameraPhysicalOrigin.cs` | `OriginGridSize`($2^{16}$ m)、`TryResolveOrigin` |
 | データの流れと責務 | `DevelopmentDocs/Architecture.md` | 「データフロー」 |
+
+</details>
 
 ## 関連
 

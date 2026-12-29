@@ -21,6 +21,12 @@ public enum ObserverCorner
 
 The screen corner the observer slots are placed against. Chosen with `Corner` on [RadialObserverRig](/en/omni/docs/api/csharp/runtime/observer/radial-observer-rig/). In every layout ([ObserverLayoutPreset](/en/omni/docs/api/csharp/runtime/observer/observer-layout-preset/)) the group of slots is placed touching this corner.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=observer&amp;type=observer-corner" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=observer&type=observer-corner)
+
 ## Values
 
 | Name | Value | Description |

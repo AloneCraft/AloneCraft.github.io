@@ -38,9 +38,15 @@ radial.SetViewScale(1e8f); // the Camera's Near plane represents Near ÷ 10⁸ m
 float log2M = radial.EffectiveLog2ViewScale; // about 26.58
 ```
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=radial-camera" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=radial-camera)
+
 ## Inspector fields
 
-- **Near Clip** (`nearClip`, `Omni.Logical.ScalarField`, default `DefaultNearClip`)  
+- **Near Clip** (`nearClip`, `Omni.Logical.ScalarField`)  
   The logical Near (m). It sets how many meters in logical space the Camera's Near plane represents. A smaller value makes *M* larger and draws nearby objects larger. The test uses a plane perpendicular to the camera's forward direction. In the Inspector, this is Near under Clipping Planes.
 - **Far Clip** (`farClip`, `Omni.Logical.ScalarField`, default `DefaultFarClip`)  
   The logical Far (m). Objects farther than this are not drawn. It is used both for the CPU test and for the hardware Far that is set only while rendering. In the Inspector, this is Far under Clipping Planes.
@@ -71,7 +77,7 @@ The default logical Far, the maximum of `Scalar` (about 3.96×10²⁸ m).
 public Omni.Logical.Scalar EffectiveNearClip { get; }
 ```
 
-The logical Near used for rendering. Returns `DefaultNearClip` when `nearClip` is 0 or less.
+The logical Near used for rendering. When `nearClip` is 0, returns the authored Near of the Camera on the same GameObject. Returns `DefaultNearClip` when `nearClip` is negative or the Camera's Near cannot be used.
 
 ### EffectiveFarClip
 

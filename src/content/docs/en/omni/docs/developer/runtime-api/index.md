@@ -15,6 +15,10 @@ The public APIs for Logical coordinates are in the `Omni.Logical` namespace. Thi
 - Every operation that might go out of range is a method whose name starts with `Try`. Receive the result as a `bool` and decide what to do on failure.
 - `Omni.Logical.Transform` has the same name as Unity's `Transform`. Give it an alias such as `using L = Omni.Logical;`.
 
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=runtime" title="Handling positions from code" loading="lazy" height="360"></iframe>
+
+If the figure does not appear, [open the interactive figure on its own](/omni/docs/shared/Interactive/api-map/index.html?area=runtime).
+
 ## Add a Logical Transform
 
 `Transform.AddTo` adds an `Omni.Logical.Transform` to a GameObject and returns it.
@@ -41,6 +45,8 @@ If you call `AddComponent<Omni.Logical.Transform>()` directly on a GameObject wh
 :::
 
 For the rules on how to place Logical Transforms (for example, do not nest Logical Transforms and ordinary Transforms alternately), see [Logical Transform](/en/omni/docs/user-guide/logical-transform/) and [TransformHierarchy](/en/omni/docs/api/csharp/runtime/components/transform-hierarchy/).
+
+When `AddTo` creates a component, it initializes the logical pose from the local Unity transform. You can set the logical position or scale on the returned component even if the GameObject is inactive. On activation and subsequent reactivation, the component applies its stored logical pose to Unity.
 
 ## Read and write positions
 
@@ -224,6 +230,10 @@ public sealed class OrbitRadius : MonoBehaviour
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | The dedicated entry point, and why parents are added first | `Assets/Omni/Core/Runtime/Logical/Transform.cs` | `AddTo`, `AttachTransformToAncestors` |
@@ -232,6 +242,8 @@ public sealed class OrbitRadius : MonoBehaviour
 | `Scalar` operations and conversions | `Assets/Omni/Core/Runtime/Logical/Scalar.cs` | `TryAdd`, `TryMultiply`, `TryDivide`, `TryParse`, `TryFromFloat`, `TryToFloat` |
 | `Math` helpers | `Assets/Omni/Core/Runtime/Logical/Math.cs` | `TryAbs`, `Min`, `Max` |
 | The rule for adding from code | `AGENTS.md` | "When adding a LogicalTransform from code" |
+
+</details>
 
 ## Related
 

@@ -23,7 +23,7 @@ The goal is that, even when distant objects are drawn compressed, they look with
 ![The position in render space p′ = û·F(d) and the physical position p = û·d are not equal. Rasterization uses p′; light, shadows and reflections use p.](/omni/docs/shared/Diagrams/lighting-evaluation-space.svg)
 
 - On the left (blue) is the position drawn on the screen (render space, mapped). It decides where things appear and which is in front.
-- On the right (orange) is the position used for the lighting calculation (logical space, unmapped). It decides brightness, shadows, reflections and the distance from the light.
+- On the right is the position used for the lighting calculation (logical space, unmapped). It decides brightness, shadows, reflections and the distance from the light.
 
 If light is calculated at the compressed position, the distance from the light changes and so brightness changes, the direction and length of shadows change, and reflections shift. And at first glance it still looks plausible. For this reason, Omni passes the shader information about the physical position (Physical Lighting Data) separately from the position it draws.
 
@@ -55,7 +55,7 @@ While there is a Forward camera, Omni stops batched drawing and draws with ordin
 
 The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
 
-In `Assets/Omni/Core/Verification/Examples/` there are Scenes that compare standard, logarithmic and a CPU reference side by side.
+In `Assets/Developer/Verification/Core/Examples/` there are Scenes that compare standard, logarithmic and a CPU reference side by side.
 
 | Scene | What to look at |
 | --- | --- |
@@ -81,14 +81,20 @@ There are no settings only for lighting on the Logarithmic Rendering side. The r
 
 ## What happens when you change a setting
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - If you change the Rendering Path from Forward to Forward+, point lights, spot lights and their shadows also hit the objects drawn in batches.
 - If there is even one Deferred or Deferred+ Renderer, a Player build of a Scene that contains `RadialCamera` stops ([Building a player](/en/omni/docs/user-guide/build/)).
+
+</details>
 
 ## When lighting cannot be produced correctly (Fail Closed)
 
 | Situation | What Omni does |
 | --- | --- |
-| A drawing path that cannot pass the physical position (Lit) | Does not produce lighting. For URP Lit in VFX, the patch is not applied and it is reported as unsupported with a reason |
+| A drawing path that cannot pass the physical position (Lit) | Does not produce lighting. For URP Lit in VFX, the logarithmic copy is not used, and Omni stops with the reason |
 | A shader that cannot be converted | Drawn with yellow-and-black stripes (diagnostic display) |
 | There is a Deferred Renderer | Stops the Player build |
 
@@ -96,9 +102,15 @@ If a plausible picture appears, nobody notices the mistake. A clear stop lets yo
 
 ## Relationship to other features
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - The component that aligns the lighting space is in [Light Probes, APV and lightmaps](/en/omni/docs/user-guide/light-probes/). `OmniLightingSpace` is currently used only by verification Scenes and development code. Product rendering does not read it.
 - Shadows are in [Shadows](/en/omni/docs/user-guide/shadows/), and fog is in [Fog](/en/omni/docs/user-guide/fog/).
 - The technical background is in [The space lighting is evaluated in](/en/omni/docs/technical/lighting-space/) and [The fail-closed policy](/en/omni/docs/technical/fail-closed/).
+
+</details>
 
 ## Notes
 

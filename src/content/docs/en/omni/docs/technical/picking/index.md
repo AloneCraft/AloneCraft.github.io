@@ -26,6 +26,10 @@ Start with A selected. Try a background click, an unreadable ID and an overlay c
 
 ## Symbols
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Symbol | Meaning |
 | --- | --- |
 | `Hit` | The clicked pixel held the ID of a selectable object |
@@ -33,6 +37,8 @@ Start with A selected. Try a background click, an unreadable ID and an overlay c
 | `Unavailable` | It could not be checked. Drawing was not ready, drawing failed, preparing candidates failed, and so on |
 
 Inside the implementation, the GPU result is held as `Hit`, `Miss`, `NotReady` and `RenderError`. `NotReady` and `RenderError` correspond to `Unavailable`.
+
+</details>
 
 ## Definition
 
@@ -80,6 +86,10 @@ Even if they can be selected, Omni draws no outline for the following objects.
 
 ## Implementation formulas
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 The selection Pass produces position and depth with the same functions as the display Pass.
 
 | Quantity | Display Pass | Selection Pass |
@@ -93,6 +103,8 @@ For the depth formulas, read [Depth buffer and depth precision](/en/omni/docs/te
 
 Because the display and the selection use the same formulas, an object that is visible on the mapped screen is the one that gets selected.
 
+</details>
+
 ## Limits
 
 - When objects at the same position with the same depth overlap, such as LOD0 and LOD1, hover and click do not always return the same object.
@@ -102,6 +114,10 @@ Because the display and the selection use the same formulas, an object that is v
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | Position, depth and color of the selection Pass | `Assets/Omni/Core/Runtime/Sharders/RadialPickingPass.hlsl` | `OmniPickingVert`, `OmniPickingPickFrag`, `OmniPickingSelectionFrag`, `OmniPickingFacePlaneDepth` |
@@ -110,6 +126,8 @@ Because the display and the selection use the same formulas, an object that is v
 | The vertex limit for outlines | `Assets/Omni/Core/Editor/Viewport/OmniSelectionOutline.cs` | `HighDensityVertexLimit` (20000) |
 | Hover, middle-button drag, outline conditions | `DevelopmentDocs/SceneViewNavigation.md` | "Picking and selection", "Operations" |
 | Rules for clearing the selection and UI covering | `DevelopmentDocs/OmniUniversalInvariants.md` | "Picking and input" |
+
+</details>
 
 ## Related
 

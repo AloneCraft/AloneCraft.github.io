@@ -15,9 +15,13 @@ The mapping itself is defined in [The radial logarithmic mapping](/en/omni/docs/
 - $M = n_c / N$. $n_c$ is the Near in the Camera Inspector (render space), and $N$ is `RadialCamera.nearClip` (logical space, in m). Omni does not rewrite $n_c$.
 - When you add a `RadialCamera`, its logical near starts at the Camera's Near. Re-enabling the same component keeps any later edits. Reopening the scene also keeps values saved in the scene.
 - The mapping also compresses the very near range, so the logical near plane cannot be represented by a single hardware near plane. Omni places the hardware near at a position $n_{hw}$ that does not over-clip the corners of the screen. As a result, at the center of the screen things remain slightly in front of the logical near (the center under-clip).
-- The logical far $L$ takes effect in two ways: a per-object test (a sphere in logical space) and the hardware far (chosen from the mapped distance $F(L)$).
+- The logical far $L$ takes effect in two ways: a per-object test (a sphere in logical space) and the hardware far (chosen from the mapped distance $F(L)$). With the face-plane method, and on cameras with H2 enabled, pixels are also clipped at the logical far plane.
 
 ## Symbols
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
@@ -30,6 +34,8 @@ The mapping itself is defined in [The radial logarithmic mapping](/en/omni/docs/
 | $\theta$ | Angle between a pixel's line of sight and the camera's forward direction | rad |
 | $\theta_c$ | $\theta$ at the corner pixel of the screen (the diagonal of the frustum) | rad |
 | $n_{hw}$, $f_{hw}$ | The near and far used in the GPU projection matrix during rendering. Render space | Unity distance units |
+
+</details>
 
 ## Definition
 
@@ -102,9 +108,9 @@ Since $N\,M = n_c$, $F(N/\cos\theta_c) = \log_2(1 + n_c/\cos\theta_c)$. Therefor
 The converted URP shaders (Lit, Simple Lit, Baked Lit, Unlit and their depth and normals passes) do not rely on the hardware near. They clip at the logical near plane in the pixel shader.
 
 - The vertex shader sets the clip-space $z$ to $w/2$ so that the hardware does not clip at near and far (`OmniRadialLogicalNearRasterClip`, and `OmniFacePlaneRasterClip` in the face-plane method).
-- The pixel shader obtains the logical-space depth $(\mathbf{P}-\mathbf{E})\cdot\hat{\mathbf{f}}$ of the point on the pixel's surface and discards the pixel if it is in front of $N$. On the far side, it discards pixels whose mapped depth exceeds the hardware far (the fourth argument `true` of `OmniRadialResolveFragmentDepth`, and `OmniFacePlaneDepth`).
+- The pixel shader obtains the logical-space depth $(\mathbf{P}-\mathbf{E})\cdot\hat{\mathbf{f}}$ of the point on the pixel's surface and discards the pixel if it is in front of $N$. On the far side, with the face-plane method and on cameras with H2 enabled, it discards pixels beyond the logical far plane. Otherwise it discards pixels whose mapped depth exceeds the hardware far (the fourth argument `true` of `OmniRadialResolveFragmentDepth`, and `OmniFacePlaneDepth`).
 
-This processing works on a perspective Camera whose eye is at the center of the mapping (the observer camera, orthographic projection and rigid-anchored objects are excluded). A shader without this processing (such as a Shader Graph) is clipped at the hardware near $n_{hw}$, so things remain in front by the amount of the center under-clip.
+This processing works on a perspective Camera whose eye is at the center of the mapping (the observer camera, orthographic projection and rigid-anchored objects are excluded). A shader without this processing, and a Shader Graph when H2 is disabled, is clipped at the hardware near $n_{hw}$, so things remain in front by the amount of the center under-clip.
 
 ### Logical far
 
@@ -129,13 +135,17 @@ $$
 - The last formula is an upper limit that keeps the single-precision perspective projection matrix from degenerating. It protects the near and shrinks only the far.
 - On a Camera that renders with the mapping, when the far is too short only for the range lit by point lights and spot lights, the ratio limit is relaxed to $2^{22}$ and the far is extended to the depth the light needs.
 - When Forward+ reflection probe blending and the atlas are enabled, Omni preserves probes whose entire influence volume would fall beyond the shortened rendering far plane. This applies to probes that intersect the authored camera frustum and respects the authored far plane and the usual projection precision limit. The logical far still controls how far objects are drawn.
-- The hardware far is a plane. Unless it is shrunk by the limits ($10^{6}$ and the ratio limit), $f_{hw}$ is at least 5% beyond $F(L)$, so the far never clips a point inside the logical far sphere. Conversely, a point slightly outside the logical far can remain as a pixel (when the per-object test does not remove it).
+- The hardware far is a plane. Unless it is shrunk by the limits ($10^{6}$ and the ratio limit), $f_{hw}$ is at least 5% beyond $F(L)$, so the far never clips a point inside the logical far sphere. Conversely, a point slightly outside the logical far can remain as a pixel (when neither the per-object test nor the per-pixel clip at the logical far removes it).
 
 The default logical far is the largest representable value (about $3.96\times10^{28}$ m), which is effectively unlimited.
 
 When Omni Manager automatically adds a `RadialCamera` to an ordinary game camera, it initializes the logical far plane from the original Far value. For example, a 10 m limit stays at 10 m after conversion. Increase the logical far distance to see farther. Later changes to the original Far do not propagate. Manual attachment and cameras with an `Omni.Logical.Transform` on the camera or an ancestor keep the default. Existing `RadialCamera` settings are preserved.
 
 ## The forms the implementation evaluates
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - $M$ is not formed as a real number. $\log_2 M = \log_2 n_c - \log_2 N$ is computed in single precision (`EffectiveLog2ViewScale`). If the value is not finite, it is set to 0 ($M = 1$).
 - $n_{hw}$ is computed in the $\log_2$ domain. $\log_2(N/\cos\theta_c) = \log_2 N - \log_2\cos\theta_c$ is fed into the mapping, and the result is multiplied by $\cos\theta_c$ and a rounding margin $(1 - 10^{-6})$.
@@ -148,6 +158,8 @@ $$
 - $n_{hw}$ and $f_{hw}$ are put into the projection matrix only while each Camera renders, and are restored afterward. When the result of the mapping matches the Camera's values (the identity region), they are not overwritten.
 - In the logical Scene View, the Near and Far properties are also synchronized so that the frustum Unity's CPU culling builds matches the GPU projection.
 
+</details>
+
 ## Limits
 
 - An orthographic Camera does not map, so the near handling on this page applies only to perspective Cameras.
@@ -159,7 +171,7 @@ $$
 Values computed from the formulas above in double precision. For a vertical field of view of 60° and an aspect ratio of 16:9, $\theta_c = 49.66°$ and $\cos\theta_c = 0.64728$.
 
 | $n_c$ | $N$ | $M$ | $n_{hw}$ | $F(N)$ | $F^{-1}(n_{hw})$ | Center under-clip |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0.3 | 0.3 m | 1 | 0.35562 | 0.37851 | 0.27953 m | 6.82 % |
 | 0.3 | $10^{-3}$ m | 300 | 0.35562 | 0.37851 | $9.318\times10^{-4}$ m | 6.82 % |
 | 0.1 | $10^{-9}$ m | $10^{8}$ | 0.13415 | 0.13750 | $9.745\times10^{-10}$ m | 2.55 % |
@@ -169,20 +181,24 @@ With the same $n_c = 0.3$ and $N = 0.3$ m, changing only the field of view gives
 The logical far is as follows. $f_{hw}$ assumes $f_c = 1000$, URP shadows enabled, Shadow Distance 50, and no extra requirement from lights or reflection probes.
 
 | $M$ | $L$ | $F(L)$ | $f_{\text{need}}$ | $f_{hw}$ |
-| --- | --- | --- | --- | --- |
+| --- | --- | ---: | ---: | --- |
 | 1 | Default (about $3.96\times10^{28}$ m) | 95.000 | 99.750 | 99.750 |
 | $10^{8}$ | Default | 121.58 | 127.65 | 127.65 |
 | 1 | $10^{4}$ m | 13.288 | 13.952 | 50 (shadow distance) |
 
 ## Try it
 
-Move the Camera near, the logical near, the field of view and the logical far to see how $M$, $n_{hw}$, the center under-clip and the far are determined.
+Move Near, the field of view, the screen shape and the logical far to see how $n_{hw}$, the center under-clip and the far are determined. The figure shows the default case, $M = 1$.
 
-<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/view-scale-explorer/index.html" title="View Scale, near and far explorer" loading="lazy" height="1100"></iframe>
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/view-scale-explorer/index.html" title="Near and far explorer" loading="lazy" height="1100"></iframe>
 
 If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/view-scale-explorer/index.html).
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -195,6 +211,8 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 | The test in the face-plane method | `Assets/Omni/Core/Runtime/Sharders/RadialFacePlane.hlsl` | `OmniFacePlaneRasterClip`, `OmniFacePlaneDepth` |
 | Writing into the converted URP shaders | `Assets/Omni/Core/Editor/Manager/Hlsl/HlslRadialDepthRewrite.cs` | `FragmentDepthAssignment` |
 | How responsibilities for the values are divided | `DevelopmentDocs/LogicalNearClip仕様.md` | "Independent values and responsibilities", "Camera and restoration" |
+
+</details>
 
 ## Related
 

@@ -69,8 +69,8 @@ toggle.SetRadialEnabled(false); // 標準描画にする
 
 | 項目 | 意味 | 既定値 | 範囲 |
 | --- | --- | --- | --- |
-| Near | 論理 Near。Camera の Near の面が、論理空間で何 m を表すか | 0.3 m(Unity の Camera の Near の既定と同じ) | 正の値。0 以下は、既定値へ丸められる |
-| Far | 論理 Far。これより遠い物は描かない | Logical の上限(約 3.96×10²⁸ m) | Near より大きい正の値。0 以下は、既定値へ丸められる |
+| Near | 論理 Near。Camera の Near の面が、論理空間で何 m を表すか | 付けた Camera の Near(Unity の既定なら 0.3 m) | 正の値。0 は Camera の Near、負の値は 0.3 m として扱う |
+| Far | 論理 Far。これより遠い物は描かない | Logical の上限(約 3.96×10²⁸ m)。Omni Manager が自動で付けたときは、元の Camera の Far | Near より大きい正の値。0 以下は、既定値へ丸められる |
 
 - Near と Far は、論理空間の距離で、単位は m です。Unity の Camera の「Clipping Planes」(描画空間)とは、別の値です。
 - Far が Near 以下だと、描く範囲が空になります。Inspector に、「Far は Near より大きくしてください。」と警告が出ます。
@@ -88,7 +88,7 @@ $$
 - M = 1 でも、写像は恒等になりません。原点の近くの傾きは、$M / \ln 2$ です。
 - 既定では、Camera の Near が 0.3 m で、論理 Near も 0.3 m なので、M = 1 です。
 
-![Camera の Near と論理 Near の関係の図。M は Camera の Near を論理 Near で割った値。](/omni/docs/shared/Diagrams/logical-near-and-camera-near.svg)
+![視錐台の上半分を横から見て、論理 Near の平面と、ハードウェアの Near が実際に切る位置を比べた図。](/omni/docs/shared/Diagrams/logical-near-and-camera-near.svg)
 
 写像の式と、M の意味は、[放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/)にあります。
 
@@ -116,7 +116,7 @@ RadialCamera の Inspector の「診断情報」は、読み取り専用です�
 
 #### 中心の under-clip
 
-対数の写像は、ごく近い範囲も圧縮するので、論理 Near の面を、1 枚のハードウェアの Near の面では、そのまま表せません。Omni は、四隅で切りすぎないように、ハードウェアの Near を安全な側に置きます。このため、描画で切りすぎることはありませんが、画面の中央では、論理 Near より少し手前の形が残ります。その割合が「中心の under-clip」です。平行投影では、写像がかからないので、面が一致します。
+対数の写像は、ごく近い範囲も圧縮するので、論理 Near の面を、1 枚のハードウェアの Near の面では、そのまま表せません。Omni は、四隅で切りすぎないように、ハードウェアの Near を安全な側に置きます。このため、描画で切りすぎることはありませんが、画面の中央では、論理 Near より少し手前の形が残ります。その割合が「中心の under-clip」です。変換した URP の Lit などは、画素ごとに論理 Near で切るので、残りません。平行投影では、写像がかからないので、面が一致します。
 
 ### RadialCameraToggle
 
@@ -132,12 +132,22 @@ RadialCamera の Inspector の「診断情報」は、読み取り専用です�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - **Near を小さくする。** M が大きくなり、近くが大きく描かれます。圧縮が始まる距離は、近くなります。
 - **Near を大きくする。** M が小さくなります。
 - **Far を小さくする。** それより遠い物が描かれなくなります。
 - **RadialCamera を無効にする。** 写像がかからず、標準と同じ見た目になります。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - **複数の Camera。** 論理 Near、論理 Far、View Scale は、Camera ごとに持ちます。ある Camera の描画で一時的に変えた投影は、その Camera の元の値へ戻ります。別の Camera の状態を共有しません。
 - **観察カメラ。** 観察カメラへは、RadialCamera を付けません([観察カメラ](/ja/omni/docs/user-guide/observer-camera/))。Omni Manager も、付けません。
@@ -145,12 +155,14 @@ RadialCamera の Inspector の「診断情報」は、読み取り専用です�
 - **平行投影の Camera。** 写像は、いつも恒等になります。
 - **Logical Transform。** RadialCamera が写像をかける対象は、[Logical Transform](/ja/omni/docs/user-guide/logical-transform/) の下の物です。
 
+</details>
+
 ## 注意
 
 - 標準の Material のまま、Logical Transform の下に置いた物は、RadialCamera が有効な Camera の画面には表示されません。先に、対数へ切り替えます。
 - 保存しないまま、Scene を開き直す、別の Scene を開く、ビルドする、のいずれでも、Omni Manager が自動で付けた RadialCamera は、Scene に保存されません。対数レンダリングを記録している間は、開くとき、Play のとき、ビルドのときに、Omni が付け直します。
 - 切り替えの対象にならない Camera は、保存されない隠しの Camera(Scene View の内部の Camera など)、観察 Rig の枠の Camera、`RadialSwitchExcludedCamera` を付けた Camera です。
-- 論理 Near が 0 以下だと、写像が成り立たないので、既定値へ丸めて描かれます。
+- 論理 Near が 0 以下だと、写像が成り立ちません。0 のときは Camera の Near、負の値のときは 0.3 m として描かれます。
 
 ## 関連
 

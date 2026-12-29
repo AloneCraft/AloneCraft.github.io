@@ -23,6 +23,12 @@ public static class RadialViewRegistry
 
 `RadialViewRegistry` is a static class that looks up the `ViewSnapshot` Omni published during render preparation, by view ID. An external drawing path reads the rendering camera's mapping center and GPU values from here. For usage, see [Connecting your own GPU drawing](/en/omni/docs/developer/external-draw-paths/). `TryGetCurrent` is the only public API.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;type=radial-view-registry" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&type=radial-view-registry)
+
 ## Static methods
 
 ### TryGetCurrent

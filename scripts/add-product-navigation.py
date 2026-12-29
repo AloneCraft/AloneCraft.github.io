@@ -2,6 +2,7 @@ from pathlib import Path
 import re
 from sys import argv
 
+from docfx_ja import localize
 from docs_menu import add_menus
 
 
@@ -75,6 +76,10 @@ def main(dist):
     for path in contextencdec.rglob("*.html"):
         if 'id="autocollapse"' in read(path):
             add_header(path, "https://alonecraft.com/ContextEncDec/", header)
+
+    # DocFX の定型の英語を日本語にする。
+    for folder in (seamless, apexpack, contextencdec):
+        print(f"日本語にしたページ: {folder.name} {localize(folder)}")
 
     # 共通の帯を付けた後で、その下に左の目次を差し込む。
     tokens = Path(__file__).resolve().parent.parent / "src/styles/page-design-tokens.css"

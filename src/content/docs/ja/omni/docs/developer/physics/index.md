@@ -123,6 +123,10 @@ public static class LogicalProximity
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | 書き手の衝突のエラー | `Assets/Omni/Core/Runtime/Logical/Transform.cs` | `WarnIfConflictingWriterPresent` |
@@ -130,6 +134,8 @@ public static class LogicalProximity
 | 安全域 | `Assets/Omni/Core/Runtime/Render/Logical/PhysicalSafety.cs` | `DefaultLimit`、`Evaluate`、`PhysicalSafetyResult.IsSafe` |
 | Collider の無効化 | `Assets/Omni/Core/Runtime/Render/Logical/RenderProxyRegistry.cs` | `FindOwnedColliders`、`AcquireColliders`、`ReleaseColliders` |
 | 選択が Collider を使わないこと | `DevelopmentDocs/OmniUniversalInvariants.md` | Scene View のホバーと選択の項目 |
+
+</details>
 
 ## 関連
 

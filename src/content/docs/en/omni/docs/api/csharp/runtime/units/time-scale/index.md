@@ -24,6 +24,12 @@ A signed fixed-point type that holds a time scale factor (dimensionless). It has
 
 Pass it to [Duration.TryScale](/en/omni/docs/api/csharp/runtime/units/duration/) or [AngularVelocity.TryScale](/en/omni/docs/api/csharp/runtime/units/angular-velocity/) to scale a time or an angular velocity.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=units&amp;type=time-scale" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=units&type=time-scale)
+
 ## Constants
 
 ### FractionalBits

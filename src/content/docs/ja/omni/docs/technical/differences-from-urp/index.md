@@ -12,7 +12,7 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 
 ## 巨大な絶対位置を引く前後で比較する
 
-カメラと物体を遠方に置き、相対配置を保ちます。毎回の差を作る前に float にすると、小さい移動が失われる様子を確認できます。
+カメラと物体の相対配置を保ったまま、原点から遠ざけます。先に float へ丸めてから引くと、頂点がずれる様子を確認できます。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/camera-relative/index.html" title="巨大な絶対位置を引く前後で比較する" loading="lazy" height="820"></iframe>
 
@@ -21,10 +21,14 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 ## 要点
 
 - 写像をかけた物の位置(描画空間)は、Unity の Transform の位置と違います。位置に依存する標準の仕組み(カリング、Picking、深度から位置を戻す処理、`Renderer.bounds`)は、そのままでは使えないので、Omni が置き換えます。
-- 深度は、画素ごとに写像した値を `SV_Depth` で書きます。標準の、頂点を透視投影して補間した深度ではありません。
+- 深度は、画素ごとに求めた値を `SV_Depth` で書きます。標準の、頂点を透視投影して補間した深度ではありません。
 - 照明、影、Light Probe は、写像前の物理の位置で計算します。写像後の位置では計算しません。
 
 ## 記号
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 用語 | 意味 |
 | --- | --- |
@@ -32,6 +36,8 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 | 対数 | Omni の Radial 版のシェーダーで、写像をかけて描くこと(Omni Manager の「対数レンダリング」) |
 | 写像前・論理空間 | 物の本当の位置と大きさの空間 |
 | 写像後・描画空間 | GPU がラスタライズに使う空間 |
+
+</details>
 
 ## 定義
 
@@ -43,7 +49,7 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 | 頂点の変換 | Object → World → View → Clip の行列 | カメラ相対の差を仮数と指数で受け取り、距離を $F(d) = \log_2(1 + d\,M)$ で写してから投影する | [レンダリングパイプライン](/ja/omni/docs/technical/rendering-pipeline/)、[頂点変換と大きな三角形](/ja/omni/docs/technical/vertex-transform/) |
 | 投影の Near・Far | Camera の Near と Far をそのまま使う | 描画の間だけハードウェアの Near・Far を設定する。Near は論理 Near より奥を切らない側へ倒し(画面の中央は少し手前まで残る)、Far と Near の比は $2^{20}$ 以下 | [View Scale と Near・Far](/ja/omni/docs/technical/view-scale-and-clipping/) |
 | 正投影 | 通常どおり | 写像しない(恒等) | [放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/) |
-| 深度 | 頂点の深度を補間した値(固定機能の深度) | 画素ごとに写像した深度を `SV_Depth` で書く。深度を書くすべての Pass(Forward、DepthOnly、DepthNormals、Picking)が同じ値を書く | [深度バッファと深度の精度](/ja/omni/docs/technical/depth/) |
+| 深度 | 頂点の深度を補間した値(固定機能の深度) | 画素ごとに求めた深度を `SV_Depth` で書く。深度を書くすべての Pass(Forward、DepthOnly、DepthNormals、Picking)が同じ値を書く | [深度バッファと深度の精度](/ja/omni/docs/technical/depth/) |
 | Depth Priming | 深度を先に書き、色を ZTest Equal で描く | 同じ仕組みを使う。全 Pass が同じ深度を書くことで成り立たせる | [深度バッファと深度の精度](/ja/omni/docs/technical/depth/) |
 | 深度から位置を戻す処理(Decal、Soft Particle、Fullscreen の Scene Depth) | 深度を物理の距離として読む | 写像後の深度を逆写像して、物理の距離へ戻してから使う | [Decal](/ja/omni/docs/user-guide/decals/)、[ソフトパーティクル](/ja/omni/docs/user-guide/soft-particles/) |
 | カリング | Renderer の Bounds と錐台の平面で外す | 写像後の位置を必ず含む、カメラごとの保守的な Bounds を渡す。Scene BRG は、写像するカメラ・影・Picking では平面で外さない | [レンダリングパイプライン](/ja/omni/docs/technical/rendering-pipeline/) |
@@ -58,7 +64,7 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 | Camera Motion Vectors | URP の共有シェーダー | Omni 版の共有シェーダーへ差し替える。写像しないカメラでは標準と同じ計算をする。最初のフレームと履歴が無いときは速度 0。XR 用は対象外 | [ポストプロセス](/ja/omni/docs/user-guide/post-processing/) |
 | Motion Blur | URP の Motion Blur | URP の Motion Blur は奥行きを見ずに混ぜる。奥行きを見るブラーが要る Scene には `OmniMotionBlur` と `OmniMotionBlurFeature` を使う | [ポストプロセス](/ja/omni/docs/user-guide/post-processing/) |
 | Picking(Scene View) | Unity の Transform の位置で当たりを判定する | 表示と同じ投影と深度で GPU の ID を描いて判定する。結果を `Hit`・`Miss`・`Unavailable` に分ける | [Picking と選択](/ja/omni/docs/technical/picking/) |
-| シェーダー | URP の元のシェーダー | 利用者の環境で Radial 版を生成する(`Assets/Radial`)。変換できない Material は診断表示にする | [シェーダーの解析・変換・注入](/ja/omni/docs/technical/shader-conversion/) |
+| シェーダー | URP の元のシェーダー | 標準の URP の Radial 版は同梱し、自作などは利用者の環境で生成する(どちらも `Assets/Radial` に置く)。変換できない Material は診断表示にする | [シェーダーの解析・変換・注入](/ja/omni/docs/technical/shader-conversion/) |
 | Rendering Path | Forward、Forward+、Deferred、Deferred+ | Forward と Forward+ だけ。Forward のカメラがある間は Scene BRG を使わない | [Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/) |
 | 2D(Sprite など) | 通常どおり | 写像しない。Logical Transform の下の 2D は、写像するカメラでは描かない | [制限事項](/ja/omni/docs/user-guide/limitations/) |
 | DOTS／Entities Graphics | 通常どおり | 0.1 では対象外。検出すると切替とビルドを止める | [Fail Closed の方針](/ja/omni/docs/technical/fail-closed/) |
@@ -74,14 +80,24 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 
 ## 実装の式
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 該当なし。式は各行のページにあります。
+
+</details>
 
 ## 限界
 
-- 表は Omni 0.1 の実装に基づきます。Unity 6000.6.8f1 と URP 17.6.0 以外の組み合わせで、表のとおりに動くことは確かめていません。
+- 表は Omni 0.1 の実装に基づきます。Unity 6000.7.1f1 と URP 17.7.0 以外の組み合わせで、表のとおりに動くことは確かめていません。
 - 外部描画経路で描く物には、Picking、Omni が管理する影、比較表示の一部がありません([外部描画経路](/ja/omni/docs/developer/external-draw-paths/))。
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -93,6 +109,8 @@ Omni の写像は、カメラからの**向きを変えず、距離だけを対�
 | 正投影で写像しないこと | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `OnBeginCameraRenderingCore` |
 | Picking | `Assets/Omni/Core/Runtime/Sharders/RadialPickingPass.hlsl` | `OmniPickingVert` |
 | ビルド対象と Rendering Path の検査 | `Assets/Omni/Core/Editor/Build/OmniBuildTargetCapabilityValidator.cs`、`Assets/Omni/Core/Editor/Build/OmniForwardRenderingPathValidator.cs` | `TryValidate`、`TryValidateRenderingMode` |
+
+</details>
 
 ## 関連
 

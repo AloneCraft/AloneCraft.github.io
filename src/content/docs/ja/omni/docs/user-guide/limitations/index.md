@@ -42,15 +42,17 @@ description: 対数レンダリングの機能ごとの制限を 1 か所に集�
 | --- | --- | --- |
 | 変換できない Material は、黄色と黒の斜線で出る | 推測で似たシェーダーへ置き換えない | [シェーダー変換](/ja/omni/docs/user-guide/shader-conversion/)、[表示されない・変わらない](/ja/omni/docs/support/troubleshooting/not-visible/) |
 | 2D(Sprite、Mesh2D)は対数にならない | 標準のまま残る | [シェーダーの管理](/ja/omni/docs/user-guide/shaders/) |
-| TextMesh Pro の TMP_SDF など固定機能のシェーダーは変換できない | Shader Graph 版を使うか、代わりを登録する | [シェーダー変換](/ja/omni/docs/user-guide/shader-conversion/) |
-| 版の範囲より新しい URP は変換が止まることがある | URP 17.6.x が検証した版 | [対応表](/ja/omni/docs/support/compatibility/) |
+| TextMesh Pro の文字は、既定の種類だけが自動で切り替わる | Overlay などの特別な種類は、Shader Graph 版を使うか、代わりを登録する | [Shader Graph](/ja/omni/docs/user-guide/shader-graph/#textmesh-pro-の文字) |
+| 版の範囲より新しい URP は変換が止まることがある | URP 17.7.x が検証した版 | [対応表](/ja/omni/docs/support/compatibility/) |
 
 ## 一括描画(Scene BRG)
 
 | 制限 | 一言で | 詳しいページ |
 | --- | --- | --- |
 | SpeedTree は一括描画に載らない | 通常の描画になる | [Scene BRG](/ja/omni/docs/user-guide/scene-brg/) |
-| Material を変えても見た目が変わらないことがある | BRG 用の Material を作り直す | [Scene BRG](/ja/omni/docs/user-guide/scene-brg/) |
+| Edit Mode で Material を変えても見た目が変わらないことがある | BRG 用の Material を作り直す | [Scene BRG](/ja/omni/docs/user-guide/scene-brg/) |
+| 実行中に Material、Mesh、Layer、影の設定を替えた Renderer は、通常の描画へ戻る | 次に作り直すときに一括描画へ戻る | [Scene BRG](/ja/omni/docs/user-guide/scene-brg/) |
+| `Renderer.forceRenderingOff` は反映されない | `Renderer.enabled` を使う | [Scene BRG](/ja/omni/docs/user-guide/scene-brg/) |
 | 切り替えた直後の最初の Play が止まることがある | もう一度 Play する | [Scene BRG](/ja/omni/docs/user-guide/scene-brg/)、[操作と状態の症状](/ja/omni/docs/support/troubleshooting/operation-and-state/) |
 | Particle System、VFX は一括描画に載らない | 通常の描画で描く | [パーティクル](/ja/omni/docs/user-guide/particles/)、[VFX Graph](/ja/omni/docs/user-guide/vfx-graph/) |
 
@@ -69,7 +71,7 @@ description: 対数レンダリングの機能ごとの制限を 1 か所に集�
 | 制限 | 一言で | 詳しいページ |
 | --- | --- | --- |
 | Android、iOS、tvOS、visionOS、WebGL 2、OpenGL ES 3.0、macOS の OpenGL は未対応 | ビルドの開始で止まる | [プラットフォームの互換性](/ja/omni/docs/user-guide/platforms/)、[対応表](/ja/omni/docs/support/compatibility/) |
-| Direct3D 11、Metal、Linux、コンソールは未検証 | ビルドは止めない | [対応表](/ja/omni/docs/support/compatibility/) |
+| Direct3D 11 は対応の対象外。Metal、Linux、コンソールは未検証 | ビルドは止めない | [対応表](/ja/omni/docs/support/compatibility/) |
 | DOTS / Entities Graphics は対数の対象外 | 切替とビルドの前に止まる | [ビルド](/ja/omni/docs/user-guide/build/)、[実験的機能](/ja/omni/docs/user-guide/experimental-features/) |
 | Strip Unused Variants が無効、BRG の variant が除かれる設定などで止まる | 設定を直す | [レンダリングパイプラインの設定](/ja/omni/docs/user-guide/rendering-pipeline/)、[ビルド](/ja/omni/docs/user-guide/build/) |
 
@@ -79,7 +81,7 @@ description: 対数レンダリングの機能ごとの制限を 1 か所に集�
 | --- | --- | --- |
 | 保存すると標準に戻る、Camera の設定が消える | `RadialCamera` は Scene の変更 | [操作と状態の症状](/ja/omni/docs/support/troubleshooting/operation-and-state/) |
 | Play せずにデモを開くとキーが効かない | Unity の Game View の仕様 | [操作と状態の症状](/ja/omni/docs/support/troubleshooting/operation-and-state/) |
-| 検証 Hub で「Unsupported」が多い | 不具合ではない | [検証 Hub](/ja/omni/docs/user-guide/verification-hub/) |
+| 検証 Hub(Omni の開発プロジェクトだけにある)で「Unsupported」が多い | 不具合ではない | [検証 Hub](/ja/omni/docs/user-guide/verification-hub/) |
 | デモを開いても何も映らない | 標準レンダリングで配るため。対数へ切り替える | [表示されない・変わらない](/ja/omni/docs/support/troubleshooting/not-visible/) |
 
 ## そのほか
@@ -96,11 +98,23 @@ description: 対数レンダリングの機能ごとの制限を 1 か所に集�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 該当なし。各制限を避ける設定は、リンク先にあります。
+
+</details>
 
 ## ほかの機能との関係
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 利用者に影響する未修正の不具合は、[既知の問題](/ja/omni/docs/support/knownissues/)にも載せます。
+
+</details>
 
 ## 注意
 

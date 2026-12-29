@@ -107,14 +107,26 @@ Inspector での項目の表示名は、Unity の標準の表示です。上の�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - 検証に通らない資産は、使われません。失敗の理由が、読み込んだ側のエラーとして出ます。
 - Key を変えると、その天体を軌道の中心にしている天体は、`UnknownOrbitCenter` になります。あわせて直します。
 - 同じ内容でも Revision を増やすと、実行時の結果が作り直されます。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - 値は Logical の `Scalar` と質量の型へ変換されます([Logical Transform](/ja/omni/docs/user-guide/logical-transform/)の Logical 座標と同じ型の仲間です)。
 - 天体の検索と移動は[実験的機能](/ja/omni/docs/user-guide/experimental-features/)の Exploration です。
+
+</details>
 
 ## 注意
 

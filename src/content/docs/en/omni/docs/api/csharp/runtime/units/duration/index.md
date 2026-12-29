@@ -24,6 +24,12 @@ A signed fixed-point type that holds a time in seconds. It has 64 fractional bit
 
 Addition, subtraction and integer multiplication are exact, with no rounding. Error does not build up the way it does when you keep adding `double` values. An operation that goes out of range returns `false`, and the `out` value is `Zero`.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=units&amp;type=duration" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=units&type=duration)
+
 ## Constants
 
 ### FractionalBits

@@ -29,7 +29,9 @@ Omni Overlay には、次の欄があります。
 | --- | --- |
 | Omni Manager | チェックを入れると、Omni Manager のウィンドウを開く(外すと閉じる) |
 | デバッグ(Debug) | 描画範囲、Near、写像の状態などの診断を、Scene View ごとに確かめる。折りたたまれている |
-| 操作・表示設定(Controls and Display) | 飛行、近づく操作、右ボタンの見回しの基準、グリッドなどの設定。折りたたまれている |
+| 操作・表示設定(Controls and Display) | Omni の表示言語、飛行、近づく操作、右ボタンの見回しの基準、グリッドなどの設定。折りたたまれている |
+
+Omni の表示言語は、「操作・表示設定」のいちばん上の「言語」(Language)で選びます。既定の「自動」は、OS の言語に合わせます。Unity Editor の言語には従いません。Editor と OS の言語が違うときは、ここで選んでください。
 
 「操作・表示設定」の値は、`ProjectSettings/OmniEditorSettings.asset` に保存されます([プロジェクトに作られるファイル](/ja/omni/docs/api/configuration/project-files/))。
 
@@ -48,7 +50,7 @@ Omni Manager のウィンドウは、Omni Overlay の「Omni Manager」のチェ
 | ボタン | 内容 |
 | --- | --- |
 | 観察カメラを置く(Place Observer Camera) | 観察カメラ(Radial Observer Rig)の Prefab を Scene に置く。Cinemachine が入っていないときは、導入を確かめる画面が出る |
-| Report Issue | 描画の不具合を報告するための、画面の撮影を始める |
+| 不具合を報告する(Report Issue) | 描画の不具合を報告するための、画面の撮影を始める |
 
 「観察カメラを置く」は、Undo で取り消せます。選択中の GameObject があるときは、その子に置きます。
 
@@ -74,7 +76,7 @@ Edit メニューの Shortcuts(Shortcut Manager)に出る項目です。キー�
 - Scene View にキーボードのフォーカスが無いとき。
 - 文字を入力している欄があるとき。
 - マウスのドラッグの途中のとき。
-- Unity 標準の飛行の操作の途中のとき。
+- 飛行の操作の途中のとき。
 
 `Omni/Frame Logical Selection` は、Scene View の文脈のショートカットなので、同じ F を使う Unity 全体のショートカットより優先されます。
 
@@ -147,8 +149,6 @@ Project ウィンドウの Create(Assets > Create)の `Omni` の下に、次の�
 - `OmniRadialShaderSubstitutes` は、Omni が変換できない Shader の代わりに使う、URP の Shader を登録する表です。
 - 下の 2 つは、人が確かめた結果を記録する表です。Omni Manager が、必要なときに `Assets/Settings/Omni` へ自動で作ります。手で作る必要はありません([プロジェクトに作られるファイル](/ja/omni/docs/api/configuration/project-files/))。
 
-検証用の Create の項目もあります(`Omni/Comparison Test Axis`、`Omni/Verification/Effect Profile`、`Geometry Profile`、`Shader Profile`、`VFX Profile`)。検証 Scene の道具で、通常の作品では使いません。
-
 Moon のデモには、`Omni/Moon/Streaming Settings` も入っています(デモのプロジェクトにだけあります)。
 
 ## 実験的機能のメニュー
@@ -170,17 +170,23 @@ Moon のデモには、`Omni/Moon/Streaming Settings` も入っています(デ�
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 属性や関数 |
 | --- | --- | --- |
-| Overlay | `Assets/Omni/Core/Editor/Overlay/OmniSceneOverlay.cs`、`Assets/Omni/Core/Verification/Editor/OmniVerificationSceneControlsEditor.cs`、`Assets/Omni/Demos/SolarSystem/Editor/SolarCatalogSceneViewHost.cs` | `[Overlay]` |
+| Overlay | `Assets/Omni/Core/Editor/Overlay/OmniSceneOverlay.cs`、`Assets/Developer/Verification/Core/Editor/OmniVerificationSceneControlsEditor.cs`、`Assets/Omni/Demos/SolarSystem/Editor/SolarCatalogSceneViewHost.cs` | `[Overlay]` |
 | Omni Manager のチェックと折りたたみ | `Assets/Omni/Core/Editor/Overlay/OmniSceneOverlay.cs` | `ManagerToggleName`、`DebugFoldoutName`、`SettingsFoldoutName` |
 | 観察カメラを置くボタン | `Assets/Omni/Core/Editor/Manager/OmniManagerWindow.cs`、`Assets/Omni/Core/Editor/OmniRadialObserverMenu.cs` | `DrawTabActions`、`CreateRig` |
 | ショートカット | `Assets/Omni/Core/Editor/SceneViewNavigation/OmniEditingShortcuts.cs`、`Assets/Omni/Core/Editor/Viewport/Logical/SceneViewViewportController.cs` | `[Shortcut]`、`Execute`、`FrameSelectionShortcut` |
 | 視点の操作の量 | `Assets/Omni/Core/Editor/Viewport/Logical/SceneViewEditingNavigation.cs` | `StepEditingDistance`、`RotateEditingView`、`RestoreEditingView` |
 | Add Component | `Assets/Omni/Core/Runtime` の各部品 | `[AddComponentMenu]` |
 | Cinemachine を要する部品 | `Assets/Omni/Core/Runtime/Observer/Cinemachine/Omni.RadialObserver.Cinemachine.asmdef` | `defineConstraints` |
-| Create | `Assets/Omni/Core/Converter`、`Assets/Omni/Core/Runtime/Celestial/Runtime/CelestialCatalogAsset.cs`、`Assets/Omni/Core/Verification` | `[CreateAssetMenu]` |
+| Create | `Assets/Omni/Core/Converter`、`Assets/Omni/Core/Runtime/Celestial/Runtime/CelestialCatalogAsset.cs`、`Assets/Developer/Verification/Core` | `[CreateAssetMenu]` |
 | 実験的機能のメニュー | `Assets/Omni/Experimental/Core/Nature`、`Assets/Omni/Experimental/Core/VirtualGeometry/Editor/Shaders/VirtualGeometryShaderImporter.cs`、`Assets/Omni/Experimental/Core/PcgWfc/Preview/PcgWfcPreview.cs` | `[MenuItem]`、`[CreateAssetMenu]`、`[AddComponentMenu]` |
+
+</details>
 
 ## 関連
 

@@ -10,28 +10,26 @@ These are the key requirements for the environment that Omni 0.1 supports. For t
 
 ## Key points
 
-- **Unity 6000.6 and URP 17.6** are the target versions.
+- **Unity 6.7 (6000.7) and URP 17.7** are the target versions.
 - Windows (Direct3D 12) and Web (WebGPU) have been tested as targets.
 - **Smartphones (Android and iOS) are not supported.**
 - **Only Forward and Forward+** are supported. Deferred is not supported.
-- Unity 7.0 (URP 17.7) is not supported.
+- Unity 6.6 or earlier and Unity 7.0 are not supported.
 
 ## Unity and package versions
 
 | Item | Version |
 | --- | --- |
-| Unity (minimum) | 6000.6.0f1 |
-| Unity (version used for development and testing) | 6000.6.12f1 |
-| Universal RP | 17.6.0 |
-| Shader Graph, Visual Effect Graph | 17.6.0 |
-| Input System | 1.20.1 |
-| Timeline, Cinemachine | 6.6.0 |
+| Unity (minimum) | 6000.7.1f1 |
+| Unity (version used for development and testing) | 6000.7.1f1 |
+| Universal RP | 17.7.0 |
+| Shader Graph, Visual Effect Graph | 17.7.0 |
+| Input System | 6.7.0 |
+| Timeline, Cinemachine | 6.7.0 |
 
 URP, Input System, Visual Effect Graph and uGUI are Core dependencies. Timeline, Cinemachine and Entities are optional integrations.
 
-The minimum version (6000.6.0f1) is the oldest version that can be installed. It does not mean that every feature has been tested with this version. Logarithmic rendering needs a converter matching your Editor patch and package contents. The matrix lists representative tests for five patches from 6000.6.8f1 through 6000.6.12f1, each with two URP Config variants.
-
-Unity 6000.7 with URP 17.7 is under evaluation. Our rendering diary describes an experiment in that environment. See the matrix for current support.
+The minimum version (6000.7.1f1) is the oldest version that can be installed. It does not mean that every feature has been tested with this version. Logarithmic rendering needs a converter matching your Editor patch and package contents. See the [Compatibility matrix](/en/omni/docs/support/compatibility/) for the combinations that have been tested.
 
 ### About newer versions
 
@@ -47,7 +45,8 @@ Logarithmic Shaders require Shader Model 4.5.
 | --- | --- |
 | Windows (Direct3D 12) | Supported |
 | Web (WebGPU only) | Supported (tested with the demo). Turn off Auto Graphics API and remove WebGL 2 from the list |
-| Windows (Direct3D 11), macOS (Metal), Linux, consoles | Not verified (the build is not stopped) |
+| Windows (Direct3D 11) | Not supported (the build is not stopped) |
+| macOS (Metal), Linux, consoles | Not verified (the build is not stopped) |
 | Android, iOS, tvOS, visionOS | Not supported (the build stops) |
 | WebGL 2, OpenGL ES 3.0, OpenGL on macOS | Not supported (the build stops) |
 

@@ -21,9 +21,11 @@ Logical Transform keeps position as a 192-bit fixed-point number. The resolution
 | Value | Format | Range and resolution |
 | --- | --- | --- |
 | Position and Scale | Q95.96 (192-bit fixed point) | About ±3.96×10²⁸ m. The resolution is 2⁻⁹⁶ m (about 1.26×10⁻²⁹ m) |
-| Rotation | A Quaternion in Q1.126 (128-bit fixed point) | The error that rotation rounding adds to position is about 2×10⁻³⁸ times the distance |
+| Rotation | A Quaternion in Q1.126 (128-bit fixed point) | The error that rotation rounding adds to position is about 2×10⁻³⁸ times the distance for storage rounding alone, and about 10⁻²⁸ times or less after normalization or interpolation |
 
 The format is fixed and does not change with settings.
+
+Disabling and re-enabling the GameObject or Logical Transform preserves its logical position, rotation and scale. For example, two plates 50 km away retain their logical separation even when the single-precision coordinates in Unity cannot represent the gap.
 
 ## When to use it
 
@@ -95,6 +97,10 @@ The data that is saved is the raw fixed-point data (64 bit × 3 for position, fo
 
 ## What happens when you change a setting
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - When you change the position, Omni keeps the Unity Transform in step (`SyncUnityTransform`). The same holds for editing in the Inspector, Undo, and enabling.
 - When you turn on near cut-out, `OmniNearPatch` is added.
 - When you move the parent Logical Transform, the position of the child is decided by composing it with the parent.
@@ -128,7 +134,9 @@ The safe range is fixed, and there is no setting for users to change it. Outside
 
 When a Camera with a RadialCamera is outside the safe range, the position of the Unity Camera is put at the origin and only the rotation is matched. Drawing is built camera-relative from the Logical position.
 
-In Edit Mode, when you move the Unity Transform of an object inside the safe range in the Scene View, that value is taken in with `float` precision. Outside the safe range it is not taken in; it is written back with the Logical value, and a warning appears in the Console.
+In Edit Mode, inside the safe range, Omni imports each position and scale axis that changed since it last wrote the Unity Transform, at `float` precision. It treats rotation as a single quaternion. Changing only the rotation preserves the full logical position. Outside the safe range, Omni writes the logical pose back and logs a warning.
+
+This automatic import is disabled in Play Mode. Use `LocalPosition` or `TranslateWorld` for high-precision movement at runtime. Calling `CaptureFromTransform` explicitly imports the entire local position, rotation and scale from Unity.
 
 ### How positions are computed for objects without a Logical Transform
 
@@ -163,12 +171,20 @@ If the diagram does not appear, [open the interactive diagram on its own](/omni/
 
 World-space Line Renderers, Trail Renderers and Particle Systems do not use this computation. In the implementation, they are drawn at their Unity `float` positions without the mapping. How they look has not been checked (unverified; [Particles](/en/omni/docs/user-guide/particles/)).
 
+</details>
+
 ## Relationship to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - Drawing finds the difference from the camera with the Logical value as it is, and then converts it to a finite value. It does not first drop a huge absolute coordinate to `float`.
 - RadialCamera applies the logarithmic mapping to the drawing of objects that have a Logical Transform ([Managing cameras](/en/omni/docs/user-guide/camera/)).
 - The coordinate fields of the Scene View show the Logical position and angles ([Working in the Scene View](/en/omni/docs/user-guide/scene-view/)).
 - The mechanism is described in [Logical numbers and precision](/en/omni/docs/technical/logical-numbers/) and [Coordinate spaces](/en/omni/docs/technical/coordinate-spaces/).
+
+</details>
 
 ## Notes
 

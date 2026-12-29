@@ -34,7 +34,7 @@ You will use the guide box on the next page, [Open the Omni Manager](/en/omni/do
 The spheres under `Bodies` are all placed in the same direction, in front of the Camera (the +Z direction). The Camera is at the origin.
 
 | Object | Distance | Sphere diameter |
-| --- | --- | --- |
+| --- | ---: | ---: |
 | `Sphere 10 m` | 10 m | 2 m |
 | `Hill 10 km` | 10 km | 2 km |
 | `Moon-sized 1 million km` | 1 million km | 200,000 km |

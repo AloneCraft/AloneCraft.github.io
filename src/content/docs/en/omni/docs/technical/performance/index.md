@@ -1,28 +1,38 @@
 ---
 title: Performance characteristics and benchmarks
 editUrl: false
-description: A qualitative account of the work Omni's logarithmic rendering adds compared with standard URP rendering (CPU, vertices, pixels, build) and how to measure performance. Measured comparisons under matched conditions are not published yet.
+description: The work Omni's logarithmic rendering adds compared with standard URP rendering (CPU, vertices, pixels, build), measured results for overdraw, and how to measure performance.
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/technical/">Technical Reference</a></nav>
 
 This page explains **where Omni's logarithmic rendering adds work** compared with standard URP rendering, and shows how to measure it in your own Scene.
 
-**About numbers**: At the time this page was written (2026-11-28), no measurement comparing standard and logarithmic rendering with the same machine, version, Scene and Run ID has been published. For that reason no benchmark numbers are given. The increases are described qualitatively.
+**About numbers**: This page gives measured values only for the load of overdraw (drawing many layers on the same pixel). The CPU load of Scene BRG has also been measured ([Performance](/en/omni/docs/user-guide/performance/)). The overdraw results are in [Measured overdraw](#measured-overdraw). For the other items, only how the cost grows is described.
 
 ## Key points
 
-- The main candidates for cost are writing per-pixel depth (`SV_Depth`) and the per-pixel recomputation of the mapping that it needs. A shader that writes `SV_Depth` cannot use the GPU's early depth test (early-Z).
+- The main candidates for cost are writing per-pixel depth (`SV_Depth`) and the per-pixel recomputation of the mapping that it needs. A shader that writes `SV_Depth` cannot use the GPU's early depth test (early-Z). The difference becomes large where many objects overlap ([Measured overdraw](#measured-overdraw)).
 - The CPU prepares the mapping values once per camera, and writes per-Renderer values for objects such as those under a Logical Transform. The cost grows with the number of cameras and the number of such objects.
 - On a mapping camera, culling becomes conservative (fewer objects are removed), and Scene BRG does not remove objects with culling planes.
 
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=performance" title="Where the extra cost goes" loading="lazy" height="360"></iframe>
+
+If the figure does not appear, [open the interactive figure on its own](/omni/docs/shared/Interactive/api-map/index.html?area=performance).
+
 ## Symbols
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Symbol | Meaning |
 | --- | --- |
 | $N_c$ | Number of cameras drawn in one frame (Game View, Scene View, Reflection Probe cameras, and so on) |
 | $N_p$ | Number of objects that get per-Renderer values written (objects under a Logical Transform, special objects) |
 | $N_v,\ N_f$ | Number of vertices, number of pixels (fragments) |
+
+</details>
 
 ## Definition
 
@@ -35,6 +45,8 @@ This is the list of added work, with standard URP rendering as the baseline. The
 | CPU (per camera) | Resolving the source of the mapping, deciding the hardware near and far, distributing the values shared by the camera, publishing the ViewSnapshot | Proportional to $N_c$ |
 | CPU (per object) | Composing the pose of objects under a Logical Transform (192-bit fixed point), writing the mantissa and exponent values (MaterialPropertyBlock) | About $N_c \times N_p$. Ordinary opaque MeshRenderers are not scanned per camera |
 | CPU (culling) | Builds conservative bounds per camera and hands them to Unity's standard culling. Because the box always contains the mapped position, fewer objects can be removed than in standard | Proportional to the number of objects |
+| CPU (Scene BRG) | Comparing the settings of the batched Renderers and the values of their original Materials to find changes made at run time ([Scene BRG](/en/omni/docs/user-guide/scene-brg/#changing-renderers-and-materials-at-run-time)) | Proportional to the number of batched Renderers and Materials. Spread over several frames when there are many |
+| CPU (Material copies) | During Play and in a Player, copying changes of the original Materials to the copies that normal rendering uses | Proportional to the number of Materials used by objects with a Logical Transform. Spread over several frames when there are many |
 | CPU (special objects) | Moving distant Point / Spot Lights, and cutting out the long triangles of [OmniNearPatch](/en/omni/docs/api/csharp/runtime/components/omni-near-patch/) (double precision) | Proportional to the number of targets |
 | GPU (vertex) | The mapping computation (including $\log_2$ and $2^{x}$), and values for returning face attributes to physical perspective interpolation | Proportional to $N_v$ |
 | GPU (pixel) | Recomputing the mapping to get depth, restoring the physical position and view ray, and writing `SV_Depth` | Proportional to $N_f$. Larger with more overdraw |
@@ -59,9 +71,33 @@ For none of these has the size of the effect been measured. Measure before and a
 | Split large faces only as much as needed | Splitting is to fix the appearance ([Numerical and geometric limits](/en/omni/docs/technical/limits/)). Splitting too much adds vertices |
 | Take out objects that do not suit Scene BRG | Keep them on the regular path with [RadialSceneBatchRendererExclusion](/en/omni/docs/api/csharp/runtime/components/radial-scene-batch-renderer-exclusion/) |
 
+### Measured overdraw
+
+We stacked 64 planes that each fill the screen, and measured the time for one render. This is an extreme condition chosen to show the load of overdraw. It does not represent the speed of an ordinary Scene.
+
+| Rendering | Nearest plane first | Farthest plane first |
+| --- | ---: | ---: |
+| Standard URP Lit (D32) | 3.4–5.4 ms | 32.6–54.0 ms |
+| Logarithmic (D16) | 114–115 ms | 114–117 ms |
+| Logarithmic (D24) | 113–166 ms | 114–136 ms |
+| Logarithmic (D32) | 118–166 ms | 118–144 ms |
+
+- Standard rendering is about 10 times faster when it draws the nearest plane first, because the GPU discards hidden pixels early.
+- Logarithmic rendering hardly gets faster when the drawing order changes. It writes depth in the pixel stage, so the GPU cannot discard pixels early.
+- Converted to 1920×1080, one plane costs about 0.45 ms in logarithmic rendering.
+- The ranges cover two launches. The larger values for D24 and D32 are fluctuation seen only in the first launch. No clear difference between the formats was confirmed.
+
+Conditions: 2026-12-22, GeForce RTX 4060 Ti, Direct3D 12 on Windows, Unity 6000.6.12f1, URP 17.6.0, Editor (launched without a window), 3840×2160, regular Renderers. We rendered 60 times in a row, waited for the GPU to finish, divided the time by 60, and took the median of 6 runs. The record is in the development-side note listed under "Sources".
+
 ## Implementation formulas
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 Not applicable. This page describes where costs are and how to measure them, and has no formulas.
+
+</details>
 
 ## How to measure
 
@@ -112,20 +148,25 @@ GPU cost is seen per Pass with Unity's Frame Debugger and a GPU profiler (each v
 
 ### Measurements planned in development
 
-Omni's development plans the following measurements. When results are available, they will be added to this page together with the conditions and a Run ID.
+Omni's development plans the following measurements. When results are available, they will be added to this page together with the conditions.
 
 - The GPU time difference between a Radial shader with Radial disabled and the original URP shader
-- The difference with and without `SV_Depth` (in a Scene with overdraw)
+- The difference when only `SV_Depth` is removed (the measured overdraw also includes the cost of the mapping computation)
 - The difference with and without Depth Priming
 - Direct3D 12 on Windows, and WebGPU on the Web
 
 ## Limits
 
-- This page has no measured comparison under matched conditions.
-- The gain from `SV_Depth`, the per-pixel recomputation of the mapping and Depth Priming, evaluating both sides of a branch, and the cost of values that the fragment stage does not read have not been measured yet.
+- The measured values cover only overdraw on one machine. Values for other GPUs, ordinary Scenes and Players are not given.
+- For `SV_Depth` and the per-pixel recomputation of the mapping, only the combined load was measured. The two are not separated.
+- The gain from Depth Priming, evaluating both sides of a branch, and the cost of values that the fragment stage does not read have not been measured yet.
 - When the Scene View and the Game View are drawn at the same time, the per-camera preparation runs twice. Do not treat a measurement taken in the Editor as the performance of a Player.
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -133,8 +174,11 @@ Omni's development plans the following measurements. When results are available,
 | The processing where markers are placed | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `PrepareCamera`, `OnBeginCameraRenderingCore` |
 | Candidates for cost (`SV_Depth`, per-pixel recomputation), why Radial is not a keyword, how the number of shaders grows | `DevelopmentDocs/ShaderVariantPolicy.md` | "Radial drawing", "Structure of the increase", "Measurement plan" |
 | The relation between quality settings and variants | Same file | "Division among quality, capability and content" |
+| Measured overdraw and the method | `DevelopmentDocs/VerificationArtifacts/LargeWorld/H2RemainingResults.md` | "GPU 時間の測り方の誤りと、測り直し" |
 | Not using past performance values as pass thresholds, and how to keep records | `DevelopmentDocs/Verification.md` | "Principles of evidence", "Run records" |
 | Scene BRG is not used with a Forward camera | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | Item 1 |
+
+</details>
 
 ## Related
 

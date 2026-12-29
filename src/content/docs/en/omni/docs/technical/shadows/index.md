@@ -24,12 +24,18 @@ Fix the light and blocker and move only the camera. Compare the floor coordinate
 
 ## Symbols
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Symbol | Meaning | Space |
 | --- | --- | --- |
 | $\mathbf{p}_{\text{phys}}$ | $(\mathbf{P} - \mathbf{E}) + \mathbf{c}_{\text{unity}}$. The position used for shadow computation | Physical position |
 | $\mathbf{c}_{\text{unity}}$ | Position of the Unity Camera (`_WorldSpaceCameraPos`) | Unity world coordinates |
 | $S$ | URP's shadow matrix (from world coordinates to shadow coordinates) | |
 | $\mathbf{p}'$ | The mapped position (the raster position) | Render space |
+
+</details>
 
 ## Definition
 
@@ -120,8 +126,14 @@ Virtual Shadow Maps has been checked, at the development stage, in the developme
 
 ## The forms the implementation evaluates
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - Physical position: the mantissa of the logical-space difference is multiplied by $2^{\operatorname{clamp}(e, -80, 80)}$ to convert it back to `float`, and `_WorldSpaceCameraPos` is added. This limit keeps infinity from being passed to the ShadowCaster for distant objects outside the shadow frustum.
 - The shadow coordinates of the receiving side are built with `TransformWorldToShadowCoord` from the physical position recovered at the pixel (`OmniGetFragmentShadowCoordTrue`). When they are built at the vertices, the physical position saved by the vertex shader is used (`OmniGetShadowCoordTrue`).
+
+</details>
 
 ## Limits
 
@@ -130,6 +142,10 @@ Virtual Shadow Maps has been checked, at the development stage, in the developme
 - The scope and status of Virtual Shadow Maps are as in "Status" above.
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -143,6 +159,8 @@ Virtual Shadow Maps has been checked, at the development stage, in the developme
 | Including the physical range in the culling bounds | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `ResolveIncludeUnwarpedCullingVolume`, `EncapsulateShadowedAdditionalLights` |
 | Settings and scope of Virtual Shadow Maps | `Assets/Omni/Core/Runtime/Render/VirtualShadows/OmniVirtualShadowsFeature.cs`, `OmniVirtualShadowClipmap.cs`, `OmniVirtualShadowsSceneSwitch.cs` | `Settings`, `OmniVirtualShadowSettings.Default`, `m_EnabledByDefault`, `TrySplitLattice` |
 | Design and status of Virtual Shadow Maps | `DevelopmentDocs/Plans/0.1.0/VirtualShadowMaps.md` | "Coordinates", "Built-in status", "Known anomalies and what has not been checked yet" |
+
+</details>
 
 ## Related
 

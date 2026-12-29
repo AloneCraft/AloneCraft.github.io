@@ -1,7 +1,7 @@
 ---
 title: OmniRadialBuildPreparation
 editUrl: false
-description: The Editor entry point that regenerates and aligns the logarithmic versions of the standard URP Shaders before a Player build that needs them.
+description: The Editor entry point that checks the logarithmic Shaders and prepares any that are missing before a Player build that needs them.
 ---
 
 <nav class="omni-breadcrumb" aria-label="breadcrumb"><a href="/en/omni/docs/">Home</a> › <a href="/en/omni/docs/api/">API Reference</a> › <a href="/en/omni/docs/api/csharp/editor/">C# Editor API</a></nav>
@@ -21,7 +21,7 @@ description: The Editor entry point that regenerates and aligns the logarithmic 
 public static class OmniRadialBuildPreparation
 ```
 
-`OmniRadialBuildPreparation` is an Editor-only static class. Before a Player build, it makes sure the logarithmic versions of the standard URP Shaders exist in your environment. The logarithmic versions are not shipped; they are generated into Assets/Radial (not tracked by Git). So a freshly cloned project or a CI work tree needs generation before the build.
+`OmniRadialBuildPreparation` is an Editor-only static class. Before a Player build, it makes sure the logarithmic versions of the standard URP Shaders exist in your environment. The logarithmic versions are bundled, but they are used from Assets/Radial. A project or CI work tree fetched without Assets/Radial under version control needs preparation before the build.
 
 - For normal builds (Build Settings, Build And Run), Omni calls [Prepare](/en/omni/docs/api/csharp/editor/build/omni-radial-build-preparation/#prepare) automatically. When CI or a demo builder calls `BuildPipeline.BuildPlayer` directly, call it yourself first.
 - Whether logarithmic is needed is decided by any of these: Omni Manager has logarithmic recorded, a Scene being built has an enabled RadialCamera or similar, or something references the generated files in Assets/Radial. A Scene that cannot be judged is treated as needing logarithmic. A build that does not use logarithmic is left alone.
@@ -38,6 +38,12 @@ BuildPipeline.BuildPlayer(options);
 
 For the steps, see [Build](/en/omni/docs/user-guide/build/).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=editor&amp;type=omni-radial-build-preparation" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=editor&type=omni-radial-build-preparation)
+
 ## Static methods
 
 ### Prepare
@@ -46,7 +52,7 @@ For the steps, see [Build](/en/omni/docs/user-guide/build/).
 public static void Prepare(IReadOnlyList<string> scenePaths = null)
 ```
 
-Before a build that needs logarithmic, regenerates the logarithmic versions with the current converter. It writes the conversion guarantee verdicts (guaranteed, inspection only passed, unconvertible) to the build log as one line per family under `[Omni][Build Preparation]`, and aligns the shader cache of loaded SSAO Features with the shared resource. It throws `BuildFailedException` when generation fails, when any item is unconvertible, or when things still do not match after generation; do not start the build in that case. "Inspection only passed" does not stop it. It does nothing if logarithmic is not needed. `scenePaths` is the Scenes to build; if omitted or empty, the Scenes enabled in Build Settings are used.
+Before a build that needs logarithmic, checks the logarithmic Shaders and prepares any that are missing. The bundled versions of the standard URP Shaders are used as they are. Existing logarithmic versions of your own Shaders are not updated, so update them first if you changed the originals. It writes the conversion guarantee verdicts (guaranteed, inspection only passed, unconvertible) to the build log as one line per family under `[Omni][Build Preparation]`, and aligns the shader cache of loaded SSAO Features with the shared resource. It throws `BuildFailedException` when generation fails, when any item is unconvertible, or when things still do not match after generation; do not start the build in that case. "Inspection only passed" does not stop it. It does nothing if logarithmic is not needed. `scenePaths` is the Scenes to build; if omitted or empty, the Scenes enabled in Build Settings are used.
 
 ---
 

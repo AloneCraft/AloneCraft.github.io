@@ -16,6 +16,10 @@ Omni の Logical 座標は、浮動小数点数ではなく固定小数点数で
 
 ## 記号
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 記号 | 意味 |
 | --- | --- |
 | $x$ | `Scalar` の値(m) |
@@ -23,6 +27,8 @@ Omni の Logical 座標は、浮動小数点数ではなく固定小数点数で
 | $q$ | `RotationScalar` の値 |
 | $Q$ | `RotationScalar` の生の整数(128 bit) |
 | $\operatorname{rne}(\cdot)$ | 最近接偶数への丸め(ちょうど中間なら偶数の側) |
+
+</details>
 
 ## 定義
 
@@ -37,7 +43,7 @@ $$
 $$
 
 | 項目 | 値 | 公開の定数 |
-| --- | --- | --- |
+| --- | ---: | --- |
 | 全体の bit 数 | 192(64 bit × 3) | `Precision.TotalBits`、`Precision.LimbCount` |
 | 小数部の bit 数 | 96 | `Precision.FractionalBits`、`Scalar.FractionalBits` |
 | 整数部の bit 数(符号を除く) | 95 | `Precision.IntegerBits` |
@@ -95,7 +101,7 @@ $$
 上の式で計算した値です。
 
 | 原点からの距離 | 目安 | float32 | float64 | Scalar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | ---: | --- |
 | 1 m | | $1.19\times10^{-7}$ m | $2.22\times10^{-16}$ m | $1.26\times10^{-29}$ m |
 | $10^{4}$ m | 安全域の標準 | $9.77\times10^{-4}$ m | $1.82\times10^{-12}$ m | 同上 |
 | $6.371\times10^{6}$ m | 地球の半径 | 0.5 m | $9.31\times10^{-10}$ m | 同上 |
@@ -131,6 +137,10 @@ GPU へは、絶対座標ではなく Camera からの差を、共通の指数�
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | 固定の形と定数 | `Assets/Omni/Core/Runtime/Logical/Precision.cs` | `TotalBits`(192)、`FractionalBits`(96)、`IntegerBits`(95)、`RotationFractionalBits`(126)、`LimbCount`(3)、`WideBits`(384)、`CurrentResolution` |
@@ -138,6 +148,8 @@ GPU へは、絶対座標ではなく Camera からの差を、共通の指数�
 | 回転の値の定義と精度 | `Assets/Omni/Core/Runtime/Logical/RotationScalar.cs` | 型の注記 |
 | 保存値の形、検査の方針 | `DevelopmentDocs/OmniUniversalInvariants.md` | 「座標と有限値への変換」 |
 | 192 bit 化の残りの作業(速さの計測) | `DevelopmentDocs/Plans/0.1.0/Logical192.md` | 「残っている手順」 |
+
+</details>
 
 ## 関連
 

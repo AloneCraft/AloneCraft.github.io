@@ -35,6 +35,12 @@ if (RadialViewRegistry.TryGetCurrent(camera.GetEntityId(), out ViewSnapshot view
 }
 ```
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;type=view-snapshot" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&type=view-snapshot)
+
 ## フィールド
 
 ### CameraInstanceId

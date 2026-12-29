@@ -31,6 +31,12 @@ if (!logical.TryDetach(out L.DetachResult result))
 }
 ```
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=detach-result" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=detach-result)
+
 ## Fields
 
 ### Status

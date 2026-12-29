@@ -21,9 +21,11 @@ Logical Transform は、位置を 192 bit の固定小数点で持ちます。�
 | 値 | 形式 | 範囲と分解能 |
 | --- | --- | --- |
 | 位置と Scale | Q95.96(192 bit の固定小数点) | およそ ±3.96×10²⁸ m。分解能は 2⁻⁹⁶ m(約 1.26×10⁻²⁹ m) |
-| 回転 | Q1.126(128 bit の固定小数点)の Quaternion | 回転の丸めが位置に与える誤差は、距離のおよそ 2×10⁻³⁸ 倍 |
+| 回転 | Q1.126(128 bit の固定小数点)の Quaternion | 回転の丸めが位置に与える誤差は、保存の丸めだけなら、距離のおよそ 2×10⁻³⁸ 倍。正規化や補間の後は、およそ 10⁻²⁸ 倍以下 |
 
 形式は固定で、設定では変わりません。
+
+GameObject や Logical Transform を無効にしてから有効に戻しても、論理位置、回転、スケールは保たれます。たとえば 50 km 先にある 2 枚の板の間隔が Unity の単精度座標に収まらなくても、再有効化でその間隔が失われることはありません。
 
 ## 使う場面
 
@@ -95,6 +97,10 @@ Inspector に出る項目です。
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - 位置を変えると、Unity の Transform は、Omni が合わせます(`SyncUnityTransform`)。Inspector での編集、Undo、有効にしたときも、同じです。
 - 近傍切り出しをオンにすると、`OmniNearPatch` が足されます。
 - 親の Logical Transform を動かすと、子の位置は、親との合成で決まります。
@@ -128,7 +134,9 @@ Unity の Transform に入る値は、Logical の値の大きさで変わりま�
 
 RadialCamera を持つ Camera が安全域の外にあるときは、Unity の Camera の位置を原点に置き、回転だけを合わせます。描画は、Logical の位置から、カメラ相対で作ります。
 
-Edit Mode で、安全域の中の物の Unity の Transform を、Scene View で動かすと、その値を `float` の精度で取り込みます。安全域の外では取り込まず、Logical の値で書き戻して、Console に警告を出します。
+Edit Mode で安全域の中にある物体の Unity Transform を編集すると、前回の書き込みから変わった位置とスケールの各軸を `float` の精度で取り込みます。回転はクォータニオン全体で扱います。たとえば回転だけを変えたときは、論理位置の細かい桁も残ります。安全域の外では Logical の値を書き戻し、Console に警告を出します。
+
+Play Mode ではこの自動取り込みは行いません。実行中に高精度で移動するには `LocalPosition` または `TranslateWorld` を使います。`CaptureFromTransform` を明示的に呼ぶと、位置、回転、スケールのすべてを Unity のローカル値から読み直します。
 
 ### Logical Transform が無い物体の位置の計算
 
@@ -163,12 +171,20 @@ $\boldsymbol{O}$ は Unity の原点の Logical の位置、$M_{\text{Unity}}$ �
 
 World 空間の Line Renderer、Trail Renderer、Particle System は、この計算を使いません。実装では、写像をかけず、Unity の `float` の位置のまま描く扱いです。描かれ方は確かめていません(未検証。[パーティクル](/ja/omni/docs/user-guide/particles/))。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - 描画は、Logical の値のままカメラとの差を求めてから、有限の値へ変えます。巨大な絶対座標を、先に `float` へ落としません。
 - RadialCamera は、Logical Transform を持つ物の描画に、対数の写像をかけます([カメラの管理](/ja/omni/docs/user-guide/camera/))。
 - Scene View の座標の欄は、Logical の位置と角度を表示します([Scene View の操作](/ja/omni/docs/user-guide/scene-view/))。
 - 仕組みは、[論理数値](/ja/omni/docs/technical/logical-numbers/)と[座標空間](/ja/omni/docs/technical/coordinate-spaces/)に書いています。
+
+</details>
 
 ## 注意
 

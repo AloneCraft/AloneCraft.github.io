@@ -41,6 +41,12 @@ else
 
 [直径とRevisionを変えて読む](/ja/omni/docs/user-guide/celestial-catalog/)例で、成功結果の再利用と、失敗も同じRevisionでは再利用されることを確かめられます。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=celestial&amp;type=celestial-catalog-runtime" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=celestial&type=celestial-catalog-runtime)
+
 ## 定数
 
 ### ResourcePath

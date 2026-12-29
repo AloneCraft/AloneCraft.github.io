@@ -55,6 +55,12 @@ public static class ScalarExample
 
 Use [Vector3](/en/omni/docs/api/csharp/runtime/logical/vector3/) for three-component vectors, [Position3](/en/omni/docs/api/csharp/runtime/logical/position3/) for positions, and [ScalarField](/en/omni/docs/api/csharp/runtime/logical/scalar-field/) to save a value through Unity's Inspector. Absolute values, rounding to integers and similar functions are in [Math](/en/omni/docs/api/csharp/runtime/logical/math/). For how it all fits together, see [Logical coordinates and proxies](/en/omni/docs/user-guide/logical-transform/).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=logical&amp;type=scalar" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=logical&type=scalar)
+
 ## Constants
 
 ### FractionalBits

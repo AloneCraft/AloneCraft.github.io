@@ -15,5 +15,4 @@ The declarations are generated from the source code.
 | Page | Description |
 | --- | --- |
 | [Public defines](/en/omni/docs/api/shaderkeywords/defines/) |  |
-| [Keywords of Omni/RadialGlobalLit](/en/omni/docs/api/shaderkeywords/radial-global-lit/) | The keywords that `Omni/RadialGlobalLit` declares. |
 <!-- END GENERATED:api-index -->

@@ -16,6 +16,10 @@ Omni の対数描画では、画素をどこに描くか(ラスタライズ)と�
 
 ## 記号
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 記号 | 意味 | 空間 |
 | --- | --- | --- |
 | $\mathbf{p}$ | 画素の面上の点の、目からの差 | 論理空間(写像前) |
@@ -25,6 +29,8 @@ Omni の対数描画では、画素をどこに描くか(ラスタライズ)と�
 | $\mathbf{n}$ | 写像前の法線 | 論理空間 |
 | $\mathbf{v}$ | 面から目への向き $-\mathbf{p}/\lVert\mathbf{p}\rVert$ | 論理空間 |
 | $\mathbf{L}$ | 光源の位置 | 物理の位置 |
+
+</details>
 
 ## 定義
 
@@ -104,9 +110,15 @@ Lightmap の UV は、写像後の clip の $w$ ではなく、写像前の clip
 
 ## 実装の式
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - 視線: $\mathbf{P} - \mathbf{E}$ を仮数と指数のまま作り、仮数を正規化して符号を反転します(`OmniRadialObjectToLogicalViewDirection`)。長さが 0 なら Camera の正面の逆向きにします。
 - 物理の位置: 仮数に $2^{\operatorname{clamp}(e, -80, 80)}$ を掛けて `float` に戻し、`_WorldSpaceCameraPos` を足します(`OmniRadialShadowPhysicalPosition`)。
 - 法線: `TransformObjectToWorldNormal`、`TransformObjectToWorldDir`、`GetWorldSpaceNormalizeViewDir` をマクロで差し替え、写像前の基底と視線を返します。
+
+</details>
 
 ## 限界
 
@@ -120,7 +132,7 @@ Lightmap の UV は、写像後の clip の $w$ ではなく、写像前の clip
 床の上の点の真上、高さ $h_L$ に点光源がある場合の、光源までの距離です。正しい計算は $\mathbf{p}_{\text{phys}}$ から、誤った計算は写像後の位置 $\mathbf{p}'$ から測りました。目の高さ 1.6 m、$M = 1$。写像の式を倍精度で計算しました。
 
 | 床の点までの水平の距離 | $h_L$ | 正しい距離 | 写像後の位置から測った距離 |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | 10 m | 2 m | 2 m | 6.64 m |
 | 100 m | 5 m | 5 m | 93.41 m |
 | 1000 m | 20 m | 20 m | 990.2 m |
@@ -129,13 +141,17 @@ Lightmap の UV は、写像後の clip の $w$ ではなく、写像前の clip
 
 ## 操作して確かめる
 
-光源の位置と View Scale を動かして、写像前の位置で照らした絵と、写像後の値で照らした誤りの絵を比べられます。2 つの絵の輪郭は同じで、明るさだけが違います。
+光源の位置と向きを動かして、写像前の位置で照らした絵と、写像後の値で照らした誤りの絵を比べられます。2 つの絵の輪郭は同じで、明るさだけが違います。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/lighting-space/index.html" title="照明は写像前の位置で計算する" loading="lazy" height="980"></iframe>
 
 図が表示されない場合は、[操作できる図を単独で開きます](/omni/docs/shared/Interactive/lighting-space/index.html)。
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -148,6 +164,8 @@ Lightmap の UV は、写像後の clip の $w$ ではなく、写像前の clip
 | 光源の置き直し、Far の広げ方 | `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `ResolveProjectionFarRequirement`、`TryGetPositionalLightFarRequirement`、`ResolveIncludeUnwarpedCullingVolume` |
 | 照明の約束、Fail Closed、Forward の扱い | `DevelopmentDocs/OmniUniversalInvariants.md` | 「描画と照明」 |
 | 点光源の距離の減衰(URP) | URP の `ShaderLibrary/RealtimeLights.hlsl` | `DistanceAttenuation` |
+
+</details>
 
 ## 関連
 

@@ -15,9 +15,13 @@ Omni の対数描画は、Camera の Near・Far の意味を、論理空間(写�
 - $M = n_c / N$ です。$n_c$ は Camera の Inspector の Near(描画空間)、$N$ は `RadialCamera.nearClip`(論理空間、m)です。Omni は $n_c$ を書き換えません。
 - `RadialCamera` を追加すると、論理 Near はその Camera の Near から始まります。同じコンポーネントを再有効にしたときは、後から設定した論理 Near を使います。シーンに保存した値は、開き直したときも使われます。
 - 写像はごく近い範囲も縮めるので、論理 Near の平面は、1 枚のハードウェアの Near の平面では表せません。Omni はハードウェアの Near を、画面の隅で切りすぎない位置 $n_{hw}$ へ置きます。そのぶん画面の中央では、論理 Near より少し手前まで残ります(中心の under-clip)。
-- 論理 Far $L$ は、物体ごとの判定(論理空間の球)と、ハードウェアの Far(写像後の距離 $F(L)$ をもとに決める)の 2 つで効きます。
+- 論理 Far $L$ は、物体ごとの判定(論理空間の球)と、ハードウェアの Far(写像後の距離 $F(L)$ をもとに決める)の 2 つで効きます。交点方式のシェーダーと、H2 が有効なカメラでは、画素ごとに論理 Far の平面でも切ります。
 
 ## 記号
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 記号 | 意味 | 単位 |
 | --- | --- | --- |
@@ -30,6 +34,8 @@ Omni の対数描画は、Camera の Near・Far の意味を、論理空間(写�
 | $\theta$ | 画素の視線と、Camera の正面の向きとのなす角 | rad |
 | $\theta_c$ | 画面の隅の画素での $\theta$(視錐台の対角) | rad |
 | $n_{hw}$, $f_{hw}$ | 描画のあいだ GPU の投影行列に使う Near と Far。描画空間 | Unity の距離の単位 |
+
+</details>
 
 ## 定義
 
@@ -102,9 +108,9 @@ $N\,M = n_c$ なので、$F(N/\cos\theta_c) = \log_2(1 + n_c/\cos\theta_c)$ で�
 変換した URP のシェーダー(Lit、Simple Lit、Baked Lit、Unlit とその深度・法線のパス)は、ハードウェアの Near に頼らず、画素シェーダーで論理 Near の平面で切ります。
 
 - 頂点シェーダーは clip 座標の $z$ を $w/2$ にし、ハードウェアが Near と Far で切らないようにします(`OmniRadialLogicalNearRasterClip`、交点方式では `OmniFacePlaneRasterClip`)。
-- 画素シェーダーは、画素の面上の点の論理空間の奥行き $(\mathbf{P}-\mathbf{E})\cdot\hat{\mathbf{f}}$ を求め、$N$ より手前なら捨てます。Far 側は、写像後の深度がハードウェアの Far を越えた画素を捨てます(`OmniRadialResolveFragmentDepth` の第 4 引数 `true`、`OmniFacePlaneDepth`)。
+- 画素シェーダーは、画素の面上の点の論理空間の奥行き $(\mathbf{P}-\mathbf{E})\cdot\hat{\mathbf{f}}$ を求め、$N$ より手前なら捨てます。Far 側は、交点方式と、H2 が有効なカメラでは、論理 Far の平面より奥の画素を捨てます。それ以外では、写像後の深度がハードウェアの Far を越えた画素を捨てます(`OmniRadialResolveFragmentDepth` の第 4 引数 `true`、`OmniFacePlaneDepth`)。
 
-この処理は、目が写像の中心にある透視投影の Camera で働きます(観察カメラ、正投影、剛体アンカーの物は除く)。この処理を持たないシェーダー(Shader Graph など)は、ハードウェアの Near $n_{hw}$ で切られるので、中心の under-clip の分だけ手前が残ります。
+この処理は、目が写像の中心にある透視投影の Camera で働きます(観察カメラ、正投影、剛体アンカーの物は除く)。この処理を持たないシェーダーと、H2 が無効なときの Shader Graph は、ハードウェアの Near $n_{hw}$ で切られるので、中心の under-clip の分だけ手前が残ります。
 
 ### 論理 Far
 
@@ -129,13 +135,17 @@ $$
 - 最後の式は、単精度の透視投影の行列が退化しないための上限です。Near を守り、Far だけを縮めます。
 - 写像して描く Camera で、点光源・スポットライトの照らす範囲のためだけに Far が足りないときは、比の上限を $2^{22}$ まで緩め、Far を光の要る奥行きまで広げます。
 - Forward+ で反射プローブのブレンドとアトラスを有効にすると、Omni は描画用 Far の短縮で影響範囲全体が見切れる反射プローブを補います。この補正は保存されたカメラの視界にあるプローブに適用し、保存された Far と通常の投影精度の上限を守ります。物体の表示距離には論理 Far が使われます。
-- ハードウェアの Far は平面です。上限($10^{6}$ と比の上限)で縮められない限り、$f_{hw}$ は $F(L)$ より 5% 以上奥にあるので、論理 Far の球の内側の点を Far で切ることはありません。逆に、論理 Far の少し外の点が画素として残ることはあります(物体ごとの判定で除かれない場合)。
+- ハードウェアの Far は平面です。上限($10^{6}$ と比の上限)で縮められない限り、$f_{hw}$ は $F(L)$ より 5% 以上奥にあるので、論理 Far の球の内側の点を Far で切ることはありません。逆に、論理 Far の少し外の点が画素として残ることはあります(物体ごとの判定で除かれず、画素ごとに論理 Far で切る処理も働かない場合)。
 
 論理 Far の既定値は表せる最大値(約 $3.96\times10^{28}$ m)で、実質的に無制限です。
 
 Omni Manager が通常のゲームカメラに `RadialCamera` を自動で追加するときは、元のカメラの Far を論理 Far の初期値にします。たとえば Far が 10 m なら、対数化後も 10 m です。さらに遠くまで表示するには論理 Far を広げてください。追加後は元の Far に追従しません。手動で追加した場合と、カメラ自身または親に `Omni.Logical.Transform` がある場合は、既定値のままです。既存の `RadialCamera` の設定は維持します。
 
 ## 実装の式
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - $M$ は実数として作らず、$\log_2 M = \log_2 n_c - \log_2 N$ を単精度で求めます(`EffectiveLog2ViewScale`)。値が有限でなければ 0($M = 1$)にします。
 - $n_{hw}$ は $\log_2$ の領域で計算します。$\log_2(N/\cos\theta_c) = \log_2 N - \log_2\cos\theta_c$ を写像へ入れ、結果へ $\cos\theta_c$ と丸めの余裕 $(1 - 10^{-6})$ を掛けます。
@@ -148,6 +158,8 @@ $$
 - $n_{hw}$ と $f_{hw}$ は、Camera ごとの描画のあいだだけ投影行列へ入れ、描画の後に元へ戻します。写像の結果が Camera の値と一致するとき(恒等の領域)は上書きしません。
 - 論理 Scene View では、Near と Far のプロパティも同期し、Unity の CPU カリングが作る錐台と GPU の投影を一致させます。
 
+</details>
+
 ## 限界
 
 - 正投影の Camera は写像しないので、このページの Near の扱いは透視投影の Camera だけのものです。
@@ -159,7 +171,7 @@ $$
 上の式を倍精度で計算した値です。縦の視野 60°、縦横比 16:9 のとき $\theta_c = 49.66°$、$\cos\theta_c = 0.64728$ です。
 
 | $n_c$ | $N$ | $M$ | $n_{hw}$ | $F(N)$ | $F^{-1}(n_{hw})$ | 中心の under-clip |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0.3 | 0.3 m | 1 | 0.35562 | 0.37851 | 0.27953 m | 6.82 % |
 | 0.3 | $10^{-3}$ m | 300 | 0.35562 | 0.37851 | $9.318\times10^{-4}$ m | 6.82 % |
 | 0.1 | $10^{-9}$ m | $10^{8}$ | 0.13415 | 0.13750 | $9.745\times10^{-10}$ m | 2.55 % |
@@ -169,20 +181,24 @@ $$
 論理 Far は次のとおりです。$f_{hw}$ は、$f_c = 1000$ で、URP の影が有効、Shadow Distance が 50 のときの値です。光源や反射プローブの追加要件はない場合です。
 
 | $M$ | $L$ | $F(L)$ | $f_{\text{need}}$ | $f_{hw}$ |
-| --- | --- | --- | --- | --- |
+| --- | --- | ---: | ---: | --- |
 | 1 | 既定(約 $3.96\times10^{28}$ m) | 95.000 | 99.750 | 99.750 |
 | $10^{8}$ | 既定 | 121.58 | 127.65 | 127.65 |
 | 1 | $10^{4}$ m | 13.288 | 13.952 | 50(影の距離) |
 
 ## 操作して確かめる
 
-Camera の Near、論理 Near、視野、論理 Far を動かして、$M$、$n_{hw}$、中心の under-clip、Far の決まり方を確かめられます。
+Near、視野、画面の形、論理 Far を動かして、$n_{hw}$、中心の under-clip、Far の決まり方を確かめられます。図は $M = 1$(既定)の場合です。
 
-<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/view-scale-explorer/index.html" title="View Scale と Near・Far を確かめる" loading="lazy" height="1100"></iframe>
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/view-scale-explorer/index.html" title="Near・Far を確かめる" loading="lazy" height="1100"></iframe>
 
 図が表示されない場合は、[操作できる図を単独で開きます](/omni/docs/shared/Interactive/view-scale-explorer/index.html)。
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -195,6 +211,8 @@ Camera の Near、論理 Near、視野、論理 Far を動かして、$M$、$n_{
 | 交点方式での判定 | `Assets/Omni/Core/Runtime/Sharders/RadialFacePlane.hlsl` | `OmniFacePlaneRasterClip`、`OmniFacePlaneDepth` |
 | 変換した URP のシェーダーへの書き込み | `Assets/Omni/Core/Editor/Manager/Hlsl/HlslRadialDepthRewrite.cs` | `FragmentDepthAssignment` |
 | 値の責務の分け方 | `DevelopmentDocs/LogicalNearClip仕様.md` | 「独立した値と責務」「Camera と復元」 |
+
+</details>
 
 ## 関連
 

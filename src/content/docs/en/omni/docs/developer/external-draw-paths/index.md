@@ -15,6 +15,10 @@ Omni collects the scene's Renderers, Terrain, and BRG (Batch Renderer Group), ap
 - An external path **does not have** (at present) the pre-deformation view of the comparison display, Wireframe, correspondence-point lines, Picking, or the shadows that Omni manages.
 - When the Scene View comparison display is hiding the real object, you must not draw. Omni cannot stop the drawing of an external path, so read `ExternalDrawPaths.SuppressesComparisonTargets` and comply yourself.
 
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;mode=1" title="Connecting your own draw path" loading="lazy" height="360"></iframe>
+
+If the figure does not appear, [open the interactive figure on its own](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&mode=1).
+
 ## Prerequisites
 
 - Drawing is URP Forward or Forward+.
@@ -239,6 +243,10 @@ There are three entry points for an external path to handle the pre-deformation 
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | Registering and unregistering conditions, suppressing the comparison display | `Assets/Omni/Core/Runtime/Render/ExternalDrawPaths.cs` | `Register`, `ExternalDrawRequirements`, `SuppressesComparisonTargets`, `DrawsStandardComparison`, `RegisterComparisonPoints` |
@@ -246,6 +254,8 @@ There are three entry points for an external path to handle the pre-deformation 
 | The public entry points, and what is not provided | `Assets/Omni/Core/Documentation/ShaderApi.md` | "External draw paths" |
 | Per-object values | `Assets/Omni/Core/Runtime/Rendering/Radial/DrawTransform.cs`, `Assets/Omni/Core/Runtime/Render/RadialGlobalRenderSystem.cs` | `DrawTransform.TryCreate`, `WriteRadialTransformParameters`, `WriteGpuFrameParameters` |
 | When it was added | `CHANGELOG.md` | The `ExternalDrawPaths.Register` entry |
+
+</details>
 
 ## Related
 

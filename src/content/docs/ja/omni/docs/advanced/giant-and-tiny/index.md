@@ -18,7 +18,7 @@ description: 30 nm の物体と 1 m の物体を、同じ画面に出す手順�
 
 ![検証 Scene の上下に映る二つの球](/omni/docs/shared/Images/nanometres-metres.webp)
 
-このページの値は、Omni の検証用の Scene `Scale_NanometresAndMetres` と `Scale_MillimetresAndMetres`(開発プロジェクトの `Assets/Omni/Core/Verification/Examples`)から取りました。この Scene は、標準の描画と対数の描画を、並べて見比べるための検証用です。
+このページの値は、Omni の検証用の Scene `Scale_NanometresAndMetres` と `Scale_MillimetresAndMetres`(開発プロジェクトの `Assets/Developer/Verification/Core/Examples`)から取りました。この Scene は、標準の描画と対数の描画を、並べて見比べるための検証用です。
 
 ## 前提
 
@@ -84,7 +84,7 @@ float log2M = radial.EffectiveLog2ViewScale; // log2(0.3 ÷ 1e-9) ≈ 28.2
 距離 $d$(論理、m)の物は、描画空間の距離 $F(d) = \log_2(1 + d\,M)$ で描かれます([写像の定義](/ja/omni/docs/technical/radial-mapping/))。$M = 3 \times 10^8$ のとき、2 つの球の中心は、次のところへ写ります。
 
 | 物 | 論理の距離 $d$ | $d\,M$ | 描画の距離 $F(d)$ |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | Tiny | 約 5.2×10⁻⁸ m | 約 15.5 | 約 4.0 |
 | Big | 約 3.45 m | 約 1.03×10⁹ | 約 29.9 |
 
@@ -100,7 +100,7 @@ M が小さいままだと、曲がり始めの距離 $1/M$ が、Tiny の距離
 
 - 巨大な物と微小な物を共存させるには、Logical Transform で、位置と Scale を Logical 座標で持たせます。Unity の Transform に入れた値は、float なので、30 nm の大きさは表せません。
 - 標準の Transform の子にした物は、ここで言う精度を持ちません。階層の組み方は[大規模なワールドを作る](/ja/omni/docs/advanced/large-world/)を見ます。
-- 論理 Near を小さくすると、近くの物の描画の範囲が変わります。論理 Near より近い物が、画面の中央付近で、Near の面より手前まで残ることがあります(中心の under-clip)。詳しくは[View Scale と Near・Far](/ja/omni/docs/technical/view-scale-and-clipping/)にあります。
+- 論理 Near を小さくすると、近くの物の描画の範囲が変わります。論理 Near より近い物が、画面の中央付近で、Near の面より手前まで残ることがあります(中心の under-clip)。変換した URP の Lit などは、画素ごとに論理 Near で切るので、残りません。詳しくは[View Scale と Near・Far](/ja/omni/docs/technical/view-scale-and-clipping/)にあります。
 - 影、反射、Light Probe などの照明は、Scene によって対応が違います。[ライティング](/ja/omni/docs/user-guide/lighting/)を見ます。
 - 値は、検証用の Scene から取った例です。実測した性能や、描画の画質の数値は載せていません。
 

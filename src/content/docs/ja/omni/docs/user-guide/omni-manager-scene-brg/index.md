@@ -86,33 +86,49 @@ URP の Forward(Forward+ ではない)の Renderer で描く Camera がある間
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - 確かめて作り直した後、状態が「準備完了」になれば、Scene BRG が使えます。失敗のままなら、失敗の内容を読んで、元の Material と Shader を直します。
 - 対数版を作れない Shader(プログラムを持たないステンシル専用の Shader など)の失敗は、Editor がスクリプトを読み直す(コンパイルなど)までの間、自動の準備では繰り返しません。Console にも同じエラーを繰り返しません。その Shader を直すか、代わりの Shader(`OmniRadialShaderSubstitutes`)を登録すると、次の自動の準備で試し直します。すぐに試すときは、「開いているシーンを確かめ、必要なら一括描画用の Material を作り直す」を押します。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - BRG 用の Material は、元の Material の GUID ごとに `Assets/Radial/BRG` へ作られ、同じ Material を使う、すべての Scene で共有されます。標準レンダリングでも対数レンダリングでも、BRG で描く間は要ります。
 - 対数版の Shader は、[シェーダーの変換](/ja/omni/docs/user-guide/shader-conversion/)で作ります。BRG 用の Material の Shader は、元の Material の Shader の対数版から作るので、標準レンダリングでも対数版の Shader を用意します。
-- 対数を使うビルドだけが、Player で BRG 用の Material を使います。対数を使わないビルドは、Scene BRG を使わず、Unity の MeshRenderer で描きます。
+- 標準描画の Windows x64 Player は、既定では Unity の MeshRenderer で描きます。Omni Manager の Scene BRG タブで「標準描画の Windows x64 Player に Scene BRG を組み込む」をオンにすると、ビルド対象の品質設定ごとに URP 資産を検査し、対象の Renderer に Scene BRG を使います。対数描画のビルドにはこの設定は影響しません。
 
 ### Scene BRG から Renderer を外す
 
-次の Renderer は、Scene BRG に載せず、通常の Radial の MeshRenderer の経路で描きます。外れるのはその Renderer だけで、Scene 全体の Scene BRG は止まりません。
+次の Renderer は、Scene BRG に載せず、通常の Radial の MeshRenderer の経路で描きます。外れるのはその Renderer だけで、Scene 全体の Scene BRG は止まりません。`LODGroup` の Renderer なども含む全部の条件は、[Scene BRG](/ja/omni/docs/user-guide/scene-brg/) にあります。
 
 | 条件 | 理由 |
 | --- | --- |
 | `RadialSceneBatchRendererExclusion` を付けた | 自分で外す |
 | Omni 以外が設定した MaterialPropertyBlock を持つ(Animator が `material.*` を書く Renderer など) | BRG で表せない。MaterialPropertyBlock は保たれる |
-| 永続的な Asset ではない Material を使う(Edit Mode で、スクリプトが作った複製など) | 元の Asset へ戻せない |
+| 永続的な Asset ではない Material を使う(`Renderer.material` が作る複製など) | BRG 用の Material を作れない |
 | `RadialIdentityWarp` を付けた | Scene BRG には、物ごとに恒等の写像へ切り替える仕組みが無い |
 | SpeedTree 7、SpeedTree 7 Billboard、SpeedTree 8 と、その対数版を使う | SRP Batcher に対応せず、BatchRendererGroup が描画を断る |
+| Shader Graph が SpeedTree 8 または 9 の風の HLSL に依存する | 風の履歴と Scene BRG の座標変換が同じ DOTS 定数バッファーを使うため、通常の対数描画を使う |
 
 外すときは、物の GameObject へ `RadialSceneBatchRendererExclusion`(Add Component)を付けます。設定の項目はありません。有効と無効を切り替えると、Scene BRG が作り直されます。
 
+</details>
+
 ## 注意
 
+- Editor または上記の Windows x64 Player の標準描画で Scene BRG を準備するとき、Render Objects の Override Material が変換可能な固定機能 Shader（全 Pass が `ColorMask 0`）なら、Omni は `Assets/Radial/BRG/StandardOverrides` に DOTS 対応 Shader を生成します。使用中だけ一時 Material を描画 Pass に割り当て、Scene BRG を切ると元に戻します。元の Material と Renderer Feature の設定は変更しません。
+- 生成ファイルに手作業の変更がある場合は上書きせずに準備を止めます。Override Shader、対数描画 の互換性要件は従来どおりです。
+
 - URP の Render Objects(Renderer Feature)が、別の Material や Shader で物を描き直す場合、その Pass は、Scene BRG の物も描きます。DOTS instancing に対応していて、対数レンダリングでは、Omni の Radial の投影も持っている必要があります。満たさない Render Objects があると、Scene BRG は止まり、直す対象と直し方が、理由に出ます。
-- Scene BRG は、引き受けた Renderer の `sharedMaterial` を、スクリプトが差し替えたことに気づきません。実行中に Material を変えるときは、差し替えずに、Material のプロパティを書き換えてください。
+- 実行中に Renderer の Material や Mesh などを替えると、その Renderer だけが通常の描画へ戻ります。元の Material の値を書き換えたときは、一括描画のまま反映されます。詳しくは[Scene BRG](/ja/omni/docs/user-guide/scene-brg/#実行中に-renderer-や-material-を変えたとき)を見てください。
 - 画面に何も映らない、光や影が当たらない、などの症状から原因を探すときは、[サポート](/ja/omni/docs/support/)を見てください。
 
 ## 関連

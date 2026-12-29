@@ -17,7 +17,7 @@ When you switch to logarithmic rendering, the converter makes a **copy of the Gr
 | URP Lit, URP Unlit | Possible | A node is inserted that passes the vertex position to the mapping |
 | URP Fullscreen | Possible (a dedicated path) | Vertices are not converted. Scene Depth is turned back into physical depth |
 | URP Decal | Possible (a dedicated path) | The Projector Pass does not map vertices |
-| A Graph in the old format (Master Node) | Possible | It is upgraded to the current format and then converted. If it cannot be upgraded, it stops |
+| A Graph in the old format (Master Node) | Not possible | It stops and shows the reason and the fix. Open the Graph in the Shader Graph window and save it again, then convert it |
 | Six-Way, Terrain Lit | Possible | |
 | Canvas / UI, 2D Sprite | Not possible | Stops with a reason |
 | A Graph with no URP SubTarget (HDRP, Built-in, VFX only) | Not possible | Stops with a reason |
@@ -57,7 +57,7 @@ The logical view vector assumes a perspective camera (with an orthographic camer
 
 ## Trace the distance a node receives
 
-This example applies an effect only within eight metres at the centre pixel. Move the surface beyond that boundary and switch between naive mapping and Omni. Watch what happens to the mask when the units change. Select Fullscreen to inspect the screen-depth path, or Decal to test whether the sample lies inside the projector volume.
+This example applies an effect only within eight metres at the centre pixel. Move the surface beyond that boundary and switch between Plain mapping and Omni. Watch what happens to the mask when the units change. Select Fullscreen to inspect the screen-depth path, or Decal to test whether the sample lies inside the projector volume.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=SceneDepth" title="Trace the distance a node receives" loading="lazy" height="830"></iframe>
 
@@ -65,17 +65,17 @@ This example applies an effect only within eight metres at the centre pixel. Mov
 
 ## Scene Depth
 
-The depth buffer holds **mapped** depth. If a Graph reads Scene Depth, it cannot be compared with the depth of a physical position, so the converter inserts a replacement that **turns Scene Depth back into physical depth**.
+With H2 active, the depth attachment holds H2-encoded logical eye depth for depth testing. In a converted Graph, Scene Depth recovers physical depth from the perspective sampling copy. Select **Eye** to compare depths in metres. **Raw** uses the Graph’s own depth parameters, so do not apply H2 decoding again.
 
 - In Fullscreen, it works even without a Scene Depth node.
 - In Lit / Unlit, it works only when the Graph requires the depth texture (when there is Scene Depth, Scene Depth Difference, or a Sub Graph that uses depth).
 - `SampleSceneDepth` inside a Custom Function is not replaced in a Lit / Unlit Graph that has no Scene Depth-type node. The reliable way is to pass the output of a Scene Depth node to the Custom Function as an argument.
 - If you read depth from a Texture you copied yourself, it cannot be turned back into physical depth and does not match the standard.
-- The depth of a pixel where nothing is drawn becomes the RadialCamera's logical Far Clip. If you want an effect decided by distance, such as fog, to match the standard camera's far, set the RadialCamera's Far Clip.
+- In perspective, Scene Depth uses the RadialCamera's logical Far Clip for empty pixels and when an unavailable depth texture returns the far-depth fallback. Eye gives physical distance, and Linear01 gives the fraction of the logical Far Clip. Set the RadialCamera's Far Clip to match the standard camera's far distance for effects such as fog. Enable the URP depth texture for effects that need the depth of actual surfaces, such as fading water where it meets terrain.
 
 ### Per-pixel depth (SV_Depth)
 
-URP's Lit / Unlit Graphs have no block that outputs per-pixel depth. The converter adds mapped per-pixel depth to the Passes that write depth (color, DepthOnly, DepthNormals, and Scene selection / Picking). You cannot set depth with a Graph node. The depth is decided from the faces of the mesh that is drawn.
+URP Lit and Unlit Graphs have no per-pixel depth output block. The converter adds depth output to passes that write depth (colour, DepthOnly, DepthNormals, Scene selection and Picking). The mesh surface and the encoding used by each pass determine the depth value.
 
 An effect that draws its contents by ray tracing (a black hole, a volumetric nebula) draws on the mesh of an outer shell, so the depth order against objects inside the shell may not match. Make the shell a size that does not overlap other objects, or use Fullscreen's Depth Write.
 
@@ -86,11 +86,11 @@ Use Custom Function (Type = File) for heavy processing. The entry points are in 
 | Function | Input (space) | Output (space) | Who places it |
 | --- | --- | --- | --- |
 | `RadialKeepObjectPosition` | `PositionOS`: Object space (unmapped). The other 10 are arguments that keep the declaration | Passes the Object-space position through as it is. The vertex hook does the actual mapping | The converter (Lit / Unlit) |
-| `RadialGetLogicalViewDirection` | `PositionOS`: Object space (unmapped) | The logical view vector before normalization (logical space) | The converter (Lit with Emission) |
+| `RadialGetLogicalViewDirection` | `PositionOS`: Object space (unmapped) | The normalized logical view direction (from the surface toward the camera) | The converter (Lit with Emission) |
 | `RadialPreserveEmission` | The logical view vector and the original Emission | Passes Emission through as it is. Saves the logical view vector to the fragment | The converter (Lit with Emission) |
 | `RadialPreserveDecalAlpha` | The original Alpha | Passes it through as it is. Enables the Projector's depth reconstruction | The converter (Decal) |
 | `RadialPreserveFullscreenColor` | The original color | Passes it through as it is. Enables the replacement of Scene Depth with physical depth | The converter (Fullscreen) |
-| `RadialFullscreenDepth` | The screen position, the physical depth, and Mode (0 = Eye, 1 = Linear01, 2 = Raw) | The mapped depth | The converter (Fullscreen with Depth Write enabled) |
+| `RadialFullscreenDepth` | The screen position, the physical depth, and Mode (0 = Eye, 1 = Linear01, 2 = Raw) | Value for the active depth encoding. With H2 enabled, Omni encodes physical eye depth using H2 | The converter (Fullscreen with Depth Write enabled) |
 
 **The converter adds these to the copy of the Graph automatically. You do not need to place them yourself.** The functions that pass values through as they are exist so that the Graph keeps this include, and so that the replacements inside the include (the vertex hooks and the depth reconstruction) take effect. The list is in [Custom Function (API reference)](/en/omni/docs/api/shadergraph/custom-functions/).
 
@@ -100,7 +100,7 @@ Use Custom Function (Type = File) for heavy processing. The entry points are in 
 - Name the function `functionName_float`.
 - To pass time or similar globally, declare it as a Graph property and set Scope to Global.
 - Do not read `GetWorldSpaceViewDir` and similar functions directly in HLSL. Whether the include replaces them depends on the order of includes, and the value after replacement is not always the logical view vector.
-- In Fullscreen, the converter loads the HLSL of a Custom Function (File) after the replacements, so `SampleSceneDepth` and `LinearEyeDepth(raw, _ZBufferParams)` in the HLSL also return physical distances.
+- In Fullscreen, the converter loads the Custom Function (File) HLSL after the replacements. Pass the value from `SampleSceneDepth` to `LinearEyeDepth(raw, _ZBufferParams)` to obtain physical depth along the camera’s forward axis.
 
 ## Nodes with no check and no warning
 
@@ -108,7 +108,7 @@ The following nodes have **no static check and no warning**. If you use them, al
 
 ## Samples
 
-There are five sample scenes in `Assets/Omni/Core/Verification/Fixtures/Shaders/GraphSamples/`.
+There are five sample scenes in `Assets/Developer/Verification/Core/Fixtures/Shaders/GraphSamples/`.
 
 | Scene | Content |
 | --- | --- |
@@ -122,6 +122,10 @@ Each scene lines up three columns: the Graph before conversion, Radial identity 
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | Custom Function entry points, depth, view vector | `Assets/Omni/Core/Runtime/Sharders/RadialWarpNode.hlsl` | `RadialKeepObjectPosition_float`, `RadialFullscreenDepth_float`, `OmniRadialGraphPhysicalSceneDepth` |
@@ -129,6 +133,8 @@ Each scene lines up three columns: the Graph before conversion, Radial identity 
 | The list of contracts | `Assets/Omni/Core/Documentation/ShaderApi.md` | "Existing includes and entry points" |
 | Samples and the limits on depth | `Assets/Omni/Core/Documentation/ShaderGraphSamples.md` | "Limits on depth" |
 | How to write a Graph | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | "How to write a Shader Graph" |
+
+</details>
 
 ## Related
 

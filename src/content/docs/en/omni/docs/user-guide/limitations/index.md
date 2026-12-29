@@ -42,15 +42,17 @@ To know in advance what cannot be done and what to be careful about.
 | --- | --- | --- |
 | A Material that cannot be converted appears as yellow-and-black stripes | It does not guess and replace it with a similar shader | [Shader conversion](/en/omni/docs/user-guide/shader-conversion/), [Not visible or not changing](/en/omni/docs/support/troubleshooting/not-visible/) |
 | 2D (Sprite, Mesh2D) does not become logarithmic | It stays standard | [Managing shaders](/en/omni/docs/user-guide/shaders/) |
-| Fixed-function shaders such as TMP_SDF of TextMesh Pro cannot be converted | Use the Shader Graph version, or register a substitute | [Shader conversion](/en/omni/docs/user-guide/shader-conversion/) |
-| A URP newer than the version range may stop the conversion | URP 17.6.x is the verified version | [Compatibility table](/en/omni/docs/support/compatibility/) |
+| Only the default kinds of TextMesh Pro text switch automatically | For special kinds such as Overlay, use the Shader Graph version or register a substitute | [Shader Graph](/en/omni/docs/user-guide/shader-graph/#textmesh-pro-text) |
+| A URP newer than the version range may stop the conversion | URP 17.7.x is the verified version | [Compatibility table](/en/omni/docs/support/compatibility/) |
 
 ## Batched rendering (Scene BRG)
 
 | Limit | In a few words | Detailed page |
 | --- | --- | --- |
 | SpeedTree is not included in batched rendering | Normal rendering is used | [Scene BRG](/en/omni/docs/user-guide/scene-brg/) |
-| The look may not change even if you change a Material | Rebuild the BRG Materials | [Scene BRG](/en/omni/docs/user-guide/scene-brg/) |
+| The look may not change even if you change a Material in Edit Mode | Rebuild the BRG Materials | [Scene BRG](/en/omni/docs/user-guide/scene-brg/) |
+| A Renderer whose Material, Mesh, Layer or shadow settings change at run time returns to normal rendering | It goes back to batched rendering at the next rebuild | [Scene BRG](/en/omni/docs/user-guide/scene-brg/) |
+| `Renderer.forceRenderingOff` is not applied | Use `Renderer.enabled` | [Scene BRG](/en/omni/docs/user-guide/scene-brg/) |
 | The first Play right after a switch may stop | Press Play again | [Scene BRG](/en/omni/docs/user-guide/scene-brg/), [Operation and state symptoms](/en/omni/docs/support/troubleshooting/operation-and-state/) |
 | Particle System and VFX are not included in batched rendering | They are drawn with normal rendering | [Particles](/en/omni/docs/user-guide/particles/), [VFX Graph](/en/omni/docs/user-guide/vfx-graph/) |
 
@@ -69,7 +71,7 @@ To know in advance what cannot be done and what to be careful about.
 | Limit | In a few words | Detailed page |
 | --- | --- | --- |
 | Android, iOS, tvOS, visionOS, WebGL 2, OpenGL ES 3.0 and OpenGL on macOS are not supported | It stops at the start of the build | [Platform compatibility](/en/omni/docs/user-guide/platforms/), [Compatibility table](/en/omni/docs/support/compatibility/) |
-| Direct3D 11, Metal, Linux and consoles are unverified | The build is not stopped | [Compatibility table](/en/omni/docs/support/compatibility/) |
+| Direct3D 11 is not supported. Metal, Linux and consoles are unverified | The build is not stopped | [Compatibility table](/en/omni/docs/support/compatibility/) |
 | DOTS / Entities Graphics is outside logarithmic rendering | It stops before the switch and before the build | [Build](/en/omni/docs/user-guide/build/), [Experimental features](/en/omni/docs/user-guide/experimental-features/) |
 | It stops with Strip Unused Variants disabled, or with a setting that removes the BRG variants, and so on | Fix the setting | [Render pipeline settings](/en/omni/docs/user-guide/rendering-pipeline/), [Build](/en/omni/docs/user-guide/build/) |
 
@@ -79,7 +81,7 @@ To know in advance what cannot be done and what to be careful about.
 | --- | --- | --- |
 | Saving returns it to standard, or the Camera settings disappear | `RadialCamera` is a change to the Scene | [Operation and state symptoms](/en/omni/docs/support/troubleshooting/operation-and-state/) |
 | If you open a demo without pressing Play, the keys do not work | A specification of Unity's Game View | [Operation and state symptoms](/en/omni/docs/support/troubleshooting/operation-and-state/) |
-| Many "Unsupported" in the Verification Hub | Not a bug | [Verification Hub](/en/omni/docs/user-guide/verification-hub/) |
+| Many "Unsupported" in the Verification Hub (only in the Omni development project) | Not a bug | [Verification Hub](/en/omni/docs/user-guide/verification-hub/) |
 | Nothing is shown when you open a demo | Demos are distributed with Standard Rendering. Switch to logarithmic | [Not visible or not changing](/en/omni/docs/support/troubleshooting/not-visible/) |
 
 ## Others
@@ -96,11 +98,23 @@ Not applicable. This page is a list and has no settings.
 
 ## Result of changing the settings
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 Not applicable. The settings that avoid each limit are on the linked pages.
+
+</details>
 
 ## Relation to other features
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 Unfixed bugs that affect users are also listed in [Known issues](/en/omni/docs/support/knownissues/).
+
+</details>
 
 ## Notes
 

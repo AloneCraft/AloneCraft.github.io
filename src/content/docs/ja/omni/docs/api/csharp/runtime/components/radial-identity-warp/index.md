@@ -30,6 +30,12 @@ public sealed class RadialIdentityWarp : MonoBehaviour
 
 写像を変える部品の全体は [Radial の写像と View Scale](/ja/omni/docs/technical/radial-mapping/) を見てください。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=radial-identity-warp" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=radial-identity-warp)
+
 ## 静的メソッド
 
 ### IsApplied

@@ -37,6 +37,12 @@ string dependencies = report.GetAffectedRenderers(renderers); // anonymous struc
 string exported = report.ExportDiagnosticPackage();         // local folder to submit
 ```
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=editor&amp;type=omni-issue-report" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=editor&type=omni-issue-report)
+
 ## Properties
 
 ### DirectoryPath

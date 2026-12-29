@@ -42,6 +42,12 @@ if (L.Scalar.TryParse("149597870700", out L.Scalar au) &&
 }
 ```
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=radial-settings" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=radial-settings)
+
 ## Inspector fields
 
 - **Log2 View Scale** (`m_Log2ViewScale`, `float`)  

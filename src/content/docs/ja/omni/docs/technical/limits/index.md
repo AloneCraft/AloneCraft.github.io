@@ -14,7 +14,15 @@ description: Omni が扱える値の範囲(Logical の固定小数点、GPU の 
 - GPU は単精度の `float` で計算するので、2 の指数を $\pm 126$ の範囲へ収めて有限の値を保ちます。巨大な絶対座標は `float` にせず、カメラからの差だけを渡します。
 - 幾何の主な限界は、写像が大きく曲がる範囲(論理の距離で約 $1/M$ より先)にまたがる大きな三角形と、木星・土星級の巨大な球の形です。
 
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=limits" title="どこに限界があるか" loading="lazy" height="360"></iframe>
+
+図が表示されない場合は、[操作できる図を単独で開きます](/omni/docs/shared/Interactive/api-map/index.html?area=limits)。
+
 ## 記号
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 記号 | 意味 | 単位 |
 | --- | --- | --- |
@@ -23,6 +31,8 @@ description: Omni が扱える値の範囲(Logical の固定小数点、GPU の 
 | $F$ | 写像後の距離(描画空間) | Unity の距離の単位 |
 | $n_{hw},\ f_{hw}$ | 描画の間のハードウェアの Near と Far(描画空間) | Unity の距離の単位 |
 | ulp | その大きさの `float` で表せる最小の刻み | m |
+
+</details>
 
 ## 定義
 
@@ -95,9 +105,9 @@ description: Omni が扱える値の範囲(Logical の固定小数点、GPU の 
 ### シェーダーの variant
 
 | 項目 | 上限 | 場所 |
-| --- | --- | --- |
-| 1 つのシェーダーの Pass・stage ごとの variant | 8,192 | `OmniShaderVariantBudget.PerStageLimit` |
-| ビルド全体の variant の合計 | 100,000 | `OmniShaderVariantBudget.TotalLimit` |
+| --- | ---: | --- |
+| 1 つのシェーダーの Pass・stage ごとの variant | 65,536 | `OmniShaderVariantBudget.PerStageLimit` |
+| ビルド全体の variant の合計 | 500,000 | `OmniShaderVariantBudget.TotalLimit` |
 
 対数を使う Player Build で超えると止まります。URP は、ビルド対象のすべての品質レベルの URP 資産の和で variant を残します。
 
@@ -110,6 +120,10 @@ description: Omni が扱える値の範囲(Logical の固定小数点、GPU の 
 
 ## 実装の式
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 数値の範囲を保つ形(仮数と指数、$\log_2$ のままの計算)は [放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/) の「実装の式」にあります。投影の比の制限は次の式です。
 
 $$
@@ -118,12 +132,18 @@ $$
 
 Near と Far に同じ係数を掛けても比は変わらないので、比を縮めるには Far を縮めるしかありません。Near は論理 Near を守るために動かしません。
 
+</details>
+
 ## 限界
 
-- 上の値の多くは、確かめた環境(Windows、Direct3D 12、Unity 6000.6.8f1)での観測や、実装の定数です。ほかの Graphics API での崩れ始めの値は確かめていません。
+- 上の値の多くは、確かめた環境(Windows、Direct3D 12、Unity 6000.6.8f1)での観測や、実装の定数です。この Unity は、今の対応版(6000.7.1f1)より前の版です。ほかの Graphics API での崩れ始めの値は確かめていません。
 - 大きな三角形の観測値は、特定の Scene とカメラの位置での値です。限界はカメラからの距離と三角形の形で変わります。
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -138,6 +158,8 @@ Near と Far に同じ係数を掛けても比は変わらないので、比を�
 | 大きな面、とても長い物、巨大な球 | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | 項目 4、5 |
 | 奥行き対数補間で長い区間が崩れた観測、遠い光の誤差 | `DevelopmentDocs/CurrentWork.md` | RADIAL-LONG-TRIANGLE-DEPTH-001、LIGHT-FAR-001 |
 | variant の上限 | `Assets/Omni/Core/Editor/Build/OmniShaderBuildPolicy.cs` | `PerStageLimit`、`TotalLimit` |
+
+</details>
 
 ## 関連
 

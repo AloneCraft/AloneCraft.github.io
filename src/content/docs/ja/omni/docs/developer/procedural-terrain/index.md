@@ -18,7 +18,7 @@ description: 実験的機能の VirtualGeometry へ、自分の高さの関数�
 
 ## 前提
 
-- 実験的機能は、Omni 本体とは別のパッケージ `com.omni.rendering.experimental` で配られます。先に Omni 本体を入れ、同じ版の `Omni.Experimental-<版>.tgz` を Package Manager の「Add package from tarball」から入れます。
+- 実験的機能は、Omni 本体とは別のパッケージ `com.alonecraft.omni.experimental` で配られます。先に Omni 本体を入れ、同じ版の `Omni.Experimental-<版>.tgz` を Package Manager の「Add package from tarball」から入れます。
 - 実験的機能のアセンブリは、**自動では参照されません**(`autoReferenced: false`)。自分のスクリプトから使うときは、使う側の asmdef の `Assembly Definition References` に、次のアセンブリを足します。
 
   ```text
@@ -27,6 +27,7 @@ description: 実験的機能の VirtualGeometry へ、自分の高さの関数�
 - URP の Renderer に、Renderer Feature の `Virtual Geometry` を足し、Depth Copy のシェーダーに `Hidden/Universal Render Pipeline/CopyDepth` を入れます。
 - 地形の Material は、`.vgshader`(元のシェーダーに VG 用の Pass を足したシェーダー)から作ります。`Assets/Virtual Geometry Shaderを作成` のメニューで作れます。
 - 描画は Windows(Direct3D 12)と Web(WebGPU)、URP の Forward と Forward+ が対象です。MSAA、XR、Deferred は対象外です。
+- Unity を `-batchmode -nographics` で起動し、ログに `Renderer: Null Device` と出る場合、VG は GPU 用の描画パスを作りません。高さの関数を CPU 上で試すことはできます。地形の表示や深度を確認するときは `-nographics` を外してください。
 
 ## 高さを返す約束
 
@@ -124,6 +125,10 @@ planet.SetActive(true);
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | 高さの約束 | `Assets/Omni/Experimental/Core/VirtualGeometry/Runtime/World/PlanetHeightProvider.cs` | `IPlanetHeightProvider`、`IThreadSafePlanetHeightProvider`、`IPlanetShadingHeightProvider`、`PlanetAmplifiedHeightProvider` |
@@ -131,6 +136,8 @@ planet.SetActive(true);
 | 配置 | `Assets/Omni/Experimental/Core/VirtualGeometry/Runtime/Omni/OmniPlanetPlacement.cs` | `OmniPlanetPlacement` |
 | 使い方と制限 | `DevelopmentDocs/VirtualGeometryUsage.md` | 「実行時に作る地形」 |
 | 実験的機能の位置づけ | `Assets/Omni/Core/Documentation/ExperimentalFeatures.md` | 「VirtualGeometry」 |
+
+</details>
 
 ## 関連
 

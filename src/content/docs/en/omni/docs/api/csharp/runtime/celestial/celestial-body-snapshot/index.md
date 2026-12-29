@@ -23,6 +23,12 @@ Validated, immutable catalog values for one celestial body. Get it from `Bodies`
 
 Geometric quantities are held as [Scalar](/en/omni/docs/api/csharp/runtime/logical/scalar/) and mass as [Mass](/en/omni/docs/api/csharp/runtime/units/mass/); they are never converted to `float` or `double` ([Logical coordinates](/en/omni/docs/user-guide/logical-transform/)).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=celestial&amp;type=celestial-body-snapshot" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=celestial&type=celestial-body-snapshot)
+
 ## Fields
 
 ### Key

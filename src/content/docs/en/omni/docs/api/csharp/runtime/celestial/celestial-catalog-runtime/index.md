@@ -41,6 +41,12 @@ While the asset and its `Revision` stay the same, the previous result (a success
 
 [Change diameter and revision](/en/omni/docs/user-guide/celestial-catalog/) to observe reuse of both a successful snapshot and a failed validation at the same revision.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=celestial&amp;type=celestial-catalog-runtime" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=celestial&type=celestial-catalog-runtime)
+
 ## Constants
 
 ### ResourcePath

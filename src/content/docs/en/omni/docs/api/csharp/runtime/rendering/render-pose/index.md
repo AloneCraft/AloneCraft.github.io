@@ -25,6 +25,12 @@ public readonly struct RenderPose
 
 To create one from Logical values, use `TryCreate`. On an external drawing path, pass the resulting pose to [DrawTransform](/en/omni/docs/api/csharp/runtime/rendering/draw-transform/).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;type=render-pose" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&type=render-pose)
+
 ## Static methods
 
 ### TryCreate

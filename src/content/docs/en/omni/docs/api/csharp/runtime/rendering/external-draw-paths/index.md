@@ -42,6 +42,12 @@ IDisposable registration =
 registration.Dispose();
 ```
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;type=external-draw-paths" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&type=external-draw-paths)
+
 ## Static methods
 
 ### Register

@@ -25,6 +25,12 @@ public static class RadialGlobalRenderSystem
 
 Take the per-object transform from [DrawTransform](/en/omni/docs/api/csharp/runtime/rendering/draw-transform/) and the camera values from `GpuFrame` on [ViewSnapshot](/en/omni/docs/api/csharp/runtime/rendering/view-snapshot/), then attach the `MaterialPropertyBlock` you wrote to the draw. For the full procedure, see [Connecting your own GPU drawing](/en/omni/docs/developer/external-draw-paths/).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;type=radial-global-render-system" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&type=radial-global-render-system)
+
 ## Static methods
 
 ### WriteRadialTransformParameters

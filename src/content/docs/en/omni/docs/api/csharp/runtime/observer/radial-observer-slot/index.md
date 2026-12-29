@@ -36,6 +36,12 @@ The slots in the bundled prefab are:
 
 Orthographic Cameras are not used. With an orthographic projection Radial is always the identity mapping, so the warped world cannot be observed. If an orthographic Camera is assigned, a warning is logged to the Console when a value is changed in the Inspector. See [Radial Observer Camera](/en/omni/docs/user-guide/observer-camera/) for details.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=observer&amp;type=radial-observer-slot" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=observer&type=radial-observer-slot)
+
 ## Inspector fields
 
 - **Camera** (`m_Camera`, `Camera`)  

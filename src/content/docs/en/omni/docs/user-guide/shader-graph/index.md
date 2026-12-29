@@ -30,7 +30,7 @@ It lets Materials made with Shader Graph be drawn correctly in Logarithmic Rende
 
 1. **Make a Graph.** Set the Target to `Universal` and make a Lit or Unlit. Use Fullscreen for full-screen effects, and Decal for projection.
 2. **Make a Material.** Make a Material that uses the Graph and assign it to an object.
-3. **Switch to logarithmic.** In the Omni Manager, switch to Logarithmic Rendering. Conversion runs automatically and a copy is created in `Assets/Radial/User`. The original Graph does not change.
+3. **Switch to logarithmic.** In the Omni Manager, switch to Logarithmic Rendering. Conversion runs automatically and a copy is created in `Assets/Radial/User`. The original Graph does not change. If you change the original Graph later, delete the copy in `Assets/Radial/User` and then switch again (editing alone does not rebuild it).
 4. **Check.** Check the appearance on the actual screen at far distances. In the "Shaders" tab of the Omni Manager, check things such as view-direction warnings ([Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/)).
 
 ### Graphs that can be converted
@@ -41,9 +41,20 @@ It lets Materials made with Shader Graph be drawn correctly in Logarithmic Rende
 | Fullscreen | Possible |
 | Decal | Possible |
 | TextMesh Pro Graphs (TMP_SDF-URP Lit, Unlit) | Possible |
-| Formats older than Shader Graph 10 (Master Node) | Upgrade to the current format first, then convert. If it cannot be upgraded, it stops |
+| Formats older than Shader Graph 10 (Master Node) | Not possible. Open the Graph in the Shader Graph window and save it again, then convert it. For a Graph inside a package, copy it to `Assets` first. On Unity versions that Omni bundles shaders for, the three `AutodeskInteractive` Graphs of URP are available already converted |
 | Six-Way, Terrain Lit | Possible |
 | Canvas, UI, 2D Sprite, Graphs for non-URP only | Not possible. It gets the diagnostic display, with a reason |
+
+### TextMesh Pro text
+
+TextMesh Pro 3D text can be drawn in logarithmic rendering without the Graphs above. The default text Shaders (`Distance Field`, `Mobile/Distance Field` and their SSD versions) switch automatically to Omni's logarithmic text Shader when you switch to Logarithmic Rendering.
+
+- Bold, color, outline, underlay, glow and bevel settings carry over as they are.
+- Omni creates a copy of the Material under `Assets/Radial` and uses it only for 3D text. The original Material, the font and UI text do not change.
+- To change how the text looks, go back to Standard Rendering and edit the original Material. The next switch updates the copy.
+- As with the standard text, fog does not apply and no shadow is cast.
+- Text that a script creates after the switch uses the original Material of the font. To draw it in logarithmic rendering, assign the copied Material to `fontSharedMaterial`.
+- Special Shaders such as Overlay, Bitmap, Surface and Sprite are not replaced. Use the TMP_SDF-URP Lit or Unlit Graph.
 
 ### Rules to follow when making one
 
@@ -52,7 +63,7 @@ It lets Materials made with Shader Graph be drawn correctly in Logarithmic Rende
 - **For Decal, make Active Targets a single Universal.** This is so that conversion does not stop.
 - **Take the view direction with the View Direction node.** Object, View or World are all fine, and conversion replaces it with the logical view direction. The logical view direction is also connected to Fresnel Effect, Reflection Probe and Sample Reflected Cubemap whose view-direction input is not connected. In Fullscreen and Decal Graphs there is neither replacement nor warning.
 - **Compute vertex deformation in Object space.** A round trip that goes out to World and back to Object passes through Unity's float matrices, and precision breaks at huge coordinates.
-- **Read depth with the Scene Depth node.** In logarithmic, the depth buffer holds the depth after the mapping. Conversion turns the value that the Scene Depth node reads back into the physical depth.
+- **Read depth with the Scene Depth node.** With H2 active, Omni supplies a perspective depth copy for screen effects. Select **Eye** in the converted Graph to compare physical depths in metres.
 - **Write heavy processing in the HLSL of a Custom Function node (Type = File).** Name the function `FunctionName_float` and set the Graph precision to Single. Pass position, view direction, normal, depth and time as arguments from the input nodes.
 - **Make global values such as time into Graph properties.** Set the Scope of that property to Global.
 
@@ -70,7 +81,7 @@ Samples to follow when you make your own effects are in the verification Scenes.
 
 The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
 
-These are in `Assets/Omni/Core/Verification/Fixtures/Shaders/GraphSamples`. `GraphEffect_BlackHole`, `GraphEffect_Nebula`, `GraphEffect_Star`, `GraphEffect_Planet` and `GraphEffect_FullscreenDepth` in `Assets/Omni/Core/Verification/Examples` are Scenes that line up the same kinds of effects in Standard and Logarithmic for comparison (their contents are separate from the samples above). Object samples are lined up in three columns (from the left: the Shader Graph before conversion, Radial identity, Radial logarithmic).
+These are in `Assets/Developer/Verification/Core/Fixtures/Shaders/GraphSamples`. `GraphEffect_BlackHole`, `GraphEffect_Nebula`, `GraphEffect_Star`, `GraphEffect_Planet` and `GraphEffect_FullscreenDepth` in `Assets/Developer/Verification/Core/Examples` are Scenes that line up the same kinds of effects in Standard and Logarithmic for comparison (their contents are separate from the samples above). Object samples are lined up in three columns (from the left: the Shader Graph before conversion, Radial identity, Radial logarithmic).
 
 - If the Shader Graph and Radial identity look the same, conversion has not changed the appearance.
 - The difference between Radial identity and Radial logarithmic is the effect of the logarithmic mapping alone. The mapping compresses only the distance, without changing the direction seen from the camera.
@@ -89,6 +100,10 @@ Shader Graph has no Omni-specific settings. The only setting is "Marked as Handl
 | Marked as Handled | Stops the view-direction warning for the current contents of the Graph. The record is saved in a project Asset and can be shared through version control | Not checked | Handled, not checked |
 
 ## What happens when you change a setting
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 ### View-direction warnings
 
@@ -109,7 +124,7 @@ When a warning appears, in the Radial copy that view direction stays the raster 
 
 ### Limits on depth
 
-**Lit and Unlit Graphs.** The URP Lit and Unlit Shader Graphs have no block that outputs per-pixel depth (`SV_Depth`). Omni's conversion adds the depth after the mapping, from the faces of the drawn mesh, to the Passes that write depth (color, DepthOnly, DepthNormals, Scene selection). You cannot specify depth with a node.
+**Lit and Unlit Graphs.** URP Lit and Unlit have no per-pixel depth output block (`SV_Depth`). Omni obtains depth from the mesh surface and writes it in the format used by the pass. Graph nodes cannot override that depth.
 
 Effects that draw their interior with ray tracing (black holes, volumetric nebulae) are drawn on the mesh of an outer shell, so the following differences appear.
 
@@ -126,14 +141,22 @@ The way to avoid this is to make the shell of the effect a size that does not ov
 - For pixels that are not hit, use alpha 0 and a "far" depth. With the depth comparison (Less Equal), it does not overwrite what was already drawn.
 - "Far" is a large value such as 1e30 for Eye Depth, 1 for Linear01 Depth, and the far value (`UNITY_RAW_FAR_CLIP_VALUE`) for Raw Depth. Do not use an Eye Depth equal to the Camera's far.
 - If you read the depth of the floor inside ray tracing, enable the Camera's depth texture.
-- In logarithmic, conversion turns the physical depth the Graph writes into the depth after the mapping, and turns the depth the Scene Depth node reads back into the physical depth.
+- With Depth Write enabled, Omni writes the depth supplied by the Graph using the scene’s encoding. If H2 is active, Omni encodes physical eye depth with H2. See [Depth Fade](/en/omni/docs/user-guide/depth-fade/) for reading distance with Scene Depth.
+
+</details>
 
 ## Relationship to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - How conversion works is in [Shader conversion](/en/omni/docs/user-guide/shader-conversion/).
 - View-direction warnings and "Marked as Handled" are handled in the [Shaders tab](/en/omni/docs/user-guide/omni-manager-shaders/).
 - The details of the rules for writing Shader Graphs are in the Developer Guide: [Working with Shader Graph](/en/omni/docs/developer/shader-graph/).
 - VFX Graph is in [VFX Graph](/en/omni/docs/user-guide/vfx-graph/).
+
+</details>
 
 ## Notes
 

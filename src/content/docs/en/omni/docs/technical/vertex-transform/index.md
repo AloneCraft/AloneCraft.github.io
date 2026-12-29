@@ -19,11 +19,15 @@ The methods are called by these four names.
 
 ## Key points
 
-- The mapping preserves direction from the eye, so for an egocentric Camera the **silhouette (the triangle on the screen) of a triangle whose vertices alone are mapped is the same as in standard rendering**. Only the depth inside the triangle differs.
+- The mapping preserves direction from the eye, so in exact arithmetic, for an egocentric Camera the **silhouette (the triangle on the screen) of a triangle whose vertices alone are mapped is the same as in standard rendering**. Only the depth inside the triangle differs.
 - The triangle after mapping is flat, but the mapped true surface is curved. The larger the triangle is compared with its distance from the eye, the more the depth in between is off. Omni recomputes depth for each pixel (`SV_Depth`) to remove this error.
 - Logarithmic depth interpolation is exact on paper, but when a very long triangle is seen close to the eye, the GPU interpolation can run out of digits and break down. The face-plane method does not rely on that interpolation.
 
 ## Symbols
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Symbol | Meaning | Space |
 | --- | --- | --- |
@@ -33,6 +37,8 @@ The methods are called by these four names.
 | $T$ | The original triangle (a flat surface in logical space) | Logical space |
 | $T'$ | The flat triangle connecting the mapped vertices | Render space |
 | $F(T)$ | The curved surface obtained by mapping each point of the original triangle | Render space |
+
+</details>
 
 ## Definition
 
@@ -46,9 +52,11 @@ $$
 
 What the rasterizer draws is the flat triangle $T'$ connecting the $\mathbf{x}_i$.
 
-### The silhouette is the same as standard
+### Silhouettes match in exact arithmetic
 
 $\mathbf{p}'_i$ lies on the same line of sight as $\mathbf{p}_i$, so the positions of the vertices on the screen are the same before and after the mapping. The triangle on the screen is determined by the vertices, so $T'$ and $T$ are the same triangle on the screen, and which pixels it covers is also the same. Edges stay straight lines on the screen.
+
+A GPU rounds projected vertex positions. When an edge passes very close to a pixel center, standard and logarithmic rendering can differ on whether the triangle covers that pixel. Recomputing depth with the face-plane method cannot recover a pixel that rasterization missed.
 
 ### Depth in between is off
 
@@ -103,9 +111,16 @@ The face-plane method and the converted URP shaders that clip at the logical nea
 
 ## The forms the implementation evaluates
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - Mapping of the vertices is done by `OmniGetVertexPositionInputs`, which replaces URP's `GetVertexPositionInputs` and `TransformObjectToHClip` with macros. The `positionWS` it returns is the mapped difference from the Camera (not absolute world coordinates).
 - The weight for logarithmic depth interpolation is built from a difference of $\log_2$ values, clamped to $\pm 100$, and then turned into a power of $2$.
 - When the face-plane method solves for the object-coordinate direction, it divides each column of the basis by its largest component and then solves the inverse. This keeps the determinant from falling below the `float` lower limit for an object such as one $10^{27}$ m long and 1 m wide.
+- H2 D32 checks the components of the object-space view ray directly. For a very large object, the squared length may round to zero on the GPU even when the ray has finite, nonzero components. Checking the components preserves the intersection calculation that uses the high and low parts of the object-space coordinates.
+
+</details>
 
 ## Limits
 
@@ -119,7 +134,7 @@ The face-plane method and the converted URP shaders that clip at the logical nea
 Using the same idea as the figure above, these are the values for a long floor (its cross-section is a line $h = 12$ m below the eye, with its two ends $L/2$ in front of and behind the eye), seen at the pixel of a point 30 m ahead (32.31 m from the eye). $M = 1$. Computed with the mapping formula in double precision.
 
 | Triangle length $L$ | True distance | True mapped distance $F(d)$ | Mapped distance with linear depth interpolation | That distance converted back to unmapped | 
-| --- | --- | --- | --- | --- |
+| --- | ---: | ---: | ---: | ---: |
 | 1 km | 32.31 m | 5.058 | 0.579 | 0.494 m |
 | 50 km | 32.31 m | 5.058 | 0.0189 | 0.0132 m |
 | 500 km | 32.31 m | 5.058 | 0.00232 | 0.00161 m |
@@ -128,13 +143,17 @@ One vertex is behind the eye, so with linear depth interpolation the floor is dr
 
 ## Try it
 
-The top row shows three spaces seen from outside: (1) the true floor and wall in logical space, (2) the flat triangle the GPU draws in the mapped space, where distances are compressed, and (3) the depth used for hidden-surface removal in the same space. In (2) the flat floor comes in front of the wall, but when (3) corrects the depth to the true surface, the order returns to the wall hiding the floor. The bottom row shows four views from the eye (the correct answer and the three methods) and marks the pixels that differ from the correct answer. You can change the length of the triangle, the number of divisions and the position of the eye to compare them.
+The top row shows three pictures seen from outside: (1) the true floor and wall, (2) the flat triangle the GPU draws, and (3) the depth used to decide what is in front. In (2) the flat floor comes in front of the wall. Set "Visibility depth" to "True surface (Omni)" and the depth in (3) follows the true surface, so the wall hides the floor again. The bottom row shows four views from the eye (the correct answer and the three methods) and marks the pixels that differ from the correct answer. You can change the length of the floor triangle, the number of divisions, the distance to the wall, and the eye height and pitch to compare them.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/long-triangle/index.html" title="Depth on a large triangle" loading="lazy" height="1160"></iframe>
 
 If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/long-triangle/index.html).
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -144,6 +163,8 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 | Environments that can use the face-plane method, how a SubShader is selected | `Assets/Omni/Core/Runtime/Render/OmniFacePlaneCapability.cs` | `IsSupported`, `FacePlaneTagName`, `LogActiveSubShaderOnce` |
 | Near-patch extraction | `Assets/Omni/Core/Runtime/Render/OmniNearPatch.cs` | `Reach`, `LongEdge`, `MaxTriangles`, `Bake` |
 | A case where depth broke down on long triangles, and the investigation of the cause | `DevelopmentDocs/CurrentWork.md` | "Depth breaks down on long triangles" |
+
+</details>
 
 ## Related
 

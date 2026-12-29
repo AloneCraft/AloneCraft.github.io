@@ -28,11 +28,11 @@ Soft Particle は、粒子と、その後ろにある面とが交わる所で、
 
 標準の Soft Particle は、後ろの面の深度と、粒子自身の深度との**差**を、「薄める距離(メートル)」で割って、粒子の見える度合いを決めます(0 から 1 に収める。0 で見えず、1 で完全に見える)。
 
-対数描画では、深度バッファに入っている値が、写像後(描画空間)の深度です。写像後の差は、遠いほど縮むので、そのまま使うと、薄める距離が標準より長く見えます。そこで、Omni は、次のようにします。
+H2 が有効なときは、カメラ前方の物理的な奥行きを H2 で符号化して深度テストに使います。対応する経路では、Omni が画面効果用に写像後の透視深度へ換算した値を用意します。Soft Particle はこの読み取り用の値を使い、次の手順で物理的な奥行きの差を求めます。
 
-1. 同じ画素の、後ろの面と粒子の、視線に沿った距離を求める。写像は視線の向きを変えないので、同じ視線の上にあります。
-2. 2 つの距離を、逆写像で物理の距離へ戻す。
-3. 戻した距離の差を、粒子の深度に足した値を「後ろの面の深度」として、標準の式へ渡す。
+1. 同じ画素を通る視線に沿って、背後の面と粒子までの写像後の距離を求めます。
+2. 両方の距離を逆写像し、その差をカメラの前方に沿った奥行きの差に換算します。
+3. その差を粒子の奥行きに足し、背後の面の奥行きとして標準のフェード式に渡します。
 
 この結果、薄める距離は、標準と同じ物理のメートルで効きます。実装は `RadialVfxInject.hlsl` の `OmniVfxSampleDepthForSoftParticle` です。
 
@@ -41,7 +41,7 @@ Soft Particle は、粒子と、その後ろにある面とが交わる所で、
 1. VFX Graph の Output Particle で、Soft Particle を有効にし、薄める距離を設定します。Output の種類で、設定の名前は違うことがあります(Soft Particle の項目の名前は、Unity の VFX Graph の画面で確かめてください)。
 2. 深度を読むので、使う Camera の Depth Texture をオンにします(URP の設定で、すべてのカメラで有効にしてもかまいません)。
 3. 対数レンダリングへ切り替えます([対数レンダリングへ切り替える](/ja/omni/docs/quick-start/switch-to-radial/))。Omni が、VFX のシェーダーを対数用に作り直します。
-4. Omni Manager のシェーダータブで、「パッチの無い VFX」の件数を確かめます。パッチの無い VFX は、対数描画の対応が入らないまま描かれます。
+4. Omni Manager のシェーダータブで、対数用の写しが無い VFX の件数を確かめます。写しの無い VFX は、位置と奥行きが正しく描かれません。
 
 検証用 Scene `Vfx_10_SoftParticle` で、標準と対数を並べて見られます。この Scene の薄める距離は 0.5 m で、後ろの面は粒子の 0.3 m 後ろです。
 
@@ -57,22 +57,34 @@ Soft Particle の設定は、標準の VFX Graph の設定です。Omni が足�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - **薄める距離を長くする**: 交線のまわりが、より広く薄くなります。距離は物理のメートルで効きます。
 - **Camera の Depth Texture をオフにする**: 深度を読めず、Soft Particle は働きません(標準の URP と同じです)。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - **Depth Fade**: Shader Graph の Scene Depth ノードで同じことをする場合は、[Depth Fade](/ja/omni/docs/user-guide/depth-fade/) を読んでください。
 - **Decal(VFX)**: VFX の Decal も、Scene の深度から受け面の位置を作ります。同じ考え方で、物理の位置へ戻します([Decal](/ja/omni/docs/user-guide/decals/))。
 - **パーティクル**: Particle System は、このページの確認の対象外です(次の「注意」)。
 
+</details>
+
 ## 注意
 
 - **確かめた範囲**: VFX Graph の Output(`VFXPlanarPrimitiveOutput`)で、標準と対数の画像を比べました。この検証は、色の誤差(95 パーセンタイル)が 0.10 以内なら合格とします(ほかの Output は 0.05 以内)。広い基準にしている理由は、粒子の頂点だけを写像する作りで、四角形の内側の深度が写像後の曲面に厳密には沿わず、交線の縁で色が少しずれるためです。
 - **Particle System の Soft Particles は、未検証**です。URP の Particles Lit・Simple Lit・Unlit の Shader には、Soft Particles があります。変換規則に、Soft Particle を物理の距離へ直す専用の処理は見つかりません。検証用 Scene(`Shader_07` から `Shader_09`)で、Soft Particles を有効にして確かめたかは、確認していません。Particle System で使うときは、標準と対数の見え方を比べてください。
-- **目が写像の中心にない描画**(観察カメラ、比較の目、Scene View の比較表示)では、Soft Particle は、元の値(写像後の深度)のまま計算します。標準と違って見えます。
+- **目が写像の中心にない描画**（観察カメラ、比較の目、Scene View の比較表示）では、この補正を行わず、読み取った深度をそのまま使います。標準と見え方が変わることがあります。
 - **Shader Graph の VFX 出力**は、Scene Depth(Eye)が、シーンの深度を物理のメートルへ戻します。Graph の式で透明度を計算する出力で使えます。
-- **VFXBasicCubeOutput**(立方体の出力)は、検証用の Module Scene で、Unity 6.6 では描画を確認できていません(原因は未確定)。別の検証 Scene(`Vfx_05_UnlitCube`)では、標準と対数の両方で描画を確認しました([既知の問題](/ja/omni/docs/support/knownissues/))。
+- **VFXBasicCubeOutput**(立方体の出力)は、検証用の Module Scene で、Unity 6.6 と 6.7 で描画を確認できていません(原因は未確定)。別の検証 Scene(`Vfx_05_UnlitCube`)では、標準と対数の両方で描画を確認しました([既知の問題](/ja/omni/docs/support/knownissues/))。
 
 ## 関連
 

@@ -24,7 +24,7 @@ You do not need to bake first. Check that rendering is correct, and then use it 
 1. In the row of tabs of the Omni Manager, choose "Precompute (Bake)".
 2. To bake the current Scene, press "Bake Active Scene".
 3. To bake all open Scenes, press "Bake All Loaded Scenes".
-4. The result appears in the "Active Scene" section and in the "Log".
+4. The "Active Scene" section shows the bake state. The Unity Console shows the operation result.
 
 Baking needs an enabled RadialCamera. Without one, the bake buttons cannot be pressed, and the reason appears in the row just below them. Switch to Logarithmic Rendering first ([Omni Manager overview](/en/omni/docs/user-guide/omni-manager/)). When only other open Scenes have one, only "Bake All Loaded Scenes" can be pressed.
 
@@ -61,23 +61,36 @@ This tab has no numeric settings. It has two buttons.
 | Bake Active Scene | Bakes the active Scene | None | None |
 | Bake All Loaded Scenes | Bakes all the loaded Scenes. Scenes that are not loaded are excluded | None | None |
 
-The result of baking is saved in `Assets/Radial/Bake/<Scene name>.RadialBake.asset`. An empty GameObject with `RadialBakeBinding` is added to the Scene.
+The result of baking is saved in `Assets/Radial/Bake/<Scene GUID>.RadialBake.asset`. The name and the GUID of the file are decided by the GUID of the Scene, so they stay the same when you delete the file and bake again. Two Scenes with the same name get separate files. A file from before, named after the Scene, stays in use as it is. An empty GameObject with `RadialBakeBinding` is added to the Scene.
 
 ## What happens when you change a setting
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - If you change the contents of the Scene or the RadialCamera settings after baking, the bake becomes out of date. Bake again, as with a Lightmap bake.
 - Even if baking fails, the switch to logarithmic does not fail. The result is treated as "logarithmic switch complete, optimization incomplete".
 - When you go back to Standard Rendering, the empty GameObject with `RadialBakeBinding` is removed.
 
+</details>
+
 ## Relationship to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - The result of baking is used by culling at run time and by the far-field cache.
 - Baking is an optional optimization, separate from the switch to logarithmic.
 
+</details>
+
 ## Notes
 
-- The log holds at most 100 lines, newest first. You can clear it with "Clear".
-- An out-of-date bake is not rebuilt automatically. After you switch to logarithmic, if the registered bake is out of date, the Console shows `[RadialSwitch] Bake needed` with a reason. When you change the Scene, press the button again.
+- Changing the Scene does not rebuild the bake. When you change the Scene, press the button again.
+- When you switch to logarithmic, an out-of-date registered bake is rebuilt automatically. The Console shows `[RadialSwitch] Bake needed` with a reason.
+- Objects that you moved, or whose Mesh you replaced, after baking are not hidden by the bake. If the number of objects no longer matches the bake, the bake is not used to hide objects.
 - This document has not measured how large the effect of baking is. No numbers are given.
 
 ## Related

@@ -25,6 +25,12 @@ public readonly struct DrawTransform
 
 It is not a Component and is not saved in a Scene or Prefab. Once you have created one, write it to a `MaterialPropertyBlock` with [RadialGlobalRenderSystem.WriteRadialTransformParameters](/en/omni/docs/api/csharp/runtime/rendering/radial-global-render-system/) and hand it to the shader. For usage on an external drawing path, see [Connecting your own GPU drawing](/en/omni/docs/developer/external-draw-paths/).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;type=draw-transform" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&type=draw-transform)
+
 ## Static methods
 
 ### TryCreate

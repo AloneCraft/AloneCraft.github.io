@@ -15,7 +15,7 @@ There are two reasons.
 1. **Positions are held with the same precision everywhere.** Omni holds positions as 192-bit fixed point (Logical coordinates). The precision of a position does not change even when you are far from the origin. A Unity `float` becomes coarser the farther it is from the origin.
 2. **Distances are compressed when drawing.** Near objects keep their shape, and distant objects are compressed so that they fit on the same screen ([Radial logarithmic rendering, intuitively](/en/omni/docs/overview/radial-log-rendering/)).
 
-The next diagram compares how a small object far away looks in Unity's `float` and in Omni's Logical. Move "Distance from the origin" to the right, and the `float` shape on the left breaks and finally collapses into points. Press "Move" to see the `float` position jump in steps.
+The next diagram compares how a small object far away looks in Unity's `float` and in Omni's Logical. Move "Distance from the origin" to the right, and the `float` shape on the left breaks and finally collapses into points. Drag across a picture to move the object and see the `float` position jump in steps.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/far-small-object/index.html" title="How does a small object far away look?" loading="lazy" height="820"></iframe>
 

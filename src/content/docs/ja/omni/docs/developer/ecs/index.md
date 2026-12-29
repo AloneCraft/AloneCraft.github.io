@@ -20,7 +20,7 @@ description: ECS(DOTS)と Entities Graphics は、Omni 0.1 では対数描画に
 
 あなたがすること: DOTS の物体は、別の Scene に分けるか、0.1 の対象外として扱います。Entities のパッケージが入っていない環境では、この検査は常に通過します。
 
-状態は[既知の問題](/ja/omni/docs/support/knownissues/)でも案内します。
+状態は[制限事項](/ja/omni/docs/user-guide/limitations/)でも案内します。
 
 ## 0.1 で DOTS と一緒に使える経路
 
@@ -66,12 +66,18 @@ Entity から VisualEffect へ渡す VFX の経路は、Hybrid と表示し、En
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | 0.1 の停止の検査 | `Assets/Omni/Core/Editor/Build/OmniDotsRadialGuard.cs` | `OmniDotsRadialGuard`、`IDetector` |
 | 既知の挙動の説明 | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | 「DOTS／Entities Graphics を使うと切替が止まる」 |
 | 研究用のデモ、VoidDebris | `Assets/Omni/Core/Documentation/ExperimentalFeatures.md` | 「DOTS Radial 研究デモ」「VoidDebris デモ」 |
 | 0.2.0 の計画 | `DevelopmentDocs/Plans/0.2.0/OmniEntitiesGraphicsIntegration.md` | 「必要な接続」「受入条件」 |
+
+</details>
 
 ## 関連
 

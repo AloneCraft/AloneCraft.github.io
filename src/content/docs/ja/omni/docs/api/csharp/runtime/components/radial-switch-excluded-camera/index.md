@@ -28,6 +28,12 @@ public sealed class RadialSwitchExcludedCamera : MonoBehaviour
 - 標準の Unity と Omni を同じ Scene で並べて比べる検証 Scene などで使います。切り替えの流れは [標準描画と対数描画を切り替える](/ja/omni/docs/quick-start/switch-to-radial/) を見てください。
 - 設定する項目はありません。付いているかどうかだけが意味を持ちます。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=radial-switch-excluded-camera" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=radial-switch-excluded-camera)
+
 ---
 
 <small>Omni 0.1.0 のソースから自動で作ったページです。</small>

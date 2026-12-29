@@ -18,6 +18,10 @@ For an explanation without formulas, read [Radial logarithmic rendering, intuiti
 
 ## Symbols
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
 | $\mathbf{p}$ | Position of a point relative to the center of the mapping (logical space, unmapped) | m |
@@ -29,6 +33,8 @@ For an explanation without formulas, read [Radial logarithmic rendering, intuiti
 
 The **center of the mapping** is normally the position of the camera that is rendering. When a world mapped around one camera is viewed from somewhere else, as with the observer camera ([RadialObserverRig](/en/omni/docs/api/csharp/runtime/observer/radial-observer-rig/)), the center and the eye are at different positions. In both cases the distance $d$ is measured from the center.
 
+</details>
+
 ## Definition
 
 $$
@@ -39,7 +45,7 @@ $$
 - $M$ multiplies the distance **before** it enters the mapping; it is not applied to the result afterwards. So raising $M$ also brings the bend distance $1/M$ closer.
 - When $d = 0$, $\mathbf{p}' = \mathbf{0}$.
 
-![The curve of the mapping F(d). The horizontal axis is d·M on a logarithmic scale and the vertical axis is F(d). The curve bends near d·M = 1, approaching F ≈ d·M / ln 2 on the left and F ≈ log2(d·M) on the right.](/omni/docs/shared/Diagrams/radial-mapping-curve.svg)
+![The curve of the mapping F(d) for M = 1. The horizontal axis is the distance d on a logarithmic scale and the vertical axis is F(d). The curve bends near d = 1 m, approaching F ≈ d / ln 2 on the left and F ≈ log2 d on the right.](/omni/docs/shared/Diagrams/radial-mapping-curve.svg)
 
 ### Shape near and far
 
@@ -72,7 +78,7 @@ It follows that:
 
 ### See it in 3D
 
-The left side is what the eye sees; the right side is the same world seen from outside. Moving the View Scale does not change the left picture. Only the shape of the world on the right changes.
+The left side is what the eye sees; the right side is the same world seen from outside. Switching between "Mapped (Omni)" and "Unmapped (standard)" does not change the left picture. Only the shape of the world on the right changes.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-world-explorer/index.html" title="The same from the eye, compressed from outside" loading="lazy" height="820"></iframe>
 
@@ -102,6 +108,10 @@ $$
 Lighting is computed at the unmapped position, not at the mapped position ([The space lighting is evaluated in](/en/omni/docs/technical/lighting-space/)).
 
 ## The forms the implementation evaluates
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 The formulas so far are the mathematical definition. The implementation evaluates the same functions in a form that **does not break numerically**. Logical distances can span from $10^{-29}$ m to $10^{28}$ m, so forming $d\,M$ or $2^{F}$ directly as single-precision numbers would overflow or lose digits.
 
@@ -155,6 +165,8 @@ $$
 
 These are guards that keep intermediate values finite. They do not change the definition of the mapping.
 
+</details>
+
 ## When nothing is mapped
 
 In the following cases Omni does not apply the mapping and renders with the relative position as it is ($\mathbf{p}' = \mathbf{p}$).
@@ -170,7 +182,7 @@ Shaders receive a value that says whether to map. `OMNI_RADIAL_MODE_SMOOTHLOG` (
 Values for $M = 1$, computed from the definition above in double precision.
 
 | Logical distance $d$ | Landmark | Render distance $F(d)$ | $s_t = F/d$ | $s_r = F'(d)$ |
-| --- | --- | --- | --- | --- |
+| --- | --- | ---: | ---: | ---: |
 | $10^{-3}$ m | 1 mm | 0.0014 | 1.44 | 1.44 |
 | $1$ m | | 1.0000 | 1.00 | 0.721 |
 | $10^{3}$ m | 1 km | 9.9672 | $9.97\times10^{-3}$ | $1.44\times10^{-3}$ |
@@ -185,13 +197,17 @@ Even the largest distance Logical coordinates can represent ($2^{95}$ m, about $
 
 ## Try it
 
-Move $M$ and $d$ to see how the render distance and the scale factors change.
+Move $d$ to see how the render distance and the sideways and depth scale factors change. The figure shows the case $M = 1$.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-mapping-explorer/index.html" title="Radial mapping explorer" loading="lazy" height="760"></iframe>
 
 If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/radial-mapping-explorer/index.html).
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -205,6 +221,8 @@ If the tool does not appear, [open it on its own](/omni/docs/shared/Interactive/
 | Definition of $M$ and how $\log_2 M$ is obtained | `Assets/Omni/Core/Runtime/RadialCamera.cs` | `nearClip`, `EffectiveLog2ViewScale`, `SetViewScale` |
 | When the center and the eye are at different positions | `Assets/Omni/Core/Runtime/Rendering/Radial/ViewSnapshot.cs` | `WarpCenter`, `IsEyeAtWarpCenter` |
 | Upper limit of Logical coordinates | `Assets/Omni/Core/Runtime/Logical/Precision.cs` | `IntegerBits` (95) |
+
+</details>
 
 ## Related
 

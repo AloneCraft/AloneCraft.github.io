@@ -100,19 +100,19 @@ The frames fit inside the screen and do not overlap each other.
 There are five frames in the Prefab.
 
 | Number | Frame | Kind | Yaw | Pitch |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | ---: | ---: |
 | 0 | Orbit | Orbit | 0 | 25 |
 | 1 | Front | Fixed | 0 | 0 |
 | 2 | Right | Fixed | 90 | 0 |
 | 3 | Top | Fixed | 0 | 89 |
 | 4 | Iso | Fixed | 45 | 35.264 |
 
-The Camera field of view (Field Of View) of a frame is 50 degrees by default (5 to 120).
+The Camera field of view (Field Of View) of a frame is 50 degrees for the orbit frame and 35 degrees for the four fixed frames in the Prefab (5 to 120).
 
 ### Controls of the orbit frame (RadialObserverOrbit)
 
 | Setting | Meaning | Default |
-| --- | --- | --- |
+| --- | --- | ---: |
 | Spin Degrees Per Second | The speed of the automatic orbit (degrees per second). It is not affected by `Time.timeScale` | 12 |
 | Resume Delay Seconds | The time (seconds) from the last operation until it returns to the automatic orbit | 3 |
 | Drag Degrees Per Pixel | The rotation (degrees) per pixel of right-button drag. It works only while the mouse is inside the frame | 0.2 |
@@ -120,16 +120,28 @@ The Camera field of view (Field Of View) of a frame is 50 degrees by default (5 
 
 ## What happens when you change a setting
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - **Make Distance In Scale larger.** The observer camera moves away from the compressed world, and the world looks smaller.
 - **Change Layout.** The number and size of the frames change.
 - **Turn on Run In Edit Mode.** The frames are shown in Edit Mode too. In Edit Mode they update only when the Editor's player loop runs. To run it every frame, call `EditorApplication.QueuePlayerLoopUpdate`.
 - **Distance to the camera.** It is not decided by the position or size of the target. The compressed world has a finite size, so it is viewed from a fixed distance.
 
+</details>
+
 ## Relationship to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - The shape of the compressed world is in [The radial logarithmic mapping](/en/omni/docs/technical/radial-mapping/). In the "See it in 3D" tool you can see the subjective and the objective side by side.
 - The "Objective" mode of the Scene View produces the same view in the Editor without using the Rig ([Working in the Scene View](/en/omni/docs/user-guide/scene-view/)).
 - The switch does not add a RadialCamera to the Camera of an observer camera frame ([Managing cameras](/en/omni/docs/user-guide/camera/)).
+
+</details>
 
 ## Notes
 

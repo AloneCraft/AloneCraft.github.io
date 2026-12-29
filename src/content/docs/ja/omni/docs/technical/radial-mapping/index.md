@@ -18,6 +18,10 @@ Omni の対数描画(コード上の名前は Radial)は、**写像の中心か�
 
 ## 記号
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 記号 | 意味 | 単位 |
 | --- | --- | --- |
 | $\mathbf{p}$ | 写像の中心から見た、物体の点の相対位置(論理空間、写像前) | m |
@@ -29,6 +33,8 @@ Omni の対数描画(コード上の名前は Radial)は、**写像の中心か�
 
 **写像の中心**は、通常は描画するカメラの位置です。観察カメラ([RadialObserverRig](/ja/omni/docs/api/csharp/runtime/observer/radial-observer-rig/))のように、あるカメラを中心に写像した世界を別の場所から眺める場合は、中心と目の位置が別になります。どちらの場合も、距離 $d$ は中心から測ります。
 
+</details>
+
 ## 定義
 
 $$
@@ -39,7 +45,7 @@ $$
 - $M$ は、写像へ渡す**前**の距離に掛かります。写像の結果へ後から掛けるのではありません。そのため、$M$ を大きくすると曲がり始めの距離 $1/M$ も一緒に近づきます。
 - $d = 0$ のとき $\mathbf{p}' = \mathbf{0}$ です。
 
-![写像 F(d) の曲線。横軸は d·M(対数の目盛り)、縦軸は F(d)。d·M = 1 の付近で曲がり、左は F ≈ d·M / ln 2、右は F ≈ log2(d·M) に近づく。](/omni/docs/shared/Diagrams/radial-mapping-curve.svg)
+![M = 1 の写像 F(d) の曲線。横軸は距離 d(対数の目盛り)、縦軸は F(d)。d = 1 m の付近で曲がり、左は F ≈ d / ln 2、右は F ≈ log2 d に近づく。](/omni/docs/shared/Diagrams/radial-mapping-curve.svg)
 
 ### 近くと遠くでの形
 
@@ -72,7 +78,7 @@ $\mathbf{p}'$ は $\mathbf{p}$ と同じ向きを持ちます。したがって�
 
 ### 3D で確かめる
 
-左が目から見た絵、右が同じ世界を外から見た絵です。View Scale を動かしても、左の絵は変わりません。変わるのは、右の世界の形だけです。
+左が目から見た絵、右が同じ世界を外から見た絵です。「縮める(Omni)」と「縮めない(標準)」を切り替えても、左の絵は変わりません。変わるのは、右の世界の形だけです。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-world-explorer/index.html" title="目からは同じ、外から見ると縮んでいる" loading="lazy" height="820"></iframe>
 
@@ -102,6 +108,10 @@ $$
 照明は、写像後の位置ではなく、写像前の位置で計算します([ライティングを評価する空間](/ja/omni/docs/technical/lighting-space/))。
 
 ## 実装の式
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 ここまでの式は数学の定義です。実装は、同じ関数を**数値が壊れない形**で計算します。論理の距離は $10^{-29}$ m から $10^{28}$ m までの幅を取り得るので、$d\,M$ や $2^{F}$ を単精度の数としてそのまま作ると、溢れたり、桁が落ちたりするからです。
 
@@ -155,6 +165,8 @@ $$
 
 これらは、途中の計算を有限の値に保つための防波堤です。写像の定義を変えるものではありません。
 
+</details>
+
 ## 写像しない場合
 
 次の場合、Omni は写像を使わず、相対位置をそのまま描画に使います($\mathbf{p}' = \mathbf{p}$)。
@@ -170,7 +182,7 @@ $$
 $M = 1$ のときの値です。上の定義の式を倍精度で計算しました。
 
 | 論理の距離 $d$ | 目安 | 描画の距離 $F(d)$ | $s_t = F/d$ | $s_r = F'(d)$ |
-| --- | --- | --- | --- | --- |
+| --- | --- | ---: | ---: | ---: |
 | $10^{-3}$ m | 1 mm | 0.0014 | 1.44 | 1.44 |
 | $1$ m | | 1.0000 | 1.00 | 0.721 |
 | $10^{3}$ m | 1 km | 9.9672 | $9.97\times10^{-3}$ | $1.44\times10^{-3}$ |
@@ -185,13 +197,17 @@ Logical 座標で表せる最大の距離($2^{95}$ m、約 $3.96\times10^{28}$ m
 
 ## 操作して確かめる
 
-$M$ と $d$ を動かして、描画の距離と倍率がどう変わるかを確かめられます。
+$d$ を動かして、描画の距離と、横と奥行きの縮み方がどう変わるかを確かめられます。図は $M = 1$ の場合です。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/radial-mapping-explorer/index.html" title="放射対数写像を確かめる" loading="lazy" height="760"></iframe>
 
 図が表示されない場合は、[操作できる図を単独で開きます](/omni/docs/shared/Interactive/radial-mapping-explorer/index.html)。
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -205,6 +221,8 @@ $M$ と $d$ を動かして、描画の距離と倍率がどう変わるかを�
 | $M$ の定義と、$\log_2 M$ の求め方 | `Assets/Omni/Core/Runtime/RadialCamera.cs` | `nearClip`、`EffectiveLog2ViewScale`、`SetViewScale` |
 | 中心と目の位置が別になる場合 | `Assets/Omni/Core/Runtime/Rendering/Radial/ViewSnapshot.cs` | `WarpCenter`、`IsEyeAtWarpCenter` |
 | Logical 座標の上限 | `Assets/Omni/Core/Runtime/Logical/Precision.cs` | `IntegerBits`(95) |
+
+</details>
 
 ## 関連
 

@@ -18,6 +18,10 @@ The mapping formula itself is in [The radial logarithmic mapping](/en/omni/docs/
 
 ## Symbols
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
 | $\mathbf{p}$ | Position of a point on an object (logical space, unmapped) | m |
@@ -27,6 +31,8 @@ The mapping formula itself is in [The radial logarithmic mapping](/en/omni/docs/
 | $M$ | View Scale. $M = n / n_L$ ($n$ is the camera near, $n_L$ is the logical near) | Unity distance units ÷ m |
 | $n_{hw},\ f_{hw}$ | The hardware near and far set on the camera only while drawing (render space) | Unity distance units |
 | $\mathbf{p}'$ | Mapped relative position (render space) | Unity distance units |
+
+</details>
 
 ## Definition
 
@@ -42,7 +48,7 @@ The mapping formula itself is in [The radial logarithmic mapping](/en/omni/docs/
 | 4 | Unity's standard culling. Uses conservative bounds made per camera (a box that always contains the mapped positions) | Render space |
 | 5a to 5e | Each draw path hands the values to its objects and issues draw commands (table below) | — |
 | 6 | Vertex mapping $\mathbf{p}' = \hat{\mathbf{u}}\,F(d)$ | Render space |
-| 7 | Writes the per-pixel mapped depth to `SV_Depth` ([Depth buffer and depth precision](/en/omni/docs/technical/depth/)) | Render space |
+| 7 | Writes the depth computed per pixel to `SV_Depth` ([Depth buffer and depth precision](/en/omni/docs/technical/depth/)) | Render space |
 | 8 | Lighting is computed at the unmapped physical position ([The space lighting is evaluated in](/en/omni/docs/technical/lighting-space/)) | Physical position |
 | 9 | Game View, Scene View, Player, and picking in the Scene View ([Picking and selection](/en/omni/docs/technical/picking/)) | — |
 
@@ -71,25 +77,28 @@ The preparation runs just before URP renders the camera (`beginCameraRendering`)
 | 5a Regular Renderer | MeshRenderer and others that have a Radial-compatible Material | An ordinary opaque MeshRenderer is drawn with only the values shared by the camera and Unity's object matrix (Renderers are not scanned per camera). Objects under a Logical Transform and special objects get the mantissa and exponent written into a per-Renderer MaterialPropertyBlock | An object under a Logical Transform whose Material is not Radial-compatible is not drawn by a mapping camera ([The fail-closed policy](/en/omni/docs/technical/fail-closed/)) |
 | 5b Scene BRG | Draws the Scene's Renderers together with BatchRendererGroup ([Scene BRG (batched rendering)](/en/omni/docs/user-guide/scene-brg/)) | Per-object values are placed in a GPU buffer and the ViewSnapshot is read at culling time | Not used while any camera is drawn with a URP Forward Renderer; 5a draws instead ([Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/)) |
 | 5c Terrain | The surface of a Terrain | Creates and draws patches that are not saved | A Terrain with five or more layers gets no patches and is drawn as a Unity Terrain. Patches are hidden while no camera maps ([Terrain and vegetation](/en/omni/docs/user-guide/terrain/)) |
-| 5d VFX Graph | The output of a Visual Effect | Code injected into the output shader at import reads the values shared by the camera. A VFX far from the origin reads its values from a per-camera table (at most 32 entries) | A Renderer's MaterialPropertyBlock does not reach the VFX output ([VFX Graph](/en/omni/docs/user-guide/vfx-graph/)) |
+| 5d VFX Graph | The output of a Visual Effect | Code added to the logarithmic copy reads the values shared by the camera. A VFX far from the origin reads its values from a per-camera table (at most 32 entries) | A Renderer's MaterialPropertyBlock does not reach the VFX output ([VFX Graph](/en/omni/docs/user-guide/vfx-graph/)) |
 | 5e External draw path | Your own drawing that Omni does not collect | Register the requirements with `ExternalDrawPaths.Register` and use the per-camera values ([Connect your own GPU-driven drawing](/en/omni/docs/developer/external-draw-paths/)) | Picking, shadows managed by Omni and part of the comparison display cannot be used on an external path |
 
 ### CPU and GPU split
 
-![A diagram with expressions 1 to 5 in the CPU column and 6 to 10 in the GPU column. Arrows from 2, 3 and 4 go to the GPU column, passing m, k, log₂M, n_hw and f_hw.](/omni/docs/shared/Diagrams/gpu-cpu-split.svg)
+![A diagram with expressions 1 to 4 in the CPU column and 5 to 9 in the GPU column. Arrows from 2 and 3 go to the GPU column, passing m, k and n_hw, f_hw.](/omni/docs/shared/Diagrams/gpu-cpu-split.svg)
 
 | No. | Side | What it does |
 | --- | --- | --- |
 | 1 | CPU | Computes the difference $\Delta\mathbf{p}$ between the object and the center of the mapping in 192-bit fixed point (Q95.96) ([Logical numbers and precision](/en/omni/docs/technical/logical-numbers/)) |
 | 2 | CPU | Splits $\Delta\mathbf{p}$ into the mantissa $\mathbf{m}$ and the exponent $k$. Huge absolute coordinates are never made `float` |
-| 3 | CPU | Computes $\log_2 M$. $M$ itself is not passed |
-| 4 | CPU | Decides the hardware near and far. Keeps the far-to-near ratio at $2^{20}$ or less ([Numerical and geometric limits](/en/omni/docs/technical/limits/)) |
-| 5 | CPU | Builds the conservative bounds handed to Unity's standard culling |
-| 6 to 8 | GPU | For each vertex, computes the mapping quantity $x$ and the mapped distance $F$, then projects to clip space |
-| 9 | GPU | For each pixel, computes the mapping again and writes depth |
-| 10 | GPU | Computes lighting at the physical position. Normals are transformed by the inverse transpose of the Jacobian $J$ |
+| 3 | CPU | Decides the hardware near and far. Keeps the far-to-near ratio at $2^{20}$ or less ([Numerical and geometric limits](/en/omni/docs/technical/limits/)) |
+| 4 | CPU | Builds the conservative bounds handed to Unity's standard culling |
+| 5 to 7 | GPU | For each vertex, computes the mapping quantity $x$ and the mapped distance $F$, then projects to clip space |
+| 8 | GPU | For each pixel, computes the mapping again and writes depth |
+| 9 | GPU | Computes lighting at the physical position. Normals are transformed by the object's rotation and scale before the mapping. The Jacobian $J$ of the mapping is not used |
 
 ## Implementation formulas
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 ### Values shared by the camera
 
@@ -118,9 +127,13 @@ The quantity the GPU feeds into the mapping is $x = \log_2\lVert\mathbf{m}\rVert
 
 ### Renderer bounds
 
-While the mapping is in use, `Renderer.bounds` is a conservative box that is rewritten for each camera that draws. It is not the physical extent. For tests of intersection, containment and distance, use the original Mesh bounds transformed by the Transform. If you use `Renderer.bounds`, the result depends on which camera drew last.
+While mapping is active, `Renderer.bounds` can vary by camera. For intersection, containment and distance tests, use the physical bounds from before the rendering overrides.
+
+In URP Forward, a monoscopic perspective camera centered on its own warp uses physical bounds for meshes that Unity can safely cull at the normal drawing distances. This includes a `SkinnedMeshRenderer` with an ordinary Unity skeleton and only opaque materials. Omni uses the current bounds that follow the bones or the custom bounds set by the application. This prevents an expanded culling box from selecting a distant Reflection Probe. A skeleton with any transparent material keeps the mapped center for sorting.
 
 For a standard Renderer using per-camera bounds with Light Probes set to `Blend Probes`, no Anchor Override, and no static lightmap, Omni preserves the original bounds center. The culling box expands around that center to contain the mapped geometry. Unity uses that center to sample Light Probes.
+
+</details>
 
 ## Limits
 
@@ -131,6 +144,10 @@ For a standard Renderer using per-camera bounds with Light Probes set to `Blend 
 - 2D Renderers (Sprites and the like) are not mapped.
 
 ## Sources
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 | Content | File | Functions and constants |
 | --- | --- | --- |
@@ -147,6 +164,8 @@ For a standard Renderer using per-camera bounds with Light Probes set to `Blend 
 | Conservative bounds | `Assets/Omni/Core/Runtime/Render/RadialRendererBoundsRegistry.cs` | The class comment |
 | Components of the curve value | `DevelopmentDocs/Architecture.md` | "Draw paths" |
 | Division of modules and data flow | `DevelopmentDocs/Architecture.md` | "Data flow" |
+
+</details>
 
 ## Related
 

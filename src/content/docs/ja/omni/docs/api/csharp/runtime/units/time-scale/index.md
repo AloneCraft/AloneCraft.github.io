@@ -24,6 +24,12 @@ public readonly struct TimeScale : IEquatable<TimeScale>, IComparable<TimeScale>
 
 [Duration.TryScale](/ja/omni/docs/api/csharp/runtime/units/duration/) と [AngularVelocity.TryScale](/ja/omni/docs/api/csharp/runtime/units/angular-velocity/) に渡して、時間や角速度に倍率を掛けます。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=units&amp;type=time-scale" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=units&type=time-scale)
+
 ## 定数
 
 ### FractionalBits

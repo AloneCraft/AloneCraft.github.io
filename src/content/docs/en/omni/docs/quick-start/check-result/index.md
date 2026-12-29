@@ -11,7 +11,7 @@ Press Play and check that the nearby sphere and the distant bodies are visible i
 ## Prerequisites
 
 - You have completed [Place objects](/en/omni/docs/quick-start/place-objects/).
-- In the switch panel of the Omni Manager, the `Open Scenes` row is `Logarithmic`.
+- In the switch panel of the Omni Manager, the `Open Scene cameras` row shows `Logarithmic Rendering`.
 
 ## Steps
 

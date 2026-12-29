@@ -30,13 +30,27 @@ description: 対数描画で、Motion Vectors(物体とカメラ)、深度を読
 
 | 効果 | 対数描画での扱い | 状態 |
 | --- | --- | --- |
-| Motion Vectors(物体) | 変換した Shader の MotionVectors Pass が、現在と前フレームの、写像後の位置から作る。前フレームの履歴が無いときは、偽の速度を作らない | 実装で確認。Scene BRG の物体との組み合わせは、下の注意を読んでください |
+| Motion Vectors(物体) | 変換した Shader(手書きと、Lit・Unlit の Shader Graph)の MotionVectors Pass が、現在と前フレームの、写像後の位置から作る。前フレームの履歴が無いときは、偽の速度を作らない | 実装で確認。Scene BRG の物体との組み合わせは、下の注意を読んでください |
 | Motion Vectors(カメラ) | URP のカメラ Motion Vectors の Shader を、Omni 版へ差し替える。深度を物理の相対位置へ逆写像してから、前フレームへ再投影する。初回や履歴が無いときは、速度 0 にして止まる(Fail Closed) | 対数への切替で自動で入る。実装で確認 |
 | OmniMotionBlur(深度を見る Motion Blur) | Volume の設定を、Renderer Feature が読み、Fullscreen の Shader Graph を 1 回の全画面の処理で描く | 実装で確認。下の節を読んでください |
 | SSAO(環境遮蔽) | URP の SSAO の Shader を、Omni が生成した対数対応版へ差し替える | 対数への切替で自動で入る。実装で確認 |
 | Screen Space Shadows(Renderer Feature) | 同様に、対数対応版へ差し替える | 切替で自動で入る |
 | 色だけを読む効果(Bloom、Tonemapping、Color Adjustments など) | 深度を読まないので、写像の影響を受けない作り | 個別の画面確認はしていません(未検証) |
-| 深度を読む、そのほかの標準の効果(被写界深度、Decal の画面空間など) | Omni の専用の対応は、確認できません | 未検証 |
+| URP の Motion Blur | Omni が、効果が読む深度を、標準の深度へ戻してから渡す | Unity 6000.7.1f1 の Player で、標準とほぼ同じ絵になることを確認 |
+| Depth of Field(被写界深度。Gaussian と Bokeh) | 同様に、標準の深度へ戻してから渡す | 同じ Player で確認 |
+| Lens Flare (SRP) の遮蔽 | 同様に、標準の深度へ戻してから渡す | 同じ Player で確認 |
+| Screen Space Reflection(画面の反射、Renderer Feature)。Volume の Mode が Opaques Only | 同様に、標準の深度へ戻してから渡す。Renderer Feature の After Opaque は、入れても切ってもよい | 同じ Player で確認 |
+| Screen Space Reflection。Volume の Mode が、透明な物も映す設定 | 写像後の深度を、標準の深度として読む。**反射の色が大きくずれます** | 同じ Player で、ずれを確認。対数描画では Opaques Only を使ってください |
+| 深度を読む、そのほかの標準の効果 | Omni の専用の対応は、確認できません | 未検証 |
+
+### 標準の効果の対応の範囲
+
+URP の Motion Blur、Depth of Field、Lens Flare、Screen Space Reflection は、次の場合は対応の外です。写像後の深度をそのまま読むので、絵がずれます。
+
+- Scene View の表示。
+- 深度を消さずに重ねて、深度を共有するカメラの組。深度を消してから重ねるカメラは、対応しています。
+
+後処理の後に実行する、変換していない自作の Shader では、`_CameraDepthTexture` の値は写像後の深度です。標準の深度の計算式には使えません。
 
 ## 操作
 
@@ -44,7 +58,7 @@ description: 対数描画で、Motion Vectors(物体とカメラ)、深度を読
 
 1. Omni Manager を開き、「対数レンダリング」を選んで適用します([対数レンダリングへ切り替える](/ja/omni/docs/quick-start/switch-to-radial/))。
 2. 対数レンダリングへの切替で、カメラの Motion Vectors と SSAO に Omni のシェーダーが自動で接続されます。標準レンダリングへ戻すと、Omni が接続した SSAO は URP 標準に戻り、カメラの Motion Vectors は現在の接続を保持します。
-3. 接続を手で確認または変更するには、Omni Manager の「シェーダー」タブで「描画効果」の「手動で変更」を開きます。プロジェクト内の他のシーンを含めて対数レンダリングの使用を終えた場合は、「カメラのモーションベクトル」の「URP Shaderへ復元」で共有の参照を戻せます。カメラの Motion Vectors と SSAO は、ここから個別に導入・復元できます。
+3. 接続に手動対応が必要な場合は、Omni Manager 上部の通知を確認します。独自シェーダーの通知から設定場所を開けます。Omni の準備や接続が失敗したときは、通知の **不具合を報告する** で診断を確認できます。
 4. SSAO を使う Renderer で、Omni 版の SSAO が接続されていないと、Player Build は止まります。Console の案内に従って、導入してください。
 
 ### OmniMotionBlur(深度を見る Motion Blur)を使う
@@ -69,15 +83,27 @@ OmniMotionBlur の Volume の設定です。意味は、URP の Motion Blur と�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - **Intensity を上げる**: ぼけが長くなります。0 のときは、何も描きません。
 - **Clamp を下げる**: 速い動きでも、ぼけの長さが画面の割合で頭打ちになります。
 - **Quality を上げる**: 標本が増えて滑らかになりますが、負荷が増えます(数値は測っていません)。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - **Depth Fade**: 全画面の Graph が Scene Depth を読む仕組みは、同じです([Depth Fade](/ja/omni/docs/user-guide/depth-fade/))。
 - **Scene BRG**: 一括描画の物体の Motion Vectors は、下の注意を読んでください([Scene BRG](/ja/omni/docs/user-guide/scene-brg/))。
 - **Fog**: 全画面の霧は、Scene Depth を物理の距離へ戻して読みます([Fog](/ja/omni/docs/user-guide/fog/))。
+
+</details>
 
 ## 注意
 

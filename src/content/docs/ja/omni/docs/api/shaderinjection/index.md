@@ -72,7 +72,7 @@ Create メニューから作る資産です。型の詳しい項目は、生成�
 | `non-URP render pipeline Shader cannot be converted by Omni` | `RenderPipeline` タグが URP 以外。タグが無いときは、URP にも core にも届かない HLSL |
 | `Built-in Render Pipeline or non-source Shader is not supported by Omni conversion.` | アセットのパスが空、または `.shader` / `.shadergraph` でない(Unity 内蔵のシェーダーなど) |
 | `Fixed-function Shader cannot be converted by Omni` | 固定機能の条件を満たさない。理由が続く(色を書く、`Offset`、`LightMode`、命令など) |
-| `Custom inline URP Lit Shader cannot prove Omni physical lighting and depth contracts` | 自作のインライン Lit。URP の Pass ファイルを include する形か、Shader Graph の Lit へ |
+| `Custom inline URP Lit Shader cannot prove Omni physical lighting and depth contracts` | 照明を自分で計算する Pass がある。Pass、関数、ファイルの名前が続く。URP の Pass ファイルを `.shader` で直接 include する形か、Shader Graph の Lit へ |
 | `URP Forward pass cannot be converted because its Radial sidecar is unsupported` | URP の Pass ファイルの形が想定と違う。URP の版を確認する |
 | `TextMesh Pro ShaderLab shaders … cannot be converted` | TMP_SDF-URP の Lit / Unlit の Graph を使うか、代わりのシェーダーを登録する |
 | `Omni does not convert Hidden/ Shaders` | 名前を `Hidden/` 以外へ。切替の結果の診断 Material の理由に出る(Console には出ない) |
@@ -124,11 +124,14 @@ Create メニューから作る資産です。型の詳しい項目は、生成�
 | 自作のシェーダー・Shader Graph の写し | `Assets/Radial/User/` |
 | Packages 由来の Shader Graph の写し | `Assets/Radial/Packages/<パッケージ名>/` |
 | 複製した URP の Pass ファイル | `Assets/Radial/Hlsl/` |
-| GUID の台帳 | `ProjectSettings/Omni/Generated.manifest.json` |
 
-台帳は、生成物のパスごとに GUID を記録し、再生成の前に `.meta` を書いて GUID を固定します。生成物を手で編集すると、出力の指紋が合わなくなり、上書きが止まります。
+変換した Shader と HLSL の写しの GUID は、元の Asset の GUID から計算し、書き出す前に `.meta` へ書きます。生成物は手で編集しません。自作の Shader の写しへの編集は、次の更新で上書きされます。
 
 ## 根拠にしたソース
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
@@ -138,6 +141,8 @@ Create メニューから作る資産です。型の詳しい項目は、生成�
 | 拒否文と診断 | `Assets/Omni/Core/Documentation/CustomShaderGuide.md` | 「変換を拒否する文」「Pass単位の診断」「静かに残る場合」 |
 | 変換の経路と生成物 | `DevelopmentDocs/RadialGenerator.md` | 「生成物の管理」「変換経路」 |
 | define | `Assets/Omni/Core/Runtime/Sharders/RadialVertexInject.hlsl`、`RadialWarpNode.hlsl`、`RadialWarp.hlsl` | `OMNI_RADIAL_HOOKS_DISABLED`、`OMNI_RADIAL_EXPECT_ACTIVE`、`OMNI_RADIAL_MODE_*` |
+
+</details>
 
 ## 関連
 

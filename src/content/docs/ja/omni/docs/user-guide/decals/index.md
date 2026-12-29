@@ -10,7 +10,7 @@ URP の Decal Projector を、対数レンダリングで使う方法を説明�
 
 ## 受け面は Projector の箱の中にあるか
 
-床の点を 5〜9 m の箱に出し入れします。模様が出る境界と、深度から復元した位置を照合できます。「Unity の固定条件で見比べる」には実際の市松模様があります。
+床の点を 5〜9 m の箱に出し入れします。模様が出る境界と、深度から復元した位置を照合できます。「Unity で撮った画面」には実際の市松模様があります。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/shader-conversion/index.html?shader=Decal" title="受け面は Projector の箱の中にあるか" loading="lazy" height="1100"></iframe>
 
@@ -37,7 +37,7 @@ URP の Decal Projector を、対数レンダリングで使う方法を説明�
 
 ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
 
-次の使い方を、検証用 Scene(`Assets/Omni/Core/Verification/Examples/`)で 1 つずつ並べて比べる作りにしています。
+次の使い方を、検証用 Scene(`Assets/Developer/Verification/Core/Examples/`)で 1 つずつ並べて比べる作りにしています。
 
 | Scene | 見るもの |
 | --- | --- |
@@ -74,24 +74,36 @@ Decal の設定項目は URP のものがそのまま使えます。Omni 専用�
 - Affect Base Color か Affect Emission のどちらかが有効。
 - Alpha のブロックが 1 つだけ。
 
-詳しくは[自作シェーダーを対数に対応させる](/ja/omni/docs/user-guide/shader-conversion/)と[Shader Graph](/ja/omni/docs/user-guide/shader-graph/)を見てください。
+詳しくは[自作シェーダーを対数に対応させる](/ja/omni/docs/developer/custom-shaders/)と[Shader Graph](/ja/omni/docs/user-guide/shader-graph/)を見てください。
 
 ## 設定を変えたときの結果
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - 自作の Decal Graph は、編集しただけでは作り直されません。作り直すには、`Assets/Radial/User/` の下の同じ相対パスのファイルを消してから、切替をやり直します。
 - Decal Projector の位置や大きさを変えると、投影範囲は標準と同じ規則で動きます。View Scale を変えても、模様の位置は変わらないことを、検証 Scene の 1 つで確かめる作りにしています。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - 変換の保証の段階では、URP 既定の Decal Graph は「検査のみ合格」の段階です([シェーダー変換](/ja/omni/docs/user-guide/shader-conversion/))。
 - Decal は Scene の深度を読むので、深度に関わる効果と一緒に使うときは [Depth Fade](/ja/omni/docs/user-guide/depth-fade/) も見てください。
 - 検証用 Scene の比べ方は [検証 Hub](/ja/omni/docs/user-guide/verification-hub/) にあります。
 
+</details>
+
 ## 描画されないときの確かめ方
 
 次の順に確かめます。
 
-1. Omni Manager の Material 一覧で、Decal の Material が診断表示(黄色と黒の斜線)になっていないか確かめます。なっていれば、変換できていません。
+1. 対数への切り替えが止まっていないか確かめます。変換できない Decal があると、Omni は何も変えずに切り替えを止め、Omni Manager の通知と Console に理由を出します。
 2. URP の Renderer に、Decal の Renderer Feature が入っているか確かめます(標準の URP の前提です)。
 3. Rendering Path が Forward か Forward+ か確かめます。Deferred / Deferred+ は未対応です([Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/))。
 4. 検証用 Scene(`Decal_ProjectedChecker` など)を開き、標準と対数の列で投影が出るか見ます。そこでも出ないなら、環境の問題の可能性があります。
@@ -103,6 +115,7 @@ Decal の設定項目は URP のものがそのまま使えます。Omni 専用�
 
 - Decal は、Scene の深度から位置を復元します。深度を書かない(半透明など)面には貼れないことがあります。標準の URP と同じ性質です。
 - 2D(Sprite など)の描画への Decal は対象外です。
+- 再生中に、遠い場所へ Decal Projector を新しく置くと、映るまで最大 0.25 秒ほど遅れることがあります。
 
 ## 関連
 

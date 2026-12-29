@@ -23,6 +23,12 @@ public static class Math
 
 [ScalarField](/ja/omni/docs/api/csharp/runtime/logical/scalar-field/) の Inspector の式（`pi`、`sqrt`、`floor` など）は、この型の定数と関数で計算します。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=logical&amp;type=math" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=logical&type=math)
+
 ## 静的プロパティ
 
 ### Pi

@@ -30,6 +30,12 @@ public sealed class OmniLightProbeSpace : MonoBehaviour
 
 構成の手順、自動の診断、ビルドの検査は [照明の空間](/ja/omni/docs/user-guide/light-probes/) を見てください。対応が必要なことを Scene に保存するには [OmniLightProbeSpaceRequirement](/ja/omni/docs/api/csharp/runtime/lighting/omni-light-probe-space-requirement/) を併せて付けます。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=lighting&amp;type=omni-light-probe-space" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=lighting&type=omni-light-probe-space)
+
 ## Inspector の項目
 
 - **Baked Space Root** (`bakedSpaceRoot`、`Transform`)  

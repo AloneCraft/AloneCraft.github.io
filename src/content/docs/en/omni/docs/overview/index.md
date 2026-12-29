@@ -37,7 +37,7 @@ For details, read [The problems Omni solves](/en/omni/docs/overview/problems/) a
 
 Omni is best for works that show space, planets, and the difference in size between things. Mobile, 2D, and the Deferred Renderer are not supported. Other limits you should know before you buy are summarized in [Limitations](/en/omni/docs/overview/limitations/).
 
-Omni 0.1 supports Unity 6000.6 and URP 17.6. Windows (Direct3D 12) and Web (WebGPU) have been tested as targets. For details, see [Requirements](/en/omni/docs/overview/requirements/).
+Omni 0.1 supports Unity 6.7 (6000.7) and URP 17.7. Windows (Direct3D 12) and Web (WebGPU) have been tested as targets. For details, see [Requirements](/en/omni/docs/overview/requirements/).
 
 ## Reading order
 

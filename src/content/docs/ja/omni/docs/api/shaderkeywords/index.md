@@ -15,5 +15,4 @@ description: Omni のシェーダーが使うキーワードと、公開の defi
 | ページ | 説明 |
 | --- | --- |
 | [公開の define](/ja/omni/docs/api/shaderkeywords/defines/) |  |
-| [Omni/RadialGlobalLit のキーワード](/ja/omni/docs/api/shaderkeywords/radial-global-lit/) | `Omni/RadialGlobalLit` が宣言しているキーワードの一覧です。 |
 <!-- END GENERATED:api-index -->

@@ -100,19 +100,19 @@ Rig の Prefab を、手で作り直さないでください。
 枠は、Prefab の 5 つです。
 
 | 番号 | 枠 | 種類 | Yaw | Pitch |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | ---: | ---: |
 | 0 | Orbit | 周回 | 0 | 25 |
 | 1 | Front | 固定 | 0 | 0 |
 | 2 | Right | 固定 | 90 | 0 |
 | 3 | Top | 固定 | 0 | 89 |
 | 4 | Iso | 固定 | 45 | 35.264 |
 
-枠の Camera の画角(Field Of View)は、既定 50 度です(5 から 120)。
+枠の Camera の画角(Field Of View)は、Prefab では、周回の枠が 50 度、固定の 4 つの枠が 35 度です(5 から 120)。
 
 ### 周回の枠の操作(RadialObserverOrbit)
 
 | 項目 | 意味 | 既定値 |
-| --- | --- | --- |
+| --- | --- | ---: |
 | Spin Degrees Per Second | 自動の周回の速さ(度/秒)。`Time.timeScale` の影響を受けない | 12 |
 | Resume Delay Seconds | 最後の操作から、自動の周回に戻るまでの時間(秒) | 3 |
 | Drag Degrees Per Pixel | 右ボタンのドラッグ 1 ピクセルあたりの回転(度)。枠の内側にマウスがあるときだけ効く | 0.2 |
@@ -120,16 +120,28 @@ Rig の Prefab を、手で作り直さないでください。
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - **Distance In Scale を大きくする。** 観察カメラが、縮んだ世界から遠ざかり、世界が小さく見えます。
 - **Layout を変える。** 枠の数と大きさが変わります。
 - **Run In Edit Mode をオンにする。** Edit Mode でも、枠を表示します。Edit Mode では、Editor の player loop が回るときだけ更新されます。毎フレーム動かすには、`EditorApplication.QueuePlayerLoopUpdate` を呼びます。
 - **カメラまでの距離。** 対象の位置や大きさでは決まりません。縮んだ世界は有限の大きさなので、固定の距離で見ます。
 
+</details>
+
 ## ほかの機能との関係
+
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
 
 - 縮んだ世界の形は、[放射対数写像の定義](/ja/omni/docs/technical/radial-mapping/)にあります。「3D で確かめる」の図で、主観と客観を並べて見られます。
 - Scene View の「客観」は、Rig を使わずに、同じ見え方を Editor で出します([Scene View の操作](/ja/omni/docs/user-guide/scene-view/))。
 - 切り替えは、観察カメラの枠の Camera へ、RadialCamera を足しません([カメラの管理](/ja/omni/docs/user-guide/camera/))。
+
+</details>
 
 ## 注意
 

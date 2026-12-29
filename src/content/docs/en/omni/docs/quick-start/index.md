@@ -23,7 +23,7 @@ In this Quick Start, you install Omni, switch the sample Scene to logarithmic re
 | 9 | [Place objects](/en/omni/docs/quick-start/place-objects/) | Add a Logical Transform to a sphere and place it 1 light year away |
 | 10 | [Check the result](/en/omni/docs/quick-start/check-result/) | Press Play and check that near and distant objects are visible at the same time |
 
-The time it takes depends on your computer and on the number of Shaders that need converting. The first switch takes longer than later ones, because Omni creates the logarithmic versions of the project's URP Shaders. This page does not promise a specific time.
+The time it takes depends on your computer and on the number of Shaders that need converting. The first switch takes longer than later ones, because Omni imports the bundled logarithmic versions and converts any Shaders they do not cover. This page does not promise a specific time.
 
 ## What you see at the end
 
@@ -33,7 +33,7 @@ The time it takes depends on your computer and on the number of Shaders that nee
 
 ## Before you start
 
-- Prepare a project that uses URP (Universal Render Pipeline) in Unity `6000.6.0f1` or later.
+- Prepare a project that uses URP (Universal Render Pipeline) in Unity 6.7 (`6000.7.1f1` or later).
 - The packages are on GitHub Releases. Quick Start is included in `Omni-<version>.tgz`.
 
 EarthToMoon, SolarSystem and CosmicScale are available in the optional Samples `.unitypackage`. See [Large demos](/en/omni/docs/quick-start/install/#large-demos) for prerequisites and installation order.

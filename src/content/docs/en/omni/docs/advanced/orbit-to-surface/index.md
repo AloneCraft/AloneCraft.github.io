@@ -12,7 +12,7 @@ The Moon demo (`Assets/Samples/Omni/<version>/Demos/Moon/Moon.unity`) approaches
 
 ## What you will build
 
-It starts with the round shape of the whole Moon. As the altitude drops, mountains and craters come into view, and finally, just above the ground, you see the bumps of the sand and the horizon. One orbit takes about 3 minutes, and the distance to the camera changes from 5,000 km to 2 m.
+It starts with the round shape of the whole Moon. As the altitude drops, mountains and craters come into view, and finally, just above the ground, you see the bumps of the sand and the horizon. One orbit takes about 3 minutes, and the distance to the camera changes from 5,000 km to 1 cm.
 
 These WebGPU captures are from the Moon demo. The orbital silhouette gives way to a horizon and local relief. In the walkthrough, track camera altitude separately from terrain data loading.
 
@@ -22,7 +22,7 @@ These WebGPU captures are from the Moon demo. The orbital silhouette gives way t
 
 ## Prerequisites
 
-- The Omni core and the experimental features package `com.omni.rendering.experimental` are installed. For how to install it, see [Experimental features](/en/omni/docs/user-guide/experimental-features/).
+- The Omni core and the experimental features package `com.alonecraft.omni.experimental` are installed. For how to install it, see [Experimental features](/en/omni/docs/user-guide/experimental-features/).
 - Rendering is Direct3D 12 on Windows or WebGPU on the web. Other graphics APIs are not supported. The URP Rendering Path is Forward or Forward+, and MSAA is not used.
 - A `Virtual Geometry` Renderer Feature is added to the URP Renderer (Add Renderer Feature). Set the Depth Copy Shader to `Hidden/Universal Render Pipeline/CopyDepth`.
 - Find the Moon scene under `Demos/Moon` after [importing the large demos](/en/omni/docs/quick-start/install/).

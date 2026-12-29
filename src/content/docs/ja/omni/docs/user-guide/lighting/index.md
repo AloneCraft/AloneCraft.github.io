@@ -23,7 +23,7 @@ description: 対数レンダリングでの照明の考え方。光・影・反�
 ![描画空間の位置 p′ = û·F(d) と、物理の位置 p = û·d は等しくない。ラスタライズは p′、光・影・反射は p を使う。](/omni/docs/shared/Diagrams/lighting-evaluation-space.svg)
 
 - 左(青)が、画面に描く位置です(描画空間、写像後)。どこに見えるか、どちらが手前かを決めます。
-- 右(橙)が、光の計算に使う位置です(論理空間、写像前)。明るさ・影・反射、ライトからの距離を決めます。
+- 右が、光の計算に使う位置です(論理空間、写像前)。明るさ・影・反射、ライトからの距離を決めます。
 
 縮めた後の位置で光を計算すると、ライトからの距離が変わって明るさが変わり、影の向きや長さが変わり、反射がずれます。しかも一見もっともらしく見えます。そのため Omni は、シェーダーへ描く位置とは別に物理の位置の情報(Physical Lighting Data)を渡します。
 
@@ -55,7 +55,7 @@ Omni は、Forward のカメラがあるあいだ、一括描画を止めて通�
 
 ここで挙げる `Verification/Examples` は開発プロジェクト内の検証Sceneです。配布版で開ける例は、[Quick Startサンプル](/ja/omni/docs/quick-start/sample-scene/)にあります。
 
-`Assets/Omni/Core/Verification/Examples/` に、標準・対数・CPU の参照を並べて比べる Scene があります。
+`Assets/Developer/Verification/Core/Examples/` に、標準・対数・CPU の参照を並べて比べる Scene があります。
 
 | Scene | 見るもの |
 | --- | --- |
@@ -81,14 +81,20 @@ Omni は、Forward のカメラがあるあいだ、一括描画を止めて通�
 
 ## 設定を変えたときの結果
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Rendering Path を Forward から Forward+ に変えると、一括描画の物体にも点光源・スポットライトとその影が当たります。
 - Deferred または Deferred+ の Renderer が 1 つでもあると、`RadialCamera` を含む Scene の Player のビルドが止まります([ビルド](/ja/omni/docs/user-guide/build/))。
+
+</details>
 
 ## 照明を正しく出せないとき(Fail Closed)
 
 | 場面 | Omni がすること |
 | --- | --- |
-| 物理の位置を渡せない描き方(Lit) | 照明を出さない。VFX の URP Lit では、パッチを当てず対応外として理由を出す |
+| 物理の位置を渡せない描き方(Lit) | 照明を出さない。VFX の URP Lit では、対数用の写しを使わず、理由を出して止まる |
 | 変換できないシェーダー | 黄色と黒の斜線(診断表示)で描く |
 | Deferred の Renderer がある | Player のビルドを止める |
 
@@ -96,9 +102,15 @@ Omni は、Forward のカメラがあるあいだ、一括描画を止めて通�
 
 ## ほかの機能との関係
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - 照明の空間をそろえる部品は [Light Probe・APV・Lightmap](/ja/omni/docs/user-guide/light-probes/) にあります。`OmniLightingSpace` は、いまは検証用の Scene と開発用のコードだけが使っています。製品の描画は読みません。
 - 影は [シャドウ](/ja/omni/docs/user-guide/shadows/)、霧は [Fog](/ja/omni/docs/user-guide/fog/) です。
 - 技術的な背景は[ライティングを評価する空間](/ja/omni/docs/technical/lighting-space/)と[Fail Closed の方針](/ja/omni/docs/technical/fail-closed/)にあります。
+
+</details>
 
 ## 注意
 

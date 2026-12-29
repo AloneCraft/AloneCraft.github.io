@@ -31,6 +31,12 @@ Rule: if a Logical Transform has a Logical Transform ancestor, that ancestor mus
 
 In the forbidden placement, the local transform of the plain Transform in between drops out of the Logical composition, while the Unity hierarchy still applies it, so the Logical value and the rendered position drift apart. A Logical Transform in the forbidden placement stops composing with its parent and positions itself from its own values only. For details, see "Hierarchy rules" in [Logical coordinates and proxies](/en/omni/docs/user-guide/logical-transform/).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=components&amp;type=transform-hierarchy" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=components&type=transform-hierarchy)
+
 ## Static methods
 
 ### IsValid

@@ -43,17 +43,17 @@ The switch panel has the following rows, from top to bottom. The number of rows 
 | Row | Contents |
 | --- | --- |
 | Available now | Whether this project can switch to logarithmic rendering. "Check again" checks Unity and the packages again |
-| Row for the target scope (such as "Open Scenes") | The current rendering state of the chosen scope. See the "Rendering state of the target scope" table below |
-| Assets changed by Omni | Assets that Omni changed when switching. How many remain in the whole project. "Show list" opens the list |
-| Target | The range to switch |
-| Switch to Logarithmic Rendering / Restore Standard Rendering | Opens the confirmation window. The button for the current mode cannot be pressed |
-| Reason | Appears only when a button cannot be pressed |
+| Open Scene cameras | The current rendering mode and counts of standard and logarithmic cameras |
+| Target | The range to switch. For open Scenes, the active Scene is shown first. The tooltip and confirmation screen list all target Scenes |
+| Target Materials | Counts of standard and logarithmic Materials in the selected scope. Hover to see the project-wide exclusions and reasons |
+| Switch to | Choose Standard Rendering or Logarithmic Rendering and press "Apply" to review the changes |
+| Reason | Explains when "Apply" is unavailable, for example while the material scan is running or when a verification record is missing |
 | Auto-add RadialCamera | See "Settings" below |
 
 ### Switching
 
 1. In "Target", choose the range to switch.
-2. Press "Switch to Logarithmic Rendering" or "Restore Standard Rendering". The confirmation window opens.
+2. In "Switch to", choose "Logarithmic Rendering" or "Standard Rendering" and press "Apply". The confirmation window opens.
 3. Read the contents and press "Apply Logarithmic Rendering" (or "Apply Standard Rendering" when going back to Standard). To cancel, press "Back".
 
 If the target changes while the confirmation window is open, "The changes were updated. Review them before applying." appears. Press "Review latest changes", look again, and then apply.
@@ -66,7 +66,7 @@ The "Review rendering changes" window shows the following.
 | --- | --- |
 | Current → After applying | The current rendering state and the rendering state after applying |
 | Switch target | The number of Materials to switch, and the number of Cameras where RadialCamera is added, enabled or disabled |
-| Project-wide rendering settings | Settings marked "These settings also affect other Scenes in the project." The automatic RadialCamera setup, and the rendering effects (camera motion, contact shading, screen-space shadows) |
+| Project-wide rendering settings | RadialCamera automation and screen-space shadows, as applicable to the project |
 | Breakdown | The contents for each target |
 | Detailed diagnostics | The detailed reasons for Materials that cannot be converted, and so on |
 
@@ -75,12 +75,12 @@ A change to a shared Material also affects the other Scenes that use the same Ma
 When you press Apply, the following processes run in sequence.
 
 1. Inspect Cameras, Renderers, Terrains, Decals, VFX and Materials.
-2. Create only the custom Shaders that are needed. Re-import VFX that have no patch.
+2. Create only the custom Shaders that are needed. Make the logarithmic copies of VFX, and rebuild those that are out of date.
 3. Check the compilation of what was created, and the logarithmic rendering contract.
 4. After everything is ready, add and enable RadialCamera, and assign the logarithmic Shaders to the Materials.
-5. Check Cameras, Materials, VFX and the restore records once more, and finish.
+5. Check Cameras, Materials and VFX once more, and finish.
 
-### Rendering state of the target scope
+### Current rendering state in the confirmation window
 
 | Display | Meaning |
 | --- | --- |
@@ -121,33 +121,23 @@ When you cannot switch, the "Available now" row shows the cause in short, with a
 | Possible Omni bug | More than one converter matches | Copy the status and report it |
 | Could not check compatibility | The check failed partway | Press "Check again". If it continues, report it |
 
-Standard rendering still works as it is, and Omni does not change any assets. "Restore Standard Rendering" and "Show list" still work. "Copy" on the notification copies the reason together with the Unity version and packages that were checked (the contents of "Details"), for use when you contact support.
+You can still choose "Standard Rendering" to restore converted assets. Use "Copy" on the notification to include the cause, Unity version, and resolved packages in a support report.
 
-### Assets changed by Omni
+### Restoring the whole project to Standard Rendering
 
-Switched Materials are recorded in the ledger in `Assets/Radial/Mappings`. The number of records is not the number of Git changes. If a Material is put back without the ledger, only the record may remain.
+When you stop using logarithmic rendering, choose "Project-wide (writable Assets)" under "Target scope", then apply "Standard Rendering". Restore this way, not with Git.
 
-"Show list" opens the list. Opening the list changes nothing. The bar at the top has the back arrow on the left, and "Check Git again" and "Restore project-wide to Standard Rendering…" on the right.
-
-| Column | Contents |
-| --- | --- |
-| Name | The recorded asset. Click to highlight it in the Project window |
-| Current state | Still logarithmic, Already restored (record only), Neither (changed by hand), Uses the Omni copy, Asset not found |
-| Kind | Material rewritten, Replaced with an Omni copy, Replaced with a diagnostic copy. Rows replaced with a copy do not rewrite the original Material |
-| Original → logarithmic | The names of the original Shader and the logarithmic Shader |
-| Git | Uncommitted changes, No changes, Not added to Git, Ignored by Git, Cannot check. Without Git, it shows "Cannot check" |
-
-Use these to decide.
-
-- **Commit**: rows that are "Still logarithmic", when you keep logarithmic rendering. Include `ProjectSettings/Omni/Generated.manifest.json` in the same commit.
-- **Restore**: when you stop using logarithmic rendering. Use "Restore project-wide to Standard Rendering…", not Git. The target becomes project-wide and the usual confirmation window opens.
-- **Hold**: when a row is "Neither" or Git shows "Cannot check". Close with the back arrow at the upper left without changing anything.
-
-Rows that are "Already restored" need neither a commit nor a restore.
+Omni does not keep a per-Material record of switching. It decides which Materials were switched from the Shader each Material currently uses. In a project that uses Git, check the files changed by switching with the Git diff.
 
 ### Notifications
 
 In the "Notifications (N)" section, warnings and results appear in order of severity.
+
+When switching to Logarithmic Rendering, Omni updates the shared URP settings. Camera motion vectors describe motion between frames for TAA and motion blur. SSAO uses depth to shade contact areas. A notification appears when a setting needs attention.
+
+- For a custom Shader, the notification shows its name and location. Choose **Review custom setting** and decide whether to keep it or use **Open settings** to restore the URP default. Choose **Check again** after restoring the setting.
+- If Omni fails to prepare or connect a Shader, **Report Issue** previews the feature, failed step, diagnostic details, and versions of Unity, URP, and Omni. When the setting blocks **Apply**, the link beside it opens the relevant notice.
+- Player builds containing a RadialCamera validate the shared settings required by Omni.
 
 - With "Copy" on each row, you can copy the contents and details of that row. With "Copy all", you can copy everything at once.
 - You can read long details by opening "Details".
@@ -186,7 +176,7 @@ The two values of "Target" are as follows.
 
 | Button | Meaning |
 | --- | --- |
-| Report Issue | Opens a screen for reporting a rendering problem together with a captured image |
+| Report Issue | Opens the report window to review comparison images and environment information and send it to Omni support |
 | Place Observer Camera | Places in the Scene an observer camera that views the transformed world from another direction. Uses Cinemachine ([Observer camera](/en/omni/docs/user-guide/observer-camera/)) |
 | Refresh icon | Refreshes the current tab |
 
@@ -196,7 +186,6 @@ When the window is narrow (less than 680 wide), these buttons move to the row be
 
 | Button | When it appears |
 | --- | --- |
-| Recover Materials | When a Material restore that stopped partway remains and the saved contents can be verified |
 | Continue Grass conversion | When the switch could not resume automatically. Choose the original scope and review the changes before continuing |
 | Restore Grass and standard rendering | After Grass is applied or when restoration stopped partway. Choose the original scope before pressing |
 
@@ -213,19 +202,31 @@ When matching bundled Shaders cover the selected targets, the switch needs no co
 
 ## What happens when you change a setting
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 - When you change "Target", the display of a switch failure disappears, and the lists and states are counted again over the range you chose.
-- Turning off "Auto-add RadialCamera" does not remove a RadialCamera that is already attached. Removing it is done by "Restore Standard Rendering".
+- Turning off "Auto-add RadialCamera" does not remove a RadialCamera that is already attached. It is removed when you apply "Standard Rendering".
 - The record of Logarithmic Rendering is saved in `ProjectSettings/Omni/RenderingMode.json`.
 
+</details>
+
 ## Relationship to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - The process that creates Shaders in a switch is [Shader conversion](/en/omni/docs/user-guide/shader-conversion/).
 - The RadialCamera attached to a Camera is explained in [Managing cameras](/en/omni/docs/user-guide/camera/).
 - The Overlay in the Scene View also has an operation to open the Omni Manager, and a button that guides you to Logarithmic Rendering ([Working in the Scene View](/en/omni/docs/user-guide/scene-view/)).
 
+</details>
+
 ## Notes
 
-- During Play, during compilation, during an Asset update, and while the list is being inspected, you cannot press "Switch to Logarithmic Rendering" or "Restore Standard Rendering". The reason appears in the row below the buttons.
+- "Apply" is disabled during Play, compilation, Asset updates, and the Material scan. The reason appears below "Switch to".
 - After you fix a Material shown with the diagnostic display, bringing the Omni Manager to the front automatically converts again only the ones that were fixed.
 - Rendering with DOTS and Entities Graphics is outside Logarithmic Rendering in Omni 0.1. If a loaded Scene has a SubScene, the switch stops with a reason before it touches any Camera or Material.
 - While a comparison Scene (the comparison Scene of Verification) is open, switching "Open Scenes" to Logarithmic stops.

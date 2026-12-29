@@ -21,6 +21,12 @@ public enum PoseBakeChannelKind
 
 1 本のベイクのチャンネル（[PoseBakeChannel](/ja/omni/docs/api/csharp/runtime/sequencer/pose-bake-channel/)）が何を動かすかを表します。種類によって、`PoseBakeChannel.CreateForBake` が確保する値が変わります。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&amp;type=pose-bake-channel-kind" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&type=pose-bake-channel-kind)
+
 ## 値
 
 | 名前 | 値 | 説明 |

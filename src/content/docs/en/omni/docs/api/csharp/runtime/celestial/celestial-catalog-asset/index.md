@@ -27,6 +27,12 @@ A ScriptableObject that holds the physical constants of celestial bodies (diamet
 - The bundled demos (EarthToMoon, SolarSystem) read the shared catalog at `Assets/Omni/Resources/Omni/CelestialCatalog.asset` through [CelestialCatalogRuntime](/en/omni/docs/api/csharp/runtime/celestial/celestial-catalog-runtime/).
 - Each body's values are written in [CelestialBodyAuthoring](/en/omni/docs/api/csharp/runtime/celestial/celestial-body-authoring/) as decimal strings. Always convert to a validated [CelestialCatalogSnapshot](/en/omni/docs/api/csharp/runtime/celestial/celestial-catalog-snapshot/) (for example with `TryCreateSnapshot`) before reading them.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=celestial&amp;type=celestial-catalog-asset" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=celestial&type=celestial-catalog-asset)
+
 ## Inspector fields
 
 - **Revision** (`m_Revision`, `int`, default `1`)  

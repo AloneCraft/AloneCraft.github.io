@@ -21,6 +21,12 @@ public enum ObserverCorner
 
 観察の枠を寄せる画面の隅です。[RadialObserverRig](/ja/omni/docs/api/csharp/runtime/observer/radial-observer-rig/) の `Corner` で選びます。どのレイアウト（[ObserverLayoutPreset](/ja/omni/docs/api/csharp/runtime/observer/observer-layout-preset/)）でも、枠のまとまりをこの隅に接して置きます。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=observer&amp;type=observer-corner" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=observer&type=observer-corner)
+
 ## 値
 
 | 名前 | 値 | 説明 |

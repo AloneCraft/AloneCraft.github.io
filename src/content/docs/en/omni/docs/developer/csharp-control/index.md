@@ -8,11 +8,11 @@ description: How to add RadialCamera to a Camera, change View Scale and Far, and
 
 Adding `RadialCamera` to a Camera, changing View Scale, and switching between logarithmic and standard rendering can all be done from code. This page collects the public APIs and code examples for these tasks. For the detailed specification of each type, see its API reference page.
 
-## Check M when Near changes
+## Move Near and check where it clips
 
-Change one Near value at a time before setting camera Near and View Scale in code. Then trace which value the call in the example uses as its reference.
+Before setting Near in code, move it in the diagram and check how the place where clipping happens changes. Then trace which value each call in the example uses as its reference.
 
-<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/view-scale-explorer/index.html" title="Check M when Near changes" loading="lazy" height="820"></iframe>
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/view-scale-explorer/index.html" title="Move Near and check where it clips" loading="lazy" height="820"></iframe>
 
 [Open the interactive example on its own](/omni/docs/shared/Interactive/view-scale-explorer/index.html)
 
@@ -116,7 +116,7 @@ The `Camera near` that `SetViewScale` uses is the current `Camera.nearClipPlane`
 
 ## Change the logical far
 
-`RadialCamera.farClip` is the logical far (m). Objects farther than this are not drawn. The default is the maximum `Scalar` value (about $3.96\times10^{28}$ m), which is effectively unlimited.
+`RadialCamera.farClip` is the logical far (m). Objects farther than this are not drawn. The default is the maximum `Scalar` value (about $3.96\times10^{28}$ m), which is effectively unlimited. When Omni Manager adds the component automatically, it is the Far of the original Camera.
 
 ```csharp
 using Omni;
@@ -196,12 +196,18 @@ In Edit Mode, the switch button is not created.
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | Adding to a Camera and finding | `Assets/Omni/Core/Runtime/RadialCamera.cs` | `GetOrAdd`, `FindAll`, `FindAny` |
 | View Scale and near/far | `Assets/Omni/Core/Runtime/RadialCamera.cs` | `SetViewScale`, `SetIdentityViewScale`, `nearClip`, `farClip`, `EffectiveLog2ViewScale` |
 | Switching at run time | `Assets/Omni/Core/Runtime/CameraToggle/RadialCameraToggle.cs` | `SetRadialEnabled`, `Toggle`, `RadialEnabledChanged`, `Target`, `RadialEnabled` |
 | Container for settings | `Assets/Omni/Core/Runtime/RadialSettings.cs` | `RadialSettings.FromDriver` |
+
+</details>
 
 ## Related
 

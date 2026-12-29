@@ -29,7 +29,9 @@ The Omni Overlay has the following fields.
 | --- | --- |
 | Omni Manager | Checking it opens the Omni Manager window (unchecking closes it) |
 | Debug | Checks diagnostics such as the drawing range, Near, and the state of the mapping, for each Scene View. Collapsed |
-| Controls and Display | Settings for flying, approaching, the right-button look-around reference, the grid, and so on. Collapsed |
+| Controls and Display | Settings for the display language of Omni, flying, approaching, the right-button look-around reference, the grid, and so on. Collapsed |
+
+Choose the display language of Omni in "Language" at the top of "Controls and Display". The default, "Auto", follows the language of the operating system, not the language of the Unity Editor. If the Editor and the operating system use different languages, choose the language here.
 
 The values in "Controls and Display" are saved in `ProjectSettings/OmniEditorSettings.asset` ([Files Omni creates in your project](/en/omni/docs/api/configuration/project-files/)).
 
@@ -74,7 +76,7 @@ None of the shortcuts work while:
 - The Scene View does not have keyboard focus.
 - A field where you type text is active.
 - A mouse drag is in progress.
-- Unity's standard flying operation is in progress.
+- A flying operation is in progress.
 
 `Omni/Frame Logical Selection` is a shortcut in the Scene View context, so it takes priority over the Unity-wide shortcut that uses the same F key.
 
@@ -147,8 +149,6 @@ Under `Omni` in the Create menu of the Project window (Assets > Create), the fol
 - `OmniRadialShaderSubstitutes` is a table that registers URP Shaders to use in place of Shaders that Omni cannot convert.
 - The bottom two are tables that record results that a person has checked. The Omni Manager creates them in `Assets/Settings/Omni` automatically when needed. You do not need to create them by hand ([Files Omni creates in your project](/en/omni/docs/api/configuration/project-files/)).
 
-There are also verification items in Create (`Omni/Comparison Test Axis`, `Omni/Verification/Effect Profile`, `Geometry Profile`, `Shader Profile`, and `VFX Profile`). These are tools for verification Scenes and are not used in ordinary works.
-
 The Moon demo also includes `Omni/Moon/Streaming Settings` (it is only in the demo project).
 
 ## Experimental feature menus
@@ -172,14 +172,14 @@ The Moon demo also includes `Omni/Moon/Streaming Settings` (it is only in the de
 
 | Content | File | Attribute or function |
 | --- | --- | --- |
-| Overlay | `Assets/Omni/Core/Editor/Overlay/OmniSceneOverlay.cs`, `Assets/Omni/Core/Verification/Editor/OmniVerificationSceneControlsEditor.cs`, `Assets/Omni/Demos/SolarSystem/Editor/SolarCatalogSceneViewHost.cs` | `[Overlay]` |
+| Overlay | `Assets/Omni/Core/Editor/Overlay/OmniSceneOverlay.cs`, `Assets/Developer/Verification/Core/Editor/OmniVerificationSceneControlsEditor.cs`, `Assets/Omni/Demos/SolarSystem/Editor/SolarCatalogSceneViewHost.cs` | `[Overlay]` |
 | Omni Manager checkbox and foldouts | `Assets/Omni/Core/Editor/Overlay/OmniSceneOverlay.cs` | `ManagerToggleName`, `DebugFoldoutName`, `SettingsFoldoutName` |
 | Place Observer Camera button | `Assets/Omni/Core/Editor/Manager/OmniManagerWindow.cs`, `Assets/Omni/Core/Editor/OmniRadialObserverMenu.cs` | `DrawTabActions`, `CreateRig` |
 | Shortcuts | `Assets/Omni/Core/Editor/SceneViewNavigation/OmniEditingShortcuts.cs`, `Assets/Omni/Core/Editor/Viewport/Logical/SceneViewViewportController.cs` | `[Shortcut]`, `Execute`, `FrameSelectionShortcut` |
 | Amount of viewpoint operations | `Assets/Omni/Core/Editor/Viewport/Logical/SceneViewEditingNavigation.cs` | `StepEditingDistance`, `RotateEditingView`, `RestoreEditingView` |
 | Add Component | Each part in `Assets/Omni/Core/Runtime` | `[AddComponentMenu]` |
 | Parts that need Cinemachine | `Assets/Omni/Core/Runtime/Observer/Cinemachine/Omni.RadialObserver.Cinemachine.asmdef` | `defineConstraints` |
-| Create | `Assets/Omni/Core/Converter`, `Assets/Omni/Core/Runtime/Celestial/Runtime/CelestialCatalogAsset.cs`, `Assets/Omni/Core/Verification` | `[CreateAssetMenu]` |
+| Create | `Assets/Omni/Core/Converter`, `Assets/Omni/Core/Runtime/Celestial/Runtime/CelestialCatalogAsset.cs`, `Assets/Developer/Verification/Core` | `[CreateAssetMenu]` |
 | Experimental feature menus | `Assets/Omni/Experimental/Core/Nature`, `Assets/Omni/Experimental/Core/VirtualGeometry/Editor/Shaders/VirtualGeometryShaderImporter.cs`, `Assets/Omni/Experimental/Core/PcgWfc/Preview/PcgWfcPreview.cs` | `[MenuItem]`, `[CreateAssetMenu]`, `[AddComponentMenu]` |
 
 ## Related

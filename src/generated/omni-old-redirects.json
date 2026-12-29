@@ -156,5 +156,9 @@
 	"/en/omni/reference/units/gravitational-parameter/": "/en/omni/docs/api/csharp/runtime/units/gravitational-parameter/",
 	"/en/omni/reference/units/mass/": "/en/omni/docs/api/csharp/runtime/units/mass/",
 	"/en/omni/reference/units/time-scale/": "/en/omni/docs/api/csharp/runtime/units/time-scale/",
-	"/en/omni/reference/units/unit-interval/": "/en/omni/docs/api/csharp/runtime/units/unit-interval/"
+	"/en/omni/reference/units/unit-interval/": "/en/omni/docs/api/csharp/runtime/units/unit-interval/",
+	"/ja/omni/docs/api/shaderkeywords/radial-global-lit/": "/ja/omni/docs/api/shaderkeywords/",
+	"/ja/omni/docs/api/shaderproperties/radial-global-lit/": "/ja/omni/docs/api/shaderproperties/",
+	"/en/omni/docs/api/shaderkeywords/radial-global-lit/": "/en/omni/docs/api/shaderkeywords/",
+	"/en/omni/docs/api/shaderproperties/radial-global-lit/": "/en/omni/docs/api/shaderproperties/"
 }

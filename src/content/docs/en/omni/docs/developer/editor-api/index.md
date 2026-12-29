@@ -15,18 +15,23 @@ This guide illustrates three public APIs commonly used from editor scripts: `Omn
 - You can automate the capture for an issue report with `OmniIssueReport.CaptureComparison`. Call it from the Editor's main thread.
 - These are editor-only. You cannot call them from player code.
 
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=editor" title="From editor setup to build" loading="lazy" height="360"></iframe>
+
+If the figure does not appear, [open the interactive figure on its own](/omni/docs/shared/Interactive/api-map/index.html?area=editor).
+
 ## Prerequisites
 
 - All three are in editor assemblies. `OmniRadialBuildPreparation` is in the Omni.Editor assembly (namespace Omni.Editor.Build). `OmniRenderingModeSettings` and `OmniIssueReport` are in the Omni.Manager assembly (namespaces Omni.Editor.Manager and Omni.Editor.Manager.Issues). When you call them from your own asmdef, add references to that asmdef.
-- The logarithmic variants of the standard URP shaders are not included in the distribution. They are created in `Assets/Radial` in your environment when you switch to logarithmic rendering. So in a freshly fetched project or a CI work tree, you need to create them before the build.
+- The logarithmic variants of the standard URP shaders are bundled for each combination of versions. To use them, Omni places them in `Assets/Radial` in your environment. Put `Assets/Radial` under version control ([Files Omni creates in your project](/en/omni/docs/api/configuration/project-files/)). In a project or CI work tree fetched without it, you need to prepare them before the build.
 
 ## Prepare the logarithmic variants from a build script
 
 `OmniRadialBuildPreparation.Prepare(scenePaths)` does the following before a build that needs logarithmic rendering.
 
-1. It recreates the logarithmic variants of the standard URP shaders with the current converter.
-2. It writes the conversion-guarantee result (guaranteed, validated only, or unconvertible) to the build log, one line for each family.
-3. If a variant cannot be created, or any result is "unconvertible", it throws `BuildFailedException`. This is a state in which the build must not start.
+1. It recreates, with the same GUIDs, the logarithmic shaders and the Omni copies of Materials that Materials, Scenes, or Prefabs refer to but that no longer exist.
+2. It checks the logarithmic variants of the standard URP shaders and prepares any that are missing. Bundled variants are used as they are.
+3. It writes the conversion-guarantee result (guaranteed, validated only, or unconvertible) to the build log, one line for each family.
+4. If a variant cannot be created, or any result is "unconvertible", it throws `BuildFailedException`. This is a state in which the build must not start.
 
 Omni decides whether logarithmic rendering is needed. For a build that does not use logarithmic rendering, `Prepare` does nothing.
 
@@ -144,7 +149,7 @@ public static class WithoutAutoApply
 
 ## Automate the capture for an issue report
 
-`OmniIssueReport` creates, from code, the same report as Report Issue in the Omni Manager. It saves the comparison images and the environment information in the project's `Library/OmniIssueReports/<report ID>/`. It does not send anything over the network. For the contents of a report and how to read it, see [Report an issue](/en/omni/docs/support/troubleshooting/report-an-issue/).
+`OmniIssueReport` creates, from code, the same report as **Report Issue** in the Omni Manager. It saves the comparison images and the environment information in the project's `Library/OmniIssueReports/<report ID>/`. The report window provides the action for sending it to support. For the contents of a report and how to read it, see [Report an issue](/en/omni/docs/support/troubleshooting/report-an-issue/).
 
 | Member | Content |
 | --- | --- |
@@ -190,12 +195,18 @@ public static class IssueCaptureExample
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | Preparation before a build | `Assets/Omni/Core/Editor/Build/OmniRadialBuildPreparation.cs` | `Prepare`, `RegisterBuildPlayerHandler` |
 | Recording the rendering mode | `Assets/Omni/Core/Editor/Manager/OmniRenderingModeSettings.cs` | `Mode`, `SetMode`, `Suspend`, `Resume` |
 | Issue reports | `Assets/Omni/Core/Editor/Manager/IssueReporting/OmniIssueReport.cs` | `CaptureComparison`, `Resume`, `ExportDiagnosticPackage` |
 | The procedure for issue reports | `Assets/Omni/Core/Documentation/IssueReporting.md` | "Editor API and AI" |
+
+</details>
 
 ## Related
 

@@ -21,6 +21,12 @@ public enum PoseBakeChannelKind
 
 What a single bake channel ([PoseBakeChannel](/en/omni/docs/api/csharp/runtime/sequencer/pose-bake-channel/)) drives. The kind decides which values `PoseBakeChannel.CreateForBake` allocates.
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&amp;type=pose-bake-channel-kind" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=sequencer&type=pose-bake-channel-kind)
+
 ## Values
 
 | Name | Value | Description |

@@ -12,11 +12,11 @@ These answers cover the questions that often come up before purchase and right a
 
 ### Can I use it with HDRP?
 
-No. Omni supports URP only. Shaders for HDRP and the Built-in Render Pipeline are not supported, and Omni does not convert them. For details, see the [Compatibility matrix](/en/omni/docs/support/compatibility/).
+No. Omni supports URP only. Shaders for HDRP and the Built-in Render Pipeline are not supported, and Omni does not convert them. The only exception is some of Unity's built-in Particle Materials ([Migrate an existing project](/en/omni/docs/advanced/migrate-existing-project/)). For details, see the [Compatibility matrix](/en/omni/docs/support/compatibility/).
 
 ### Which Unity and URP versions can I use?
 
-The lowest Unity version that the package manifest specifies is `6000.6.0f1`. Development and testing use Unity `6000.6.12f1` and URP `17.6.0`. Unity 7.0 (URP `17.7.0`) is not supported. For the full list of versions, see the [Compatibility matrix](/en/omni/docs/support/compatibility/).
+The lowest Unity version that the package manifest specifies is `6000.7.1f1`. Development and testing use Unity `6000.7.1f1` and URP `17.7.0`. Unity 6.6 or earlier and Unity 7.0 are not supported. For the full list of versions, see the [Compatibility matrix](/en/omni/docs/support/compatibility/).
 
 ### Does it run on mobile (Android, iOS)?
 
@@ -28,7 +28,7 @@ It does not run on WebGL 2. Only WebGPU is supported (verified with the demo). I
 
 ### Does it run on platforms other than Windows?
 
-The main verification environment is the Windows Editor and Player. Direct3D 12 is verified. Direct3D 11, macOS (Metal), Linux and consoles are not verified. Builds are not blocked on these platforms. For the current status, see the [Compatibility matrix](/en/omni/docs/support/compatibility/).
+The main verification environment is the Windows Editor and Player. Direct3D 12 is verified. Direct3D 11 is not supported. macOS (Metal), Linux and consoles are not verified. Builds are not blocked on these platforms. For the current status, see the [Compatibility matrix](/en/omni/docs/support/compatibility/).
 
 ### Can I use a Deferred Renderer?
 
@@ -42,7 +42,7 @@ No. In 0.1, neither is a target of the logarithmic conversion. 2D stays in stand
 
 ### What happens to existing Materials?
 
-When you apply "Logarithmic Rendering" in the Omni Manager, Materials that use a Shader in the compatibility table switch to logarithmic versions. The logarithmic version of a standard Shader is created in `Assets/Radial` in your project. A Shader that is not in the compatibility table is not replaced with a guessed similar Shader. Instead, it shows a yellow-and-black striped diagnostic display. You can go back with "Standard Rendering". See [Nothing shows or nothing changes](/en/omni/docs/support/troubleshooting/not-visible/) and [Shader conversion](/en/omni/docs/user-guide/shader-conversion/).
+When you apply "Logarithmic Rendering" in the Omni Manager, Materials whose Shaders can be converted switch to logarithmic versions. The logarithmic versions of the standard URP Shaders are bundled and placed in `Assets/Radial` when they are used. Your own Shaders are converted. A Shader that cannot be converted is not replaced with a guessed similar Shader. Instead, it shows a yellow-and-black striped diagnostic display. You can go back with "Standard Rendering". See [Nothing shows or nothing changes](/en/omni/docs/support/troubleshooting/not-visible/) and [Shader conversion](/en/omni/docs/user-guide/shader-conversion/).
 
 ### Can I go back to standard rendering?
 

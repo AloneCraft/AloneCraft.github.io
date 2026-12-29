@@ -865,9 +865,6 @@
 					},
 					{
 						"slug": "omni/docs/api/shaderproperties/globals"
-					},
-					{
-						"slug": "omni/docs/api/shaderproperties/radial-global-lit"
 					}
 				]
 			},
@@ -883,9 +880,6 @@
 					},
 					{
 						"slug": "omni/docs/api/shaderkeywords/defines"
-					},
-					{
-						"slug": "omni/docs/api/shaderkeywords/radial-global-lit"
 					}
 				]
 			},

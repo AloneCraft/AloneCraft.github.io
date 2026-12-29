@@ -11,7 +11,7 @@ Play して、Game View に近くの球と遠くの天体が同時に映るこ�
 ## 前提
 
 - [物体を置く](/ja/omni/docs/quick-start/place-objects/)まで済んでいます。
-- Omni Manager の切替欄で、`開いているシーン` の行が `対数` です。
+- Omni Manager の切替欄で、`開いているシーンのカメラ` の行が `対数レンダリング` です。
 
 ## 手順
 

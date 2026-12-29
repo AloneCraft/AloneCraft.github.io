@@ -15,6 +15,10 @@ Logical 座標を扱う公開 API は、`Omni.Logical` 名前空間にありま�
 - 範囲を超えるかもしれない演算は、すべて `Try` で始まるメソッドです。結果は `bool` で受け、失敗したときの扱いを決めます。
 - `Omni.Logical.Transform` は Unity の `Transform` と同じ名前です。`using L = Omni.Logical;` のように別名を付けます。
 
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=runtime" title="コードから位置を扱う流れ" loading="lazy" height="360"></iframe>
+
+図が表示されない場合は、[操作できる図を単独で開きます](/omni/docs/shared/Interactive/api-map/index.html?area=runtime)。
+
 ## Logical Transform を足す
 
 `Transform.AddTo` は、GameObject に `Omni.Logical.Transform` を足して返します。
@@ -41,6 +45,8 @@ public static class LogicalSetup
 :::
 
 Logical Transform の置き方の規則(Logical Transform と通常の Transform を交互に入れ子にしないなど)は、[Logical Transform](/ja/omni/docs/user-guide/logical-transform/) と [TransformHierarchy](/ja/omni/docs/api/csharp/runtime/components/transform-hierarchy/) を見てください。
+
+`AddTo` は新規作成時に Unity のローカル姿勢を取り込みます。非アクティブな GameObject でも、戻り値に論理位置やスケールを設定できます。初回の有効化やその後の再有効化では、保持した論理値を Unity 側に反映します。
 
 ## 位置を読み書きする
 
@@ -224,6 +230,10 @@ public sealed class OrbitRadius : MonoBehaviour
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | 専用の入口と、親を先に足す理由 | `Assets/Omni/Core/Runtime/Logical/Transform.cs` | `AddTo`、`AttachTransformToAncestors` |
@@ -232,6 +242,8 @@ public sealed class OrbitRadius : MonoBehaviour
 | `Scalar` の演算と変換 | `Assets/Omni/Core/Runtime/Logical/Scalar.cs` | `TryAdd`、`TryMultiply`、`TryDivide`、`TryParse`、`TryFromFloat`、`TryToFloat` |
 | `Math` の補助 | `Assets/Omni/Core/Runtime/Logical/Math.cs` | `TryAbs`、`Min`、`Max` |
 | コードから足すときの規則 | `AGENTS.md` | 「LogicalTransform をコードから足すとき」 |
+
+</details>
 
 ## 関連
 

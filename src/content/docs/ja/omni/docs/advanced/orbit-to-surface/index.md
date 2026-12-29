@@ -12,7 +12,7 @@ Moon デモ(`Assets/Samples/Omni/<version>/Demos/Moon/Moon.unity`)は、月の�
 
 ## 完成イメージ
 
-月の全体の丸い姿から始まり、高度が下がるにつれて山やクレーターが見え、最後は地面すれすれで砂の凹凸と地平線が見えます。周回は約 3 分で、カメラとの距離は 5,000 km から 2 m まで変わります。
+月の全体の丸い姿から始まり、高度が下がるにつれて山やクレーターが見え、最後は地面すれすれで砂の凹凸と地平線が見えます。周回は約 3 分で、カメラとの距離は 5,000 km から 1 cm まで変わります。
 
 Moon デモの WebGPU 撮影です。軌道では輪郭で見えていた月が、地表近くでは地平線と細かな起伏に変わります。下の手順では、カメラの高度と地形データの読み込みを別々に追います。
 
@@ -22,7 +22,7 @@ Moon デモの WebGPU 撮影です。軌道では輪郭で見えていた月が�
 
 ## 前提
 
-- Omni 本体と、実験的機能のパッケージ `com.omni.rendering.experimental` が入っています。入れ方は[実験的機能](/ja/omni/docs/user-guide/experimental-features/)を見ます。
+- Omni 本体と、実験的機能のパッケージ `com.alonecraft.omni.experimental` が入っています。入れ方は[実験的機能](/ja/omni/docs/user-guide/experimental-features/)を見ます。
 - 描画は Windows の Direct3D 12、または Web の WebGPU です。そのほかの描画 API は対象外です。URP の Rendering Path は Forward か Forward+ で、MSAA は使いません。
 - URP の Renderer に、`Virtual Geometry` の Renderer Feature を足します(Add Renderer Feature)。Depth Copy の Shader には `Hidden/Universal Render Pipeline/CopyDepth` を入れます。
 - Moon の Scene は、大型デモを取り込んだ `Demos/Moon` の下にあります。[導入手順](/ja/omni/docs/quick-start/install/)を確認してください。

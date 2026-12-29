@@ -22,7 +22,7 @@ These captures of Void Megastructure show faint clusters at a distance and indiv
 
 ## Prerequisites
 
-- The Omni core and the experimental features package `com.omni.rendering.experimental` (display name Omni Experimental) are installed. For how to install it, see [Experimental features](/en/omni/docs/user-guide/experimental-features/).
+- The Omni core and the experimental features package `com.alonecraft.omni.experimental` (display name Omni Experimental) are installed. For how to install it, see [Experimental features](/en/omni/docs/user-guide/experimental-features/).
 - To use PcgWfc you need Burst and Collections.
 - In the asmdef of the script that uses it, add the experimental features assembly to `Assembly Definition References`. The experimental features assembly is not referenced automatically (`autoReferenced: false`).
 - Import the VoidMegastructure demo by selecting `Omni Experimental` in the Package Manager and choosing `Void Megastructure and Debris` in the `Samples` tab. The import destination is `Assets/Samples/Omni Experimental/<version>/`.
@@ -125,7 +125,7 @@ Add `PcgWfc Preview` (`PcgWfcPreview`) to an empty GameObject. The cells, the pl
 
 ### 4. See the nested giant structure (VoidMegastructure demo)
 
-1. Open `VoidMegastructure.unity` of the imported demo (it is placed in `Assets/Omni/Experimental/Demos/VoidMegastructure/`).
+1. Open `VoidMegastructure.unity` of the imported demo (it is placed in `Assets/Samples/Omni Experimental/<version>/Void Megastructure and Debris/VoidMegastructure/`).
 2. Press Play. Among the cells around the origin, the structure is built only where there is a box.
 3. As you approach, only the near parts become finer and split into the small cells of the next layer.
 

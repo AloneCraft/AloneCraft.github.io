@@ -25,6 +25,12 @@ public static class RadialGlobalRenderSystem
 
 物体ごとの変換は [DrawTransform](/ja/omni/docs/api/csharp/runtime/rendering/draw-transform/)、カメラの値は [ViewSnapshot](/ja/omni/docs/api/csharp/runtime/rendering/view-snapshot/) の `GpuFrame` から取り、書いた `MaterialPropertyBlock` を描画に付けます。全体の手順は [独自の GPU 描画とつなぐ](/ja/omni/docs/developer/external-draw-paths/) を見てください。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=rendering&amp;type=radial-global-render-system" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=rendering&type=radial-global-render-system)
+
 ## 静的メソッド
 
 ### WriteRadialTransformParameters

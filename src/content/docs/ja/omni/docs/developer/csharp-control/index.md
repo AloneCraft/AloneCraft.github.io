@@ -8,11 +8,11 @@ description: C# から Camera へ RadialCamera を付ける、View Scale と Far
 
 Camera への `RadialCamera` の追加、View Scale の変更、対数描画と標準描画の切り替えは、すべてコードからできます。このページは、そのための公開 API とコード例をまとめます。型ごとの詳しい仕様は、各 API リファレンスのページを見てください。
 
-## Near を動かしたときの M を確かめる
+## Near を動かして、切る位置を確かめる
 
-コードから Camera の Near と View Scale を変える前に、図で片方ずつ変えてください。次のコード例で、どの呼び出しがどの値を基準にするかを追えます。
+コードから Near を変える前に、図で Near を動かして、実際に切る位置がどう変わるかを確かめてください。次のコード例で、どの呼び出しがどの値を基準にするかを追えます。
 
-<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/view-scale-explorer/index.html" title="Near を動かしたときの M を確かめる" loading="lazy" height="820"></iframe>
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/view-scale-explorer/index.html" title="Near を動かして、切る位置を確かめる" loading="lazy" height="820"></iframe>
 
 [図を別のタブで開く](/omni/docs/shared/Interactive/view-scale-explorer/index.html)
 
@@ -116,7 +116,7 @@ public static class ViewScaleExample
 
 ## 論理 Far を変える
 
-`RadialCamera.farClip` は、論理 Far(m)です。ここより遠い物体は描かれません。既定値は `Scalar` の最大値(約 $3.96\times10^{28}$ m)で、実質的に無制限です。
+`RadialCamera.farClip` は、論理 Far(m)です。ここより遠い物体は描かれません。既定値は `Scalar` の最大値(約 $3.96\times10^{28}$ m)で、実質的に無制限です。Omni Manager が自動で付けたときは、元の Camera の Far が初期値になります。
 
 ```csharp
 using Omni;
@@ -196,12 +196,18 @@ Edit Mode では、切替ボタンを作りません。
 
 ## 根拠にしたソース
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 | 内容 | ファイル | 関数・定数 |
 | --- | --- | --- |
 | Camera へ付ける・探す | `Assets/Omni/Core/Runtime/RadialCamera.cs` | `GetOrAdd`、`FindAll`、`FindAny` |
 | View Scale と Near・Far | `Assets/Omni/Core/Runtime/RadialCamera.cs` | `SetViewScale`、`SetIdentityViewScale`、`nearClip`、`farClip`、`EffectiveLog2ViewScale` |
 | 実行中の切り替え | `Assets/Omni/Core/Runtime/CameraToggle/RadialCameraToggle.cs` | `SetRadialEnabled`、`Toggle`、`RadialEnabledChanged`、`Target`、`RadialEnabled` |
 | 設定の入れ物 | `Assets/Omni/Core/Runtime/RadialSettings.cs` | `RadialSettings.FromDriver` |
+
+</details>
 
 ## 関連
 

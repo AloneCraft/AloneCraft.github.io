@@ -29,13 +29,13 @@ Scene BRG は、読み込んだ Scene の Mesh Renderer を、Unity の BatchRen
 
 Unity の BatchRendererGroup は、たくさんの物体を 1 つの GPU のバッファにまとめ、少ない命令で描く仕組みです。ただし、そのままでは対数レンダリングに使えません。物体の位置を `float` の行列で持つので、遠い物体の位置が粗くなるからです。また、画面の外の物を省く判定(カリング)が、圧縮した後の位置では正しく働きません。Scene BRG は、次の工夫でこれを解いています。
 
-### 位置は、カメラからの差を CPU で作って渡す
+### 原点から遠い場所でも、近くの物体の形を保つ
 
-巨大な座標どうしの引き算を GPU にさせません。CPU が、192 bit の Logical の位置で「カメラから物体までの差」を計算します。その差を、`float` の仮数と指数に分けて GPU へ渡します。GPU は、この差を対数の写像にかけるだけです。
+カメラの約 12 m 前に家があるとします。家とカメラを一緒に原点から 1 光年先へ移しても、家は約 12 m 前にあります。両方の絶対位置を先に `float` に丸めると、引き算をしたときに 12 m の差が消えることがあります。
 
-このため、カメラから 1 光年離れた物体でも、カメラの近くの物体でも、同じ規則で正しい位置に描けます。標準の Unity の BRG では、位置は世界の原点からの `float` なので、原点から遠いほど震えます。
+Scene BRG のカメラ相対描画では、CPU が Logical の 192 bit の位置どうしを引き、差を求めてから仮数と指数に分けて GPU に渡します。面との交点を求めるために、物体から見たカメラの位置も上位と下位に分けて渡します。カメラから家までの距離そのものを 1 光年に伸ばすと、相対位置も大きくなり、同じ細かさは保てません。
 
-次の図で、2 つのやり方を比べられます。「世界の原点からの距離」を延ばすと、左(world の座標どうしを引く)では家の形が崩れて震えます。右(カメラからの差を先に作る)では変わりません。
+図の下の「原点からの距離」で、「1 光年」の印を選びます。「先に丸めてから引く」の絵では、家が 1 点につぶれて、点線だけが残ります。「先に引いてから丸める(Omni)」の絵では、家の形が保たれます。絵を左右になぞると、カメラが動きます。点線が本当の形、実線が描かれる形で、「頂点のずれ(最大)」は頂点の位置の誤差です。重なった面のどちらが手前に見えるかは、[二枚板の誤表示率と E25](/omni/docs/shared/Interactive/largeworld-plate-gap/index.html) で別に確かめられます。
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/camera-relative/index.html" title="カメラの近くの物を、原点から遠い場所で描く" loading="lazy" height="760"></iframe>
 
@@ -44,6 +44,8 @@ Unity の BatchRendererGroup は、たくさんの物体を 1 つの GPU のバ�
 ### 差は、カメラごとに分けて持つ
 
 「カメラからの差」は、カメラによって違います。Scene View と Game View では値が違います。Scene BRG は、カメラごとの差を、同じバッファの中の別の場所(最大 64 台分)に持ちます。どのカメラの値かは、Camera の GameObject ではなく、Camera の Component ごとに区別します。同じ GameObject のカメラを置き換えても、古い値が混ざりません。
+
+カメラだけが平行移動すると、静止している Logical の物体もカメラからの差が変わります。現在の Scene BRG は、そのカメラの相対位置と視点の上位・下位を更新します。物体が静止していても、CPU の計算と GPU への転送が発生します。対象が多いときは、Unity の Job System と Burst が、この計算を複数の CPU コアに分けて行います。カメラの位置を変えずに向きだけを変えた場合、同じ物体の相対位置は使い回せます。
 
 ### データは、項目ごとに並べる
 
@@ -60,11 +62,13 @@ Unity の BatchRendererGroup は、たくさんの物体を 1 つの GPU のバ�
 
 BRG で描くには、BRG 用の Shader の変種が要ります。Scene BRG は、元の Material の GUID ごとに BRG 用の Material を 1 つ作り、同じ Material を使うすべての Scene で共有します。元の Material の値は、複製へ写し直します。描く順番(Render Queue)も写します。Unity は、Shader を変えると Render Queue を既定へ戻すためです。
 
+Play 中と Player では、この複製をさらにメモリの中で複製して描きます。元の Material の値が変わると、メモリの中の複製へ写します。資産の BRG 用の Material は書き換えません。
+
 ### 1 つの Renderer の問題で、全体を止めない
 
-一括描画で表せない Renderer(外の MaterialPropertyBlock を持つ物、SpeedTree など)は、その Renderer だけを通常の描画へ残します。Scene 全体の一括描画は止めません。
+一括描画で表せない Renderer(外の MaterialPropertyBlock を持つ物、SpeedTree など)は、その Renderer だけを通常の描画へ残します。Scene 全体の一括描画は止めません。Play 中と Player では、BRG 用の Material が無い Material(`Renderer.material` が作る複製など)を使う Renderer も同じです。
 
-一方で、BRG 用の Material の準備そのものが失敗したときは、成功するまで一括描画へ引き継ぎません(Fail Closed)。もっともらしいが正しくない絵を出さないためです。
+一方で、Editor で BRG 用の Material の準備そのものが失敗したときは、成功するまで一括描画へ引き継ぎません(Fail Closed)。もっともらしいが正しくない絵を出さないためです。
 
 ## 有効か無効かの見分け方
 
@@ -85,9 +89,12 @@ Scene BRG は、読み込んだ通常の Scene の Mesh Renderer を自動で集
 | --- | --- |
 | `RadialSceneBatchRendererExclusion` を付けた | 明示的に外す印 |
 | Omni 以外が設定した MaterialPropertyBlock を持つ(Animator が `material.*` を書く Renderer など) | 一括描画で表せない |
-| 永続的な資産ではない Material を使う(スクリプトが作った複製など) | BRG 用の Material を作れない |
+| 永続的な資産ではない Material を使う(`Renderer.material` が作る複製など) | BRG 用の Material を作れない |
 | `RadialIdentityWarp` を付けた | Instance ごとに恒等へ切り替える仕組みが無い |
+| Renderer 自身または祖先の `LODGroup` の LOD 一覧に登録されている | Scene BRG の自動登録から除外し、通常の描画で Unity の LOD 選択と CrossFade を維持する |
 | SpeedTree の Material(URP の SpeedTree 7、SpeedTree 7 Billboard、SpeedTree 8 とその対数版) | SRP Batcher の規則から外れ、BatchRendererGroup が描画を拒否する |
+| SpeedTree 8 か 9 の風の HLSL に依存する Shader Graph の Material を使う | 風の履歴と Scene BRG の座標変換が、同じ DOTS の定数バッファーを使う |
+| Mesh の Submesh より多い Material を割り当てた(静的バッチを除く) | Unity は余った Material を最後の Submesh へ重ねて描く。一括描画は、Submesh ごとに 1 つの Material だけを描く |
 | 長い三角形の近くを毎回作り直す patch(`OmniNearPatch`) | 形が変わり続ける |
 | 保存されない隠しの GameObject の下にある | 自動の収集の対象外 |
 
@@ -96,6 +103,27 @@ Material が 1 つも無い Renderer と、Mesh がまだ無い Renderer も集�
 Particle System や VFX は Mesh Renderer ではないので、載りません。Terrain の地表は専用の patch で描きます([Terrain と草木](/ja/omni/docs/user-guide/terrain/))。
 
 実行時にコードで作る Mesh Renderer を一括描画へ載せる入口はありますが、正式な公開 API の範囲外です。
+
+## 実行中に Renderer や Material を変えたとき
+
+Play 中と Player では、Scene BRG が `LateUpdate` の最後に、載せた Renderer の設定と元の Material の値を見比べます。スクリプトとアニメーションが変えた内容は、同じフレームの描画に出ます。
+
+| 変えたもの | 結果 |
+| --- | --- |
+| `Renderer.enabled`、`GameObject.SetActive` | 一括描画のまま反映する |
+| 位置・向き・大きさ | 一括描画のまま反映する。変えたスクリプトの実行順によっては、1 フレーム遅れて出る |
+| 元の Material(`sharedMaterial`)の色・画像などの値 | 一括描画のまま反映する |
+| 影の落とし方、Layer、Mesh、Material の差し替え、MaterialPropertyBlock | その Renderer だけを通常の描画へ戻す |
+| `Renderer.material` の値 | Unity が Material の複製を作るので、その Renderer だけを通常の描画へ戻す |
+| 元の Material の Render Queue、Shader | その Material を使う Renderer だけを通常の描画へ戻す |
+| `Renderer.forceRenderingOff` | 反映しない。Omni が、元の Renderer を隠すために使っている。物を隠すときは `Renderer.enabled` を使う |
+
+- 通常の描画へ戻した Renderer も、対数レンダリングで正しく描きます。次に Scene BRG を作り直したとき(Scene の読み込みなど)に、条件を満たしていれば一括描画へ戻ります。Shader を替えた Material を使う Renderer は、元の Shader へ戻すまで通常の描画のままです。
+- 数が多い Scene では、`Renderer.enabled` のほかの変更を数フレームに分けて調べます。反映は最大で 7 フレーム遅れます。影を受けるかどうか、Rendering Layer Mask、2 つ目以降の Material は Renderer が 256 個を超えるとき、残りの Renderer の設定は 4,096 個を超えるとき、元の Material の値は Material が 64 個を超えるときです。値が続けて変わる Material は、2 回目から毎フレーム調べます。
+- 多くの Renderer の Material や Mesh を実行中に替えるときは、始めから `RadialSceneBatchRendererExclusion` を付けると、一括描画から外す処理が要りません。
+- [Logical Transform](/ja/omni/docs/user-guide/logical-transform/) を持つ Renderer が通常の描画のとき、Omni は Material をメモリの中で複製して割り当てます。元の Material の値を変えると、変わった値だけが複製へ写ります。`Renderer.sharedMaterial` は複製を返します。複製へ直接書いた値も出ます。
+- 見つけられるのは、Shader の `Properties` にある値、キーワード、Pass の有効・無効、Render Queue の変更です。`Properties` に無い値(`SetMatrix`、`SetFloatArray` など)だけを元の Material へ後から書いても、出ません。
+- 一括描画の Renderer では、`Renderer.isVisible` は `false` のままで、`OnBecameVisible` は呼ばれません。
 
 ## 操作
 
@@ -156,14 +184,26 @@ Play を始めるとき、同じ検証を編集中のうちに行います。通
 
 ## 設定を変えたときの結果
 
-- Material の値を書き換えたのに見た目が変わらないとき、BRG 用の Material が古いままです。保存されていない変更は、複製に反映されません。「開いているシーンを確かめ、必要なら一括描画用の Material を作り直す」を押してください。Material のプロパティを書き換えるだけなら、押さなくても反映されます。
-- スクリプトで Renderer の Material を差し替えたことは、検知されません。この場合の公式な手順は用意していません(再構築を求める内部の入口は、正式な公開 API ではありません)。差し替える Renderer は、`RadialSceneBatchRendererExclusion` を付けて一括描画から外すと、通常の描画になります。
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
+- Edit Mode で Material の値を書き換えたのに見た目が変わらないとき、BRG 用の Material が古いままです。保存されていない変更は、複製に反映されません。「開いているシーンを確かめ、必要なら一括描画用の Material を作り直す」を押してください。Material を保存すれば、押さなくても反映されます。
+- Play 中と Player で変えたときの結果は、上の「実行中に Renderer や Material を変えたとき」を見てください。
 - `RadialSceneBatchRendererExclusion` を付けると、その Renderer だけが通常の描画になります。
+
+</details>
 
 ## ほかの機能との関係
 
+<details class="omni-fold">
+<summary>開いて読む</summary>
+
+
 - Rendering Path は[Forward と Forward+](/ja/omni/docs/user-guide/forward-and-forward-plus/)、影は[シャドウ](/ja/omni/docs/user-guide/shadows/)です。
 - ビルドの準備は[ビルド](/ja/omni/docs/user-guide/build/)にあります。
+
+</details>
 
 ## 注意
 

@@ -37,7 +37,7 @@ To make the projected region and the pattern position the same as in standard UR
 
 The `Verification/Examples` scenes listed here belong to the development project. For a scene you can open in the distributed package, use the [Quick Start sample](/en/omni/docs/quick-start/sample-scene/).
 
-The following uses are arranged so that each can be compared side by side in a verification Scene (`Assets/Omni/Core/Verification/Examples/`).
+The following uses are arranged so that each can be compared side by side in a verification Scene (`Assets/Developer/Verification/Core/Examples/`).
 
 | Scene | What to look at |
 | --- | --- |
@@ -74,24 +74,36 @@ Conversion stops unless your own Decal Graph meets these conditions.
 - Either Affect Base Color or Affect Emission is enabled.
 - There is only one Alpha block.
 
-For details, see [Making your own shaders work with logarithmic rendering](/en/omni/docs/user-guide/shader-conversion/) and [Shader Graph](/en/omni/docs/user-guide/shader-graph/).
+For details, see [Making your own shaders work with logarithmic rendering](/en/omni/docs/developer/custom-shaders/) and [Shader Graph](/en/omni/docs/user-guide/shader-graph/).
 
 ## Result of changing the settings
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - Your own Decal Graph is not rebuilt just because you edited it. To rebuild it, delete the file with the same relative path under `Assets/Radial/User/` and then do the switch again.
 - When you change the position or size of a Decal Projector, the projection region moves by the same rules as standard. One of the verification Scenes is set up to check that the pattern position does not change when you change View Scale.
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - In the stages of conversion assurance, the default URP Decal Graph is at the "validated only" stage ([Shader conversion](/en/omni/docs/user-guide/shader-conversion/)).
 - A Decal reads the Scene depth, so when you use it together with effects that involve depth, also see [Depth Fade](/en/omni/docs/user-guide/depth-fade/).
 - How to compare the verification Scenes is described in the [Verification Hub](/en/omni/docs/user-guide/verification-hub/).
 
+</details>
+
 ## How to check when nothing is drawn
 
 Check in this order.
 
-1. In the Material list of the Omni Manager, check whether the Decal Material shows the diagnostic display (yellow-and-black stripes). If it does, it could not be converted.
+1. Check that the switch to logarithmic rendering did not stop. If a Decal cannot be converted, Omni stops the switch without changing anything and shows the reason in the Omni Manager notifications and the Console.
 2. Check that the URP Renderer contains the Decal Renderer Feature (a precondition of standard URP).
 3. Check that the Rendering Path is Forward or Forward+. Deferred / Deferred+ is not supported ([Forward and Forward+](/en/omni/docs/user-guide/forward-and-forward-plus/)).
 4. Open a verification Scene (such as `Decal_ProjectedChecker`) and see whether the projection appears in the standard and logarithmic columns. If it does not appear there either, the cause may be your environment.
@@ -103,6 +115,7 @@ In past verification, an event was recorded in which the floor or the Decal was 
 
 - A Decal restores the position from the Scene depth. It may not be applied to a surface that does not write depth (such as a semi-transparent one). This is the same property as standard URP.
 - Decals on 2D (Sprite and so on) rendering are out of scope.
+- During Play, a Decal Projector newly placed far away can take up to about 0.25 seconds to appear.
 
 ## Related
 

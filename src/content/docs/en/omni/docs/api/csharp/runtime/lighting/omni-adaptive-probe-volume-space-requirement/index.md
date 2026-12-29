@@ -28,6 +28,12 @@ public sealed class OmniAdaptiveProbeVolumeSpaceRequirement : MonoBehaviour
 
 For details, see [Lighting spaces](/en/omni/docs/user-guide/light-probes/).
 
+## How it works
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=lighting&amp;type=omni-adaptive-probe-volume-space-requirement" title="Where this page fits" loading="lazy" height="360"></iframe>
+
+[Open the figure in a new tab](/omni/docs/shared/Interactive/api-map/index.html?area=lighting&type=omni-adaptive-probe-volume-space-requirement)
+
 ## Properties
 
 ### ExpectedBakedSpaceRoot

@@ -24,6 +24,12 @@ Logical 座標の位置を表す型です。中身は [Vector3](/ja/omni/docs/ap
 
 [Logical Transform](/ja/omni/docs/api/csharp/runtime/components/logical-transform/) の `SetWorld` や `TryGetWorld` が、この型で world の位置をやり取りします。
 
+## しくみ
+
+<iframe class="omni-interactive" src="/omni/docs/shared/Interactive/api-map/index.html?area=logical&amp;type=position3" title="このページが働く場所の図" loading="lazy" height="360"></iframe>
+
+[図を別のタブで開く](/omni/docs/shared/Interactive/api-map/index.html?area=logical&type=position3)
+
 ## 静的フィールド
 
 ### Zero

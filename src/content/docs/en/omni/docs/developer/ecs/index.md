@@ -20,7 +20,7 @@ In standard Unity, DOTS and Entities Graphics work normally. Only Omni's logarit
 
 What you do: put DOTS objects in a separate Scene, or treat them as outside the scope of 0.1. In an environment where the Entities package is not installed, this check always passes.
 
-The state is also described in [Known issues](/en/omni/docs/support/knownissues/).
+The state is also described in [Limitations](/en/omni/docs/user-guide/limitations/).
 
 ## Paths you can use with DOTS in 0.1
 
@@ -66,12 +66,18 @@ The plan is that the VFX path that passes from an Entity to a VisualEffect is sh
 
 ## Sources
 
+<details class="omni-fold">
+<summary>Show</summary>
+
+
 | Content | File | Functions and constants |
 | --- | --- | --- |
 | The check that stops 0.1 | `Assets/Omni/Core/Editor/Build/OmniDotsRadialGuard.cs` | `OmniDotsRadialGuard`, `IDetector` |
 | The description of known behavior | `Assets/Omni/Core/Documentation/KnownBehaviours.md` | "Using DOTS / Entities Graphics stops the switch" |
 | The research demos, VoidDebris | `Assets/Omni/Core/Documentation/ExperimentalFeatures.md` | "DOTS Radial research demos", "VoidDebris demo" |
 | The 0.2.0 plan | `DevelopmentDocs/Plans/0.2.0/OmniEntitiesGraphicsIntegration.md` | "Required connections", "Acceptance conditions" |
+
+</details>
 
 ## Related
 

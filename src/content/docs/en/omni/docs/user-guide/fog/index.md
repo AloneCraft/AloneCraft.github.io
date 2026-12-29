@@ -27,14 +27,15 @@ With logarithmic rendering, objects are drawn at their mapped (render-space) pos
 | Path | Where the fog is computed | State |
 | --- | --- | --- |
 | Converted URP Lit (Forward), Simple Lit, Unlit, Baked Lit | Per pixel, from the **physical (unmapped) position** | Confirmed by a test. A panel 300 m away was rendered straight ahead and 40 degrees to the side, with Linear and Exponential Squared, and gave the same colour as standard URP |
+| Texture grass and Billboard grass on a Terrain | Per pixel, from the **physical position** | Confirmed by a test. The grass shader on a panel 300 m away, straight ahead and 40 degrees to the side, with Linear, Exponential and Exponential Squared, gave the same colour as standard URP Simple Lit. Unverified on screen with grass planted on a Terrain |
 | Converted URP Terrain Lit, SpeedTree 8, SpeedTree 7 | Per pixel, from the **physical position** | Confirmed in the implementation. Unverified on screen |
-| Converted URP Particles Lit, Particles Simple Lit, Particles Unlit | From the vertex's **physical position**, interpolated to each pixel | Confirmed in the implementation. Unverified on screen |
+| Converted URP Particles Lit, Particles Simple Lit, Particles Unlit | Per pixel, from the **physical position** | Confirmed in the implementation. Unverified on screen |
 | The Fog node in Shader Graph | From the physical world position and the View matrix (a standard URP function) | Read from the implementation's description. Unverified on a real screen at long distances |
 | Fog that a full-screen Graph (Fullscreen) computes from Scene Depth | Converts the Scene depth back to a physical distance, then computes | Confirmed in the implementation. Read "Full-screen fog" below |
 
-On the paths that compute from the physical position, by the URP 17.6 specification fog is always computed per pixel (URP's `InitializeInputDataFog` always enables the per-pixel computation).
+The standard shaders of URP 17.7 compute fog per pixel, from the depth of the pixel (URP's `BlendDistanceFog`). Shaders converted by Omni pass the depth computed from the physical position to the same fog formula, instead of the mapped depth (for example, URP's `BlendDistanceFogFromEyeDepth`).
 
-The next diagram stands four identical posts at different distances and compares how thick the fog is on each. The graph at the top shows the real distance to a post (horizontal axis) and the fog amount (vertical axis). Drag a post number to change its distance. The three pictures below draw the same four posts with the fog of standard URP, the logarithmic Shader converted by Omni, and Unlit and Baked Lit before the fix. Standard and the converted Shader pass "the real distance to the post" to the fog formula, so they fade the same way. Unlit and Baked Lit before the fix passed "the depth after mapping". That value stays small even far away, so far posts get no fog. This diagram is drawn with the same formula; it does not run the real Shaders.
+The next diagram stands four identical posts at different distances and compares how thick the fog is on each. The graph at the top shows the real distance to a post (horizontal axis) and the fog density (vertical axis). Drag a number on the graph to change that post's distance. The three pictures below draw the same four posts with the fog of standard URP, the logarithmic Shader converted by Omni, and fog computed from the depth after mapping. Standard and Omni pass "the real distance to the post" to the fog formula, so they fade the same way. The depth after mapping stays small even far away, so using it as is leaves far posts without fog. This diagram is drawn with the same formula; it does not run the real Shaders.
 
 <iframe class="omni-interactive" src="/omni/docs/shared/Interactive/fog-space/index.html" title="Standard fog and logarithmic fog, with the same settings" loading="lazy" height="720"></iframe>
 
@@ -62,19 +63,31 @@ The fog fields are the standard URP settings. Omni adds no settings of its own. 
 | Field | Meaning | Default | Range |
 | --- | --- | --- | --- |
 | Fog (Lighting window) | Whether fog is on, Mode, Color, Start and End, Density | As set in Unity | As set in Unity |
-| Logical Far Clip of RadialCamera (`farClip`) | The distance of the far plane (m, logical space) when full-screen fog and similar read Scene Depth. Pixels where nothing is drawn (the sky, for example) are read as being at this distance | About 3.96×10²⁸ m (the largest representable value, practically unlimited) | A value larger than the logical Near Clip |
+| Logical Far Clip of RadialCamera (`farClip`) | The distance of the far plane (m, logical space) when full-screen fog and similar read Scene Depth. Pixels where nothing is drawn (the sky, for example) are read as being at this distance | About 3.96×10²⁸ m (the largest representable value, practically unlimited). When Omni Manager adds the component automatically, it is the Far of the original Camera | A value larger than the logical Near Clip |
 
 ## Result of changing the settings
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - **Leaving the logical Far Clip at its default**: the "far plane" of Scene Depth becomes extremely far. The value of depth scaled from 0 to 1 (Linear01 Depth) is a ratio to the far plane, so it is close to 0 at almost every pixel. A Graph that decides the fog density from Linear01 depth shows almost no fog.
 - **Setting the logical Far Clip to the distance where you want the fog to stop**: Linear01 depth becomes a ratio to that distance. You can build fog with the same feel as setting the Camera's Far in standard URP. Pixels where nothing is drawn are treated as the farthest point (this distance).
 - **A Graph that builds fog from Eye depth (in metres)**: it is not affected by the logical Far Clip. The physical distance is used as it is.
 
+</details>
+
 ## Relation to other features
+
+<details class="omni-fold">
+<summary>Show</summary>
+
 
 - **Depth Fade**: it is the same in that it reads Scene Depth. For the difference between an object's Graph and a full-screen Graph, read [Depth Fade](/en/omni/docs/user-guide/depth-fade/).
 - **View Scale and Near/Far**: the logical Far Clip also affects culling (the range beyond which nothing is drawn). Read [View Scale and Near/Far](/en/omni/docs/technical/view-scale-and-clipping/).
 - **Shader types**: for the shaders that can be converted and those that cannot, read [Shader conversion](/en/omni/docs/user-guide/shader-conversion/).
+
+</details>
 
 ## Notes
 

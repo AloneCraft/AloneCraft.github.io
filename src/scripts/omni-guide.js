@@ -272,7 +272,7 @@
 		['untested', 'macOS / Linux / Direct3D 11', T('確かめた記録がありません。', 'No verification record yet.')],
 		['untested', T('描画の重さ', 'Rendering cost'), T('条件をそろえた測定を、まだ公開していません。', 'Controlled measurements have not been published.')],
 		['idea', T('Unity の物理演算とのつなぎ方', "Connecting to Unity's physics"), T('0.1 では検証中です。', 'Being tested in 0.1.')],
-		['idea', T('新しい Unity（6000.7）', 'Newer Unity (6000.7)'), T('開発の実験では動かしています。正式な対応ではありません。', 'Used in development experiments. Not officially supported.')],
+		['done', 'Unity 6000.7', T('今の開発版で確かめました。公開中の v0.1.0 は 6000.6 向けです。', 'Verified with the current development version. The published v0.1.0 targets 6000.6.')],
 		['no', T('スマートフォン', 'Phones and tablets'), T('Android と iOS では、組み立てが止まります。', 'Builds for Android and iOS stop.')],
 		['no', 'Deferred / 2D / WebGL 2', T('0.1 の対象ではありません。', 'Outside the scope of 0.1.')]
 	], ja ? { done: '確認済み', untested: '未検証', idea: '検証中', no: '対応していない' } : { done: 'Verified', untested: 'Not verified', idea: 'Being tested', no: 'Not supported' }, T('すべて', 'All'));

@@ -1,0 +1,33 @@
+/* 左の目次の幅と、長い名前の見せ方。全製品の文書で同じ(#ac-menu は DocFX などのページ、#starlight__sidebar は Omni の文書)。
+   幅は docs-tree.js が --ac-tree-width に入れる。 */
+:root { --ac-tree-now: min(var(--ac-tree-width, 16rem), 50vw); }
+
+/* 名前は 1 行で見せ、入りきらない分は「…」にする。全体は docs-tree.js がツールチップで出す。
+   マウスを乗せられない端末ではツールチップを出せないので、折り返して全部見せる。 */
+@media (hover: hover) {
+	#ac-menu :is(a, summary, .ac-group) > span,
+	#starlight__sidebar :is(a > span, .group-label > span) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	#starlight__sidebar a > span:only-child,
+	#starlight__sidebar .group-label > span:only-child { display: block; }
+	#starlight__sidebar .group-label { flex: 1; min-width: 0; }
+}
+
+/* 右の見出し一覧も --sl-sidebar-width を使うので、その値は変えず、左の目次と本文の始まりだけを動かす。 */
+@media screen and (min-width: 50rem) {
+	:root[data-has-sidebar] { --sl-content-inline-start: var(--ac-tree-now); }
+	#starlight__sidebar { width: var(--ac-tree-now); }
+}
+
+/* 幅を変えるつまみ。目次の右の境目の外側に置き、目次のスクロールバーに重ねない。 */
+.ac-tree-grip { display: none; position: fixed; z-index: 1031; top: var(--ac-menu-top, var(--sl-nav-height)); bottom: 0; left: var(--ac-tree-now); width: 9px; cursor: col-resize; touch-action: none; }
+.ac-tree-grip::before { content: ""; position: absolute; inset: 0 auto 0 -1px; width: 3px; background: transparent; transition: background 0.15s; }
+.ac-tree-grip::after { content: ""; position: absolute; top: calc(50% - 1.1rem); left: 2px; width: 4px; height: 2.2rem; border-radius: 2px; background: #8a95a1; opacity: 0.55; }
+.ac-tree-grip:is(:hover, :focus-visible, .is-moving)::before { background: #3aa3d6; }
+.ac-tree-grip:is(:hover, :focus-visible, .is-moving)::after { background: #3aa3d6; opacity: 1; }
+.ac-tree-grip:focus-visible { outline: none; }
+.ac-tree-moving, .ac-tree-moving * { cursor: col-resize !important; user-select: none !important; }
+@media screen and (min-width: 50rem) { .ac-tree-grip.is-starlight { display: block; } }
+@media screen and (min-width: 64rem) { .ac-tree-grip { display: block; } }
+
+/* 全体の名前。項目の文字の上に重ねて、右へ伸ばす。 */
+.ac-tree-tip { position: fixed; inset: auto; box-sizing: border-box; margin: 0; padding: 0.2rem 0.45rem; border: 1px solid #8a95a1; border-radius: 5px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.25); overflow: visible; overflow-wrap: anywhere; pointer-events: none; }

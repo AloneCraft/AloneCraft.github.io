@@ -240,7 +240,7 @@ def add_menu(path, dist, product, root, lang, items):
     docfx = ' data-ac-docfx' if 'id="autocollapse"' in text else ""
     text = text[: header.end()] + render(product, root, lang, items, current) + text[header.end():]
     text, heads = re.subn(
-        r"</head>", '<link rel="stylesheet" href="/docs-menu.css"><script src="/docs-menu.js" defer></script></head>',
+        r"</head>", '<link rel="stylesheet" href="/docs-menu.css"><link rel="stylesheet" href="/docs-tree.css"><script src="/docs-tree.js"></script><script src="/docs-menu.js" defer></script></head>',
         text, count=1, flags=re.IGNORECASE,
     )
     text, bodies = re.subn(r"<body\b", f"<body data-ac-menu{docfx}", text, count=1, flags=re.IGNORECASE)

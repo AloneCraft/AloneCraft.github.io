@@ -25,6 +25,11 @@ export default defineConfig({
 				en: { label: 'English', lang: 'en' },
 			},
 			customCss: ['./src/styles/starlight.css', 'katex/dist/katex.min.css', './src/styles/omni-docs.css'],
+			// 左の目次の幅の調整と、長い名前のツールチップ。ほかの製品の文書(scripts/docs_menu.py)と同じ物を使う。
+			head: [
+				{ tag: 'link', attrs: { rel: 'stylesheet', href: '/docs-tree.css' } },
+				{ tag: 'script', attrs: { src: '/docs-tree.js' } },
+			],
 			sidebar: [{ label: 'Omni', translations: { en: 'Omni' }, items: omniDocsSidebar }],
 		}),
 	],

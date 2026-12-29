@@ -38,7 +38,9 @@
 	}
 }
 
-:root[data-bs-theme="dark"] #ac-menu {
+/* 本文がいつも暗いページ(.theme-omni)も、暗い色にする。 */
+:root[data-bs-theme="dark"] #ac-menu,
+:root.theme-omni #ac-menu {
 	--menu-bg: var(--ac-docs-dark-gray-7);
 	--menu-text: var(--ac-docs-dark-gray-2);
 	--menu-strong: var(--ac-docs-dark-white);
@@ -127,7 +129,8 @@ body[data-ac-docfx] {
 body[data-ac-docfx] article a { color: var(--bs-link-color); }
 
 /* 共通の帯も、ページ側の明暗の切り替えに合わせる。 */
-:root[data-bs-theme="dark"] #alonecraft-header { --ac-nav-bg: #111214; --ac-nav-text: #e9eaec; --ac-nav-muted: #a0a4ab; --ac-nav-border: #2c2f34; }
+:root[data-bs-theme="dark"] #alonecraft-header,
+:root.theme-omni #alonecraft-header { --ac-nav-bg: #111214; --ac-nav-text: #e9eaec; --ac-nav-muted: #a0a4ab; --ac-nav-border: #2c2f34; }
 :root[data-bs-theme="light"] #alonecraft-header { --ac-nav-bg: #f6f6f4; --ac-nav-text: #1b1c1e; --ac-nav-muted: #5e6166; --ac-nav-border: #dcdcd8; }
 
 /* 右側の「このページの見出し」の名前と形は、Omni の文書と同じにする。 */

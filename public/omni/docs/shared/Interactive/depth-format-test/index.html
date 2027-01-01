@@ -7,9 +7,10 @@
 <script src="../figure-kit.js"></script>
 <style>
 #bars { display: grid; gap: 6px; }
-#bars button { display: grid; grid-template-columns: 28px 32px 44px minmax(0, 1fr) 92px; align-items: center; gap: 10px; min-height: 38px; padding: 4px 12px; border: 1px solid var(--k-line); border-radius: 8px; background: none; text-align: left; }
+#bars button { display: grid; grid-template-columns: 28px 32px 44px minmax(0, 1fr) 72px 40px; align-items: center; gap: 10px; min-height: 38px; padding: 4px 12px; border: 1px solid var(--k-line); border-radius: 8px; background: none; text-align: left; }
 #bars button:hover { background: var(--k-panel); }
 #bars button[aria-pressed=true] { background: var(--k-panel); box-shadow: 0 0 0 1.5px var(--k-omni); }
+.used { border: 1px solid var(--k-omni); border-radius: 4px; font-size: 12px; text-align: center; white-space: nowrap; }
 .track { height: 12px; border-radius: 0 4px 4px 0; background: var(--k-panel); }
 .track i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
 .wipe { position: relative; overflow: hidden; aspect-ratio: 45 / 39.1; border-radius: 6px; max-width: 440px; width: 100%; margin: auto; touch-action: pan-y; cursor: ew-resize; user-select: none; }
@@ -39,12 +40,14 @@ document.querySelector('main').prepend(K.header(['描く順だけで色が変わ
 
 const KINDS = { linear: ['直線', 'Linear'], perspective: ['透視', 'Persp.'] };
 const most = Math.max(...Object.values(observations).map((o) => o.count));
-let chosen = 'd24-perspective', at = 50;
-$('bars').before(make('p', 'k-muted', t(['描く順で色が変わった画素の数', 'Pixels that changed with draw order'])));
+// 従来の Omni が使っていた組。
+const USED = ['d24-linear', 'd32-perspective'];
+let chosen = 'd32-perspective', at = 50;
+$('bars').before(make('p', 'k-muted', t(['描く順で色が変わった画素の数。「従来」の札は、従来の Omni が使っていた組です。', 'Pixels that changed with draw order. “Used” marks what legacy Omni used.'])));
 for (const format of FORMATS.slice(1)) for (const kind of ['perspective', 'linear']) {
 	const id = `${format.name.toLowerCase()}-${kind}`, count = observations[id].count, bar = make('i');
 	bar.style.cssText = `width:${(100 * count) / most}%;background:${format.color}`;
-	const row = make('button', '', key(format.color, format.dash), make('b', '', format.name), make('span', '', t(KINDS[kind])), make('div', 'track', bar), make('span', 'k-num', t([`${K.num(count)} 画素`, `${K.num(count)} px`])));
+	const row = make('button', '', key(format.color, format.dash), make('b', '', format.name), make('span', '', t(KINDS[kind])), make('div', 'track', bar), make('span', 'k-num', t([`${K.num(count)} 画素`, `${K.num(count)} px`])), USED.includes(id) ? make('span', 'used', t(['従来', 'Used'])) : make('span'));
 	row.type = 'button';
 	row.dataset.id = id;
 	row.addEventListener('click', () => { chosen = id; show(); });

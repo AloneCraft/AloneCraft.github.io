@@ -64,7 +64,7 @@ Cameras that share depth use the same rendering Far, the farthest value any of t
 
 ### The legacy method
 
-Eligible D24 cameras store render-space depth in even steps (linear). Other cameras use projected depth (perspective). Identity and observer views also use the legacy method.
+Eligible D24 cameras store render-space depth in even steps (linear). Other cameras use projected depth (perspective). D32 float always uses perspective. Identity and observer views also use the legacy method.
 
 The next figure shows two plates captured with the legacy method. Move the divider to compare the two draw orders.
 

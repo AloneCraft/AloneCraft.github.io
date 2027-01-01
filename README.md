@@ -74,7 +74,7 @@ node Documentation/Tools/docs.mjs export-site <このリポジトリのフォル
 - 公開先の台帳は、Omni のリポジトリ（`AloneCraft/Omni`、ブランチ `0.1.0`）の `Docs/PublishedSites.md` です。
 共通トップ `/` から `/Omni/` と `/AIGameEngine/` を開けます。旧トップ `/TopPage/` は `/` に転送します。日本語版の旧 Omni 製品ページ `/ja/omni/` は `/Omni/` に転送します。
 
-GitHub Actions は公開済みの AIGameEngine ソースを指定のコミットから取得し、Release の `net10.0-browserwasm` を `-p:WasmShellWebAppBasePath=/AIGameEngine/` 付きで発行します。SharpGLTF が使う型を発行物に含めるため、Web 版 Studio の発行では `-p:PublishTrimmed=false` を指定します。
+GitHub Actions は公開済みの AIGameEngine ソースを指定のコミットから取得し、Release の `net10.0-browserwasm` を `-p:WasmShellWebAppBasePath=/AIGameEngine/` 付きで発行します。SharpGLTF が使う型は、Studio のプロジェクトの指定で発行物に残ります。`-p:PublishTrimmed=false` は付けません。付けると、Cloudflare の 1 ファイル 25 MB の上限を超えます。
 ローカルで確認するときは、`npm run build` の後に `python3 scripts/install-studio.py <発行先>/wwwroot` を実行すると、同じ配置の `dist/AIGameEngine/` に展開されます。
 Studio の説明書（`/AIGameEngine/docs/`）は `src/pages/AIGameEngine/docs/index.astro` で作ります。このページがあると、Studio の上部にリンクが出ます。
 配布可能な TopDown デモも同様に `public/AIGameEngine/demo/index.html` を入口とするファイル一式を配置するとリンクが出ます。

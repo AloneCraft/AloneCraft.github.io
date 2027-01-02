@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: AloneCraft/AIGameEngine
-          ref: 402f2b28bd99759779640a169bcbfea4e19b4b0d
+          ref: df7a6b2fa1cfdddb35dc5cd7869f9656cd952902
           path: studio-source
       - uses: actions/setup-dotnet@v4
         with:

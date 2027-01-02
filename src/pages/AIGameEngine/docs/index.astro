@@ -1,7 +1,10 @@
 ---
 import GuideLayout from '../../../layouts/GuideLayout.astro';
 
-const readme = 'https://github.com/AloneCraft/AIGameEngine/blob/main/README.md';
+const source = 'https://github.com/AloneCraft/AIGameEngine';
+const readme = `${source}/blob/main/README.md`;
+const releases = `${source}/releases`;
+const browserRun = `${source}/blob/main/Document/%E3%82%A8%E3%83%87%E3%82%A3%E3%82%BF/%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%83%BC%E7%89%88/lv2.md#%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%83%BC%E3%81%AE%E4%B8%AD%E3%81%A7%E3%81%AE%E5%AE%9F%E8%A1%8C`;
 ---
 
 <GuideLayout
@@ -9,7 +12,7 @@ const readme = 'https://github.com/AloneCraft/AIGameEngine/blob/main/README.md';
 	product="AIGameEngine"
 	productHref="/AIGameEngine/"
 	path=""
-	updated="2026-12-22"
+	updated="2027-01-02"
 	lead="AIGameEngine は、人と AI が同じファイルを編集してゲームを作るための、C# のゲームエンジンです。"
 	description="AIGameEngine が何を解決するか、AI とどう作業を分けるのか、何をあきらめたのかを、動かせる図で説明します。"
 >
@@ -54,10 +57,28 @@ const readme = 'https://github.com/AloneCraft/AIGameEngine/blob/main/README.md';
 		<h3>ブラウザーで触ってみる</h3>
 		<ol class="steps">
 			<li>WebGPU に対応したブラウザーで、<a href="/AIGameEngine/">Studio</a> を開きます。WebGPU は、ブラウザーで 3D を描く仕組みです。</li>
-			<li>「フォルダーを取り込む」で、手元のプロジェクトを選びます。ファイルは、ブラウザーの中の保存場所へ写します。</li>
+			<li>右上の「ファイル」を押します。左上の「…」の中の「フォルダーを取り込む」で、手元のプロジェクトを選びます。ファイルは、ブラウザーの中の保存場所へ写します。</li>
 			<li>場面や C# を編集し、「保存」を押します。「ZIP を保存」で、手元に戻せます。</li>
 		</ol>
-		<p>ゲームを新しく作って動かすには、Windows のパソコンで<a href={readme}>デスクトップ版</a>を組み立てます。</p>
+		<h3>ブラウザーの中でゲームを動かす</h3>
+		<p>「実行」を押すと、同じ画面の中でゲームが動きます。その前に、ゲームごとに一度だけ、Windows で<strong>「束」</strong>を作ります。束は、ブラウザー用に組み立てたゲームと、作り直すための材料をまとめた物です。</p>
+		<ol class="steps">
+			<li>Windows 版を用意し（下を見てください）、エンジンのフォルダーで次を実行します。<code>ゲーム名</code> は、自分のゲームの名前に替えます。
+				<pre class="code"><code>dotnet build Studio.Desktop/Studio.Desktop.csproj
+dotnet Studio.Desktop/bin/Debug/Studio.Desktop.dll --game-harness browser-kit ゲーム名</code></pre></li>
+			<li>ブラウザー版の「フォルダーを取り込む」で、そのゲームのフォルダーを選びます。束も一緒に入ります。</li>
+			<li>「実行」を押します。場面の値や、C# のメソッドの中身を直したあとも、そのまま「実行」で試せます。素材を変えたときは、束を作り直します。</li>
+		</ol>
+		<p>直したあとの待ち時間など、くわしい説明は<a href={browserRun}>ブラウザーの中での実行</a>にあります。</p>
+
+		<h3>Windows でゲームを作る</h3>
+		<p>ゲームを新しく作るには、Windows 版の Studio を使います。今は、試しの版（プレリリース）を配っています。</p>
+		<ol class="steps">
+			<li><a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> を入れます。</li>
+			<li><a href={releases}>配布ページ</a>から、Studio の ZIP と、同じ版の Source code を取ります。</li>
+			<li>Source code を展開し、そのフォルダーの中に Studio の ZIP を展開します。<code>Studio.Desktop.exe</code> を開きます。</li>
+			<li>「ホーム」の「新規プロジェクト」で、一人称、三人称、見下ろし、乗り物から型を選びます。</li>
+		</ol>
 	</Fragment>
 
 	<Fragment slot="how">
@@ -133,7 +154,7 @@ const readme = 'https://github.com/AloneCraft/AIGameEngine/blob/main/README.md';
 		<figure class="fig" id="fig-target">
 			<figcaption><strong>動かす場所で、できることが変わる</strong><span>場所を選んでください。</span></figcaption>
 			<div class="result-grid" data-role="result" aria-live="polite"></div>
-			<p class="note">公開しているコード（2026-11-26）の説明書にもとづきます。</p>
+			<p class="note">公開しているコード（2027-01-02）の説明書にもとづきます。</p>
 			<div class="dock" role="group" aria-label="操作">
 				<div class="seg-buttons" role="group" aria-label="動かす場所" data-role="targets"></div>
 			</div>
@@ -141,9 +162,9 @@ const readme = 'https://github.com/AloneCraft/AIGameEngine/blob/main/README.md';
 
 		<h3>使う前に知っておくこと</h3>
 		<div class="limits">
-			<details><summary>ブラウザー版の Studio でできること</summary><p>ファイルの編集、場面の 3D 表示、物の移動ができます。ゲームの新規作成と組み立ては、デスクトップ版で行います。</p></details>
+			<details><summary>ブラウザー版の Studio でできること</summary><p>ファイルの編集、場面の 3D 表示、物の移動ができます。束を作ったゲームは、その中で動かせます。ゲームの新規作成と、配るための組み立ては、Windows 版で行います。</p></details>
 			<details><summary>ブラウザー版の AI チャット</summary><p>このサイトの Studio には、AI の送り先を用意していません。使うには、手元で配信用のプログラムを動かし、自分の API キーを設定します。</p></details>
-			<details><summary>デスクトップ版の AI チャット</summary><p>自分でサインインした Codex CLI を使います。ほかの AI の道具からは、MCP という共通の決まりでつなげます。</p></details>
+			<details><summary>デスクトップ版の AI チャット</summary><p>Codex、Claude、OpenAI、Anthropic、LM Studio から、つなぐ先を選べます。選んだ先に合わせて、Codex CLI か Claude Code を入れておきます。ほかの AI の道具からは、MCP という共通の決まりでつなげます。</p></details>
 			<details><summary>AI の直しは、必ず正しいか</summary><p>正しいとは限りません。差分を読み、組み立てと試し遊びの結果を見てから入れてください。</p></details>
 			<details><summary>素材</summary><p>見本のゲームに使う素材の一部は、別に用意する必要があります。<code>.blend</code> と FBX の取り込みには、Blender が必要です。</p></details>
 			<details><summary>速さの数字</summary><p>ほかのエンジンと比べた測定は、まだ公開していません。</p></details>
@@ -162,8 +183,9 @@ const readme = 'https://github.com/AloneCraft/AIGameEngine/blob/main/README.md';
 		<h3>次に読むページ</h3>
 		<ul class="next">
 			<li><a href="/AIGameEngine/">ブラウザーで Studio を開く</a></li>
+			<li><a href={releases}>Windows 版の配布ページ</a></li>
 			<li><a href={readme}>使い方と組み立て方（README）</a></li>
-			<li><a href="https://github.com/AloneCraft/AIGameEngine">ソースコード</a></li>
+			<li><a href={source}>ソースコード</a></li>
 		</ul>
 	</Fragment>
 

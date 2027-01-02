@@ -40,7 +40,7 @@
 			for (let r = -5; r <= 5; r++) grid.push(s('line', { x1: X(r), x2: X(r), y1: Y(3), y2: Y(-3), class: 'l-line' }));
 			for (let v = -3; v <= 3; v++) grid.push(s('line', { x1: X(-5), x2: X(5), y1: Y(v), y2: Y(v), class: 'l-line' }));
 			part(f, 'stage').replaceChildren(s('svg', { viewBox: '0 0 700 450', class: 'draw', role: 'img', 'aria-label': '真上から見た場面' }, ...grid, ...objects.flatMap((x, i) => draw(x, i === at))));
-			part(f, 'code').textContent = `{\n  "name": "${o.name}",\n  "components": [\n    {\n      "type": "CSharpGameEngine.Entities.Transform",\n      "members": {\n        "Position": { "R": ${o.r}, "U": 0, "F": ${o.f} }\n      }\n    }\n  ]\n}`;
+			part(f, 'code').textContent = `{\n  "name": "${o.name}",\n  "components": [\n    {\n      "type": "AIGameEngine.Entities.Transform",\n      "members": {\n        "Position": { "R": ${o.r}, "U": 0, "F": ${o.f} }\n      }\n    }\n  ]\n}`;
 		}
 		for (const key of ['r', 'f']) part(f, key).addEventListener('input', (e) => { objects[at][key] = Number(e.target.value); render(); });
 		choices(part(f, 'objects'), objects.map((o) => o.label), (i) => { at = i; render(); });
@@ -168,16 +168,17 @@
 	// 6. 動かす場所
 	{
 		const f = fig('fig-target');
-		const features = ['形と色を描く', '太陽のような光の影', '細かい照明と画面の効果', '人物の動き', '絵の付いた自動の試し遊び'];
+		const features = ['形と色を描く', '太陽のような光の影', 'メニューなどのゲーム画面', '火花や煙などの粒', '細かい照明と画面の効果', '人物の動き', '絵の付いた自動の試し遊び'];
+		const unchecked = 'part:作りましたが、本物の機械ではまだ確かめていません';
 		const targets = [
-			['Windows', ['ok', 'ok', 'ok', 'ok', 'ok']],
-			['Android', ['ok', 'ok', 'no:Windows 用の効果の移し替えが、まだ終わっていません', 'no:決まった姿勢のまま表示します', 'no:Windows で行います']],
-			['ブラウザー', ['ok', 'ok', 'no:Windows 用の効果の移し替えが、まだ終わっていません', 'no:決まった姿勢のまま表示します', 'no:Windows で行います']]
+			['Windows', ['ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'ok']],
+			['Android', ['ok', 'ok', unchecked, unchecked, 'no:Windows 用の効果の移し替えが、まだ終わっていません', 'no:決まった姿勢のまま表示します', 'no:Windows で行います']],
+			['ブラウザー', ['ok', 'ok', unchecked, unchecked, 'no:Windows 用の効果の移し替えが、まだ終わっていません', 'no:決まった姿勢のまま表示します', 'no:Windows で行います']]
 		];
 		choices(part(f, 'targets'), targets.map((t) => t[0]), (i) => {
 			part(f, 'result').replaceChildren(...features.map((name, j) => {
 				const [state, why] = targets[i][1][j].split(':');
-				return el('div', { class: `result ${state === 'ok' ? 'is-good' : 'is-bad'}` }, el('span', {}, name), el('b', {}, state === 'ok' ? '○ できる' : '× まだ'), el('span', {}, why ?? ''));
+				return el('div', { class: `result ${{ ok: 'is-good', no: 'is-bad' }[state] ?? ''}` }, el('span', {}, name), el('b', {}, { ok: '○ できる', part: '△ 確認中', no: '× まだ' }[state]), el('span', {}, why ?? ''));
 			}));
 		}, 1);
 	}
@@ -186,8 +187,12 @@
 	statusMap(fig('fig-map'), [
 		['done', '場面と C# の編集', 'デスクトップ版と、ブラウザー版の Studio でできます。'],
 		['done', 'AI からの操作', '読む、直す、組み立てる、試すの道具を、MCP で渡します。'],
-		['done', 'Windows・Android・ブラウザーへの組み立て', '同じプロジェクトから作れます。組み立てる側は Windows です。'],
-		['part', 'Android とブラウザーの絵', '形、色、影は出ます。細かい照明と、人物の動きはこれからです。'],
+		['done', 'Windows・Android・ブラウザーへの組み立て', '同じプロジェクトから作れます。Windows 用は、Windows で組み立てます。'],
+		['done', '演出の時間割', '扉やカメラをタイムラインへ落とし、行の ◇ で動きのキーを打てます。Windows 版の Studio で使います。'],
+		['done', '流れる水', '門を開けると流れ、低い所にたまり、物を浮かせて運びます。Windows のゲームで使えます。'],
+		['part', 'ブラウザーの中での実行', 'Windows で束を作ったゲームは動かせます。ブラウザーだけで最初から作ることは、まだできません。'],
+		['part', 'Windows 版の配布', '試しの版を配っています。使うには .NET 10 SDK と、エンジンのソースも要ります。'],
+		['part', 'Android とブラウザーの絵', '形、色、影は出ます。ゲーム画面と粒は作りましたが、本物の機械ではまだ確かめていません。細かい照明と、人物の動きはこれからです。'],
 		['part', 'macOS と Linux での編集', 'デスクトップ版の対象です。3D 編集と、絵の付いた試し遊びは Windows だけです。'],
 		['untested', '速さの比較', 'ほかのエンジンと条件をそろえた測定は、まだ公開していません。'],
 		['no', 'iPhone と家庭用ゲーム機', '出力先に入っていません。']
